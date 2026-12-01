@@ -22,8 +22,8 @@ window.DEC15_LESSON = {
         tabs: [
           { label: 'Part 1', topic: 'Oyster Bay Sailing Club', note: 'A man phones a sailing club to ask about sailing courses for beginners.',
             audios: [
-              { title: 'Questions 1–6', src: 'https://drive.google.com/file/d/1fA7yBujJlGMJqe2Ut-hkz43NNnxd6tqU/view' },
-              { title: 'Questions 7–10', src: 'https://drive.google.com/file/d/11HJMX4p8QdnfXCXDGQIDM5_Y-svaB4db/view' }
+              { title: 'Questions 1–6', src: 'https://drive.google.com/file/d/16jCUTcedZtOfUldtxK1IQoZqYDN7G6Z6/view' },
+              { title: 'Questions 7–10', src: 'https://drive.google.com/file/d/1dTdltXUoHyEZCZtramZeUFUbAlnJVRih/view' }
             ],
             blocks: [
               { type: 'ieTable', id: 'ieb2w1d2001-q1', from: 1,
@@ -49,8 +49,8 @@ window.DEC15_LESSON = {
             ] },
           { label: 'Part 2', topic: 'Working as a makeup trainee', note: 'A makeup artist talks on a film-making podcast about starting out as a makeup trainee.',
             audios: [
-              { title: 'Questions 11–16', src: 'https://drive.google.com/file/d/1OMeDAuM9ey4S5AZP2xSZ64i5CvSF4Gby/view' },
-              { title: 'Questions 17–20', src: 'https://drive.google.com/file/d/1eWlj_JFp_EBTF4hMludE2draeInQRxSX/view' }
+              { title: 'Questions 11–16', src: 'https://drive.google.com/file/d/1FnHc2EiJxTBO1ugjZSZ_ckqdQ2zSnAa0/view' },
+              { title: 'Questions 17–20', src: 'https://drive.google.com/file/d/1FWKIh4FYNaZ69xDvimWltPV8HQmtZG_P/view' }
             ],
             blocks: [
               { type: 'ieChoice', id: 'ieb2w1d2001-q11', from: 11, title: 'Working as a makeup trainee',
@@ -81,8 +81,8 @@ window.DEC15_LESSON = {
             ] },
           { label: 'Part 3', topic: 'Ocean biodiversity', note: 'Two students, Phil and Lucy, talk about a lecture on ocean biodiversity and some resources for a seminar.',
             audios: [
-              { title: 'Questions 21–24', src: 'https://drive.google.com/file/d/1bL6Lcm8HCKg72aXMD9NUr-tYHMW0fjWQ/view' },
-              { title: 'Questions 25–30', src: 'https://drive.google.com/file/d/1QGabZkRYC688xSw10XeDxCVLRZJGhFK4/view' }
+              { title: 'Questions 21–24', src: 'https://drive.google.com/file/d/1de2Wo6gKMRETJU8vtC9mrxw9PxPQYG76/view' },
+              { title: 'Questions 25–30', src: 'https://drive.google.com/file/d/1VA_OsmYgedOmT5Y_58iWGXwIJTJadFfD/view' }
             ],
             blocks: [
               { type: 'ieMulti', id: 'ieb2w1d2001-q21', from: 21, pick: 2,
@@ -119,7 +119,7 @@ window.DEC15_LESSON = {
             ] },
           { label: 'Part 4', topic: 'Sources of rubber', note: 'A lecture about natural and synthetic rubber and the search for new sources of rubber.',
             audios: [
-              { title: 'Questions 31–40', src: 'https://drive.google.com/file/d/1KKAuSW4yGilJ5YAPlVrkU_Sqt5tHbkup/view' }
+              { title: 'Questions 31–40', src: 'https://drive.google.com/file/d/14NeEFh7kQQg-prRgIkrrGZJnF1zTl__0/view' }
             ],
             blocks: [
               { type: 'ieGap', id: 'ieb2w1d2001-q31', from: 31, layout: 'notes',
