@@ -224,7 +224,16 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
       const intro = `<div class="ix-intro"><span class="ix-intro-k">${esc(t.label)}${rg ? ` · Questions ${rg}` : ''}</span>${t.topic ? `<h4>${esc(t.topic)}</h4>` : ''}${t.note ? `<p>${fmt(t.note)}</p>` : ''}</div>`;
       let body;
       if (t.passage) body = B.ieTest({ id: `${b.id}-${i}`, title: `Reading Passage ${i + 1} · Questions ${rg}`, passage: { label: `Reading Passage ${i + 1}`, strict: true, ...t.passage }, blocks: t.blocks }, a);
-      else body = `${intro}<div class="ix-audio${(t.audios || []).length > 1 ? ' is-two' : ''}">${(t.audios || []).map((x, k) => B.ieAudio({ ...x, title: x.title || `Recording ${k + 1}` })).join('')}</div><div class="ix-qs">${inner(t.blocks, a)}</div>`;
+      else { const aus = (t.audios || []).filter(x => x && x.src), last = Number(String(rg).split('–').pop()) || 0;
+        /* the course's own recording player (js/sheet.js + js/player.js); the simple player where it is not loaded */
+        const rec = (x, k) => window.IELTSPlayer ? window.IELTSPlayer({ ...x, note: x.note || t.topic }, k, aus.length, last) : B.ieAudio({ ...x, title: x.title || `Recording ${k + 1}` });
+        /* each recording sits just above the questions it is for ("Questions 15–20" → before Question 15), as in the exercises */
+        const startOf = x => Number((String(x.title || '').match(/(\d+)/) || [])[1]) || 0, used = new Set(); let html = '';
+        for (const q of t.blocks || []) { const due = aus.map((x, k) => [x, k]).filter(([x, k]) => !used.has(k) && startOf(x) <= from(q));
+          if (due.length) { due.forEach(([, k]) => used.add(k)); html += `<div class="ix-audio${window.IELTSPlayer ? ' is-xp' : ''}">${due.map(([x, k]) => rec(x, k)).join('')}</div>`; }
+          html += inner([q], a); }
+        const rest = aus.map((x, k) => [x, k]).filter(([, k]) => !used.has(k));
+        body = `${intro}${rest.length ? `<div class="ix-audio${window.IELTSPlayer ? ' is-xp' : ''}">${rest.map(([x, k]) => rec(x, k)).join('')}</div>` : ''}<div class="ix-qs">${html}</div>`; }
       return `<div class="ix-panel" role="tabpanel" id="${esc(b.id)}-p${i}" aria-labelledby="${esc(b.id)}-t${i}"${on ? '' : ' hidden'}>${body}
         ${next ? `<div class="ix-next"><button type="button" class="ix-next-btn" data-ie-tab="${esc(b.id)}" data-i="${i + 1}" data-ix-jump><span><small>Next</small><b>${esc(next.label)}${next.key ? '' : ` · Questions ${tabRange(next)}`}</b></span>${icon('arrow')}</button></div>` : ''}</div>`; };
     return `<section class="block ix" id="ix-${esc(b.id)}" data-ie-exam="${esc(b.id)}" data-skill="${isL ? 'listening' : 'reading'}">${head}${nav}<div class="ix-body">${tabs.map(panel).join('')}</div></section>`; };
