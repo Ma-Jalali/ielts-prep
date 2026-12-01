@@ -51,7 +51,7 @@ Listening is organised in three sections. Rename anything in `lessons/course.js`
 | **Learn** | 6 strategy lessons, in order: Listening overview, Parts 1–4, Skills and strategies. Shown on the road map. | 1–6 |
 | **Practise · By part** | Part 1, Part 2, Part 3, Part 4: 20 exercises each, shown as a grid of numbered tiles | 101–120, 201–220, 301–320, 401–420 |
 | **Practise · By question type** | Multiple choice, Matching, Note completion, Table completion, Diagram completion, Maps: 10 places each, which you can extend up to 99 | 501…, 601…, 701…, 801…, 901…, 1001… |
-| **Test** | 10 full practice tests: 4 parts, 40 questions, about 30 minutes | 2001–2010 |
+| **Test** | 10 full practice tests: 4 parts, 40 questions, about 30 minutes. Tests 1–4 are **Cambridge IELTS 21**, Tests 1–4 | 2001–2010 |
 
 **How students find their way:**
 - The Listening page has three tabs, Learn, Practise and Test, each showing progress. The side panel shows the same three under Listening.
@@ -65,6 +65,16 @@ Listening is organised in three sections. Rename anything in `lessons/course.js`
 3. To publish it, add `{ id: 'ieb2w1d207', day: 207, status: 'ready', title: '…', scripts: ['lessons/b2/listening/ieb2w1d207.js'] }` to Listening's `days` (Studio's **course.js entry** button writes it for you).
 
 **Changing the plan:** change `size` (how many places are shown) or `slots` (the Learn lesson names). Never change a `base` once students have started, because the number is part of each lesson's id. The same structure can be given to Reading, Writing and the other parts later.
+
+## Cambridge IELTS 21 (Listening and Academic Reading, Tests 1–4)
+
+The four tests of Cambridge IELTS 21 are Listening and Reading Tests 1–4 (lessons `ieb2w1d2001`–`2004` and `ieb2w2d2001`–`2004`). Writing and Speaking are not added. Reading is marked as **Academic**.
+
+- Each test is one **ieExam** block (`js/ielts.js`, `css/ielts.css`): a header with the book, the test, a timer and the student's progress, then **tabs**. Listening has five: Part 1–4 and **Answers & scripts**. Reading has four: Passage 1–3 and **Answer key**.
+- Each Listening part shows its recording(s) (from the Google Drive folder, streamed), then its questions. Each Reading passage shows the passage on the left and the questions on the right.
+- The last tab: **Check all answers** marks every part at once and gives the score and band (the Listening or Academic Reading table). The key is hidden until the student opens it or checks. The Listening scripts show where each answer is heard (a numbered marker) and highlight the answer.
+- All 320 answers were checked against the book's key; any form the key accepts (for example "the 13th of January") is marked right. `node tools/check-exam.js <lesson file>` lists a test's 40 answers and checks the numbering.
+- Pictures: `assets/lessons/c21/` (the Test 2 map).
 
 ## IELTS question types you can add (Studio → Add block)
 

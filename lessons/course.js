@@ -82,7 +82,7 @@ window.DEC15_COURSE = {
           { id: 'part3', qs: 'Questions 21–30', title: 'Part 3', by: 'By part', sub: 'A discussion in an educational context', base: 300, size: 25 },
           { id: 'part4', qs: 'Questions 31–40', title: 'Part 4', by: 'By part', sub: 'A lecture on an academic subject', base: 400, size: 25 }] },
         { id: 'test', title: 'Test', icon: 'clock', blurb: 'Full practice tests: all four parts, 40 questions, about 30 minutes, under test conditions.', groups: [
-          { id: 'tests', title: 'Practice tests', base: 2000, size: 10, test: true }] }
+          { id: 'tests', title: 'Practice tests', base: 2000, size: 10, test: true, meta: '4 parts · 40 questions · about 30 minutes', chips: ['Part 1', 'Part 2', 'Part 3', 'Part 4', 'Key & scripts'] }] }
       ],
       days: [
         { id: 'ieb2w1d1', day: 1, status: 'ready', title: 'Listening overview', sub: 'Two videos, the four parts, the day of the test and the marking', art: 'listening', parts: ['Lesson 1'], stages: ['learn'], tones: ['teal'], scripts: ['lessons/b2/listening/ieb2w1d1.js'] },
@@ -189,7 +189,11 @@ window.DEC15_COURSE = {
         { id: 'ieb2w1d422', day: 422, status: 'ready', title: 'Computer viruses', sub: 'Multiple choice and listing', art: 'listening', parts: ['Exercise 22'], stages: ['ex'], tones: ['teal'], scripts: ['lessons/b2/listening/ieb2w1d422.js'] },
         { id: 'ieb2w1d423', day: 423, status: 'ready', title: 'The first railways', sub: 'Table completion and multiple choice', art: 'listening', parts: ['Exercise 23'], stages: ['ex'], tones: ['teal'], scripts: ['lessons/b2/listening/ieb2w1d423.js'] },
         { id: 'ieb2w1d424', day: 424, status: 'ready', title: 'Early human migrations', sub: 'Note completion', art: 'listening', parts: ['Exercise 24'], stages: ['ex'], tones: ['teal'], scripts: ['lessons/b2/listening/ieb2w1d424.js'] },
-        { id: 'ieb2w1d425', day: 425, status: 'ready', title: 'A company training scheme', sub: 'Multiple choice and sentence completion', art: 'listening', parts: ['Exercise 25'], stages: ['ex'], tones: ['teal'], scripts: ['lessons/b2/listening/ieb2w1d425.js'] }
+        { id: 'ieb2w1d425', day: 425, status: 'ready', title: 'A company training scheme', sub: 'Multiple choice and sentence completion', art: 'listening', parts: ['Exercise 25'], stages: ['ex'], tones: ['teal'], scripts: ['lessons/b2/listening/ieb2w1d425.js'] },
+        { id: 'ieb2w1d2001', day: 2001, status: 'ready', title: 'Cambridge IELTS 21 · Test 1', book: 'Cambridge IELTS 21', sub: '4 parts · 40 questions · about 30 minutes', art: 'listening', parts: ['Test 1'], stages: ['test'], tones: ['teal'], scripts: ['lessons/b2/listening/ieb2w1d2001.js'] },
+        { id: 'ieb2w1d2002', day: 2002, status: 'ready', title: 'Cambridge IELTS 21 · Test 2', book: 'Cambridge IELTS 21', sub: '4 parts · 40 questions · about 30 minutes', art: 'listening', parts: ['Test 2'], stages: ['test'], tones: ['teal'], scripts: ['lessons/b2/listening/ieb2w1d2002.js'] },
+        { id: 'ieb2w1d2003', day: 2003, status: 'ready', title: 'Cambridge IELTS 21 · Test 3', book: 'Cambridge IELTS 21', sub: '4 parts · 40 questions · about 30 minutes', art: 'listening', parts: ['Test 3'], stages: ['test'], tones: ['teal'], scripts: ['lessons/b2/listening/ieb2w1d2003.js'] },
+        { id: 'ieb2w1d2004', day: 2004, status: 'ready', title: 'Cambridge IELTS 21 · Test 4', book: 'Cambridge IELTS 21', sub: '4 parts · 40 questions · about 30 minutes', art: 'listening', parts: ['Test 4'], stages: ['test'], tones: ['teal'], scripts: ['lessons/b2/listening/ieb2w1d2004.js'] },
       ] },
     { n: 2, theme: 'Reading', color: '#2b67d1', group: 'skills', art: 'reading', short: 'Reading', tag: '3 passages · 60 minutes', tone: 'blue', folder: 'lessons/b2/reading', summary: '',
       /* Learn · Practise · Test, as in Listening. Learn: the teacher's training notes ("Reading", RAD TIME), one lesson per
@@ -211,8 +215,8 @@ window.DEC15_COURSE = {
           { id: 'para', title: 'Finding information in paragraphs', sub: 'Find the paragraph that contains the information', base: 1000, size: 99, open: true, noun: 'Exercise', learn: 'ieb2w2d12' },
           { id: 'head', title: 'Paragraph headings', sub: 'Choose a heading for each paragraph', base: 1100, size: 99, open: true, noun: 'Exercise', learn: 'ieb2w2d13' },
           { id: 'mcq', title: 'Multiple choice and pick from a list', sub: 'One answer, or several from a longer list', base: 1200, size: 99, open: true, noun: 'Exercise', learn: 'ieb2w2d14' }] },
-        { id: 'test', title: 'Test', icon: 'clock', blurb: 'Full practice tests: three passages, 40 questions, 60 minutes, under test conditions.', groups: [
-          { id: 'tests', title: 'Practice tests', base: 2000, size: 10, test: true }] }
+        { id: 'test', title: 'Test', icon: 'clock', blurb: 'Full Academic practice tests: three passages, 40 questions, 60 minutes, under test conditions.', groups: [
+          { id: 'tests', title: 'Practice tests', base: 2000, size: 10, test: true, meta: 'Academic · 3 passages · 40 questions · 60 minutes', chips: ['Passage 1', 'Passage 2', 'Passage 3', 'Answer key'] }] }
       ],
       days: [
         { id: 'ieb2w2d1', day: 1, status: 'ready', title: 'Reading overview', sub: 'The test, the scores and how to improve', art: 'reading', parts: ['Lesson 1'], stages: ['learn'], tones: ['blue'], scripts: ['lessons/b2/reading/ieb2w2d1.js'] },
@@ -326,7 +330,11 @@ window.DEC15_COURSE = {
         { id: 'ieb2w2d1205', day: 1205, status: 'ready', title: 'Music is the voice of the soul', sub: 'Multiple choice', art: 'reading', parts: ['Exercise 5'], stages: ['ex'], tones: ['blue'], scripts: ['lessons/b2/reading/ieb2w2d1205.js'] },
         { id: 'ieb2w2d1206', day: 1206, status: 'ready', title: 'Restoring a legendary theatrical dress', sub: 'Multiple choice', art: 'reading', parts: ['Exercise 6'], stages: ['ex'], tones: ['blue'], scripts: ['lessons/b2/reading/ieb2w2d1206.js'] },
         { id: 'ieb2w2d1207', day: 1207, status: 'ready', title: 'Why animals co-operate', sub: 'Pick from a list', art: 'reading', parts: ['Exercise 7'], stages: ['ex'], tones: ['blue'], scripts: ['lessons/b2/reading/ieb2w2d1207.js'] },
-        { id: 'ieb2w2d1208', day: 1208, status: 'ready', title: 'What do you know about the food you eat?', sub: 'Pick from a list', art: 'reading', parts: ['Exercise 8'], stages: ['ex'], tones: ['blue'], scripts: ['lessons/b2/reading/ieb2w2d1208.js'] }
+        { id: 'ieb2w2d1208', day: 1208, status: 'ready', title: 'What do you know about the food you eat?', sub: 'Pick from a list', art: 'reading', parts: ['Exercise 8'], stages: ['ex'], tones: ['blue'], scripts: ['lessons/b2/reading/ieb2w2d1208.js'] },
+        { id: 'ieb2w2d2001', day: 2001, status: 'ready', title: 'Cambridge IELTS 21 · Test 1', book: 'Cambridge IELTS 21', sub: 'Academic · 3 passages · 40 questions · 60 min', art: 'reading', parts: ['Test 1'], stages: ['test'], tones: ['blue'], scripts: ['lessons/b2/reading/ieb2w2d2001.js'] },
+        { id: 'ieb2w2d2002', day: 2002, status: 'ready', title: 'Cambridge IELTS 21 · Test 2', book: 'Cambridge IELTS 21', sub: 'Academic · 3 passages · 40 questions · 60 min', art: 'reading', parts: ['Test 2'], stages: ['test'], tones: ['blue'], scripts: ['lessons/b2/reading/ieb2w2d2002.js'] },
+        { id: 'ieb2w2d2003', day: 2003, status: 'ready', title: 'Cambridge IELTS 21 · Test 3', book: 'Cambridge IELTS 21', sub: 'Academic · 3 passages · 40 questions · 60 min', art: 'reading', parts: ['Test 3'], stages: ['test'], tones: ['blue'], scripts: ['lessons/b2/reading/ieb2w2d2003.js'] },
+        { id: 'ieb2w2d2004', day: 2004, status: 'ready', title: 'Cambridge IELTS 21 · Test 4', book: 'Cambridge IELTS 21', sub: 'Academic · 3 passages · 40 questions · 60 min', art: 'reading', parts: ['Test 4'], stages: ['test'], tones: ['blue'], scripts: ['lessons/b2/reading/ieb2w2d2004.js'] },
       ] },
     { n: 3, theme: 'Writing Task 1 (Academic)', color: '#e2552f', group: 'skills', art: 'chart', short: 'Writing Task 1', tag: '150+ words · about 20 minutes', tone: 'clay', folder: 'lessons/b2/writing-task1', summary: '', 
       /* pages are built in Studio and published online (table ielts_pages): an open group lists only the pages that exist */

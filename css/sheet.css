@@ -962,3 +962,8 @@ p.xl-eg-why { display: flex; gap: 8px; align-items: flex-start; padding: 2px 4px
   .xs-read-q .xs-part { padding: 16px 12px 20px; }
 }
 .xs-rule { display: inline-block; line-height: 1.45; } .xs-rule svg { display: inline-block; vertical-align: -2px; margin-right: 6px; }
+/* a whole published test (Cambridge IELTS 21 …) on the exercise page */
+.xs.is-exam .ix { margin: 6px 0 26px; }
+.xs-facts li.is-mod { background: var(--xs-acc, #2b67d1); color: #fff; box-shadow: none; }
+.xs-facts li.is-mod b { color: #fff; letter-spacing: .06em; text-transform: uppercase; font-size: .78rem; }
+.xs-foot.is-exam { margin-top: 4px; }

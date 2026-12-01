@@ -599,7 +599,7 @@ function sheetPage() {
   const setHref = pl ? `#/skill/${lesson.week}/${pl.s.id}${pl.g.slots || pl.g.test ? '' : '/' + pl.g.id}` : '#/';
   const trail = [w && { href: `#/skill/${lesson.week}`, label: w.theme }, pl && { href: `#/skill/${lesson.week}/${pl.s.id}`, label: pl.s.title }, pl && !pl.g.slots && !pl.g.test && { href: setHref, label: pl.g.title }].filter(Boolean);
   const tone = TONES[lesson.sections?.[0]?.tone] || TONES.teal;
-  return window.IELTSSheet.page(lesson, { esc, icon, val: k => state.values[k], done: id => !!state.done[id], trail, edit: !!(builder && STUDIO() && lesson.learn), builder, name: pl ? pl.name : lesson.title,
+  return window.IELTSSheet.page(lesson, { esc, icon, val: k => state.values[k], done: id => !!state.done[id], trail, inner: (bl, a) => inner(bl, a), edit: !!(builder && STUDIO() && lesson.learn), builder, name: pl ? pl.name : lesson.title,
     back: { href: setHref, label: pl && pl.g.open ? `All ${pl.g.title.toLowerCase()}` : pl && !pl.g.slots && !pl.g.test ? `${pl.g.title} exercises` : pl ? pl.s.title : 'Course map' },
     eyebrow: [w?.theme, pl && !pl.g.slots && !pl.g.test ? pl.g.title : null, pl?.name].filter(Boolean).join(' · '),
     next: nx ? { href: '#/' + nx.id, label: `Next: ${place(nx.week, nx.day)?.name || nx.title}` } : null, acc: w ? partColor(w) : tone[0], soft: w ? `color-mix(in srgb, ${partColor(w)} 10%, #fff)` : tone[1] });
@@ -1081,8 +1081,8 @@ function sectionPage(w, secId, grpId) {
   } else if (sec.groups.some(g => g.test)) {   // Test: one card per practice test
     const g = sec.groups[0], at = groupLessons(w, g);
     body += `<ol class="test-grid">${[...Array(g.size)].map((_, i) => { const n = i + 1, d = at[n], ready = d?.status === 'ready', [a, b] = d ? dayProgress(d) : [0, 0], done = ready && b && a === b;
-      const inner = `<span class="tc-n"><small>Test</small>${n}</span><span class="tc-tx"><b>${esc(d?.title || `Practice test ${n}`)}</b><small>4 parts · 40 questions · about 30 minutes</small></span>
-        <span class="tc-parts">${[1, 2, 3, 4].map(k => `<i>Part ${k}</i>`).join('')}</span><span class="tc-st${done ? ' is-done' : a ? ' is-on' : ''}">${!ready ? 'Coming soon' : done ? `${icon('check')}Done` : a ? 'Continue' : `Start ${icon('arrow')}`}</span>`;
+      const inner = `<span class="tc-n"><small>Test</small>${n}</span><span class="tc-tx"><b>${esc(d?.book || d?.title || `Practice test ${n}`)}</b><small>${esc(d?.sub || g.meta || '4 parts · 40 questions · about 30 minutes')}</small></span>
+        <span class="tc-parts">${(g.chips || ['Part 1', 'Part 2', 'Part 3', 'Part 4']).map(k => `<i>${esc(k)}</i>`).join('')}</span><span class="tc-st${done ? ' is-done' : a ? ' is-on' : ''}">${!ready ? 'Coming soon' : done ? `${icon('check')}Done` : a ? 'Continue' : `Start ${icon('arrow')}`}</span>`;
       return `<li>${ready ? `<a class="test-card" href="#/${d.id}" style="${partStyle(w)}">${inner}</a>` : `<div class="test-card is-soon" style="${partStyle(w)}">${inner}</div>`}</li>`; }).join('')}</ol>`;
   } else {   // Practise: choose a part (one card each), then its exercises as a list (or a grid, the student's choice)
     const g = sec.groups.find(x => x.id === grpId) || sec.groups.find(x => x.id === lsGet(remember + '-grp', '')) || sec.groups[0]; lsSet(remember + '-grp', g.id);

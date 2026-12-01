@@ -198,9 +198,26 @@
     li.classList.toggle('is-right', right); li.classList.toggle('is-wrong', !right);
     const w = li.querySelector('.xl-why'); w.hidden = false; w.querySelector('.xl-verdict').textContent = right ? 'Right.' : `Not quite: it’s ${li.dataset.xlAns === 'T' ? 'true' : 'false'}.`; });
 
+  /* a whole published test (an ieExam block, e.g. Cambridge IELTS 21): the page's header, then the test in its tabs */
+  function examPage(L, ctx, act) {
+    const { esc, icon } = ctx, ex = act.blocks.find(b => b.type === 'ieExam'), isL = ex.skill !== 'reading', n = (ex.tabs || []).filter(t => !t.key).length;
+    const crumbs = (ctx.trail || []).map(t => `<a href="${esc(t.href)}">${esc(t.label)}</a><span aria-hidden="true">›</span>`).join('');
+    const facts = [ex.module ? `<li class="is-mod"><b>${esc(ex.module)}</b></li>` : '', `<li><b>40</b> questions</li>`, `<li><b>${n}</b> ${isL ? 'parts' : 'passages'}</li>`, `<li><b>${esc(ex.minutes || (isL ? 30 : 60))}</b> minutes</li>`, isL ? '<li>Answer key and audio scripts</li>' : '<li>Answer key and band score</li>'].join('');
+    const doneAll = ctx.done(act.id);
+    return `<article class="xs is-exam" style="--xs-soft:${ctx.soft || '#e6f3f1'}${ctx.acc ? `;--xs-acc:${ctx.acc}` : ''}">
+      <nav class="xs-trail" aria-label="Where you are">${ctx.back ? `<a class="xs-back" href="${esc(ctx.back.href)}">${icon('left')}<span>${esc(ctx.back.label)}</span></a>` : ''}<span class="xs-crumbs">${crumbs}<b>${esc(ctx.name || '')}</b></span></nav>
+      <header class="xs-hero"><div class="xs-hero-tx"><span class="xs-eyebrow">${esc(ctx.eyebrow || '')}</span><h1>${esc(L.title)}</h1>${L.journey ? `<p>${esc(L.journey)}</p>` : ''}
+        <ul class="xs-facts">${facts}</ul></div>${window.IELTSSheetArt ? window.IELTSSheetArt(L.illus) : ''}</header>
+      ${ctx.inner([ex], act)}
+      <footer class="xs-foot is-exam"><label class="xs-done"><input type="checkbox" data-sheet-done${doneAll ? ' checked' : ''}><span>I have finished this test</span></label>
+        <span class="xs-nav">${ctx.back ? `<a class="btn-quiet" href="${esc(ctx.back.href)}">${icon('left')}All tests</a>` : ''}${ctx.next ? `<a class="btn" href="${esc(ctx.next.href)}">${esc(ctx.next.label)} ${icon('arrow')}</a>` : ''}</span></footer>
+    </article>`;
+  }
   function page(L, ctx) {
     const { esc, icon } = ctx, val = k => ctx.val(k) ?? '';
     if (L.learn) return learnPage(L, ctx);
+    const exAct = (L.sections || []).flatMap(s => s.activities || []).find(a => (a.blocks || []).some(b => b.type === 'ieExam'));
+    if (exAct && ctx.inner) return examPage(L, ctx, exAct);
     const fmt = t => esc(String(t ?? '')).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*\w])\*([^*\n]+?)\*(?![*\w])/g, '$1<i>$2</i>').replace(/==(.+?)==/g, '<mark>$1</mark>');
     const acts = (L.sections || []).flatMap(s => s.activities || []);
     const test = acts.flatMap(a => a.blocks || []).find(b => b.type === 'ieTest') || { blocks: acts.flatMap(a => a.blocks || []).filter(b => isQ(b) || b.type === 'figure'), audios: [] };
