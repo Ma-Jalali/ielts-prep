@@ -20,7 +20,7 @@ window.DEC15_LESSON = {
         tabs: [
           { label: 'Part 1', topic: 'Survey about shopping in Broadbeach', note: 'A researcher asks a shopper questions for a survey about shopping in the town.',
             audios: [
-              { title: 'Questions 1–10', src: 'https://drive.google.com/file/d/1DwY9ZJWQCpUe33P2dmOmuEcSGuZMdWq9/view' }
+              { title: 'Questions 1–10', src: 'https://drive.google.com/file/d/1owzOWA-WHrHBhLYEoctQnYHw51caYcXp/view' }
             ],
             blocks: [
               { type: 'ieGap', id: 'ieb2w1d2004-q1', from: 1, layout: 'form', title: 'Survey about shopping in Broadbeach',
@@ -41,8 +41,8 @@ Believes the [[cinema]] is unnecessary` }
             ] },
           { label: 'Part 2', topic: 'Annual business exhibition', note: 'A podcast presenter talks about a business exhibition and its keynote speakers.',
             audios: [
-              { title: 'Questions 11–14', src: 'https://drive.google.com/file/d/1_3lNPfzsa00erE4DuOPG272NR9g7CgMe/view' },
-              { title: 'Questions 15–20', src: 'https://drive.google.com/file/d/1OD9W3mXLO91bFA4NFcnMJaqPSnEDwAY3/view' }
+              { title: 'Questions 11–14', src: 'https://drive.google.com/file/d/1jKWXvyTYH9ygcGJXEQbI6cT8AOQC08DE/view' },
+              { title: 'Questions 15–20', src: 'https://drive.google.com/file/d/1E0O-F_pxZ0SX_47CHoTt8kJu2Vg4kfcO/view' }
             ],
             blocks: [
               { type: 'ieMulti', id: 'ieb2w1d2004-q11', from: 11, pick: 2, instruction: 'Choose **TWO** letters, **A–E**.',
@@ -68,8 +68,8 @@ Believes the [[cinema]] is unnecessary` }
             ] },
           { label: 'Part 3', topic: 'Houses of the future', note: 'Two students, Mia and Leo, plan a joint presentation on houses of the future.',
             audios: [
-              { title: 'Questions 21–23', src: 'https://drive.google.com/file/d/1uncIUdrWrMQASV2bEP-rVKL4YxJLgWXh/view' },
-              { title: 'Questions 24–30', src: 'https://drive.google.com/file/d/19Z4u5N43vHxhQBFKHeHUJiY_ArHzlR2A/view' }
+              { title: 'Questions 21–23', src: 'https://drive.google.com/file/d/1oLr50YOjlEr3Ukn0nbcPF_L4QrBP_1mm/view' },
+              { title: 'Questions 24–30', src: 'https://drive.google.com/file/d/11H4DhNj4PqgG-4D6dUp9ZSh6Ou46TtOR/view' }
             ],
             blocks: [
               { type: 'ieChoice', id: 'ieb2w1d2004-q21', from: 21,
@@ -96,7 +96,7 @@ Believes the [[cinema]] is unnecessary` }
             ] },
           { label: 'Part 4', topic: 'Music therapy for surgical patients', note: 'A lecturer talks about research into music therapy for patients recovering from surgery.',
             audios: [
-              { title: 'Questions 31–40', src: 'https://drive.google.com/file/d/1ukqmSjhoLOFS1lhNV7-WGRvdR_11BrON/view' }
+              { title: 'Questions 31–40', src: 'https://drive.google.com/file/d/1-qXs-8oMSk9RviO2uhWxP-kjpm7GBM_N/view' }
             ],
             blocks: [
               { type: 'ieGap', id: 'ieb2w1d2004-q31', from: 31, layout: 'notes', title: 'Music therapy for surgical patients',
