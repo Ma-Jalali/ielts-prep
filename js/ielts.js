@@ -200,6 +200,40 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
     const m = p.match(/^([A-Z][A-Z .’'-]{1,24}):\s*(.*)$/s), body = (m ? m[2] : p);
     const html = esc(body).replace(/\{\{(\d+)\}\}/g, (_, n) => `<span class="ix-mark" title="Question ${n}">${n}</span>`).replace(/==(.+?)==/g, '<mark>$1</mark>').replace(/\n/g, '<br>');
     return m ? `<p class="ix-turn"><b class="ix-who">${esc(m[1].trim())}</b><span>${html}</span></p>` : `<p>${html}</p>`; }).join('');
+  /* ───────── the Reading clock: optional, manual, in the sticky tab bar ─────────
+     Two ways to time yourself: the whole test (60 minutes) or each passage (20 minutes each, every passage keeps its own
+     time). Nothing runs until the student presses it; it turns amber in the last five minutes and says when time is up. */
+  const clocks = new Map();   // exam id → { mode, left: { all, p0, p1, p2 }, run: key | null, h }
+  const fmtT = t => `${Math.floor(Math.max(0, t) / 60)}:${String(Math.max(0, t) % 60).padStart(2, '0')}`;
+  const clockOf = (id, mins = 60, n = 3) => { if (!clocks.has(id)) { let mode = 'all'; try { mode = localStorage.getItem('ie-clock-mode:' + id) || 'all'; } catch (e) {}
+      const left = { all: mins * 60 }; for (let k = 0; k < n; k++) left['p' + k] = Math.round(mins * 60 / n); clocks.set(id, { mode, left, run: null, h: 0, n, per: Math.round(mins / n) }); }
+    return clocks.get(id); };
+  const clockKey = (c, tab) => c.mode === 'all' ? 'all' : 'p' + Math.min(tab, c.n - 1);
+  function clockHTML(b, tab, n) { const c = clockOf(b.id, Number(b.minutes) || 60, n), k = c.run || clockKey(c, tab), t = c.left[k], on = !!c.run;
+    const what = c.mode === 'all' ? 'Whole test' : `Passage ${Number(k.slice(1)) + 1}`, total = c.mode === 'all' ? (Number(b.minutes) || 60) * 60 : c.per * 60;
+    return `<div class="ix-clock${on ? ' is-run' : ''}${t <= 300 && t > 0 && t < total ? ' is-low' : ''}${t <= 0 ? ' is-up' : ''}" data-ix-clock="${esc(b.id)}">
+      <button type="button" class="ix-clock-go" data-ix-clock-go="${esc(b.id)}" aria-label="${on ? 'Pause the timer' : 'Start the timer'}">
+        <span class="ix-clock-ic" aria-hidden="true">${on ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 6v12M15 6v12"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>'}</span>
+        <span class="ix-clock-tx"><b class="ix-clock-t" role="timer" aria-live="off">${fmtT(t)}</b><small>${t <= 0 ? 'Time is up' : on ? what : t < total ? `${what} · paused` : what}</small></span></button>
+      <button type="button" class="ix-clock-more" data-ix-clock-menu="${esc(b.id)}" aria-label="Timer settings" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="ix-clock-pop" role="menu" hidden><span class="ix-clock-h">Time yourself</span>
+        <button type="button" role="menuitemradio" aria-checked="${c.mode === 'all'}" data-ix-clock-mode="all" data-id="${esc(b.id)}"><i></i><span><b>Whole test</b><small>${Number(b.minutes) || 60} minutes for all three passages</small></span></button>
+        <button type="button" role="menuitemradio" aria-checked="${c.mode === 'part'}" data-ix-clock-mode="part" data-id="${esc(b.id)}"><i></i><span><b>Each passage</b><small>${c.per} minutes for each passage</small></span></button>
+        <button type="button" class="ix-clock-reset" data-ix-clock-reset="${esc(b.id)}">Reset the timer</button></div></div>`; }
+  function paintClock(id) { const ex = findBlock(id), box = document.querySelector(`[data-ie-exam="${CSS.escape(id)}"]`); if (!ex || !box) return;
+    const old = box.querySelector('.ix-clock'), open = old && !old.querySelector('.ix-clock-pop').hidden; if (!old) return;
+    old.outerHTML = clockHTML(ex, tabOf(id), (ex.tabs || []).filter(t => !t.key).length);
+    if (open) { const nw = box.querySelector('.ix-clock'); nw.querySelector('.ix-clock-pop').hidden = false; nw.querySelector('[data-ix-clock-menu]').setAttribute('aria-expanded', 'true'); } }
+  function clockStop(id) { const c = clocks.get(id); if (!c) return; clearInterval(c.h); c.run = null; }
+  function clockStart(id, tab) { const c = clockOf(id), k = clockKey(c, tab); if (c.left[k] <= 0) return false; clockStop(id); c.run = k;
+    c.h = setInterval(() => { c.left[k]--;
+      if (c.left[k] <= 0) { clockStop(id); paintClock(id); toast(c.mode === 'all' ? 'Time is up for the test.' : `Time is up for Passage ${Number(k.slice(1)) + 1}.`); return; }
+      const el = document.querySelector(`[data-ix-clock="${CSS.escape(id)}"]`); if (!el) return;   // the page is being redrawn: the next second paints it
+      el.querySelector('.ix-clock-t').textContent = fmtT(c.left[k]); el.classList.toggle('is-low', c.left[k] <= 300); }, 1000);
+    return true; }
+  /* a passage's own clock follows the student from passage to passage */
+  function clockTab(id, tab) { const c = clocks.get(id); if (!c) return; if (c.mode === 'part' && c.run) { const k = clockKey(c, tab);
+      if (k !== c.run) { if (tab >= c.n) clockStop(id); else if (!clockStart(id, tab)) clockStop(id); } } paintClock(id); }
   B.ieExam = (b, a) => { const tabs = b.tabs || [], cur = Math.min(tabOf(b.id), tabs.length - 1), parts = tabs.filter(t => !t.key), isL = b.skill !== 'reading';
     const allQ = parts.flatMap(qBlocks), total = allQ.reduce((s, x) => s + counts(x)[1], 0), done = allQ.reduce((s, x) => s + answered(x), 0);
     const marked = allQ.length && allQ.every(checked), right = allQ.reduce((s, x) => s + counts(x)[0], 0), band = bandOf(b, right);
@@ -210,14 +244,14 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
         <div class="ix-id"><span class="ix-book">${icon('book')}${esc(b.book || 'Cambridge IELTS')}</span>
           <h3 class="ix-title"><span>${skill}</span> Test ${esc(b.test ?? '')}</h3>
           <p class="ix-meta">${b.module ? `<span class="ix-mod">${esc(b.module)}</span>` : ''}${meta.map(x => `<span>${esc(x)}</span>`).join('')}</p></div>
-        <div class="ix-side"><span class="iq-timer ix-timer" data-ie-timer="${mins * 60}" data-key="${esc(b.id)}-timer">${icon('clock')}<span>${mins}:00</span><button type="button" class="iq-timer-go" data-ie-timer-go>Start</button></span>
+        <div class="ix-side">${isL ? `<span class="iq-timer ix-timer" data-ie-timer="${mins * 60}" data-key="${esc(b.id)}-timer">${icon('clock')}<span>${mins}:00</span><button type="button" class="iq-timer-go" data-ie-timer-go>Start</button></span>` : ''}
           <div class="ix-score">${marked ? ring(right / (total || 1), `<b>${right}</b><small>/ ${total}</small>`, ' is-marked') : ring(done / (total || 1), `<b data-ix-done>${done}</b><small>/ ${total}</small>`)}
             <span class="ix-score-tx">${marked ? `<small>Your score</small><b>Band ${band.toFixed(1)}</b>` : `<small>Answered</small><b>${done === total ? 'All done' : `${total - done} to go`}</b>`}</span></div></div></header>`;
-    const nav = `<nav class="ix-tabs" role="tablist" aria-label="${esc(skill)} Test ${esc(b.test ?? '')}" style="--n:${tabs.length}">${tabs.map((t, i) => { const on = i === cur;
+    const nav = `<nav class="ix-tabs${isL ? '' : ' has-clock'}" role="tablist" aria-label="${esc(skill)} Test ${esc(b.test ?? '')}" style="--n:${tabs.length}">${tabs.map((t, i) => { const on = i === cur;
       const qs = t.key ? null : qBlocks(t), n = qs ? qs.reduce((s, x) => s + counts(x)[1], 0) : 0, d = qs ? qs.reduce((s, x) => s + answered(x), 0) : 0, r = qs && marked ? qs.reduce((s, x) => s + counts(x)[0], 0) : 0;
       return `<button type="button" role="tab" class="ix-tab${on ? ' is-on' : ''}${t.key ? ' is-key' : ''}" id="${esc(b.id)}-t${i}" aria-controls="${esc(b.id)}-p${i}" aria-selected="${on}" tabindex="${on ? 0 : -1}" data-ie-tab="${esc(b.id)}" data-i="${i}">
         ${t.key ? `<span class="ix-tab-ic">${icon('key')}</span><span class="ix-tab-tx"><b>${esc(t.label || 'Answers')}</b><small>${isL ? 'Key and scripts' : 'Check and score'}</small></span>`
-          : `<span class="ix-tab-n">${i + 1}</span><span class="ix-tab-tx"><b>${esc(t.label)}</b><small>Q ${tabRange(t)}</small></span><span class="ix-tab-bar" aria-hidden="true"><i style="width:${n ? Math.round(100 * (marked ? r : d) / n) : 0}%"></i></span>`}</button>`; }).join('')}</nav>`;
+          : `<span class="ix-tab-n">${i + 1}</span><span class="ix-tab-tx"><b>${esc(t.label)}</b><small>Q ${tabRange(t)}</small></span><span class="ix-tab-bar" aria-hidden="true"><i style="width:${n ? Math.round(100 * (marked ? r : d) / n) : 0}%"></i></span>`}</button>`; }).join('')}${isL ? '' : clockHTML(b, cur, parts.length)}</nav>`;
     const panel = (t, i) => { const on = i === cur;
       if (t.key) return `<div class="ix-panel is-key" role="tabpanel" id="${esc(b.id)}-p${i}" aria-labelledby="${esc(b.id)}-t${i}"${on ? '' : ' hidden'}>${keyPanel(b, parts, { total, right, band, marked, done, isL, t })}</div>`;
       const next = tabs[i + 1], rg = tabRange(t);
@@ -295,9 +329,13 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
     box.querySelectorAll(':scope > .ix-body > .ix-panel').forEach((p, k) => { p.hidden = k !== i; });
     const nav = box.querySelector('.ix-tabs'), top = nav.getBoundingClientRect().top;
     if (jump || top < 0) window.scrollTo({ top: window.scrollY + box.getBoundingClientRect().top - 12, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    nav.querySelector('.is-on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+    nav.querySelector('.is-on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); clockTab(id, i); }
   function onClick(t, d) {
     if (d.ieTab) { showTab(d.ieTab, Number(d.i) || 0, d.ixJump !== undefined); return true; }
+    if (d.ixClockGo) { const id = d.ixClockGo, c = clockOf(id); if (c.run) clockStop(id); else if (!clockStart(id, tabOf(id))) toast('Time is up. Reset the timer to start again.'); paintClock(id); return true; }
+    if (d.ixClockMenu) { const pop = t.parentElement.querySelector('.ix-clock-pop'), open = pop.hidden; pop.hidden = !open; t.setAttribute('aria-expanded', open); return true; }
+    if (d.ixClockMode) { const id = d.id, c = clockOf(id); if (c.mode !== d.ixClockMode) { clockStop(id); c.mode = d.ixClockMode; try { localStorage.setItem('ie-clock-mode:' + id, c.mode); } catch (e) {} } paintClock(id); return true; }
+    if (d.ixClockReset) { const id = d.ixClockReset, c = clockOf(id); clockStop(id); clocks.delete(id); const ex = findBlock(id); clockOf(id, Number(ex?.minutes) || 60, c.n); clocks.get(id).mode = c.mode; paintClock(id); toast('The timer is reset.'); return true; }
     if (d.ieCheckAll) { const bs = examBlocks(d.ieCheckAll); bs.forEach(x => { st().checked[x.id] = true; }); st().values[`${d.ieCheckAll}-key`] = '1'; save(); rerender();
       const r = bs.reduce((s, x) => s + counts(x)[0], 0), n = bs.reduce((s, x) => s + counts(x)[1], 0), ex = findBlock(d.ieCheckAll);
       toast(`${r} / ${n} correct · Band ${bandOf(ex, r).toFixed(1)}`); if (r / n >= .85) confetti?.(document.getElementById('ix-' + d.ieCheckAll)); return true; }
@@ -362,6 +400,12 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
     if (b.type === 'ieMulti') { if (val(b.id)) out.push({ t: 'qa', label: strip(b.q || range(b, Number(b.pick) || 2)), value: val(b.id) }); return out; }
     const n = counts(b)[1]; for (let i = 0; i < n; i++) { const v = val(`${b.id}-${i}`); if (String(v).trim()) out.push({ t: 'qa', label: `Question ${from(b) + i}`, value: v }); }
     return out; }
+  /* the test's tab bar sticks just below the app's top bar, whatever its height (it changes with the screen width) */
+  const topBar = () => { const m = document.querySelector('.masthead'); document.documentElement.style.setProperty('--ix-top', (m && getComputedStyle(m).position !== 'static' ? Math.max(0, Math.round(m.getBoundingClientRect().bottom)) : 0) + 'px'); };
+  addEventListener('resize', topBar); addEventListener('scroll', () => { if (!topBar.f) topBar.f = requestAnimationFrame(() => { topBar.f = 0; topBar(); }); }, { passive: true });
+  if ('ResizeObserver' in window) new MutationObserver((_, mo) => { const m = document.querySelector('.masthead'); if (m) { new ResizeObserver(topBar).observe(m); topBar(); mo.disconnect(); } }).observe(document.documentElement, { childList: true, subtree: true });
+  /* the timer's menu closes when you click anywhere else */
+  document.addEventListener('click', e => { if (e.target.closest?.('.ix-clock')) return; document.querySelectorAll('.ix-clock-pop:not([hidden])').forEach(p => { p.hidden = true; p.parentElement.querySelector('[data-ix-clock-menu]')?.setAttribute('aria-expanded', 'false'); }); });
   /* the test's tabs: ← → move between parts, Home / End to the first and last */
   document.addEventListener('keydown', e => { const t = e.target.closest?.('.ix-tabs [data-ie-tab]'); if (!t || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
     const all = [...t.parentElement.querySelectorAll('[data-ie-tab]')], i = all.indexOf(t), n = all.length, j = e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + n) % n;

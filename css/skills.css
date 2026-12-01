@@ -418,3 +418,14 @@ a.sk-row:hover .sk-n:not(.is-done) { background: var(--accent); color: #fff; }
 .ll-list li.is-now > a { border-color: color-mix(in srgb, var(--dc) 45%, #fff);
   background: radial-gradient(90% 140% at 100% 0%, color-mix(in srgb, var(--dc) 14%, #fff), transparent 60%), linear-gradient(165deg, color-mix(in srgb, var(--dc) 9%, #fff), #fff 60%);
   box-shadow: 0 1px 2px rgba(24, 33, 63, .05), 0 16px 28px -20px color-mix(in srgb, var(--dc) 80%, #18213f); }
+
+/* Test: the practice tests as a list, in the style of the Learn lessons (js/app.js → .tl-list) */
+.tl-list .tl-parts { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.tl-list .tl-parts i { font-style: normal; display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px;
+  background: color-mix(in srgb, var(--dc) 9%, #fff); color: color-mix(in srgb, var(--dc) 82%, #18213f); font: 700 .72rem/1 var(--sans, system-ui); }
+.tl-list .tl-parts i:last-child { background: #fdeef0; color: #b3263a; }
+.tl-soon { display: flex; align-items: center; gap: 10px; margin: 14px 2px 0; padding: 14px 18px; border-radius: 18px; border: 1.5px dashed color-mix(in srgb, var(--dc) 25%, #e3e6ee);
+  color: var(--muted, #5a6382); font-size: .92rem; font-weight: 600; }
+.tl-soon span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: color-mix(in srgb, var(--dc) 9%, #fff); color: var(--dc); }
+.tl-soon .icon { width: 16px; height: 16px; }
+@media (max-width: 600px) { .tl-list li > a { grid-template-columns: auto minmax(0, 1fr); } .tl-list .ll-go { display: none; } }

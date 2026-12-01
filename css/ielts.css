@@ -242,7 +242,7 @@
 .ix-score-tx b { font: 700 1rem/1.2 var(--sans); }
 
 /* the tabs: one per part or passage, then the key */
-.ix-tabs { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: repeat(calc(var(--n) - 1), minmax(0, 1fr)) minmax(0, 1.15fr); gap: 6px;
+.ix-tabs { position: sticky; top: var(--ix-top, 0px); z-index: 20; display: grid; grid-template-columns: repeat(calc(var(--n) - 1), minmax(0, 1fr)) minmax(0, 1.15fr); gap: 6px;
   padding: 8px; background: rgba(255, 255, 255, .92); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px);
   border-bottom: 1px solid var(--ix-line); }
 .ix-tab { position: relative; display: flex; align-items: center; gap: 10px; min-width: 0; padding: 10px 12px 14px; border: 0; border-radius: 14px; background: transparent;
@@ -390,3 +390,40 @@
 .ix-qs > .ix-audio.is-xp { margin: 8px 0 18px; }
 .ix-qs > .ix-audio.is-xp:not(:first-child) { margin-top: 30px; }
 .ix-audio.is-xp .xp + .xp { margin-top: 12px; }
+
+/* the Reading clock: small, at the end of the sticky tab bar */
+.ix-tabs.has-clock { grid-template-columns: repeat(calc(var(--n) - 1), minmax(0, 1fr)) minmax(0, 1.15fr) auto; }
+.ix-clock { position: relative; display: flex; align-items: stretch; margin-left: 4px; border-radius: 14px; background: #f4f6fb; box-shadow: inset 0 0 0 1px var(--ix-line); }
+.ix-clock-go { display: flex; align-items: center; gap: 9px; padding: 6px 4px 6px 8px; border: 0; background: none; color: var(--ix-ink); font: inherit; cursor: pointer; border-radius: 14px 0 0 14px; }
+.ix-clock-ic { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ix-ink); color: #fff; transition: background .2s ease; }
+.ix-clock-ic svg { width: 13px; height: 13px; }
+.ix-clock-tx { display: grid; text-align: left; min-width: 76px; }
+.ix-clock-t { font: 800 1.02rem/1.1 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+.ix-clock-tx small { font: 600 .68rem/1.2 var(--sans); color: var(--muted, #5a6382); white-space: nowrap; }
+.ix-clock-more { display: grid; place-items: center; width: 26px; border: 0; border-left: 1px solid var(--ix-line); background: none; color: var(--muted, #5a6382); cursor: pointer; border-radius: 0 14px 14px 0; }
+.ix-clock-more svg { width: 15px; height: 15px; }
+.ix-clock-more:hover, .ix-clock-go:hover { background: rgba(24, 33, 63, .04); }
+.ix-clock-go:focus-visible, .ix-clock-more:focus-visible { outline: 2px solid var(--ix); outline-offset: 1px; }
+.ix-clock.is-run { background: var(--ix-soft); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ix) 40%, transparent); }
+.ix-clock.is-run .ix-clock-ic { background: var(--ix); }
+.ix-clock.is-low { background: #fff6e5; box-shadow: inset 0 0 0 1.5px #f2c879; }
+.ix-clock.is-low .ix-clock-ic { background: #c98408; } .ix-clock.is-low .ix-clock-t { color: #9a6200; }
+.ix-clock.is-up { background: #fdeef0; box-shadow: inset 0 0 0 1.5px rgba(214, 40, 60, .35); }
+.ix-clock.is-up .ix-clock-t, .ix-clock.is-up small { color: #b3263a; } .ix-clock.is-up .ix-clock-ic { background: #c62f3f; }
+.ix-clock-pop { position: absolute; right: 0; top: calc(100% + 8px); z-index: 10; width: 270px; padding: 8px; border-radius: 16px; background: #fff;
+  box-shadow: 0 0 0 1px var(--ix-line), 0 24px 48px -20px rgba(24, 33, 63, .45); display: grid; gap: 2px; animation: ix-in .18s ease both; }
+.ix-clock-pop[hidden] { display: none; }
+.ix-clock-h { padding: 6px 10px 6px; font: 800 .68rem/1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted, #5a6382); }
+.ix-clock-pop [role=menuitemradio] { display: flex; align-items: center; gap: 12px; padding: 9px 10px; border: 0; border-radius: 11px; background: none; color: var(--ix-ink); font: inherit; text-align: left; cursor: pointer; }
+.ix-clock-pop [role=menuitemradio]:hover { background: #f4f6fb; }
+.ix-clock-pop [role=menuitemradio] i { flex: none; width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 2px #c5cad8; transition: box-shadow .15s ease; }
+.ix-clock-pop [aria-checked="true"] i { box-shadow: inset 0 0 0 5.5px var(--ix); }
+.ix-clock-pop [role=menuitemradio] span { display: grid; gap: 1px; }
+.ix-clock-pop b { font: 700 .92rem/1.2 var(--sans); } .ix-clock-pop small { font-size: .78rem; color: var(--muted, #5a6382); }
+.ix-clock-reset { margin-top: 4px; padding: 9px 10px; border: 0; border-top: 1px solid var(--ix-line); background: none; border-radius: 0 0 10px 10px; color: var(--brand, #d6283c); font: 700 .84rem var(--sans); text-align: left; cursor: pointer; }
+@media (max-width: 760px) { .ix-clock { position: sticky; right: 0; flex: none; margin-left: 2px; box-shadow: inset 0 0 0 1px var(--ix-line), -10px 0 14px -6px rgba(255, 255, 255, .95); }
+  .ix-clock-tx { min-width: 60px; } .ix-clock-tx small { display: none; } }
+@media (max-width: 760px) {
+  .ix-tabs.has-clock { backdrop-filter: none; -webkit-backdrop-filter: none; background: #fff; }   /* so the menu below can sit over the page */
+  .ix-clock-pop { position: fixed; right: 12px; left: auto; top: calc(var(--ix-top, 56px) + 66px); width: min(290px, calc(100vw - 24px)); }
+}

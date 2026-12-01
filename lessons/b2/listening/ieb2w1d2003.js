@@ -1,6 +1,6 @@
 /* Cambridge IELTS 21 · Listening · Test 3.
    Source: Cambridge IELTS 21 Academic (Cambridge University Press & Assessment), Test 3, Listening; answers checked against
-   the book's answer key. Recordings stream from Google Drive. Ids are the keys of students' saved work: never rename them.
+   the book's answer key. Recordings stream from Supabase Storage (bucket ielts-audio, folder cambridge-21): Google Drive blocked the copies there. Ids are the keys of students' saved work: never rename them.
    Key notes: Q3 the key also accepts “two hundred and fifty” (longer than the two-word limit, so only 250 is listed);
    Q11–12, 13–14, 21–22 and 23–24 are “IN EITHER ORDER” pairs (ieMulti). */
 window.DEC15_LESSON = {
@@ -21,7 +21,7 @@ window.DEC15_LESSON = {
         tabs: [
           { label: 'Part 1', topic: 'Ferry to Shetland Islands', note: 'Two friends talk about travelling to the Shetland Islands by ferry.',
             audios: [
-              { title: 'Questions 1–10', src: 'https://drive.google.com/file/d/11HuUO4vila41peBAgTR9c3SEcP1HFyMP/view' }
+              { title: 'Questions 1–10', src: 'https://bogagtbkiavnhuohzqzb.supabase.co/storage/v1/object/public/ielts-audio/cambridge-21/C21T3P1.mp3' }
             ],
             blocks: [
               { type: 'ieGap', id: 'ieb2w1d2003-q1', from: 1, layout: 'notes', title: 'Ferry to Shetland Islands',
@@ -42,8 +42,8 @@ window.DEC15_LESSON = {
             ] },
           { label: 'Part 2', topic: 'Starting a street food business', note: 'The owner of a street food business gives advice to people who want to start one.',
             audios: [
-              { title: 'Questions 11–14', src: 'https://drive.google.com/file/d/1n6TYBYn4TQkU6uLfxhNP_mebHIoAPOJ5/view' },
-              { title: 'Questions 15–20', src: 'https://drive.google.com/file/d/1FsA-a0IGofZ4U3y__swql17wbNUnmkA1/view' }
+              { title: 'Questions 11–14', src: 'https://bogagtbkiavnhuohzqzb.supabase.co/storage/v1/object/public/ielts-audio/cambridge-21/C21T3P2.1.mp3' },
+              { title: 'Questions 15–20', src: 'https://bogagtbkiavnhuohzqzb.supabase.co/storage/v1/object/public/ielts-audio/cambridge-21/C21T3P2.2.mp3' }
             ],
             blocks: [
               { type: 'ieMulti', id: 'ieb2w1d2003-q11', from: 11, pick: 2, instruction: 'Choose **TWO** letters, **A–E**.',
@@ -72,8 +72,8 @@ window.DEC15_LESSON = {
             ] },
           { label: 'Part 3', topic: 'Sustainable fashion', note: 'Two students discuss their research for a project on sustainable fashion.',
             audios: [
-              { title: 'Questions 21–24', src: 'https://drive.google.com/file/d/17zDI1OiFeofw__RGO9eEVBQoIr4Oo-UY/view' },
-              { title: 'Questions 25–30', src: 'https://drive.google.com/file/d/1u7z_Js0KqVg0DOVUWoUzmTpEWsLwLhAx/view' }
+              { title: 'Questions 21–24', src: 'https://bogagtbkiavnhuohzqzb.supabase.co/storage/v1/object/public/ielts-audio/cambridge-21/C21T3P3.1.mp3' },
+              { title: 'Questions 25–30', src: 'https://bogagtbkiavnhuohzqzb.supabase.co/storage/v1/object/public/ielts-audio/cambridge-21/C21T3P3.2.mp3' }
             ],
             blocks: [
               { type: 'ieMulti', id: 'ieb2w1d2003-q21', from: 21, pick: 2, instruction: 'Choose **TWO** letters, **A–E**.',
@@ -97,7 +97,7 @@ window.DEC15_LESSON = {
             ] },
           { label: 'Part 4', topic: 'Invasive species', note: 'A lecturer talks about invasive species and how to tackle them.',
             audios: [
-              { title: 'Questions 31–40', src: 'https://drive.google.com/file/d/1Kj4JcNvDCc1pSK4GX8g46aZUJ0BE0I0m/view' }
+              { title: 'Questions 31–40', src: 'https://bogagtbkiavnhuohzqzb.supabase.co/storage/v1/object/public/ielts-audio/cambridge-21/C21T3P4.mp3' }
             ],
             blocks: [
               { type: 'ieGap', id: 'ieb2w1d2003-q31', from: 31, layout: 'notes', title: 'Invasive species',

@@ -75,6 +75,7 @@ The four tests of Cambridge IELTS 21 are Listening and Reading Tests 1–4 (less
 - The last tab: **Check all answers** marks every part at once and gives the score and band (the Listening or Academic Reading table). The key is hidden until the student opens it or checks. The Listening scripts show where each answer is heard (a numbered marker) and highlight the answer.
 - All 320 answers were checked against the book's key; any form the key accepts (for example "the 13th of January") is marked right. `node tools/check-exam.js <lesson file>` lists a test's 40 answers and checks the numbering.
 - Pictures: `assets/lessons/c21/` (the Test 2 map).
+- **Recordings** are in Supabase Storage, bucket `ielts-audio`, folder `cambridge-21` (for example `C21T1P1.1.mp3`), not on Google Drive: Google blocked the Drive copies as a copyright match, so nobody but the owner could play them. To replace a recording, upload a file with the same name to that folder (Supabase dashboard → Storage → ielts-audio → cambridge-21).
 
 ## IELTS question types you can add (Studio → Add block)
 
