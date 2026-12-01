@@ -1,6 +1,6 @@
 /* Cambridge IELTS 21 · Listening · Test 2.
    Source: Cambridge IELTS 21 Academic (Cambridge University Press & Assessment), Test 2, Listening; answers checked against
-   the book's answer key. Recordings stream from Supabase Storage (bucket ielts-audio, folder cambridge-21): Google Drive blocked the copies there. Ids are the keys of students' saved work: never rename them.
+   the book's answer key. Recordings stay in Google Drive and stream through the ielts-audio relay (each file id is listed in public.ielts_audio), as in the exercises. Ids are the keys of students' saved work: never rename them.
    Key notes: 11&12, 13&14, 21&22, 23&24, 25&26 are IN EITHER ORDER (ieMulti). Dates 1 and 6: the key's longer forms
    ("the 13th of January") are over the two-word limit, so only the forms of up to two words are listed. */
 window.DEC15_LESSON = {
@@ -21,7 +21,7 @@ window.DEC15_LESSON = {
         tabs: [
           { label: 'Part 1', topic: 'One-day classes at Steynford College', note: 'A woman phones a college to ask about one-day classes.',
             audios: [
-              { title: 'Questions 1–10', src: 'https://bogagtbkiavnhuohzqzb.supabase.co/storage/v1/object/public/ielts-audio/cambridge-21/C21T2P1.mp3' }
+              { title: 'Questions 1–10', src: 'https://drive.google.com/file/d/1s_WmYCrLcF8OuQ8rbF7vx6ZyFADgLo9g/view' }
             ],
             blocks: [
               { type: 'ieTable', id: 'ieb2w1d2002-q1', from: 1,
@@ -40,8 +40,8 @@ window.DEC15_LESSON = {
             ] },
           { label: 'Part 2', topic: 'Walks near Melby', note: 'A speaker describes two walks in the region and the buildings at Melby Coal Mine.',
             audios: [
-              { title: 'Questions 11–14', src: 'https://bogagtbkiavnhuohzqzb.supabase.co/storage/v1/object/public/ielts-audio/cambridge-21/C21T2P2.1.mp3' },
-              { title: 'Questions 15–20', src: 'https://bogagtbkiavnhuohzqzb.supabase.co/storage/v1/object/public/ielts-audio/cambridge-21/C21T2P2.2.mp3' }
+              { title: 'Questions 11–14', src: 'https://drive.google.com/file/d/1atxL3MVFW6J6wkQLZZuJohnfv7HNoCKC/view' },
+              { title: 'Questions 15–20', src: 'https://drive.google.com/file/d/1TxzuQAsrSF1QpWUSwpJmSWG-4l_WbVEl/view' }
             ],
             blocks: [
               { type: 'ieMulti', id: 'ieb2w1d2002-q11', from: 11, pick: 2,
@@ -69,8 +69,8 @@ window.DEC15_LESSON = {
             ] },
           { label: 'Part 3', topic: 'Feedback on a food science course', note: 'Two students, Nadia and Fergus, give their tutor feedback on their course and talk about their project.',
             audios: [
-              { title: 'Questions 21–26', src: 'https://bogagtbkiavnhuohzqzb.supabase.co/storage/v1/object/public/ielts-audio/cambridge-21/C21T2P3.1.mp3' },
-              { title: 'Questions 27–30', src: 'https://bogagtbkiavnhuohzqzb.supabase.co/storage/v1/object/public/ielts-audio/cambridge-21/C21T2P3.2.mp3' }
+              { title: 'Questions 21–26', src: 'https://drive.google.com/file/d/1ADZoJOCmJWiTPPTgeiu8awaB0eRGPkaM/view' },
+              { title: 'Questions 27–30', src: 'https://drive.google.com/file/d/1zMM1dz2b9rnPhnPaUEBlWDBywn5z1F2Y/view' }
             ],
             blocks: [
               { type: 'ieMulti', id: 'ieb2w1d2002-q21', from: 21, pick: 2,
@@ -97,7 +97,7 @@ window.DEC15_LESSON = {
             ] },
           { label: 'Part 4', topic: 'Challenges facing the cruise ship industry', note: 'A student gives a presentation on problems facing the cruise ship industry and how cruise lines are responding.',
             audios: [
-              { title: 'Questions 31–40', src: 'https://bogagtbkiavnhuohzqzb.supabase.co/storage/v1/object/public/ielts-audio/cambridge-21/C21T2P4.mp3' }
+              { title: 'Questions 31–40', src: 'https://drive.google.com/file/d/1AfYkHjs5VmD3fkcERXk4cOXgASM7ia63/view' }
             ],
             blocks: [
               { type: 'ieGap', id: 'ieb2w1d2002-q31', from: 31, layout: 'notes',
