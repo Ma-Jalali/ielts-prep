@@ -1,6 +1,6 @@
 /* Cambridge IELTS 21 · Listening · Test 1.
    Source: Cambridge IELTS 21 Academic (Cambridge University Press & Assessment), Test 1, Listening; answers checked against
-   the book's answer key. Recordings stream from Google Drive. Ids are the keys of students' saved work: never rename them.
+   the book's answer key. Recordings stream from Supabase Storage (bucket ielts-audio, folder cambridge-21): Google Drive blocked the copies there. Ids are the keys of students' saved work: never rename them.
    Notes: Questions 21&22 and 23&24 are "IN EITHER ORDER" in the key (ieMulti). The script marks Q21/22 twice and Q23/24
    three times; here {{21}} = long-term issues (D), {{22}} = global examples (B), {{23}} = many experts / different
    backgrounds (E), {{24}} = tracking systems and robotics (C). */
@@ -22,8 +22,8 @@ window.DEC15_LESSON = {
         tabs: [
           { label: 'Part 1', topic: 'Oyster Bay Sailing Club', note: 'A man phones a sailing club to ask about sailing courses for beginners.',
             audios: [
-              { title: 'Questions 1–6', src: 'https://drive.google.com/file/d/1IFHX5LXxmE8rKz_v-7zPCI5qbilwfSmz/view' },
-              { title: 'Questions 7–10', src: 'https://drive.google.com/file/d/1P9IXZdtJlWcF7kieRFwcxEMHHnsu9XMk/view' }
+              { title: 'Questions 1–6', src: 'https://bogagtbkiavnhuohzqzb.supabase.co/storage/v1/object/public/ielts-audio/cambridge-21/C21T1P1.1.mp3' },
+              { title: 'Questions 7–10', src: 'https://bogagtbkiavnhuohzqzb.supabase.co/storage/v1/object/public/ielts-audio/cambridge-21/C21T1P1.2.mp3' }
             ],
             blocks: [
               { type: 'ieTable', id: 'ieb2w1d2001-q1', from: 1,
@@ -49,8 +49,8 @@ window.DEC15_LESSON = {
             ] },
           { label: 'Part 2', topic: 'Working as a makeup trainee', note: 'A makeup artist talks on a film-making podcast about starting out as a makeup trainee.',
             audios: [
-              { title: 'Questions 11–16', src: 'https://drive.google.com/file/d/1PFaSeD4nGGd-0xWctyBXW_IBj4BlzMTo/view' },
-              { title: 'Questions 17–20', src: 'https://drive.google.com/file/d/1yc9mkeToNP3af5lR3Sw-5CsPMuGk459H/view' }
+              { title: 'Questions 11–16', src: 'https://bogagtbkiavnhuohzqzb.supabase.co/storage/v1/object/public/ielts-audio/cambridge-21/C21T1P2.1.mp3' },
+              { title: 'Questions 17–20', src: 'https://bogagtbkiavnhuohzqzb.supabase.co/storage/v1/object/public/ielts-audio/cambridge-21/C21T1P2.2.mp3' }
             ],
             blocks: [
               { type: 'ieChoice', id: 'ieb2w1d2001-q11', from: 11, title: 'Working as a makeup trainee',
@@ -81,8 +81,8 @@ window.DEC15_LESSON = {
             ] },
           { label: 'Part 3', topic: 'Ocean biodiversity', note: 'Two students, Phil and Lucy, talk about a lecture on ocean biodiversity and some resources for a seminar.',
             audios: [
-              { title: 'Questions 21–24', src: 'https://drive.google.com/file/d/1g_XVOeCqjlmuzCMiC3bg1e-OGbGibbJR/view' },
-              { title: 'Questions 25–30', src: 'https://drive.google.com/file/d/1j-8cnA5HYGzzA4Xrq_HfPVW6kY9M16aR/view' }
+              { title: 'Questions 21–24', src: 'https://bogagtbkiavnhuohzqzb.supabase.co/storage/v1/object/public/ielts-audio/cambridge-21/C21T1P3.1.mp3' },
+              { title: 'Questions 25–30', src: 'https://bogagtbkiavnhuohzqzb.supabase.co/storage/v1/object/public/ielts-audio/cambridge-21/C21T1P3.2.mp3' }
             ],
             blocks: [
               { type: 'ieMulti', id: 'ieb2w1d2001-q21', from: 21, pick: 2,
@@ -119,7 +119,7 @@ window.DEC15_LESSON = {
             ] },
           { label: 'Part 4', topic: 'Sources of rubber', note: 'A lecture about natural and synthetic rubber and the search for new sources of rubber.',
             audios: [
-              { title: 'Questions 31–40', src: 'https://drive.google.com/file/d/15rVJk-CcwImosNNNWq5HAEK60Z7iT1td/view' }
+              { title: 'Questions 31–40', src: 'https://bogagtbkiavnhuohzqzb.supabase.co/storage/v1/object/public/ielts-audio/cambridge-21/C21T1P4.mp3' }
             ],
             blocks: [
               { type: 'ieGap', id: 'ieb2w1d2001-q31', from: 31, layout: 'notes',
