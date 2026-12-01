@@ -1080,10 +1080,18 @@ function sectionPage(w, secId, grpId) {
       ${learnList(g, at, w)}`;
   } else if (sec.groups.some(g => g.test)) {   // Test: one card per practice test
     const g = sec.groups[0], at = groupLessons(w, g);
-    body += `<ol class="test-grid">${[...Array(g.size)].map((_, i) => { const n = i + 1, d = at[n], ready = d?.status === 'ready', [a, b] = d ? dayProgress(d) : [0, 0], done = ready && b && a === b;
-      const inner = `<span class="tc-n"><small>Test</small>${n}</span><span class="tc-tx"><b>${esc(d?.book || d?.title || `Practice test ${n}`)}</b><small>${esc(d?.sub || g.meta || '4 parts · 40 questions · about 30 minutes')}</small></span>
-        <span class="tc-parts">${(g.chips || ['Part 1', 'Part 2', 'Part 3', 'Part 4']).map(k => `<i>${esc(k)}</i>`).join('')}</span><span class="tc-st${done ? ' is-done' : a ? ' is-on' : ''}">${!ready ? 'Coming soon' : done ? `${icon('check')}Done` : a ? 'Continue' : `Start ${icon('arrow')}`}</span>`;
-      return `<li>${ready ? `<a class="test-card" href="#/${d.id}" style="${partStyle(w)}">${inner}</a>` : `<div class="test-card is-soon" style="${partStyle(w)}">${inner}</div>`}</li>`; }).join('')}</ol>`;
+    /* the tests as a list, in the style of the Learn lessons: a round number, "Test 1" with its state, the book, what is in
+       it and Start / Continue / Review; the first unfinished test is "Up next". Places without a test yet are summed up below. */
+    let next = false; const ready = [], soon = [];
+    [...Array(g.size)].forEach((_, i) => { const n = i + 1, d = at[n]; (d?.status === 'ready' ? ready : soon).push({ n, d }); });
+    const rows = ready.map(({ n, d }) => { const [a, b] = dayProgress(d), done = b && a === b, now = !done && !next ? (next = true) : false;
+      const st = done ? `<span class="ll-st is-done">${icon('check')}Done</span>` : a ? `<span class="ll-st is-on">In progress <small>${a}/${b}</small></span>` : now ? '<span class="ll-st is-next">Up next</span>' : '';
+      const go = `<span class="ll-go${now || (a && !done) ? ' is-main' : ''}">${done ? 'Review' : a ? 'Continue' : 'Start'}${icon('arrow')}</span>`;
+      const inner = `<span class="ll-n" aria-hidden="true">${done ? icon('check') : n}</span><span class="ll-tx"><span class="ll-k">Test ${n}${st}</span><b>${esc(d.book || d.title)}</b><small>${esc(d.sub || g.meta || '')}</small>
+        <span class="tl-parts">${(g.chips || ['Part 1', 'Part 2', 'Part 3', 'Part 4']).map(k => `<i>${esc(k)}</i>`).join('')}</span></span>${go}`;
+      return `<li class="${done ? 'is-done' : ''}${now ? ' is-now' : ''}" style="--dc:${w?.color || '#2b67d1'}"><a href="#/${d.id}" aria-label="Test ${n}: ${esc(d.book || d.title)}${done ? ', done' : ''}">${inner}</a></li>`; }).join('');
+    const range = soon.length ? (soon.length === 1 ? `Test ${soon[0].n}` : `Tests ${soon[0].n}–${soon[soon.length - 1].n}`) : '';
+    body += `${ready.length ? `<ol class="ll-list tl-list">${rows}</ol>` : ''}${range ? `<p class="tl-soon" style="--dc:${w?.color || '#2b67d1'}"><span aria-hidden="true">${icon('clock')}</span>${esc(range)}: coming soon</p>` : ''}`;
   } else {   // Practise: choose a part (one card each), then its exercises as a list (or a grid, the student's choice)
     const g = sec.groups.find(x => x.id === grpId) || sec.groups.find(x => x.id === lsGet(remember + '-grp', '')) || sec.groups[0]; lsSet(remember + '-grp', g.id);
     const pic = x => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PI[x.id] || '<path d="M5 12h14"/>'}</svg>`;
