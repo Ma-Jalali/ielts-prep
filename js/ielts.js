@@ -73,9 +73,11 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
       ${foot(b, right, pick)}</section>`; };
 
   /* ───────── ieMatch: a box of options, one per question (letters or roman numerals) ───────── */
-  const keys = b => (b.options || []).map((_, j) => b.numbering === 'roman' ? ROM[j] : LET[j]);
+  /* letters: N (with no options) — a map, plan or set of paragraphs labelled A, B, C … : the choices are just the letters;
+     src: a picture shown above the questions (the map or plan) */
+  const keys = b => b.letters && !(b.options || []).length ? [...LET.slice(0, Number(b.letters))] : (b.options || []).map((_, j) => b.numbering === 'roman' ? ROM[j] : LET[j]);
   B.ieMatch = b => { const items = b.items || [], n = items.length, K = keys(b); let right = 0;
-    const box = `<div class="iq-box"><b class="iq-box-t">${esc(b.boxTitle || (b.numbering === 'roman' ? 'List of Headings' : 'Options'))}</b><ul>${(b.options || []).map((o, j) => `<li><span class="iq-let${b.numbering === 'roman' ? ' is-rom' : ''}">${K[j]}</span>${fmt(o)}</li>`).join('')}</ul>${b.reuse ? '<p class="iq-nb"><b>NB</b> You may use any letter more than once.</p>' : ''}</div>`;
+    const box = !(b.options || []).length ? (b.src ? `<figure class="iq-map"><a href="${esc(b.src)}" target="_blank" rel="noopener" aria-label="Open the picture full size"><img src="${esc(b.src)}" alt="${esc(b.alt || '')}" loading="lazy"></a></figure>` : '') : `${b.src ? `<figure class="iq-map"><img src="${esc(b.src)}" alt="${esc(b.alt || '')}" loading="lazy"></figure>` : ''}<div class="iq-box"><b class="iq-box-t">${esc(b.boxTitle || (b.numbering === 'roman' ? 'List of Headings' : 'Options'))}</b><ul>${(b.options || []).map((o, j) => `<li><span class="iq-let${b.numbering === 'roman' ? ' is-rom' : ''}">${K[j]}</span>${fmt(o)}</li>`).join('')}</ul>${b.reuse ? '<p class="iq-nb"><b>NB</b> You may use any letter more than once.</p>' : ''}</div>`;
     const rows = items.map((it, i) => { const k = `${b.id}-${i}`, v = val(k), good = v && norm(v) === norm(it.answer); if (good) right++;
       return `<li class="iq-item${checked(b) ? (good ? ' is-ok' : ' is-no') : ''}">${num(from(b) + i)}<p class="iq-q">${fmt(it.q)}</p>
         <select class="iq-sel" data-save="${esc(k)}" data-ie-input="${esc(b.id)}" aria-label="Question ${from(b) + i}"><option value="">—</option>${K.map(x => `<option${v === x ? ' selected' : ''}>${x}</option>`).join('')}</select>${verdict(b, good, it.answer)}</li>`; }).join('');
@@ -161,9 +163,86 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
   B.ieTest = (b, a) => { const p = b.passage || {}, au = b.audio, aus = (b.audios || []).filter(x => x && x.src);   // audios: several recordings (e.g. the two halves of a Part)
     const left = aus.length ? aus.map((x, i) => B.ieAudio({ ...x, title: x.title || `Recording ${i + 1}` })).join('') : au && au.src ? B.ieAudio({ ...au, title: au.title || b.title || 'Recording' })
       : `<article class="iq-passage"><span class="iq-passage-k">${esc(p.label || 'Reading passage')}</span>${p.title ? `<h3>${esc(p.title)}</h3>` : ''}${p.subtitle ? `<p class="iq-passage-sub">${esc(p.subtitle)}</p>` : ''}
-        ${paras(p.text).map(x => { const m = x.match(/^([A-Z])\s{1,3}(.+)$/s); return m ? `<p class="has-letter"><b class="iq-plet">${m[1]}</b>${fmt(m[2])}</p>` : `<p>${fmt(x)}</p>`; }).join('')}</article>`;
+        ${paras(p.text).map(x => { if (x.startsWith('## ')) return `<h4 class="iq-ph">${fmt(x.slice(3))}</h4>`; if (x.startsWith('* ')) return `<p class="iq-foot">${fmt(x)}</p>`; const m = x.match(p.strict ? /^([A-Z]) {2,3}(.+)$/s : /^([A-Z])\s{1,3}(.+)$/s); return m ? `<p class="has-letter"><b class="iq-plet">${m[1]}</b>${fmt(m[2])}</p>` : `<p>${fmt(x)}</p>`; }).join('')}</article>`;
     return `<section class="block iq-test" id="iqt-${esc(b.id || '')}"><header class="iq-test-bar"><b>${esc(b.title || 'Test')}</b>${b.minutes ? `<span class="iq-timer" data-ie-timer="${Number(b.minutes) * 60}" data-key="${esc(b.id || '')}">${icon('clock')}<span>${b.minutes}:00</span><button type="button" class="iq-timer-go" data-ie-timer-go>Start</button></span>` : ''}</header>
       <div class="iq-split${aus.length || (au && au.src) ? ' is-audio' : ''}"><div class="iq-pane is-left" tabindex="0" role="region" aria-label="${esc(au?.src ? 'Recording' : 'Passage')}">${left}</div><div class="iq-pane is-right" tabindex="0" role="region" aria-label="Questions">${inner(b.blocks, a)}</div></div></section>`; };
+
+  /* ───────── ieExam: a whole published test (e.g. Cambridge IELTS 21, Test 1) in tabs ─────────
+     { type: 'ieExam', id, book, test, skill: 'listening' | 'reading', module?: 'Academic', minutes,
+       tabs: [{ label: 'Part 1', topic, note?, audios?: [{ title, src }], passage?: { title, subtitle, text }, blocks: [questions] },
+              …, { key: true, label: 'Answers & scripts', scripts?: [{ title, text }] }] }
+     One tab per part (or passage) and a last tab with the answer key and, for Listening, the recording scripts. The header
+     shows the book, the test, a timer and the student's progress; "Check all answers" marks every part and gives a band.
+     Scripts: one paragraph per turn ("WOMAN: …"); {{7}} marks where the answer to Question 7 is heard, ==words== the answer. */
+  const BANDS = { listening: [[39, 9], [37, 8.5], [35, 8], [32, 7.5], [30, 7], [26, 6.5], [23, 6], [18, 5.5], [16, 5], [13, 4.5], [10, 4], [8, 3.5], [6, 3], [4, 2.5], [1, 2], [0, 0]],
+    academic: [[39, 9], [37, 8.5], [35, 8], [33, 7.5], [30, 7], [27, 6.5], [23, 6], [19, 5.5], [15, 5], [13, 4.5], [10, 4], [8, 3.5], [6, 3], [4, 2.5], [1, 2], [0, 0]] };
+  const bandOf = (b, r) => (BANDS[b.skill === 'reading' ? 'academic' : 'listening'].find(([lo]) => r >= lo) || [0, 0])[1];
+  const examTab = new Map();   // the open tab of each test (kept on re-render and on this device)
+  const tabOf = id => { if (!examTab.has(id)) { let v = 0; try { v = Number(localStorage.getItem('ie-exam-tab:' + id)) || 0; } catch (e) {} examTab.set(id, v); } return examTab.get(id); };
+  const qBlocks = t => (t.blocks || []).filter(answerable);
+  /* every question of a block: its number, the right answer (as shown), the student's answer and whether it is right */
+  function rowsOf(b) { const f = from(b), out = [];
+    const pretty = a => String(a ?? '').split('|').map(x => x.trim()).filter(Boolean).join(' / ');
+    const withText = (L, list) => { const j = LET.indexOf(L); return list && list[j] ? `${L} · ${String(list[j]).replace(/^[A-Z]\s+/, '')}` : L; };
+    if (b.type === 'ieMulti') { const ans = (b.answers || []).map(x => String(x).trim().toUpperCase()), on = String(val(b.id)).split(',').filter(Boolean).sort(), pick = Number(b.pick) || ans.length;
+      for (let i = 0; i < pick; i++) out.push({ n: f + i, ans: ans.join(', ') + (i ? '' : ''), multi: true, given: on[i] || '', good: !!on[i] && ans.includes(on[i]) });
+      return out; }
+    if (b.type === 'ieChoice' || b.type === 'ieTFNG') return (b.items || []).map((it, i) => { const v = val(`${b.id}-${i}`), A = String(it.answer).trim().toUpperCase();
+      return { n: f + i, ans: b.type === 'ieChoice' ? withText(A, it.options) : A, given: v, good: !!v && v === A }; });
+    if (b.type === 'ieMatch') return (b.items || []).map((it, i) => { const v = val(`${b.id}-${i}`);
+      return { n: f + i, ans: (b.options || []).length && b.numbering !== 'roman' ? withText(String(it.answer), b.options) : String(it.answer), given: v, good: !!v && norm(v) === norm(it.answer) }; });
+    const all = b.type === 'ieTable' ? (b.rows || []).flat().flatMap(gapsIn) : b.type === 'ieDiagram' ? (b.labels || []).map(l => l.answer) : gapsIn(b.text);
+    return all.map((a, i) => { const v = val(`${b.id}-${i}`), good = b.bank ? !!v && norm(v) === norm(a) : ok(a, v, Number(b.max) || 0);
+      return { n: f + i, ans: b.bank ? withText(String(a), b.bank) : pretty(a), given: v, good }; }); }
+  const answered = b => b.type === 'ieMulti' ? Math.min(String(val(b.id)).split(',').filter(Boolean).length, Number(b.pick) || 2) : counts(b)[1] - rowsOf(b).filter(r => !String(r.given).trim()).length;
+  const tabRange = t => { const bs = qBlocks(t); if (!bs.length) return ''; const last = bs[bs.length - 1]; return `${from(bs[0])}–${from(last) + counts(last)[1] - 1}`; };
+  const scriptHTML = s => String(s || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => {
+    const m = p.match(/^([A-Z][A-Z .’'-]{1,24}):\s*(.*)$/s), body = (m ? m[2] : p);
+    const html = esc(body).replace(/\{\{(\d+)\}\}/g, (_, n) => `<span class="ix-mark" title="Question ${n}">${n}</span>`).replace(/==(.+?)==/g, '<mark>$1</mark>').replace(/\n/g, '<br>');
+    return m ? `<p class="ix-turn"><b class="ix-who">${esc(m[1].trim())}</b><span>${html}</span></p>` : `<p>${html}</p>`; }).join('');
+  B.ieExam = (b, a) => { const tabs = b.tabs || [], cur = Math.min(tabOf(b.id), tabs.length - 1), parts = tabs.filter(t => !t.key), isL = b.skill !== 'reading';
+    const allQ = parts.flatMap(qBlocks), total = allQ.reduce((s, x) => s + counts(x)[1], 0), done = allQ.reduce((s, x) => s + answered(x), 0);
+    const marked = allQ.length && allQ.every(checked), right = allQ.reduce((s, x) => s + counts(x)[0], 0), band = bandOf(b, right);
+    const skill = isL ? 'Listening' : 'Reading', mins = Number(b.minutes) || (isL ? 30 : 60);
+    const meta = isL ? [`${parts.length} parts`, `${total} questions`, `About ${mins} minutes`] : [`${parts.length} passages`, `${total} questions`, `${mins} minutes`];
+    const ring = (p, inner, cls = '') => `<span class="ix-ring${cls}" style="--p:${Math.round(p * 100)}">${inner}</span>`;
+    const head = `<header class="ix-hero">
+        <div class="ix-id"><span class="ix-book">${icon('book')}${esc(b.book || 'Cambridge IELTS')}</span>
+          <h3 class="ix-title"><span>${skill}</span> Test ${esc(b.test ?? '')}</h3>
+          <p class="ix-meta">${b.module ? `<span class="ix-mod">${esc(b.module)}</span>` : ''}${meta.map(x => `<span>${esc(x)}</span>`).join('')}</p></div>
+        <div class="ix-side"><span class="iq-timer ix-timer" data-ie-timer="${mins * 60}" data-key="${esc(b.id)}-timer">${icon('clock')}<span>${mins}:00</span><button type="button" class="iq-timer-go" data-ie-timer-go>Start</button></span>
+          <div class="ix-score">${marked ? ring(right / (total || 1), `<b>${right}</b><small>/ ${total}</small>`, ' is-marked') : ring(done / (total || 1), `<b data-ix-done>${done}</b><small>/ ${total}</small>`)}
+            <span class="ix-score-tx">${marked ? `<small>Your score</small><b>Band ${band.toFixed(1)}</b>` : `<small>Answered</small><b>${done === total ? 'All done' : `${total - done} to go`}</b>`}</span></div></div></header>`;
+    const nav = `<nav class="ix-tabs" role="tablist" aria-label="${esc(skill)} Test ${esc(b.test ?? '')}" style="--n:${tabs.length}">${tabs.map((t, i) => { const on = i === cur;
+      const qs = t.key ? null : qBlocks(t), n = qs ? qs.reduce((s, x) => s + counts(x)[1], 0) : 0, d = qs ? qs.reduce((s, x) => s + answered(x), 0) : 0, r = qs && marked ? qs.reduce((s, x) => s + counts(x)[0], 0) : 0;
+      return `<button type="button" role="tab" class="ix-tab${on ? ' is-on' : ''}${t.key ? ' is-key' : ''}" id="${esc(b.id)}-t${i}" aria-controls="${esc(b.id)}-p${i}" aria-selected="${on}" tabindex="${on ? 0 : -1}" data-ie-tab="${esc(b.id)}" data-i="${i}">
+        ${t.key ? `<span class="ix-tab-ic">${icon('key')}</span><span class="ix-tab-tx"><b>${esc(t.label || 'Answers')}</b><small>${isL ? 'Key and scripts' : 'Check and score'}</small></span>`
+          : `<span class="ix-tab-n">${i + 1}</span><span class="ix-tab-tx"><b>${esc(t.label)}</b><small>Q ${tabRange(t)}</small></span><span class="ix-tab-bar" aria-hidden="true"><i style="width:${n ? Math.round(100 * (marked ? r : d) / n) : 0}%"></i></span>`}</button>`; }).join('')}</nav>`;
+    const panel = (t, i) => { const on = i === cur;
+      if (t.key) return `<div class="ix-panel is-key" role="tabpanel" id="${esc(b.id)}-p${i}" aria-labelledby="${esc(b.id)}-t${i}"${on ? '' : ' hidden'}>${keyPanel(b, parts, { total, right, band, marked, done, isL, t })}</div>`;
+      const next = tabs[i + 1], rg = tabRange(t);
+      const intro = `<div class="ix-intro"><span class="ix-intro-k">${esc(t.label)}${rg ? ` · Questions ${rg}` : ''}</span>${t.topic ? `<h4>${esc(t.topic)}</h4>` : ''}${t.note ? `<p>${fmt(t.note)}</p>` : ''}</div>`;
+      let body;
+      if (t.passage) body = B.ieTest({ id: `${b.id}-${i}`, title: `Reading Passage ${i + 1} · Questions ${rg}`, passage: { label: `Reading Passage ${i + 1}`, strict: true, ...t.passage }, blocks: t.blocks }, a);
+      else body = `${intro}<div class="ix-audio${(t.audios || []).length > 1 ? ' is-two' : ''}">${(t.audios || []).map((x, k) => B.ieAudio({ ...x, title: x.title || `Recording ${k + 1}` })).join('')}</div><div class="ix-qs">${inner(t.blocks, a)}</div>`;
+      return `<div class="ix-panel" role="tabpanel" id="${esc(b.id)}-p${i}" aria-labelledby="${esc(b.id)}-t${i}"${on ? '' : ' hidden'}>${body}
+        ${next ? `<div class="ix-next"><button type="button" class="ix-next-btn" data-ie-tab="${esc(b.id)}" data-i="${i + 1}" data-ix-jump><span><small>Next</small><b>${esc(next.label)}${next.key ? '' : ` · Questions ${tabRange(next)}`}</b></span>${icon('arrow')}</button></div>` : ''}</div>`; };
+    return `<section class="block ix" id="ix-${esc(b.id)}" data-ie-exam="${esc(b.id)}" data-skill="${isL ? 'listening' : 'reading'}">${head}${nav}<div class="ix-body">${tabs.map(panel).join('')}</div></section>`; };
+  function keyPanel(b, parts, { total, right, band, marked, done, isL, t }) {
+    const shown = val(`${b.id}-key`) === '1';
+    const sum = marked ? `<div class="ix-result"><span class="ix-band"><small>Band</small><b>${band.toFixed(1)}</b></span>
+        <div class="ix-result-tx"><h4>${right} out of ${total} correct</h4><p>${isL ? 'Listening' : 'Academic Reading'} band score from the usual conversion table. The right answers are marked in every ${isL ? 'part' : 'passage'} and listed below.</p>
+          <div class="ix-parts">${parts.map(p => { const qs = qBlocks(p), r = qs.reduce((s, x) => s + counts(x)[0], 0), n = qs.reduce((s, x) => s + counts(x)[1], 0); return `<span><small>${esc(p.label)}</small><b>${r}<i>/${n}</i></b></span>`; }).join('')}</div>
+          <button type="button" class="btn-quiet" data-ie-unmark-all="${esc(b.id)}">Clear the marks and try again</button></div></div>`
+      : `<div class="ix-result is-todo"><span class="ix-band is-todo">${icon('check')}</span><div class="ix-result-tx"><h4>Finished?</h4><p>${done < total ? `You have answered ${done} of ${total} questions. ` : 'You have answered every question. '}Mark the whole test at once to see your score and your ${isL ? 'Listening' : 'Academic Reading'} band.</p>
+          <button type="button" class="btn" data-ie-check-all="${esc(b.id)}">${icon('check')}Check all answers</button></div></div>`;
+    const grid = parts.map(p => { const rows = qBlocks(p).flatMap(rowsOf);
+      return `<section class="ix-kcard"><header><b>${esc(p.label)}</b><small>Questions ${tabRange(p)}</small></header><ol class="ix-klist">${rows.map(r => `<li class="${marked ? (r.good ? 'is-ok' : 'is-no') : ''}"><span class="ix-kn">${r.n}</span><span class="ix-ka">${esc(r.ans)}${r.multi ? '<em>in either order</em>' : ''}</span>${marked ? `<span class="ix-kg">${r.good ? icon('check') : `<s>${esc(r.given || '—')}</s>`}</span>` : ''}</li>`).join('')}</ol></section>`; }).join('');
+    const key = `<div class="ix-key${shown ? ' is-shown' : ''}"><div class="ix-kgrid">${grid}</div>${shown ? '' : `<div class="ix-cover"><span class="ix-cover-ic">${icon('lock')}</span><b>The answer key is hidden</b><small>Do the test first. Then open the key to check each answer.</small><button type="button" class="btn" data-ie-show-key="${esc(b.id)}">Show the answers</button></div>`}</div>`;
+    const scripts = (t.scripts || []).length ? `<div class="ix-scripts"><h4 class="ix-h">${icon('quote')}Audio scripts</h4><p class="ix-sub">Read the script after you check your answers. The numbers show where each answer is heard, and the answer is highlighted.</p>
+        ${t.scripts.map((s, i) => `<details class="ix-script"${i ? '' : ''}><summary><span class="ix-tab-n">${i + 1}</span><b>${esc(s.title || `Part ${i + 1}`)}</b><small>${esc(parts[i]?.topic || '')}</small><i class="lg-fold-chev" aria-hidden="true"></i></summary><div class="ix-script-body">${scriptHTML(s.text)}</div></details>`).join('')}</div>` : '';
+    return `${sum}<h4 class="ix-h">${icon('key')}Answer key</h4>${key}${scripts}`; }
+  const examBlocks = id => { const b = findBlock(id); return b ? (b.tabs || []).filter(t => !t.key).flatMap(qBlocks) : []; };
 
   /* ───────── ieWriting: a Writing task, as in the test ───────── */
   B.ieWriting = b => { const k = b.id, v = String(val(k)), n = words(v).length, min = Number(b.minWords) || (Number(b.task) === 1 ? 150 : 250), min_ = Number(b.minutes) || (Number(b.task) === 1 ? 20 : 40);
@@ -201,7 +280,20 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
   }
 
   /* ───────── events ───────── */
+  function showTab(id, i, jump) { const box = document.querySelector(`[data-ie-exam="${CSS.escape(id)}"]`); if (!box) return;
+    examTab.set(id, i); try { localStorage.setItem('ie-exam-tab:' + id, i); } catch (e) {}
+    box.querySelectorAll(':scope > .ix-tabs [role=tab]').forEach((x, k) => { const on = k === i; x.classList.toggle('is-on', on); x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; });
+    box.querySelectorAll(':scope > .ix-body > .ix-panel').forEach((p, k) => { p.hidden = k !== i; });
+    const nav = box.querySelector('.ix-tabs'), top = nav.getBoundingClientRect().top;
+    if (jump || top < 0) window.scrollTo({ top: window.scrollY + box.getBoundingClientRect().top - 12, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    nav.querySelector('.is-on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
   function onClick(t, d) {
+    if (d.ieTab) { showTab(d.ieTab, Number(d.i) || 0, d.ixJump !== undefined); return true; }
+    if (d.ieCheckAll) { const bs = examBlocks(d.ieCheckAll); bs.forEach(x => { st().checked[x.id] = true; }); st().values[`${d.ieCheckAll}-key`] = '1'; save(); rerender();
+      const r = bs.reduce((s, x) => s + counts(x)[0], 0), n = bs.reduce((s, x) => s + counts(x)[1], 0), ex = findBlock(d.ieCheckAll);
+      toast(`${r} / ${n} correct · Band ${bandOf(ex, r).toFixed(1)}`); if (r / n >= .85) confetti?.(document.getElementById('ix-' + d.ieCheckAll)); return true; }
+    if (d.ieUnmarkAll) { examBlocks(d.ieUnmarkAll).forEach(x => { delete st().checked[x.id]; }); save(); rerender(); return true; }
+    if (d.ieShowKey) { set(`${d.ieShowKey}-key`, '1'); rerender(); return true; }
     if (d.iePick) { set(`${d.iePick}-${d.i}`, d.v); delete st().checked[d.iePick]; rerender(); return true; }
     if (d.ieMulti) { const k = d.ieMulti, on = String(val(k)).split(',').filter(Boolean), max = Number(d.max) || 2;
       const next = on.includes(d.v) ? on.filter(x => x !== d.v) : on.length < max ? [...on, d.v] : (toast(`Choose ${max} letters only — tap one again to change it.`), on);
@@ -214,7 +306,14 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
     if (d.ieRecGo !== undefined) { record(t.closest('[data-ie-rec]')); return true; }
     return false;
   }
+  /* typing does not re-render the page: keep the test's progress (header ring and tab bars) up to date by hand */
+  function paintExam(box) { const ex = findBlock(box.dataset.ieExam); if (!ex) return; const tabs = ex.tabs || [];
+    let D = 0, N = 0; tabs.forEach((tb, i) => { if (tb.key) return; const qs = qBlocks(tb), n = qs.reduce((s, x) => s + counts(x)[1], 0), d = qs.reduce((s, x) => s + answered(x), 0); D += d; N += n;
+      const bar = box.querySelector(`:scope > .ix-tabs [data-i="${i}"] .ix-tab-bar i`); if (bar && !qs.every(checked)) bar.style.width = (n ? Math.round(100 * d / n) : 0) + '%'; });
+    const out = box.querySelector('[data-ix-done]'); if (!out) return; out.textContent = D; out.closest('.ix-ring').style.setProperty('--p', Math.round(100 * D / (N || 1)));
+    const tx = box.querySelector('.ix-score-tx b'); if (tx) tx.textContent = D === N ? 'All done' : `${N - D} to go`; }
   function onInput(t) {
+    const exBox = t.closest?.('[data-ie-exam]'); if (exBox) paintExam(exBox);
     if (t.dataset.ieInput && st().checked[t.dataset.ieInput]) { delete st().checked[t.dataset.ieInput]; save(); }
     if (t.dataset.ieWords) { const c = document.querySelector(`[data-ie-wc="${CSS.escape(t.dataset.ieWords)}"]`); if (c) { const n = words(t.value).length; c.firstElementChild.textContent = n; c.classList.toggle('is-ok', n >= Number(c.dataset.min)); } }
   }
@@ -254,6 +353,10 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
     if (b.type === 'ieMulti') { if (val(b.id)) out.push({ t: 'qa', label: strip(b.q || range(b, Number(b.pick) || 2)), value: val(b.id) }); return out; }
     const n = counts(b)[1]; for (let i = 0; i < n; i++) { const v = val(`${b.id}-${i}`); if (String(v).trim()) out.push({ t: 'qa', label: `Question ${from(b) + i}`, value: v }); }
     return out; }
+  /* the test's tabs: ← → move between parts, Home / End to the first and last */
+  document.addEventListener('keydown', e => { const t = e.target.closest?.('.ix-tabs [data-ie-tab]'); if (!t || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+    const all = [...t.parentElement.querySelectorAll('[data-ie-tab]')], i = all.indexOf(t), n = all.length, j = e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + n) % n;
+    all[j].focus(); showTab(t.dataset.ieTab, j); e.preventDefault(); });
   /* a Google Drive recording that cannot stream into the page's player: use Drive's own player instead */
   document.addEventListener('error', e => { const au = e.target; if (!(au instanceof HTMLMediaElement) || !au.dataset.ieDrive) return;
     const f = document.createElement('iframe'); f.className = 'iq-frame is-audio'; f.src = au.dataset.ieDrive; f.title = au.title || 'Recording'; f.allow = 'autoplay'; au.replaceWith(f); }, true);
