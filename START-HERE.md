@@ -72,6 +72,7 @@ The four tests of Cambridge IELTS 21 are Listening and Reading Tests 1–4 (less
 
 - Each test is one **ieExam** block (`js/ielts.js`, `css/ielts.css`): a header with the book, the test, a timer and the student's progress, then **tabs**. Listening has five: Part 1–4 and **Answers & scripts**. Reading has four: Passage 1–3 and **Answer key**.
 - Each Listening part uses the same recording player as the exercises (waveform, ±10 seconds, speed, volume, resume; `window.IELTSPlayer` in `js/sheet.js`, controls in `js/player.js`). Each recording sits just above the questions it is for. Each Reading passage shows the passage on the left and the questions on the right.
+- **Check answers per part:** inside a test the question groups have no button of their own; each part (or passage) has one **Check answers** at its foot, on the left, with **Next** on the right (in the last part, Next leads to the answers).
 - The last tab: **Check all answers** marks every part at once and gives the score and band (the Listening or Academic Reading table). The key is hidden until the student opens it or checks. The Listening scripts show where each answer is heard (a numbered marker) and highlight the answer.
 - All 320 answers were checked against the book's key; any form the key accepts (for example "the 13th of January") is marked right. `node tools/check-exam.js <lesson file>` lists a test's 40 answers and checks the numbering.
 - Pictures: `assets/lessons/c21/` (the Test 2 map).

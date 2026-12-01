@@ -234,6 +234,12 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
   /* a passage's own clock follows the student from passage to passage */
   function clockTab(id, tab) { const c = clocks.get(id); if (!c) return; if (c.mode === 'part' && c.run) { const k = clockKey(c, tab);
       if (k !== c.run) { if (tab >= c.n) clockStop(id); else if (!clockStart(id, tab)) clockStop(id); } } paintClock(id); }
+  /* one "Check answers" for the whole part, at the foot of the part beside Next (the question groups have none in a test) */
+  function partCheck(b, t, i) { const qs = qBlocks(t); if (!qs.length) return '<span></span>';
+    const n = qs.reduce((s, x) => s + counts(x)[1], 0);
+    if (qs.every(checked)) { const r = qs.reduce((s, x) => s + counts(x)[0], 0);
+      return `<div class="ix-pcheck is-done${r === n ? ' is-full' : ''}"><span class="ix-pscore"><b>${r}</b> / ${n} correct</span><button type="button" class="btn-quiet" data-ie-uncheck-part="${esc(b.id)}" data-i="${i}">Try again</button></div>`; }
+    return `<div class="ix-pcheck"><button type="button" class="ix-pcheck-btn" data-ie-check-part="${esc(b.id)}" data-i="${i}">${icon('check')}<span><small>${esc(t.label)}</small><b>Check answers</b></span></button></div>`; }
   B.ieExam = (b, a) => { const tabs = b.tabs || [], cur = Math.min(tabOf(b.id), tabs.length - 1), parts = tabs.filter(t => !t.key), isL = b.skill !== 'reading';
     const allQ = parts.flatMap(qBlocks), total = allQ.reduce((s, x) => s + counts(x)[1], 0), done = allQ.reduce((s, x) => s + answered(x), 0);
     const marked = allQ.length && allQ.every(checked), right = allQ.reduce((s, x) => s + counts(x)[0], 0), band = bandOf(b, right);
@@ -269,7 +275,7 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
         const rest = aus.map((x, k) => [x, k]).filter(([, k]) => !used.has(k));
         body = `${intro}${rest.length ? `<div class="ix-audio${window.IELTSPlayer ? ' is-xp' : ''}">${rest.map(([x, k]) => rec(x, k)).join('')}</div>` : ''}<div class="ix-qs">${html}</div>`; }
       return `<div class="ix-panel" role="tabpanel" id="${esc(b.id)}-p${i}" aria-labelledby="${esc(b.id)}-t${i}"${on ? '' : ' hidden'}>${body}
-        ${next ? `<div class="ix-next"><button type="button" class="ix-next-btn" data-ie-tab="${esc(b.id)}" data-i="${i + 1}" data-ix-jump><span><small>Next</small><b>${esc(next.label)}${next.key ? '' : ` · Questions ${tabRange(next)}`}</b></span>${icon('arrow')}</button></div>` : ''}</div>`; };
+        <div class="ix-next">${partCheck(b, t, i)}${next ? `<button type="button" class="ix-next-btn" data-ie-tab="${esc(b.id)}" data-i="${i + 1}" data-ix-jump><span><small>Next</small><b>${esc(next.label)}${next.key ? '' : ` · Questions ${tabRange(next)}`}</b></span>${icon('arrow')}</button>` : ''}</div></div>`; };
     return `<section class="block ix" id="ix-${esc(b.id)}" data-ie-exam="${esc(b.id)}" data-skill="${isL ? 'listening' : 'reading'}">${head}${nav}<div class="ix-body">${tabs.map(panel).join('')}</div></section>`; };
   function keyPanel(b, parts, { total, right, band, marked, done, isL, t }) {
     const shown = val(`${b.id}-key`) === '1';
@@ -339,6 +345,11 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
     if (d.ieCheckAll) { const bs = examBlocks(d.ieCheckAll); bs.forEach(x => { st().checked[x.id] = true; }); st().values[`${d.ieCheckAll}-key`] = '1'; save(); rerender();
       const r = bs.reduce((s, x) => s + counts(x)[0], 0), n = bs.reduce((s, x) => s + counts(x)[1], 0), ex = findBlock(d.ieCheckAll);
       toast(`${r} / ${n} correct · Band ${bandOf(ex, r).toFixed(1)}`); if (r / n >= .85) confetti?.(document.getElementById('ix-' + d.ieCheckAll)); return true; }
+    if (d.ieCheckPart) { const ex = findBlock(d.ieCheckPart), tb = ex && ex.tabs[Number(d.i)]; if (!tb) return true; const qs = qBlocks(tb);
+      qs.forEach(x => { st().checked[x.id] = true; }); save(); rerender();
+      const r = qs.reduce((s, x) => s + counts(x)[0], 0), n = qs.reduce((s, x) => s + counts(x)[1], 0);
+      toast(r === n ? `${tb.label}: ${r} / ${n} — all correct!` : `${tb.label}: ${r} / ${n} correct. The right answers are shown.`); if (r === n && n) confetti?.(document.getElementById('ix-' + d.ieCheckPart)); return true; }
+    if (d.ieUncheckPart) { const ex = findBlock(d.ieUncheckPart), tb = ex && ex.tabs[Number(d.i)]; if (tb) qBlocks(tb).forEach(x => { delete st().checked[x.id]; }); save(); rerender(); return true; }
     if (d.ieUnmarkAll) { examBlocks(d.ieUnmarkAll).forEach(x => { delete st().checked[x.id]; }); save(); rerender(); return true; }
     if (d.ieShowKey) { set(`${d.ieShowKey}-key`, '1'); rerender(); return true; }
     if (d.iePick) { set(`${d.iePick}-${d.i}`, d.v); delete st().checked[d.iePick]; rerender(); return true; }
