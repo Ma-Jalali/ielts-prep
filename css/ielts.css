@@ -427,3 +427,18 @@
   .ix-tabs.has-clock { backdrop-filter: none; -webkit-backdrop-filter: none; background: #fff; }   /* so the menu below can sit over the page */
   .ix-clock-pop { position: fixed; right: 12px; left: auto; top: calc(var(--ix-top, 56px) + 66px); width: min(290px, calc(100vw - 24px)); }
 }
+
+/* in a test, each question group has no "Check answers" of its own: one per part, at its foot, beside Next */
+.ix .iq-foot { display: none; }
+.ix-next { justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ix-pcheck-btn { display: inline-flex; align-items: center; gap: 12px; padding: 10px 18px 10px 12px; border-radius: 16px; border: 1.5px solid color-mix(in srgb, var(--ix) 35%, var(--ix-line)); background: #fff;
+  color: var(--ix-ink); font: inherit; cursor: pointer; transition: background .2s ease, border-color .2s ease, transform .15s ease; }
+.ix-pcheck-btn:hover { background: var(--ix-soft); border-color: var(--ix); transform: translateY(-1px); }
+.ix-pcheck-btn .icon { display: grid; place-items: center; width: 34px; height: 34px; padding: 8px; border-radius: 10px; background: var(--ix-soft); color: var(--ix); }
+.ix-pcheck-btn span { display: grid; text-align: left; }
+.ix-pcheck-btn small { font: 700 .68rem/1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted, #5a6382); }
+.ix-pcheck-btn b { font: 700 .98rem/1.3 var(--sans); }
+.ix-pcheck.is-done { display: inline-flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; border-radius: 16px; background: #fdf4f5; box-shadow: inset 0 0 0 1px #f2c4ca; }
+.ix-pcheck.is-done.is-full { background: #eef8f1; box-shadow: inset 0 0 0 1px #bfe3cb; }
+.ix-pscore { font: 600 .95rem var(--sans); color: var(--ix-ink); } .ix-pscore b { font-size: 1.15rem; font-weight: 800; }
+@media (max-width: 600px) { .ix-next { flex-direction: column; align-items: stretch; } .ix-next-btn, .ix-pcheck-btn { justify-content: space-between; } .ix-pcheck.is-done { justify-content: space-between; } }
