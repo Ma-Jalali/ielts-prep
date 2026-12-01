@@ -1,6 +1,6 @@
 /* Cambridge IELTS 21 · Listening · Test 4.
    Source: Cambridge IELTS 21 Academic (Cambridge University Press & Assessment), Test 4, Listening; answers checked against
-   the book's answer key. Recordings stream from Supabase Storage (bucket ielts-audio, folder cambridge-21): Google Drive blocked the copies there. Ids are the keys of students' saved work: never rename them.
+   the book's answer key. Recordings stay in Google Drive and stream through the ielts-audio relay (each file id is listed in public.ielts_audio), as in the exercises. Ids are the keys of students' saved work: never rename them.
    The key accepts Questions 11–12 and 13–14 IN EITHER ORDER (ieMulti pairs). */
 window.DEC15_LESSON = {
   id: 'ieb2w1d2004', week: 1, day: 2004, sheet: true, illus: 'headset',
@@ -20,7 +20,7 @@ window.DEC15_LESSON = {
         tabs: [
           { label: 'Part 1', topic: 'Survey about shopping in Broadbeach', note: 'A researcher asks a shopper questions for a survey about shopping in the town.',
             audios: [
-              { title: 'Questions 1–10', src: 'https://bogagtbkiavnhuohzqzb.supabase.co/storage/v1/object/public/ielts-audio/cambridge-21/C21T4P1.mp3' }
+              { title: 'Questions 1–10', src: 'https://drive.google.com/file/d/1DwY9ZJWQCpUe33P2dmOmuEcSGuZMdWq9/view' }
             ],
             blocks: [
               { type: 'ieGap', id: 'ieb2w1d2004-q1', from: 1, layout: 'form', title: 'Survey about shopping in Broadbeach',
@@ -41,8 +41,8 @@ Believes the [[cinema]] is unnecessary` }
             ] },
           { label: 'Part 2', topic: 'Annual business exhibition', note: 'A podcast presenter talks about a business exhibition and its keynote speakers.',
             audios: [
-              { title: 'Questions 11–14', src: 'https://bogagtbkiavnhuohzqzb.supabase.co/storage/v1/object/public/ielts-audio/cambridge-21/C21T4P2.1.mp3' },
-              { title: 'Questions 15–20', src: 'https://bogagtbkiavnhuohzqzb.supabase.co/storage/v1/object/public/ielts-audio/cambridge-21/C21T4P2.2.mp3' }
+              { title: 'Questions 11–14', src: 'https://drive.google.com/file/d/1_3lNPfzsa00erE4DuOPG272NR9g7CgMe/view' },
+              { title: 'Questions 15–20', src: 'https://drive.google.com/file/d/1OD9W3mXLO91bFA4NFcnMJaqPSnEDwAY3/view' }
             ],
             blocks: [
               { type: 'ieMulti', id: 'ieb2w1d2004-q11', from: 11, pick: 2, instruction: 'Choose **TWO** letters, **A–E**.',
@@ -68,8 +68,8 @@ Believes the [[cinema]] is unnecessary` }
             ] },
           { label: 'Part 3', topic: 'Houses of the future', note: 'Two students, Mia and Leo, plan a joint presentation on houses of the future.',
             audios: [
-              { title: 'Questions 21–23', src: 'https://bogagtbkiavnhuohzqzb.supabase.co/storage/v1/object/public/ielts-audio/cambridge-21/C21T4P3.1.mp3' },
-              { title: 'Questions 24–30', src: 'https://bogagtbkiavnhuohzqzb.supabase.co/storage/v1/object/public/ielts-audio/cambridge-21/C21T4P3.2.mp3' }
+              { title: 'Questions 21–23', src: 'https://drive.google.com/file/d/1uncIUdrWrMQASV2bEP-rVKL4YxJLgWXh/view' },
+              { title: 'Questions 24–30', src: 'https://drive.google.com/file/d/19Z4u5N43vHxhQBFKHeHUJiY_ArHzlR2A/view' }
             ],
             blocks: [
               { type: 'ieChoice', id: 'ieb2w1d2004-q21', from: 21,
@@ -96,7 +96,7 @@ Believes the [[cinema]] is unnecessary` }
             ] },
           { label: 'Part 4', topic: 'Music therapy for surgical patients', note: 'A lecturer talks about research into music therapy for patients recovering from surgery.',
             audios: [
-              { title: 'Questions 31–40', src: 'https://bogagtbkiavnhuohzqzb.supabase.co/storage/v1/object/public/ielts-audio/cambridge-21/C21T4P4.mp3' }
+              { title: 'Questions 31–40', src: 'https://drive.google.com/file/d/1ukqmSjhoLOFS1lhNV7-WGRvdR_11BrON/view' }
             ],
             blocks: [
               { type: 'ieGap', id: 'ieb2w1d2004-q31', from: 31, layout: 'notes', title: 'Music therapy for surgical patients',
