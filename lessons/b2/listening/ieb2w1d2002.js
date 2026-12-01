@@ -30,10 +30,10 @@ window.DEC15_LESSON = {
                 title: 'One-day classes at Steynford College',
                 columns: ['Course', 'Date', 'Cost', 'Notes'],
                 rows: [
-                  ['Vietnamese food', '[[13 January|13th January|January 13|January 13th|13.01|13.1]]', '£59', 'It provides information on the use of herbs. There are no places at present.'],
+                  ['Vietnamese food', '[[13 January|the 13th of January|13th of January|the 13th January|the 13 January|13th January|January 13|January 13th|13.01|13.1]]', '£59', 'It provides information on the use of herbs. There are no places at present.'],
                   ['Bread making', '20 March', '£[[48|forty-eight]]', 'There is also an extra charge for ingredients. Participants make white bread, sourdough and [[pizza]].'],
                   ['Face massage', '23 February', '£35', 'The teacher trained in [[India]]. Bring a [[mirror]].'],
-                  ['Candle making', '[[6 April|6th April|April 6|April 6th|06.04|6.4]]', '£52', 'Only [[natural]] ingredients are used. The candles can be used as presents.'],
+                  ['Candle making', '[[6 April|the 6th of April|6th of April|the 6th April|the 6 April|6th April|April 6|April 6th|06.04|6.4]]', '£52', 'Only [[natural]] ingredients are used. The candles can be used as presents.'],
                   ['Silk painting', '18 May', '£[[67.50|sixty-seven fifty]]', 'Bring an apron or old [[shirt]].'],
                   ['DIY for beginners', '24 February', '£125', 'Learn how to: • use a drill, saw and [[hammer]] • put up a shelf.']
                 ] }

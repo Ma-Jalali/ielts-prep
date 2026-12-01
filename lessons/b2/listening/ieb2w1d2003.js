@@ -28,7 +28,7 @@ window.DEC15_LESSON = {
                 instruction: 'Complete the notes below. Write **ONE WORD AND/OR A NUMBER** for each answer.', rule: 'ONE WORD AND/OR A NUMBER', max: 2,
                 text: `- Name of ferry company: [[Northern]] Ferries
 - Ferries depart seven times per [[week]] in summer
-- Cost for four people with car: a little less than £[[250]]
+- Cost for four people with car: a little less than £[[250|two hundred and fifty]]
 - Cancellation policy: receive a [[voucher]] (if cancelled a month in advance)
 # Advice
 - Cabins:
@@ -59,7 +59,7 @@ window.DEC15_LESSON = {
                   { q: 'What advice is given about creating a product for a street food business?',
                     options: ['Provide information about the ingredients.', 'It is important to have an original product.', 'The presentation is an important factor.'], answer: 'C' }
                 ] },
-              { type: 'ieMatch', id: 'ieb2w1d2003-q17', from: 17,
+              { type: 'ieMatch', id: 'ieb2w1d2003-q17', from: 17, title: 'Street food businesses',
                 instruction: 'What problem did the owners of each of the following street food businesses experience? Choose **FOUR** answers from the box and write the correct letter, **A–F**, next to Questions 17–20.',
                 boxTitle: 'Problems',
                 options: ['Some ingredients were too expensive.', 'The meals took a long time to prepare.', 'They had no money for marketing.', 'It was difficult to get a permit to sell food.', 'A competitor was selling similar food in their area.', 'They worked very long hours.'],
@@ -82,7 +82,7 @@ window.DEC15_LESSON = {
               { type: 'ieMulti', id: 'ieb2w1d2003-q23', from: 23, pick: 2, instruction: 'Choose **TWO** letters, **A–E**.',
                 q: 'Which TWO claims about wool production do the speakers disagree with?',
                 options: ['Sheep are generally well-treated.', 'Wool is easy to recycle.', 'Wool is a long-lasting fabric.', 'Wool production involves few chemicals.', 'Sheep do less environmental damage than other livestock.'], answers: ['D', 'E'] },
-              { type: 'ieMatch', id: 'ieb2w1d2003-q25', from: 25,
+              { type: 'ieMatch', id: 'ieb2w1d2003-q25', from: 25, title: 'Semi-synthetic fabrics',
                 instruction: 'What comment do the speakers make about each of the following semi-synthetic fabrics? Choose **SIX** answers from the box and write the correct letter, **A–H**, next to Questions 25–30.',
                 boxTitle: 'Comments',
                 options: ['The production process is fuel efficient.', 'It is the least sustainable of alternative fabrics.', 'Production costs are high.', 'It provides additional health benefits.', 'It is not durable in the long-term.', 'It needs to be produced in a certain way to be sustainable.', 'Chemicals required for production can be reused.', 'This is from a wholly sustainable source.'],

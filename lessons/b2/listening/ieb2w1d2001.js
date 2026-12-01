@@ -69,7 +69,7 @@ window.DEC15_LESSON = {
                   { q: 'What advice does the speaker give about creating a portfolio?',
                     options: ['Keep print and digital photos.', 'Only include a small selection of photos.', 'Get permission to use photos.'], answer: 'C' }
                 ] },
-              { type: 'ieMatch', id: 'ieb2w1d2001-q17', from: 17,
+              { type: 'ieMatch', id: 'ieb2w1d2001-q17', from: 17, title: 'Duties',
                 instruction: 'What ability is required for each of the following duties? Write the correct letter, **A**, **B**, or **C**, next to Questions 17–20.',
                 options: ['being well-organised', 'being flexible', 'working quickly'],
                 items: [
@@ -95,7 +95,7 @@ window.DEC15_LESSON = {
                 q: 'Which TWO details about the research project particularly impressed the students?',
                 options: ['the team’s previous successes', 'its wide geographical scale', 'the use of new technology', 'the extensive statistical evidence', 'the large range of specialists involved'],
                 answers: ['C', 'E'] },
-              { type: 'ieMatch', id: 'ieb2w1d2001-q25', from: 25,
+              { type: 'ieMatch', id: 'ieb2w1d2001-q25', from: 25, title: 'Resources',
                 instruction: 'What is the students’ opinion of each of the following resources related to ocean biodiversity? Choose **SIX** answers from the box and write the correct letter, **A–H**, next to Questions 25–30.',
                 boxTitle: 'Opinions',
                 options: [

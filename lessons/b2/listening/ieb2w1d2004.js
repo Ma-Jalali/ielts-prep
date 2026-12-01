@@ -53,7 +53,7 @@ Believes the [[cinema]] is unnecessary` }
                 q: 'Which TWO facts are given about discounts on popular brands available to exhibitors?',
                 options: ['They are available to all members of exhibiting companies.', 'They can be used for both food and clothing.', 'They only apply if people spend at least £400.', 'They can be used by family members.', 'The percentage saved is always the same.'],
                 answers: ['A', 'B'] },
-              { type: 'ieMatch', id: 'ieb2w1d2004-q15', from: 15,
+              { type: 'ieMatch', id: 'ieb2w1d2004-q15', from: 15, title: 'Speakers',
                 instruction: 'Which topic will each of the following speakers focus on? Choose **SIX** answers from the box and write the correct letter, **A–G**, next to Questions 15–20.',
                 boxTitle: 'Topics',
                 options: ['Supporting job seekers', 'Dealing with personal problems', 'Effects of an unexpectedly rapid expansion', 'A global range of business experiences', 'Coping with financial set-backs', 'Developing a company in response to changing markets', 'Combining business success with contributions to charities'],
@@ -73,13 +73,14 @@ Believes the [[cinema]] is unnecessary` }
             ],
             blocks: [
               { type: 'ieChoice', id: 'ieb2w1d2004-q21', from: 21,
-                instruction: 'Choose the correct letter, **A**, **B** or **C**. **Presentation on houses of the future**',
+                instruction: 'Choose the correct letter, **A**, **B** or **C**.',
+                title: 'Presentation on houses of the future',
                 items: [
                   { q: 'Which aspect of their presentation are Mia and Leo both concerned about?', options: ['meeting the deadline', 'finding suitable examples', 'including original ideas'], answer: 'B' },
                   { q: 'The students decide to focus their assignment on housing for', options: ['family groups.', 'old people.', 'single people.'], answer: 'A' },
                   { q: 'The students agree that demand for accommodation in urban areas should be met by', options: ['repurposing offices and factories.', 'constructing tall buildings.', 'developing creative ideas for smaller homes.'], answer: 'B' }
                 ] },
-              { type: 'ieMatch', id: 'ieb2w1d2004-q24', from: 24,
+              { type: 'ieMatch', id: 'ieb2w1d2004-q24', from: 24, title: 'Developments',
                 instruction: 'What opinion is given about each of the following developments? Choose **SEVEN** answers from the box and write the correct letter, **A–I**, next to Questions 24–30.',
                 boxTitle: 'Opinions',
                 options: ['This could cause unnecessary anxiety.', 'This would be especially beneficial for city residents.', 'This would be challenging for young people.', 'This would have environmental benefits.', 'This could encourage creativity.', 'This could lead to social problems.', 'This could enable retired people to share a project.', 'This would help some people but cause problems for others.', 'This would suit both existing and new members of a household.'],

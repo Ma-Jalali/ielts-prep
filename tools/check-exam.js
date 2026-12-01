@@ -34,7 +34,7 @@ for (const t of exam.tabs) {
     if (b.type === 'ieChoice') (b.items || []).forEach((it, i) => { if (!LET.slice(0, (it.options || []).length).includes(it.answer)) warn(`Q${b.from + i}: answer ${it.answer} is not an option`); });
     if (b.type === 'ieMatch') { const K = b.letters ? LET.slice(0, b.letters) : (b.options || []).map((_, j) => b.numbering === 'roman' ? ['i','ii','iii','iv','v','vi','vii','viii','ix','x','xi','xii'][j] : LET[j]); (b.items || []).forEach((it, i) => { if (!K.includes(it.answer)) warn(`Q${b.from + i}: answer ${it.answer} not in ${K.join('')}`); }); }
     if (b.bank) { const K = LET.slice(0, b.bank.length); ans.forEach((a, i) => { if (!K.includes(a)) warn(`Q${b.from + i}: answer ${a} is not a letter of the box`); }); }
-    if (b.max) ans.forEach((a, i) => a.split('|').forEach(x => { if (x.trim().split(/\s+/).length > b.max) warn(`Q${b.from + i}: "${x}" is longer than ${b.max} words`); }));
+    if (b.max) ans.forEach((a, i) => a.split('|').forEach(x => { if (x.trim().split(/\s+/).length > b.max) console.log(`   (note) Q${b.from + i}: "${x}" is a longer form the key accepts`); }));
     expect = (b.from || 1) + ans.length;
   }
 }

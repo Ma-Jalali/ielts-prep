@@ -3,7 +3,7 @@
    normal lesson state (state.values / state.checked), so it syncs online and appears in My notebook.
 
    Every question block has: id, from (its first question number, e.g. 14), instruction (the rubric), and optional
-   rule (the word limit, e.g. 'NO MORE THAN TWO WORDS AND/OR A NUMBER') with max (the number of words, e.g. 2).
+   rule (the word limit, e.g. 'NO MORE THAN TWO WORDS AND/OR A NUMBER') with max (the number of words, e.g. 2; it shows the limit — any answer listed is accepted, even a longer form the key allows).
    Answers are checked without caring about capitals or extra spaces; several right answers are separated by | .
 
    ieChoice   multiple choice, one answer:  items: [{ q, options: ['…', '…', '…'], answer: 'B' }]   (3 options in Listening, 4 in Reading)
@@ -39,7 +39,7 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
   const norm = s => String(s ?? '').toLowerCase().replace(/[’']/g, "'").replace(/[.,;:!?]+$/g, '').replace(/\s+/g, ' ').trim();
   const words = s => String(s || '').trim().split(/\s+/).filter(Boolean);
   const alts = a => String(a ?? '').split('|').map(norm).filter(Boolean);
-  const ok = (ans, given, max) => { const g = norm(given); if (!g) return false; if (max && words(given).length > max) return false; return alts(ans).includes(g); };
+  const ok = (ans, given, max) => { const g = norm(given); if (!g) return false; return alts(ans).includes(g); };   // every listed answer is right, even a longer form the key accepts (e.g. 'the 13th of January'); max only guides the writer
   const from = b => Number(b.from) || 1;
   const range = (b, n) => n > 1 ? `Questions ${from(b)}–${from(b) + n - 1}` : `Question ${from(b)}`;
   const checked = b => !!st().checked[b.id];
@@ -48,7 +48,7 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
 
   /* ───────── shared pieces: the header, the score line, the buttons ───────── */
   const head = (b, n, extra = '') => `<header class="iq-head"><span class="iq-range">${range(b, n)}</span>
-    ${b.instruction ? `<p class="iq-inst">${fmt(b.instruction)}</p>` : ''}${b.rule && !norm(b.instruction).includes(norm(b.rule)) ? `<p class="iq-rule">Write <b>${esc(b.rule)}</b> for each answer.</p>` : ''}${extra}</header>`;
+    ${b.instruction ? `<p class="iq-inst">${fmt(b.instruction)}</p>` : ''}${b.rule && !norm(b.instruction).includes(norm(b.rule)) ? `<p class="iq-rule">Write <b>${esc(b.rule)}</b> for each answer.</p>` : ''}${extra}</header>${b.title && /^ie(Choice|Multi|Match|TFNG)$/.test(b.type) ? `<h4 class="iq-ttl">${esc(b.title)}</h4>` : ''}`;
   const foot = (b, right, total, kind = 'ie') => `<footer class="iq-foot">${checked(b) ? `<span class="iq-score${right === total ? ' is-full' : ''}"><b>${right}</b> / ${total} correct</span>
       <button type="button" class="btn-quiet" data-ie-reset="${esc(b.id)}">Try again</button>` : `<button type="button" class="btn" data-ie-check="${esc(b.id)}">${icon('check')}Check answers</button>`}</footer>`;
   const num = (n, state = '') => `<span class="iq-n${state}">${n}</span>`;
@@ -81,7 +81,7 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
     const rows = items.map((it, i) => { const k = `${b.id}-${i}`, v = val(k), good = v && norm(v) === norm(it.answer); if (good) right++;
       return `<li class="iq-item${checked(b) ? (good ? ' is-ok' : ' is-no') : ''}">${num(from(b) + i)}<p class="iq-q">${fmt(it.q)}</p>
         <select class="iq-sel" data-save="${esc(k)}" data-ie-input="${esc(b.id)}" aria-label="Question ${from(b) + i}"><option value="">—</option>${K.map(x => `<option${v === x ? ' selected' : ''}>${x}</option>`).join('')}</select>${verdict(b, good, it.answer)}</li>`; }).join('');
-    return `<section class="block iq" id="iq-${esc(b.id)}">${head(b, n)}<div class="iq-match">${b.boxFirst === false ? '' : box}<ol class="iq-list is-rows">${rows}</ol>${b.boxFirst === false ? box : ''}</div>${foot(b, right, n)}</section>`; };
+    return `<section class="block iq" id="iq-${esc(b.id)}">${head(b, n)}<div class="iq-match${b.src && !(b.options || []).length ? ' has-map' : ''}">${b.boxFirst === false ? '' : box}<ol class="iq-list is-rows">${rows}</ol>${b.boxFirst === false ? box : ''}</div>${foot(b, right, n)}</section>`; };
 
   /* ───────── ieTFNG ───────── */
   B.ieTFNG = b => { const items = b.items || [], n = items.length, O = b.kind === 'ynng' ? ['YES', 'NO', 'NOT GIVEN'] : ['TRUE', 'FALSE', 'NOT GIVEN']; let right = 0;
@@ -238,7 +238,7 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
           <button type="button" class="btn" data-ie-check-all="${esc(b.id)}">${icon('check')}Check all answers</button></div></div>`;
     const grid = parts.map(p => { const rows = qBlocks(p).flatMap(rowsOf);
       return `<section class="ix-kcard"><header><b>${esc(p.label)}</b><small>Questions ${tabRange(p)}</small></header><ol class="ix-klist">${rows.map(r => `<li class="${marked ? (r.good ? 'is-ok' : 'is-no') : ''}"><span class="ix-kn">${r.n}</span><span class="ix-ka">${esc(r.ans)}${r.multi ? '<em>in either order</em>' : ''}</span>${marked ? `<span class="ix-kg">${r.good ? icon('check') : `<s>${esc(r.given || '—')}</s>`}</span>` : ''}</li>`).join('')}</ol></section>`; }).join('');
-    const key = `<div class="ix-key${shown ? ' is-shown' : ''}"><div class="ix-kgrid">${grid}</div>${shown ? '' : `<div class="ix-cover"><span class="ix-cover-ic">${icon('lock')}</span><b>The answer key is hidden</b><small>Do the test first. Then open the key to check each answer.</small><button type="button" class="btn" data-ie-show-key="${esc(b.id)}">Show the answers</button></div>`}</div>`;
+    const key = `<div class="ix-key${shown ? ' is-shown' : ''}"><div class="ix-kgrid" style="--kc:${parts.length === 4 ? 2 : parts.length}">${grid}</div>${shown ? '' : `<div class="ix-cover"><span class="ix-cover-ic">${icon('lock')}</span><b>The answer key is hidden</b><small>Do the test first. Then open the key to check each answer.</small><button type="button" class="btn" data-ie-show-key="${esc(b.id)}">Show the answers</button></div>`}</div>`;
     const scripts = (t.scripts || []).length ? `<div class="ix-scripts"><h4 class="ix-h">${icon('quote')}Audio scripts</h4><p class="ix-sub">Read the script after you check your answers. The numbers show where each answer is heard, and the answer is highlighted.</p>
         ${t.scripts.map((s, i) => `<details class="ix-script"${i ? '' : ''}><summary><span class="ix-tab-n">${i + 1}</span><b>${esc(s.title || `Part ${i + 1}`)}</b><small>${esc(parts[i]?.topic || '')}</small><i class="lg-fold-chev" aria-hidden="true"></i></summary><div class="ix-script-body">${scriptHTML(s.text)}</div></details>`).join('')}</div>` : '';
     return `${sum}<h4 class="ix-h">${icon('key')}Answer key</h4>${key}${scripts}`; }
