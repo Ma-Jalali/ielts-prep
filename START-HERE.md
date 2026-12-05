@@ -58,6 +58,8 @@ The first name you give a student on the Students page (`first_name` in `ielts_m
 - **My workspace:** "Isla's workspace", "Plan your day, Isla", "Done — nice work, Isla."
 - **Chats:** "Isla's words". **Class wall:** "What's on your mind, Isla?"
 
+**Study-time messages** (`js/studytime.js`): when a student has studied for 30 minutes, 1, 2, 3 and 4 hours in a day, a card with their character appears at the top right for about 9 seconds (it stays while the pointer is on it), for example "Isla, half an hour already. You've got this." Only time on screen counts: the student clicked, typed or scrolled in the last 2 minutes, or a recording is playing. The count starts again every day, and the teacher is not counted. Each milestone has 12 messages, shown in a shuffled order with no repeats until all 12 have been seen. The 3- and 4-hour messages also suggest a break. Edit the messages at the top of `js/studytime.js`. To see a card, open the browser console and run `IELTSStudyTime.preview(60)` (or 30, 120, 180, 240).
+
 The name is kept out of error messages on purpose. A teacher signed in sees their own name in the same places.
 
 ## Listening: Learn · Practise · Test
