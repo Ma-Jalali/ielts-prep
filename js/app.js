@@ -572,7 +572,7 @@ function activity(a, i, list, section) {
     ${printCards(a)}${moveCard(a)}${cowriteCard(a)}<div class="act-body">${blocksHTML(a)}</div>
     ${answersPanel(a)}
     ${wallOn(a) ? wall.sectionHTML(a) : ''}
-    ${section && !labHere && i === list.length - 1 && list.every(x => state.done[x.id]) ? `<div class="stage-done"><img src="assets/art/complete.svg" alt="" width="120" height="140"><div><b>Stage complete!</b><span>You finished all ${list.length} activities in ${esc(stageName(section))}.</span></div></div>` : ''}
+    ${section && !labHere && i === list.length - 1 && list.every(x => state.done[x.id]) ? `<div class="stage-done"><img src="assets/art/complete.svg" alt="" width="120" height="140"><div><b>Stage complete${ME() ? `, ${esc(ME())}` : ''}!</b><span>You finished all ${list.length} activities in ${esc(stageName(section))}.</span></div></div>` : ''}
     <footer class="act-foot">
       <label class="done-toggle"><input type="checkbox" data-done="${a.id}"${state.done[a.id] ? ' checked' : ''}><span>I have finished this activity</span></label>
       ${klass ? `<div class="act-class"><span class="class-done" data-class-count="${a.id}" hidden></span>${cowriteOn(a) ? `<button type="button" class="btn-quiet btn-sm cowrite-btn" data-cowrite="${a.id}">${icon('users')}Write together</button>` : ''}</div>` : ''}
@@ -918,6 +918,21 @@ const classToday = (() => { const G = window.DEC15_GUIDE; if (course.id !== 'iel
   return null; })();
 const ME = () => window.IELTS_GATE?.firstName || '';   // the signed-in student's first name (js/gate.js)
 const MAP_NAME = () => ME() ? `${ME()}’s course map` : 'Course map';
+const TAB = () => ME() ? `${ME()}’s ${course.code}` : course.code;   // the browser tab: "Isla’s IELTS · Reading"
+/* "Isla’s road to Band 7" above a skill's road map */
+const ROAD = () => ME() ? `<p class="eyebrow sk-road">${esc(ME())}’s road to Band 7</p>` : '';
+/* Milestones: a message with the student's name when their finished lessons reach 1, 5, 10, 25, 50 or 100.
+   Each is said once, on the lesson that reaches it (kept per student on this device). */
+const MILESTONES = { 1: n => `${n}, your first lesson is done! Your IELTS journey has started.`, 5: n => `Five lessons done, ${n}. You are building a real habit.`,
+  10: n => `10 lessons done, ${n}! Keep going.`, 25: n => `25 lessons, ${n}! That is real progress.`, 50: n => `50 lessons done, ${n}. Band 7 is getting closer.`, 100: n => `100 lessons, ${n}! Amazing work.` };
+function milestone(el) {
+  if (!ME()) return false;
+  const key = 'ielts-milestone:' + (window.IELTS_GATE?.member?.id || ''), last = Number(lsGet(key, 0)) || 0;
+  const n = days.filter(d => d.status === 'ready' && d.week && isDone(d)).length, hit = Object.keys(MILESTONES).map(Number).reverse().find(m => n >= m);
+  if (!hit || hit <= last) return false;
+  lsSet(key, hit); if (n !== hit) return false;   // already past it (e.g. lessons done before this was added): note it quietly
+  toast(MILESTONES[hit](ME())); if (el) play?.confetti?.(el); return true;
+}
 const GREET = () => { const h = new Date().getHours(); return h < 5 ? 'Working late' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; };
 const DAY_TINT = ['#1f8a7a', '#c2562f', '#7a4a8c', '#2f6db5', '#b07d12'], WEEKDAY = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
 const dayHead = d => `<em class="day-n"><i class="day-n-num" aria-hidden="true">${d.day}</i><i class="day-n-txt">${DW} ${d.day}<small>${UNITS ? esc(d.sub || '') : WEEKDAY[d.day - 1] || ''}</small></i></em>`;
@@ -1065,8 +1080,8 @@ function sectionPage(w, secId, grpId) {
   const sec = S.find(x => x.id === secId) || S.find(x => x.id === lsGet(remember, '')) || S[0]; lsSet(remember, sec.id);
   const all = groupStats(w, S.flatMap(x => x.groups)), art = window.IELTSSheetArt ? window.IELTSSheetArt(w.illus || ({ listening: 'headset', reading: 'books' })[w.art] || 'books', 'sk-art') : '';
   const head = `<header class="sk-hero" style="${partStyle(w)}"><div class="sk-hero-tx"><span class="eyebrow">${esc(course.code)} · ${esc((partGroups().find(g => g.parts.includes(w)) || {}).title || UW)}</span>
-      <h1>${partIcon(w, 'is-on sk-ic')}${esc(w.theme)}</h1>${w.tag ? `<p class="sk-tag">${esc(w.tag)}</p>` : ''}${w.summary ? `<p>${esc(w.summary)}</p>` : ''}
-      <div class="sk-stats">${ME() ? `<span class="sk-me">${esc(ME())}’s progress</span>` : ''}<span><b>${all.ready}</b> ready</span><span><b>${all.done}</b> done</span>${all.ready ? `<span class="sk-bar" aria-label="${Math.round(100 * all.done / all.ready)}% done"><i style="width:${Math.round(100 * all.done / all.ready)}%"></i></span>` : ''}</div></div>${art}</header>`;
+      <h1>${partIcon(w, 'is-on sk-ic')}${ME() ? `${esc(ME())}’s ` : ''}${esc(w.theme)}</h1>${w.tag ? `<p class="sk-tag">${esc(w.tag)}</p>` : ''}${w.summary ? `<p>${esc(w.summary)}</p>` : ''}
+      <div class="sk-stats">${ME() ? '<span class="sk-me">Your progress</span>' : ''}<span><b>${all.ready}</b> ready</span><span><b>${all.done}</b> done</span>${all.ready ? `<span class="sk-bar" aria-label="${Math.round(100 * all.done / all.ready)}% done"><i style="width:${Math.round(100 * all.done / all.ready)}%"></i></span>` : ''}</div></div>${art}</header>`;
   const tabs = `<nav class="sk-tabs" aria-label="${esc(w.theme)}: sections" style="${partStyle(w)}">${S.map(x => { const st = groupStats(w, x.groups), on = x.id === sec.id;
     const what = st.ready ? '' : 'Coming soon';   // no counts: just the name (and "Coming soon" when nothing is ready)
     return `<a class="sk-tab${on ? ' is-on' : ''}${st.ready ? '' : ' is-soon'}" href="#/skill/${w.n}/${x.id}"${on ? ' aria-current="page"' : ''}><span class="sk-tab-ic">${icon(x.icon || 'book')}</span><b>${esc(x.title)}</b>${what ? `<small>${esc(what)}</small>` : ''}</a>`; }).join('')}</nav>`;
@@ -1076,7 +1091,7 @@ function sectionPage(w, secId, grpId) {
     const stops = [...Array(g.size)].map((_, i) => { const n = i + 1, d = at[n], ready = d?.status === 'ready', done = ready && isDone(d), name = g.slots?.[i] || `Lesson ${n}`;
       const st = done ? 'past' : ready && !next ? (next = true, 'now') : 'next';
       return { n, label: name.length > 24 ? name.slice(0, 22).trim() + '…' : name, sub: '', st, go: ready ? '#/' + d.id : '', aria: `${name}${ready ? '' : ' (coming soon)'}` }; });
-    body += `<section class="course-map skill-map" aria-label="${esc(g.title)} in order">${courseMapRich(0, stops, { nowText: 'Up next', bare: g.size > 6 })}</section>
+    body += `${ROAD()}<section class="course-map skill-map" aria-label="${esc(g.title)} in order">${courseMapRich(0, stops, { nowText: 'Up next', bare: g.size > 6 })}</section>
       ${learnList(g, at, w)}`;
   } else if (sec.groups.some(g => g.test)) {   // Test: one card per practice test
     const g = sec.groups[0], at = groupLessons(w, g);
@@ -1145,13 +1160,13 @@ function lessonTrail() { if (!UNITS || !lesson.week || labHere) return ''; const
 const crumbName = () => { if (!UNITS || !lesson.week) return whereLong(); const pl = place(lesson.week, lesson.day); return pl ? pl.name : `${DW} ${lesson.day}`; };
 /* The road map of one skill: its lessons in order. Done lessons are ticked, the first unfinished one is "Up next". */
 function skillMap(w) {
-  if (!w.days.length) return `<section class="course-map skill-map is-empty" aria-label="${esc(w.theme)}: lessons on the way">${courseMapRich(0, [{ n: '', label: 'Lessons on the way', sub: '', st: 'next' }], { single: 'end', aria: `${w.theme}: the lessons are on the way` })}</section>`;
+  if (!w.days.length) return `<section class="course-map skill-map is-empty" aria-label="${esc(w.theme)}: lessons on the way">${courseMapRich(0, [{ n: '', label: 'Lessons on the way', sub: '', st: 'next' }], { single: 'end', aria: `${w.theme}: the lessons are on the way` })}</section>${ME() ? `<p class="sk-soon-note">${esc(ME())}, your ${esc(w.theme)} lessons are on the way.</p>` : ''}`;
   let next = false;
   const short = t => t.length > 26 ? t.slice(0, 24).trim() + '…' : t;
   const stops = w.days.map(d => { const [a, b] = dayProgress(d), ready = d.status === 'ready', done = ready && b && a === b;
     const st = done ? 'past' : ready && !next ? (next = true, 'now') : 'next';
     return { n: d.day, label: short(d.title), sub: ready ? (done ? 'Done' : a ? 'In progress' : 'Open') : 'Coming soon', st, go: ready ? '#/' + d.id : '', aria: `Open ${DW} ${d.day}: ${d.title}` }; });
-  return `<section class="course-map skill-map" aria-label="${esc(w.theme)}: map of the lessons">${courseMapRich(0, stops, { nowText: 'Up next', aria: `${w.theme}: ${w.days.length} lessons in order` })}</section>`;
+  return `${ROAD()}<section class="course-map skill-map" aria-label="${esc(w.theme)}: map of the lessons">${courseMapRich(0, stops, { nowText: 'Up next', aria: `${w.theme}: ${w.days.length} lessons in order` })}</section>`;
 }
 function weekTabs() {
   const ws = course.weeks;
@@ -1161,7 +1176,7 @@ function weekTabs() {
     return `<button type="button" role="tab" id="tab-week-${x.n}" aria-controls="panel-week" aria-selected="${x.n === homeWeek}" tabindex="${x.n === homeWeek ? 0 : -1}" class="week-tab${classToday?.week === x.n ? ' has-today' : ''}" data-week-tab="${x.n}" style="--p:${st ? Math.round(100 * done / st) : 0}%"><span class="week-tab-num">${x.n}</span><span class="week-tab-text"><b>${esc(unitName(x.n))}</b><small>${esc(UNITS ? x.tag || '' : x.theme)}</small></span><span class="week-tab-meta">${done ? `${done}/${st} done` : st || !UNITS ? `${st} lesson${st === 1 ? '' : 's'}` : x.days.length ? `${x.days.length} planned` : 'To plan'}</span></button>`; }).join('')}</div>` : '';
   return `<section class="week" aria-label="Lessons by ${UNITS ? UW.toLowerCase() : 'week'}">${tabs}
     <div class="week-panel" id="panel-week" ${UNITS ? `role="region" aria-label="${esc(w.theme)}"` : `role="tabpanel" aria-labelledby="tab-week-${w.n}"`}>
-      <header class="week-head">${UNITS ? partIcon(w, 'is-on week-art') : `<span class="week-num"><small>${UW}</small>${w.n}</span>`}<div>${UNITS ? `<span class="eyebrow">${esc(course.code)} · ${esc((partGroups().find(g => g.parts.includes(w)) || {}).title || UW)}</span><h1>${esc(w.theme)}</h1>` : `<h2>${esc(w.theme)}</h2>`}<p>${esc(w.summary || '')}</p></div></header>
+      <header class="week-head">${UNITS ? partIcon(w, 'is-on week-art') : `<span class="week-num"><small>${UW}</small>${w.n}</span>`}<div>${UNITS ? `<span class="eyebrow">${esc(course.code)} · ${esc((partGroups().find(g => g.parts.includes(w)) || {}).title || UW)}</span><h1>${ME() ? `${esc(ME())}’s ` : ''}${esc(w.theme)}</h1>` : `<h2>${esc(w.theme)}</h2>`}<p>${esc(w.summary || '')}</p></div></header>
       ${UNITS ? skillMap(w) : ''}
       ${w.days.length ? `<ol class="day-grid${w.days.length > 3 ? ' many' : ''}">${w.days.map(dayCard).join('')}</ol>` : ''}
     </div></section>`;
@@ -1736,7 +1751,7 @@ function weekPanel(n, route) {
     <div class="wb-intro-tx"><p class="wb-eyebrow">${UNITS ? `${UW} ${n}` : `Week ${n}`}</p><h2>${esc(w?.theme || m.label)}</h2><p class="wb-sum">${esc(w?.summary || m.sub || '')}</p>
     ${w && w.days.length ? `<div class="wb-prog"><ol class="wb-route" aria-hidden="true">${w.days.map(d => { const [a, b] = dayProgress(d); return `<li class="${d.status !== 'ready' ? 'soon' : b && a === b ? 'done' : a ? 'some' : ''}${d.id === lesson.id && route !== 'home' ? ' here' : ''}" style="--p:${b ? (a / b).toFixed(3) : 0}"><i></i></li>`; }).join('')}</ol><small>${started ? `${started} of ${ready.length} lessons started` : `${ready.length} lessons`}</small></div>` : ''}</div></div>`;
   if (secOf(w)) return skillPanel(w, col, route);   // a skill with sections: its sets of exercises, not every exercise
-  if (!w || !w.days.length) return `<div class="wb-grid is-empty">${intro}<div class="wb-soon"><img src="${artSrc('reading')}" alt="" width="120" height="120"><b>Coming soon</b><p>The lessons for ${esc(unitName(n))} will appear here.</p></div></div>`;
+  if (!w || !w.days.length) return `<div class="wb-grid is-empty">${intro}<div class="wb-soon"><img src="${artSrc('reading')}" alt="" width="120" height="120"><b>Coming soon</b><p>${ME() ? `${esc(ME())}, your lessons for ${esc(unitName(n))} will appear here.` : `The lessons for ${esc(unitName(n))} will appear here.`}</p></div></div>`;
   let sel = w.days.find(d => d.id === wbDay) || w.days.find(d => d.id === lesson.id) || ready[0] || w.days[0]; wbDay = sel.id;
   const days = `<ol class="wb-days"><li class="wb-dhl" aria-hidden="true"></li>${w.days.map(d => {
     const [dn, tot] = dayProgress(d), p = tot ? dn / tot : 0, soon = d.status !== 'ready', here = d.id === lesson.id && route !== 'home';
@@ -1762,7 +1777,7 @@ function skillPanel(w, col, route) {
       ${x.groups.length > 1 ? rows.map(by => `${by && rows.length > 1 ? `<p class="wb-by">${esc(by)}</p>` : ''}<ul class="wb-sets">${x.groups.filter(g => (g.by || '') === by).map(g => setLink(x, g)).join('')}</ul>`).join('') : ''}</section>`; }).join('');
   const d = here ? w.days.find(x => x.id === lesson.id) : w.days.find(x => x.status === 'ready' && !isDone(x)) || w.days.find(x => x.status === 'ready');
   const pl = d && place(w.n, d.day);
-  const card = d ? `<a class="wb-here" href="#/${d.id}"><span class="wb-here-k">${here ? 'You are here' : 'Up next'}</span><b>${esc(d.title)}</b><small>${esc(pl ? [pl.s.title, pl.g.slots || pl.g.test ? null : pl.g.title, pl.name].filter(Boolean).join(' · ') : '')}</small><span class="wb-here-go">${here ? 'Back to it' : 'Start'} ${icon('arrow')}</span></a>` : '';
+  const card = d ? `<a class="wb-here" href="#/${d.id}"><span class="wb-here-k">${here ? 'You are here' : ME() ? `Up next for ${esc(ME())}` : 'Up next'}</span><b>${esc(d.title)}</b><small>${esc(pl ? [pl.s.title, pl.g.slots || pl.g.test ? null : pl.g.title, pl.name].filter(Boolean).join(' · ') : '')}</small><span class="wb-here-go">${here ? 'Back to it' : 'Start'} ${icon('arrow')}</span></a>` : '';
   return `<div class="wb-grid is-skill">${intro}<div class="wb-col wb-secs">${secs}</div><div class="wb-col wb-parts-col">${card}</div></div>`;
 }
 function dayParts(w, d, route) {
@@ -1921,7 +1936,7 @@ function render() {
     document.body.dataset.page = 'planner'; document.body.style.removeProperty('--accent'); document.body.style.removeProperty('--accent-bg');
     const nbTab = route === 'notebook', whereNb = labHere ? lesson.title : whereLong();
     $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}</a><i>/</i>${nbTab ? `<a href="#/planner">My workspace</a><i>/</i><b>Notebook · ${esc(whereNb)}</b>` : '<b>My workspace</b>'}`;
-    document.title = `${course.code} · My workspace${nbTab ? ' · Notebook' : ''}`; paintStatus();
+    document.title = `${TAB()} · My workspace${nbTab ? ' · Notebook' : ''}`; paintStatus();
     const main = $('#main'), changed = main.dataset.route !== route; main.dataset.route = route;
     const P = window.DEC15Planner;
     if (!$('#planner-root')) { main.innerHTML = '<div id="planner-root" class="planner-loading"><p>Opening your workspace…</p></div>';
@@ -1939,7 +1954,7 @@ function render() {
   if (route === 'board') {   // the class board: the teacher's whiteboard, live
     document.body.dataset.page = 'board'; document.body.style.removeProperty('--accent'); document.body.style.removeProperty('--accent-bg');
     $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}</a><i>/</i><b>Class board</b>`;
-    document.title = `${course.code} · Class board`; paintStatus(); $('#main').dataset.route = 'board';
+    document.title = `${TAB()} · Class board`; paintStatus(); $('#main').dataset.route = 'board';
     $('#teacher-toggle').hidden = !isTeacher(); $('#present-toggle').hidden = !isTeacher(); document.body.classList.toggle('is-teacher', isTeacher());
     klass?.setWhere('board', 'Class board');
     if (!$('#board-root')) { $('#main').innerHTML = '<div id="board-root" class="planner-loading"><p>Opening the class board…</p></div>';
@@ -1951,7 +1966,7 @@ function render() {
   if (route === 'chats') {   // Chats: class chat, study groups, private chats (js/chats.js); kept open across re-renders
     document.body.dataset.page = 'chats'; document.body.style.removeProperty('--accent'); document.body.style.removeProperty('--accent-bg');
     $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}</a><i>/</i><b>Chats</b>`;
-    document.title = `${course.code} · Chats`; paintStatus(); $('#main').dataset.route = 'chats';
+    document.title = `${TAB()} · Chats`; paintStatus(); $('#main').dataset.route = 'chats';
     $('#teacher-toggle').hidden = !isTeacher(); $('#present-toggle').hidden = !isTeacher(); document.body.classList.toggle('is-teacher', isTeacher());
     klass?.setWhere('chats', 'Chats');
     if (!$('#chats-root')) { $('#main').innerHTML = '<div id="chats-root"></div>'; chats?.mount($('#chats-root'), location.hash); }
@@ -1961,7 +1976,7 @@ function render() {
   if (route === 'shared') {   // "Shared with me": forms classmates sent to this student (js/forms.js)
     document.body.dataset.page = 'shared'; document.body.style.removeProperty('--accent'); document.body.style.removeProperty('--accent-bg');
     $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}</a><i>/</i><b>Shared with me</b>`;
-    document.title = `${course.code} · Shared with me`; paintStatus();
+    document.title = `${TAB()} · Shared with me`; paintStatus();
     const main = $('#main'), changed = main.dataset.route !== 'shared'; main.dataset.route = 'shared';
     main.innerHTML = forms ? forms.pageHTML(location.hash.slice(1)) : '';
     if (changed && !matchMedia('(prefers-reduced-motion: reduce)').matches) { main.classList.remove('route-in'); void main.offsetWidth; main.classList.add('route-in'); }
@@ -1972,7 +1987,7 @@ function render() {
   if (route === 'picker') {   // Name wheel (js/picker.js): pick a student or a group at random
     document.body.dataset.page = 'picker'; document.body.style.removeProperty('--accent'); document.body.style.removeProperty('--accent-bg');
     $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}</a><i>/</i><b>Name wheel</b>`;
-    document.title = `${course.code} · Name wheel`; paintStatus();
+    document.title = `${TAB()} · Name wheel`; paintStatus();
     const main = $('#main'), changed = main.dataset.route !== route; main.dataset.route = route;
     if (changed) { main.innerHTML = '<div class="pk-root"></div>'; window.DEC15Picker.mount(main.firstChild); window.scrollTo(0, 0); }
     $('#teacher-toggle').hidden = !isTeacher(); $('#present-toggle').hidden = !isTeacher(); document.body.classList.toggle('is-teacher', isTeacher());
@@ -1982,7 +1997,7 @@ function render() {
   if (route === 'print') {   // Photocopiables: printable class activities for the teacher (course.printables)
     document.body.dataset.page = 'print'; document.body.style.removeProperty('--accent'); document.body.style.removeProperty('--accent-bg');
     $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}</a><i>/</i><b>Photocopiables</b>`;
-    document.title = `${course.code} · Photocopiables`; paintStatus();
+    document.title = `${TAB()} · Photocopiables`; paintStatus();
     const main = $('#main'), changed = main.dataset.route !== route; main.dataset.route = route;
     main.innerHTML = printPage();
     if (changed) window.scrollTo(0, 0);
@@ -1993,7 +2008,7 @@ function render() {
   if (route === 'downloads') {   // Downloads: forms to download and fill in (course.downloads)
     document.body.dataset.page = 'downloads'; document.body.style.removeProperty('--accent'); document.body.style.removeProperty('--accent-bg');
     $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}</a><i>/</i><b>Downloads</b>`;
-    document.title = `${course.code} · Downloads`; paintStatus();
+    document.title = `${TAB()} · Downloads`; paintStatus();
     const main = $('#main'), changed = main.dataset.route !== route; main.dataset.route = route;
     main.innerHTML = downloadsPage();
     if (changed) window.scrollTo(0, 0);
@@ -2004,7 +2019,7 @@ function render() {
   if (route === 'lab') {   // Skills Lab: the list of self-study lessons (course.lab)
     document.body.dataset.page = 'lab'; document.body.style.removeProperty('--accent'); document.body.style.removeProperty('--accent-bg');
     $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}</a><i>/</i><b>${LABT}</b>`;
-    document.title = `${course.code} · ${LABT}`; paintStatus();
+    document.title = `${TAB()} · ${LABT}`; paintStatus();
     const main = $('#main'), changed = main.dataset.route !== route; main.dataset.route = route;
     main.innerHTML = labPage();
     if (changed) window.scrollTo(0, 0);
@@ -2015,7 +2030,7 @@ function render() {
   if (route === 'studio') {   // Studio home: drafts, new pages, export (js/studio.js)
     document.body.dataset.page = 'studio'; document.body.style.removeProperty('--accent'); document.body.style.removeProperty('--accent-bg');
     $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}</a><i>/</i><b>Studio</b>`;
-    document.title = `${course.code} · Studio`; paintStatus();
+    document.title = `${TAB()} · Studio`; paintStatus();
     const main = $('#main'), changed = main.dataset.route !== route; main.dataset.route = route;
     main.innerHTML = studio.pageHTML();
     if (changed) window.scrollTo(0, 0);
@@ -2026,7 +2041,7 @@ function render() {
   if (route === 'students') {   // Students (teacher only, js/students.js): add and remove who may sign in
     document.body.dataset.page = 'students'; document.body.style.removeProperty('--accent'); document.body.style.removeProperty('--accent-bg');
     $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(MAP_NAME())}" title="${esc(MAP_NAME())}">${icon('home')}</a><i>/</i><b>Students</b>`;
-    document.title = `${course.code} · Students`; paintStatus();
+    document.title = `${TAB()} · Students`; paintStatus();
     const main = $('#main'), changed = main.dataset.route !== route; main.dataset.route = route;
     if (changed || !main.querySelector('.stu-page')) { main.innerHTML = '<div class="stu-root"></div>'; window.scrollTo(0, 0); }
     window.IELTSStudents.mount(main.querySelector('.stu-root'));
@@ -2035,7 +2050,7 @@ function render() {
   if (route === 'band') {   // Band score calculator (js/band.js)
     document.body.dataset.page = 'band'; document.body.style.removeProperty('--accent'); document.body.style.removeProperty('--accent-bg');
     $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}</a><i>/</i><b>Band calculator</b>`;
-    document.title = `${course.code} · Band calculator`; paintStatus();
+    document.title = `${TAB()} · Band calculator`; paintStatus();
     const main = $('#main'), changed = main.dataset.route !== route; main.dataset.route = route;
     if (changed || !main.querySelector('.bc-page')) { main.innerHTML = bandCalc.html(); window.scrollTo(0, 0); }
     bandCalc.mount(main.querySelector('.bc-page'));
@@ -2047,7 +2062,7 @@ function render() {
     const w = course.weeks.find(x => x.n === skillRoute); homeWeek = w.n;
     document.body.dataset.page = 'skill'; document.body.style.setProperty('--accent', partColor(w)); document.body.style.setProperty('--accent-bg', `color-mix(in srgb, ${partColor(w)} 9%, #fff)`);
     $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}</a><i>/</i><b>${esc(w.theme)}</b>`;
-    document.title = `${course.code} · ${w.theme}`; paintStatus();
+    document.title = `${TAB()} · ${w.theme}`; paintStatus();
     const key = route + w.n + (secOf(w) ? '/' + (skillSec || '') : ''), main = $('#main'), changed = main.dataset.route !== key; main.dataset.route = key;
     main.innerHTML = `<div class="skill-page">${secOf(w) ? sectionPage(w, skillSec, skillGrp) : weekTabs()}</div>`;
     if (changed && !matchMedia('(prefers-reduced-motion: reduce)').matches) { main.classList.remove('route-in'); void main.offsetWidth; main.classList.add('route-in'); }
@@ -2060,7 +2075,7 @@ function render() {
     const name = route === 'calendar' ? 'Course calendar' : 'Assessments';
     document.body.dataset.page = 'guide'; document.body.style.removeProperty('--accent'); document.body.style.removeProperty('--accent-bg');
     $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}</a><i>/</i><b>${name}</b>`;
-    document.title = `${course.code} · ${name}`; paintStatus();
+    document.title = `${TAB()} · ${name}`; paintStatus();
     const main = $('#main'), changed = main.dataset.route !== route; main.dataset.route = route;
     main.innerHTML = `<div class="gd-page${changed ? '' : ' no-anim'}">${route === 'calendar' ? guide.calendarHTML() : guide.assessmentsHTML()}</div>`;   // entrance animations only when the page opens
     if (changed && !matchMedia('(prefers-reduced-motion: reduce)').matches) { main.classList.remove('route-in'); void main.offsetWidth; main.classList.add('route-in'); }
@@ -2081,7 +2096,7 @@ function render() {
     : sheet ? `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}</a><i>/</i>${lessonTrail()}<b>${esc(crumbName())}</b>`
     : labHere && s ? `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}</a><i>/</i><a href="#/lab">${LABT}</a><i>/</i><b>${esc(lesson.title)}</b>`
     : `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}</a><i>/</i>${labHere ? `<a href="#/lab">${LABT}</a><i>/</i>` : ''}${lessonTrail()}${route === 'overview' ? `<b>${esc(labHere ? lesson.title : crumbName())}</b>` : `<a href="${L('overview')}">${esc(labHere ? lesson.title : crumbName())}</a><i>/</i><b>${esc(pageName)}</b>`}`;
-  document.title = `${course.code} · ${route === 'home' ? 'Course map' : labHere ? LABT + ' · ' + lesson.title : `${whereLong(', ')}${route === 'overview' ? '' : ' · ' + pageName}`}`;
+  document.title = `${TAB()} · ${route === 'home' ? 'Course map' : labHere ? LABT + ' · ' + lesson.title : `${whereLong(', ')}${route === 'overview' ? '' : ' · ' + pageName}`}`;
   if (!isTeacher() && state.teacher) state.teacher = false;
   $('#teacher-toggle').hidden = !isTeacher(); $('#present-toggle').hidden = !isTeacher();
   document.body.classList.toggle('is-teacher', isTeacher()); document.body.classList.toggle('answers-locked', locked());
@@ -2384,7 +2399,7 @@ presentBar.innerHTML = `<button type="button" data-present-step="-1" aria-label=
 document.body.append(presentBar);
 function paintPresent() {
   const cur = $('.act-tabs .current'), where = presentBar.querySelector('.present-where');
-  where.textContent = cur ? `${[...cur.parentNode.children].indexOf(cur) + 1} / ${cur.parentNode.children.length} · ${(document.getElementById('h-' + cur.dataset.jump)?.textContent || '').replace(/\s+/g, ' ').trim()}` : document.title.replace(/^DEC15 · /, '');
+  where.textContent = cur ? `${[...cur.parentNode.children].indexOf(cur) + 1} / ${cur.parentNode.children.length} · ${(document.getElementById('h-' + cur.dataset.jump)?.textContent || '').replace(/\s+/g, ' ').trim()}` : document.title.replace(/^(DEC15|.*’s [^·]*) · /, '');
   presentBar.querySelector('[data-present-step="-1"]').disabled = !cur?.previousElementSibling;
   presentBar.querySelector('[data-present-step="1"]').disabled = !cur?.nextElementSibling;
 }
@@ -2480,14 +2495,14 @@ document.addEventListener('change', e => {
   if (forms && forms.onChange(t)) return;
   if (guide && guide.onChange(t, () => rerender())) return;
   if (t.matches?.('[data-ws-lesson]')) { if (t.value && t.value !== lesson.id) location.hash = '#/' + t.value + '/notebook'; return; }
-  if (t.matches?.('[data-sheet-done]')) { lesson.sections.forEach(x => x.activities.forEach(a => { state.done[a.id] = t.checked; })); save(); rerender(); if (t.checked) { const w = lesson.learn ? 'Lesson' : 'Exercise'; toast(ME() ? `${w} finished. Well done, ${ME()}!` : `${w} finished. Nice work.`); } return; }
+  if (t.matches?.('[data-sheet-done]')) { lesson.sections.forEach(x => x.activities.forEach(a => { state.done[a.id] = t.checked; })); save(); rerender(); if (t.checked && !milestone(document.querySelector('[data-sheet-done]'))) { const w = lesson.learn ? 'Lesson' : 'Exercise'; toast(ME() ? `${w} finished. Well done, ${ME()}!` : `${w} finished. Nice work.`); } return; }
   if (t.dataset.done) {
     state.done[t.dataset.done] = t.checked; save(); rerender(); clearTimeout(klass?._ct); if (klass) klass._ct = setTimeout(() => klass.loadCounts(), 4000);
     if (t.checked) {
       const s = lesson.sections.find(x => x.activities.some(a => a.id === t.dataset.done));
       const all = s && s.activities.every(a => state.done[a.id]);
       document.querySelector(`[data-done="${t.dataset.done}"]`)?.closest('.done-toggle')?.classList.add('pop');
-      toast(all ? `${stageName(s)} complete — well done!` : 'Activity finished. Nice work.');
+      toast(all ? `${stageName(s)} complete — well done${ME() ? ', ' + ME() : ''}!` : 'Activity finished. Nice work.');
     }
   }
 });
@@ -2632,7 +2647,7 @@ if (course.sideCard) {
     const ws = G.weeks.filter(w => !w.brk); let now = 0;
     ws.forEach((w, i) => { const a = parse(w.start), b = new Date(a.getFullYear(), a.getMonth(), a.getDate() + 6); if (today >= a) now = today <= b ? i : i + 1; });
     return `<span class="sc-weeks" aria-label="Week ${Math.min(now + 1, ws.length)} of ${ws.length}">${ws.map((w, i) => `<i class="${i < now ? 'is-done' : i === now ? 'is-now' : ''}" title="Week ${w.n}"></i>`).join('')}</span>`; })();
-  $('#sidebar .uni').insertAdjacentHTML('afterend', `<div class="side-course"><b class="sc-code">${esc(course.code)}</b><span class="sc-name">${esc(course.sideCard.name)}<small>${esc(course.sideCard.note || '')}</small>${strip}</span></div>`);
+  $('#sidebar .uni').insertAdjacentHTML('afterend', `<div class="side-course"><b class="sc-code">${esc(course.code)}</b><span class="sc-name">${esc(ME() ? `${ME()}’s ${course.code} plan` : course.sideCard.name)}<small>${esc(course.sideCard.note || '')}</small>${strip}</span></div>`);
 }
 /* Side panel colour (Settings): only for a course whose map lists sideColours (DEC10). Saved on this device. */
 if (course.sideColours?.length) {

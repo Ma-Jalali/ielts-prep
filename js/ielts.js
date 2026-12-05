@@ -176,6 +176,10 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
      Scripts: one paragraph per turn ("WOMAN: …"); {{7}} marks where the answer to Question 7 is heard, ==words== the answer. */
   const BANDS = { listening: [[39, 9], [37, 8.5], [35, 8], [32, 7.5], [30, 7], [26, 6.5], [23, 6], [18, 5.5], [16, 5], [13, 4.5], [10, 4], [8, 3.5], [6, 3], [4, 2.5], [1, 2], [0, 0]],
     academic: [[39, 9], [37, 8.5], [35, 8], [33, 7.5], [30, 7], [27, 6.5], [23, 6], [19, 5.5], [15, 5], [13, 4.5], [10, 4], [8, 3.5], [6, 3], [4, 2.5], [1, 2], [0, 0]] };
+  const ME = () => window.IELTS_GATE?.firstName || '';   // the student's first name (js/gate.js)
+  /* full tests she has marked, kept per student on this device: the 1st, 5th and 10th get their own message */
+  const firstTests = id => { const k = 'ielts-tests-marked:' + (window.IELTS_GATE?.member?.id || ''); let l = []; try { l = JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) { /* none */ }
+    if (l.includes(id)) return 0; l.push(id); try { localStorage.setItem(k, JSON.stringify(l)); } catch (e) { /* full */ } return l.length; };
   const bandOf = (b, r) => (BANDS[b.skill === 'reading' ? 'academic' : 'listening'].find(([lo]) => r >= lo) || [0, 0])[1];
   const examTab = new Map();   // the open tab of each test (kept on re-render and on this device)
   const tabOf = id => { if (!examTab.has(id)) { let v = 0; try { v = Number(localStorage.getItem('ie-exam-tab:' + id)) || 0; } catch (e) {} examTab.set(id, v); } return examTab.get(id); };
@@ -227,7 +231,7 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
   function clockStop(id) { const c = clocks.get(id); if (!c) return; clearInterval(c.h); c.run = null; }
   function clockStart(id, tab) { const c = clockOf(id), k = clockKey(c, tab); if (c.left[k] <= 0) return false; clockStop(id); c.run = k;
     c.h = setInterval(() => { c.left[k]--;
-      if (c.left[k] <= 0) { clockStop(id); paintClock(id); toast(c.mode === 'all' ? 'Time is up for the test.' : `Time is up for Passage ${Number(k.slice(1)) + 1}.`); return; }
+      if (c.left[k] <= 0) { clockStop(id); paintClock(id); toast(c.mode === 'all' ? `Time’s up${ME() ? ', ' + ME() : ''}. That is the end of the test.` : `Time’s up${ME() ? ', ' + ME() : ''}. That is the end of Passage ${Number(k.slice(1)) + 1}.`); return; }
       const el = document.querySelector(`[data-ix-clock="${CSS.escape(id)}"]`); if (!el) return;   // the page is being redrawn: the next second paints it
       el.querySelector('.ix-clock-t').textContent = fmtT(c.left[k]); el.classList.toggle('is-low', c.left[k] <= 300); }, 1000);
     return true; }
@@ -252,7 +256,7 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
           <p class="ix-meta">${b.module ? `<span class="ix-mod">${esc(b.module)}</span>` : ''}${meta.map(x => `<span>${esc(x)}</span>`).join('')}</p></div>
         <div class="ix-side">${isL ? `<span class="iq-timer ix-timer" data-ie-timer="${mins * 60}" data-key="${esc(b.id)}-timer">${icon('clock')}<span>${mins}:00</span><button type="button" class="iq-timer-go" data-ie-timer-go>Start</button></span>` : ''}
           <div class="ix-score">${marked ? ring(right / (total || 1), `<b>${right}</b><small>/ ${total}</small>`, ' is-marked') : ring(done / (total || 1), `<b data-ix-done>${done}</b><small>/ ${total}</small>`)}
-            <span class="ix-score-tx">${marked ? `<small>Your score</small><b>Band ${band.toFixed(1)}</b>` : `<small>Answered</small><b>${done === total ? 'All done' : `${total - done} to go`}</b>`}</span></div></div></header>`;
+            <span class="ix-score-tx">${marked ? `<small>${ME() ? `${esc(ME())}’s score` : 'Your score'}</small><b>Band ${band.toFixed(1)}</b>` : `<small>Answered</small><b>${done === total ? 'All done' : `${total - done} to go`}</b>`}</span></div></div></header>`;
     const nav = `<nav class="ix-tabs${isL ? '' : ' has-clock'}" role="tablist" aria-label="${esc(skill)} Test ${esc(b.test ?? '')}" style="--n:${tabs.length}">${tabs.map((t, i) => { const on = i === cur;
       const qs = t.key ? null : qBlocks(t), n = qs ? qs.reduce((s, x) => s + counts(x)[1], 0) : 0, d = qs ? qs.reduce((s, x) => s + answered(x), 0) : 0, r = qs && marked ? qs.reduce((s, x) => s + counts(x)[0], 0) : 0;
       return `<button type="button" role="tab" class="ix-tab${on ? ' is-on' : ''}${t.key ? ' is-key' : ''}" id="${esc(b.id)}-t${i}" aria-controls="${esc(b.id)}-p${i}" aria-selected="${on}" tabindex="${on ? 0 : -1}" data-ie-tab="${esc(b.id)}" data-i="${i}">
@@ -344,7 +348,9 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
     if (d.ixClockReset) { const id = d.ixClockReset, c = clockOf(id); clockStop(id); clocks.delete(id); const ex = findBlock(id); clockOf(id, Number(ex?.minutes) || 60, c.n); clocks.get(id).mode = c.mode; paintClock(id); toast('The timer is reset.'); return true; }
     if (d.ieCheckAll) { const bs = examBlocks(d.ieCheckAll); bs.forEach(x => { st().checked[x.id] = true; }); st().values[`${d.ieCheckAll}-key`] = '1'; save(); rerender();
       const r = bs.reduce((s, x) => s + counts(x)[0], 0), n = bs.reduce((s, x) => s + counts(x)[1], 0), ex = findBlock(d.ieCheckAll);
-      toast(`${r} / ${n} correct · Band ${bandOf(ex, r).toFixed(1)}`); if (r / n >= .85) confetti?.(document.getElementById('ix-' + d.ieCheckAll)); return true; }
+      const line = `${r} / ${n} correct · Band ${bandOf(ex, r).toFixed(1)}`, nth = ME() ? firstTests(d.ieCheckAll) : 0;
+      toast(!ME() ? line : nth === 1 ? `${ME()}, that is your first full practice test! ${line}` : nth === 5 || nth === 10 ? `${nth} full practice tests, ${ME()}! ${line}` : `${ME()}, ${line}`);
+      if (nth === 1 || nth === 5 || nth === 10) confetti?.(document.getElementById('ix-' + d.ieCheckAll)); else if (r / n >= .85) confetti?.(document.getElementById('ix-' + d.ieCheckAll)); return true; }
     if (d.ieCheckPart) { const ex = findBlock(d.ieCheckPart), tb = ex && ex.tabs[Number(d.i)]; if (!tb) return true; const qs = qBlocks(tb);
       qs.forEach(x => { st().checked[x.id] = true; }); save(); rerender();
       const r = qs.reduce((s, x) => s + counts(x)[0], 0), n = qs.reduce((s, x) => s + counts(x)[1], 0);
@@ -390,7 +396,7 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
     if (tm.left <= 0) tm.left = total;
     tm.on = true; btn.textContent = 'Pause'; el.classList.add('is-run');
     tm.h = setInterval(() => { tm.left--; const live = document.querySelector(`[data-ie-timer][data-key="${CSS.escape(key)}"]`); if (live && live !== el) { el = live; } paint();
-      if (tm.left <= 0) { clearInterval(tm.h); tm.on = false; el.querySelector('[data-ie-timer-go]').textContent = 'Again'; toast('Time is up.'); } }, 1000); paint(); }
+      if (tm.left <= 0) { clearInterval(tm.h); tm.on = false; el.querySelector('[data-ie-timer-go]').textContent = 'Again'; toast(`Time’s up${ME() ? ', ' + ME() : ''}.`); } }, 1000); paint(); }
   /* the speaking recorder: MediaRecorder, kept in memory on this device */
   const recs = new Map();
   async function record(box) { if (!box) return; const id = box.dataset.ieRec, r = recs.get(id);

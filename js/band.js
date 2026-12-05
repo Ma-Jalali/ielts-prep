@@ -35,7 +35,7 @@ window.createIELTSBand = function ({ esc, target = [6.5, 7] }) {
   function html() {
     const v = load(); mod = mod || v.mod;
     const row = (k, name, sub, field, out) => `<div class="bc-row" style="--c:${C[k]}"><div class="bc-lab"><b>${name}</b><small>${sub}</small></div>${field}<span class="bc-band"><small>Band</small><b data-band-of="${out}">–</b></span></div>`;
-    return `<div class="bc-page"><header class="bc-head"><span class="eyebrow">IELTS · Tool</span><h1>Band score calculator</h1>
+    return `<div class="bc-page"><header class="bc-head"><span class="eyebrow">IELTS · Tool</span><h1>${window.IELTS_GATE?.firstName ? `${esc(window.IELTS_GATE.firstName)}’s band score` : 'Band score calculator'}</h1>
       <p>Choose your practice-test results. Each band appears as soon as you choose, and the overall band is rounded the way IELTS rounds it.</p></header>
       <div class="bc-grid"><section class="bc-card" aria-label="Your scores">
         ${row('lis', 'Listening', 'Correct answers out of 40', sel('lis', counts, v.lis, 'Listening: correct answers out of 40', x => `${x} / 40`), 'lis')}
@@ -71,10 +71,11 @@ window.createIELTSBand = function ({ esc, target = [6.5, 7] }) {
     const put = (k, x) => { const el = root.querySelector(`[data-band-of="${k}"]`); if (el) el.textContent = x === null ? '–' : fmt(x); };
     put('lis', r.L); put('rea', r.R); put('wri', r.W); put('spe', r.S);
     root.querySelectorAll('[data-bc-mod]').forEach(b => b.setAttribute('aria-checked', String((v.mod === 'gt') === (b.dataset.bcMod === 'gt'))));
-    const [lo, hi] = target;
+    const [lo, hi] = target, me = window.IELTS_GATE?.firstName, hey = me ? `${esc(me)}, ` : '';
     if (!out) return;
     out.innerHTML = r.all ? `<span class="bc-o-label">Overall band</span><b class="bc-o-num">${fmt(r.o)}</b>
-      <span class="bc-o-note ${r.o >= lo ? 'is-ok' : ''}">${r.o >= hi ? `Above the course target (${fmt(lo)}–${fmt(hi)}). Excellent!` : r.o >= lo ? `Inside the course target (${fmt(lo)}–${fmt(hi)}). Keep it steady.` : `${fmt(lo - r.o)} below the course target of ${fmt(lo)}.`}</span>
+      <span class="bc-o-note ${r.o >= lo ? 'is-ok' : ''}">${me ? (r.o >= hi ? `${hey}you are above your target of ${fmt(lo)}–${fmt(hi)}. Excellent!` : r.o >= lo ? `${hey}you are inside your target of ${fmt(lo)}–${fmt(hi)}. Keep it steady.` : `${hey}you are ${fmt(lo - r.o)} away from your target of ${fmt(lo)}.`)
+        : r.o >= hi ? `Above the course target (${fmt(lo)}–${fmt(hi)}). Excellent!` : r.o >= lo ? `Inside the course target (${fmt(lo)}–${fmt(hi)}). Keep it steady.` : `${fmt(lo - r.o)} below the course target of ${fmt(lo)}.`}</span>
       <span class="bc-o-bar" style="--p:${(r.o / 9).toFixed(3)};--t:${(lo / 9).toFixed(3)}"><i></i><em title="Target ${fmt(lo)}"></em></span>
       <ul class="bc-o-parts">${[['Listening', r.L, C.lis], ['Reading', r.R, C.rea], ['Writing', r.W, C.wri], ['Speaking', r.S, C.spe]].map(([n, x, c]) => `<li style="--c:${c}"><small>${n}</small><b>${fmt(x)}</b></li>`).join('')}</ul>`
       : (() => { const got = [['Listening', r.L, C.lis], ['Reading', r.R, C.rea], ['Writing', r.W, C.wri], ['Speaking', r.S, C.spe]], have = got.filter(g => g[1] !== null), miss = got.filter(g => g[1] === null).map(g => g[0]);

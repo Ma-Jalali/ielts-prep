@@ -42,6 +42,24 @@ Site (after GitHub Pages is switched on): `https://ma-jalali.github.io/ielts-pre
   - Overall: the average of the four, with the official rounding, compared with the course target of 6.5–7.
   - Results are saved on the device only.
 
+## Made for each student: their first name around the app
+
+The first name you give a student on the Students page (`first_name` in `ielts_members`) appears across the app once they sign in, so the course feels made for them. With no first name, every place falls back to the usual wording.
+
+- **Sign-in page:** "Welcome back, Isla" on a device she has signed in on before.
+- **Side panel card:** "Isla's IELTS plan". **Browser tab:** "Isla's IELTS · Reading".
+- **Home:** "Isla's course map" and "Good morning, Isla".
+- **Skill pages:** "Isla's Listening", "Isla's road to Band 7" above the road map, and "Isla, your Speaking lessons are on the way." for a part with no lessons yet. The top menu says "Up next for Isla".
+- **Lessons:** "Stage complete, Isla!" and "Lesson finished. Well done, Isla!".
+- **Milestones:** the 1st, 5th, 10th, 25th, 50th and 100th finished lesson each get a message of their own, said once (for example "10 lessons done, Isla! Keep going.").
+- **Practice tests:** "Isla's score", "Isla, 34 / 40 correct · Band 7.5", "Time's up, Isla." Her 1st, 5th and 10th full test get their own message.
+- **Band calculator:** "Isla's band score" and "Isla, you are inside your target of 6.5–7."
+- **Notebook:** "Isla's notebook", also in the PDF and Word files (`Isla-IELTS-notebook-….pdf`).
+- **My workspace:** "Isla's workspace", "Plan your day, Isla", "Done — nice work, Isla."
+- **Chats:** "Isla's words". **Class wall:** "What's on your mind, Isla?"
+
+The name is kept out of error messages on purpose. A teacher signed in sees their own name in the same places.
+
 ## Listening: Learn · Practise · Test
 
 Listening is organised in three sections. Rename anything in `lessons/course.js` → Listening → `sections`.
