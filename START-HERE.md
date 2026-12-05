@@ -49,7 +49,7 @@ The first name you give a student on the Students page (`first_name` in `ielts_m
 - **Sign-in page:** "Welcome back, Isla" on a device she has signed in on before.
 - **Side panel card:** "Isla's IELTS plan". **Browser tab:** "Isla's IELTS · Reading".
 - **Home:** "Isla's course map" and "Good morning, Isla".
-- **Skill pages:** "Isla's Listening", "Isla's road to Band 7" above the road map, and "Isla, your Speaking lessons are on the way." for a part with no lessons yet. The top menu says "Up next for Isla".
+- **Skill pages:** the headings stay plain ("Listening", "Grammar"); the name is in "Isla's road to Band 7" above the road map, and "Isla, your Speaking lessons are on the way." for a part with no lessons yet. The top menu says "Up next for Isla".
 - **Lessons:** "Stage complete, Isla!" and "Lesson finished. Well done, Isla!".
 - **Milestones:** the 1st, 5th, 10th, 25th, 50th and 100th finished lesson each get a message of their own, said once (for example "10 lessons done, Isla! Keep going.").
 - **Practice tests:** "Isla's score", "Isla, 34 / 40 correct · Band 7.5", "Time's up, Isla." Her 1st, 5th and 10th full test get their own message.
