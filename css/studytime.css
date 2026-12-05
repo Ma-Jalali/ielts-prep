@@ -1,0 +1,16 @@
+/* Study-time messages (js/studytime.js): a card with the student's character, top right under the top bar, for a few seconds. */
+.st-card { position: fixed; top: 76px; right: 20px; z-index: 80; display: flex; align-items: center; gap: 14px; width: min(380px, calc(100vw - 32px));
+  padding: 14px 40px 14px 14px; border-radius: 18px; background: #fff; color: #18213f; border: 1px solid color-mix(in srgb, var(--accent, #c8102e) 22%, #e6e9f2);
+  box-shadow: 0 24px 50px -18px rgba(24, 33, 63, .45), 0 2px 6px rgba(24, 33, 63, .08);
+  opacity: 0; transform: translateY(-12px) scale(.97); transition: opacity .35s ease, transform .35s cubic-bezier(.2, .9, .3, 1.2); }
+.st-card.is-on { opacity: 1; transform: none; }
+.st-pic { flex: none; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; background: color-mix(in srgb, var(--accent, #c8102e) 10%, #fff); }
+.st-pic svg { display: block; }
+.st-tx { display: grid; gap: 3px; min-width: 0; }
+.st-tx small { font: 700 .7rem/1.2 var(--sans, sans-serif); letter-spacing: .12em; text-transform: uppercase; color: var(--accent, #c8102e); }
+.st-tx b { font: 600 .98rem/1.4 var(--sans, sans-serif); }
+.st-x { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: transparent; color: #5d6b75; font-size: 1.25rem; line-height: 1; cursor: pointer; }
+.st-x:hover, .st-x:focus-visible { background: #f1f3f8; color: #18213f; }
+@media (max-width: 640px) { .st-card { top: auto; bottom: 16px; right: 16px; } }
+@media (prefers-reduced-motion: reduce) { .st-card { transition: opacity .2s; transform: none; } }
+@media print { .st-card { display: none !important; } }
