@@ -23,7 +23,7 @@
       <div class="gate-side"><div class="gate-brand"><span class="gate-logo" aria-hidden="true">IELTS</span><b>IELTS Preparation</b><small>Academic · Band 6.5–7</small></div>${art()}
         <p>Your lessons, practice tests and notes, in one place.</p></div>
       <form class="gate-form" novalidate>
-        <span class="gate-k">${greet()}</span><h1>Welcome back</h1><p class="gate-sub">Sign in with the email and password your teacher gave you.</p>
+        <span class="gate-k">${greet()}</span><h1>Welcome back${cache.get()?.first_name ? ', ' + esc(cache.get().first_name) : ''}</h1><p class="gate-sub">Sign in with the email and password your teacher gave you.</p>
         ${msg ? `<p class="gate-msg ${kind}" role="alert">${esc(msg)}</p>` : ''}
         <label><span>Email</span><input type="email" name="email" autocomplete="username" required value="${esc(cache.get()?.email || '')}"></label>
         <label><span>Password</span><span class="gate-pw"><input type="password" name="password" autocomplete="current-password" required><button type="button" class="gate-eye" aria-label="Show password">Show</button></span></label>

@@ -429,3 +429,7 @@ a.sk-row:hover .sk-n:not(.is-done) { background: var(--accent); color: #fff; }
 .tl-soon span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: color-mix(in srgb, var(--dc) 9%, #fff); color: var(--dc); }
 .tl-soon .icon { width: 16px; height: 16px; }
 @media (max-width: 600px) { .tl-list li > a { grid-template-columns: auto minmax(0, 1fr); } .tl-list .ll-go { display: none; } }
+
+/* Personal touches (the student's first name): "Isla’s road to Band 7" above a road map, and a note under an empty one */
+.sk-road { margin: 0 0 8px; }
+.sk-soon-note { margin: -10px 0 22px; text-align: center; color: var(--muted, #5d6b75); font-weight: 600; }

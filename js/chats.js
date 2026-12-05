@@ -290,11 +290,12 @@ window.createDEC15Chats = function ({ getCloud, getClass, esc, icon, toast, avat
   const canDelete = m => m.sender_id === me() || isTeacher();
 
   /* My words: word cards saved on this device */
+  const MW = () => window.IELTS_GATE?.firstName ? `${window.IELTS_GATE.firstName}’s words` : 'My words';   // "Isla’s words"
   const myWords = () => LSJ('dec15-my-words') || [];
   const saved = w => myWords().some(x => x.word.toLowerCase() === String(w).toLowerCase());
   function saveWord(m) {
-    const list = myWords(); if (saved(m.body)) { LSJ('dec15-my-words', list.filter(x => x.word.toLowerCase() !== m.body.toLowerCase())); toast('Removed from My words.'); }
-    else { list.unshift({ word: m.body, pos: m.data?.pos || '', meaning: m.data?.meaning || '', example: m.data?.example || '', from: m.sender_name, at: Date.now() }); LSJ('dec15-my-words', list.slice(0, 300)); toast(`“${m.body}” is in My words.`); }
+    const list = myWords(); if (saved(m.body)) { LSJ('dec15-my-words', list.filter(x => x.word.toLowerCase() !== m.body.toLowerCase())); toast(`Removed from ${MW()}.`); }
+    else { list.unshift({ word: m.body, pos: m.data?.pos || '', meaning: m.data?.meaning || '', example: m.data?.example || '', from: m.sender_name, at: Date.now() }); LSJ('dec15-my-words', list.slice(0, 300)); toast(`“${m.body}” is in ${MW()}.`); }
     paintConvSoft(); if (info) paintInfo();
   }
 
@@ -483,7 +484,7 @@ window.createDEC15Chats = function ({ getCloud, getClass, esc, icon, toast, avat
       return `<div class="ch-card ch-word"><span class="ch-k">${ic('word')} Word of the moment</span>
         <p class="ch-w">${esc(m.body)}${d.pos ? ` <i>${esc(d.pos)}</i>` : ''}</p>
         ${d.meaning ? `<p class="ch-wm">${rich(d.meaning, find)}</p>` : ''}${d.example ? `<blockquote>${rich(d.example, find)}</blockquote>` : ''}
-        <button type="button" class="ch-save${saved(m.body) ? ' on' : ''}" data-save="${m.id}">${ic(saved(m.body) ? 'check' : 'star')} ${saved(m.body) ? 'In My words' : 'Add to My words'}</button></div>`;
+        <button type="button" class="ch-save${saved(m.body) ? ' on' : ''}" data-save="${m.id}">${ic(saved(m.body) ? 'check' : 'star')} ${saved(m.body) ? `In ${esc(MW())}` : `Add to ${esc(MW())}`}</button></div>`;
     }
     if (m.kind === 'question') {
       const answers = msgs.filter(x => x.reply_to === m.id).length, asker = m.sender_id === me();
@@ -634,7 +635,7 @@ window.createDEC15Chats = function ({ getCloud, getClass, esc, icon, toast, avat
       <div class="ch-frow2"><input name="w" maxlength="60" placeholder="Word or phrase, e.g. trade-off" required><select name="pos" aria-label="Type of word">${POS.map(p => `<option value="${p}">${p || 'type…'}</option>`).join('')}</select></div>
       <input name="m" maxlength="200" placeholder="Meaning in simple English">
       <input name="e" maxlength="240" placeholder="Example sentence">
-      <div class="ch-frow"><small>Classmates can add it to <b>My words</b> and practise it.</small><button type="button" class="btn btn-sm" data-send-form="word">Share the word</button></div></div>`;
+      <div class="ch-frow"><small>Classmates can add it to their own words list and practise it.</small><button type="button" class="btn btn-sm" data-send-form="word">Share the word</button></div></div>`;
     if (s === 'question') return `${close}<div class="ch-form" data-form="question"><p class="ch-sh t-saffron">${ic('help')} Ask for help</p>
       <div class="ch-topics" role="radiogroup" aria-label="Topic">${TOPICS.map((t, i) => `<label><input type="radio" name="t" value="${t}"${i === 0 ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div>
       <textarea name="b" rows="2" maxlength="600" placeholder="What are you stuck on? e.g. What does “mitigate” mean in paragraph 3?" required></textarea>
@@ -673,7 +674,7 @@ window.createDEC15Chats = function ({ getCloud, getClass, esc, icon, toast, avat
     return `<div class="ch-menu">${m.kind === 'question' && (m.sender_id === me() || isTeacher()) ? `<button type="button" data-solve="${m.id}" data-on="${m.solved_at ? '' : '1'}">${ic('check')} ${m.solved_at ? 'Reopen the question' : 'Mark as solved'}</button>` : ''}
       ${canPin(m) ? `<button type="button" data-pin="${m.id}" data-on="${m.pinned_at ? '' : '1'}">${ic('pin')} ${m.pinned_at ? 'Unpin' : 'Pin to the top'}</button>` : ''}
       <button type="button" data-copy="${m.id}">${ic('copy')} Copy text</button>
-      ${m.kind === 'word' ? `<button type="button" data-save="${m.id}">${ic('star')} ${saved(m.body) ? 'Remove from My words' : 'Add to My words'}</button>` : ''}
+      ${m.kind === 'word' ? `<button type="button" data-save="${m.id}">${ic('star')} ${saved(m.body) ? `Remove from ${esc(MW())}` : `Add to ${esc(MW())}`}</button>` : ''}
       ${canDelete(m) ? `<button type="button" class="danger" data-del="${m.id}">${ic('trash')} Delete${m.sender_id !== me() ? ' (teacher)' : ''}</button>` : ''}</div>`;
   }
   function flash(id) { const el = root?.querySelector('#m-' + CSS.escape(id)); if (!el) { toast('That message is older than this chat shows.'); return; } el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
@@ -702,9 +703,9 @@ window.createDEC15Chats = function ({ getCloud, getClass, esc, icon, toast, avat
     if (infoTab === 'words') {
       const mine = myWords();
       body = `<div class="ch-ibar"><button type="button" class="btn btn-sm" data-practise="chat"${words.length ? '' : ' disabled'}>${ic('flip')} Practise these ${words.length || ''} words</button></div>
-        ${words.length ? `<ul class="ch-wlist">${words.slice().reverse().map(m => `<li><button type="button" data-goto="${m.id}"><b>${esc(m.body)}</b>${m.data?.pos ? ` <i>${esc(m.data.pos)}</i>` : ''}<small>${esc(m.data?.meaning || '')}</small></button><button type="button" class="ch-ghost${saved(m.body) ? ' on' : ''}" data-save="${m.id}" aria-label="${saved(m.body) ? 'In My words' : 'Add to My words'}">${ic(saved(m.body) ? 'check' : 'star')}</button></li>`).join('')}</ul>` : `<p class="ch-inone">No word cards in this chat yet. Press <b>+</b> and choose <b>Word card</b> to teach your classmates a useful word.</p>`}
-        <h3 class="ch-ih">My words <span>${mine.length}</span></h3>
-        ${mine.length ? `<div class="ch-ibar"><button type="button" class="btn-quiet btn-sm" data-practise="mine">${ic('flip')} Practise My words</button></div><ul class="ch-wlist mine">${mine.slice(0, 40).map(w => `<li><span><b>${esc(w.word)}</b><small>${esc(w.meaning)}</small></span></li>`).join('')}</ul>` : '<p class="ch-inone">Words you save are kept on this device.</p>'}`;
+        ${words.length ? `<ul class="ch-wlist">${words.slice().reverse().map(m => `<li><button type="button" data-goto="${m.id}"><b>${esc(m.body)}</b>${m.data?.pos ? ` <i>${esc(m.data.pos)}</i>` : ''}<small>${esc(m.data?.meaning || '')}</small></button><button type="button" class="ch-ghost${saved(m.body) ? ' on' : ''}" data-save="${m.id}" aria-label="${saved(m.body) ? `In ${esc(MW())}` : `Add to ${esc(MW())}`}">${ic(saved(m.body) ? 'check' : 'star')}</button></li>`).join('')}</ul>` : `<p class="ch-inone">No word cards in this chat yet. Press <b>+</b> and choose <b>Word card</b> to teach your classmates a useful word.</p>`}
+        <h3 class="ch-ih">${esc(MW())} <span>${mine.length}</span></h3>
+        ${mine.length ? `<div class="ch-ibar"><button type="button" class="btn-quiet btn-sm" data-practise="mine">${ic('flip')} Practise ${esc(MW())}</button></div><ul class="ch-wlist mine">${mine.slice(0, 40).map(w => `<li><span><b>${esc(w.word)}</b><small>${esc(w.meaning)}</small></span></li>`).join('')}</ul>` : '<p class="ch-inone">Words you save are kept on this device.</p>'}`;
     }
     if (infoTab === 'files') body = files.length ? `<ul class="ch-ilist ch-flist">${files.slice().reverse().map(m => `<li><span class="ch-fdoc sm" aria-hidden="true"><i>PDF</i></span><button type="button" data-goto="${m.id}"><span><b>${esc(m.data?.name || 'document.pdf')}</b><small>${esc(m.sender_id === me() ? 'You' : first(m.sender_name))} · ${esc(shortWhen(m.created_at))} · ${esc(sizeTx(m.data?.size))}</small></span></button><button type="button" class="ch-ghost" data-file-get="${m.id}" title="Save" aria-label="Save ${esc(m.data?.name || 'the file')}">${ic('dl')}</button></li>`).join('')}</ul>` : `<p class="ch-inone">No files yet. Tap ${ic('clip')} next to the message box to send a PDF, for example a filled Feedback Tool.</p>`;
     if (infoTab === 'polls') {

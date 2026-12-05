@@ -283,7 +283,7 @@ window.createDEC15Wall = function ({ getCloud, lessonId, esc, toast, icon, signI
         <span class="wall-avatar${photo(cloud()?.profile?.avatar_url) ? ' has-photo' : ''}" style="--h:${hue(me())}" aria-hidden="true">${photo(cloud()?.profile?.avatar_url) || initial(name || cloud().user.email)}</span>
         <div class="wall-form-main">
           <div class="wall-kinds" role="radiogroup" aria-label="Type of post">${Object.entries(KINDS).map(([key, l]) => `<button type="button" role="radio" class="wk-${key}" aria-checked="${k === key}" data-wall-kind="${key}" data-thread="${esc(a.id)}">${G[key]}${l}</button>`).join('')}</div>
-          <textarea data-wall-draft="${esc(a.id)}" rows="2" maxlength="2000" placeholder="${k === 'question' ? 'What would you like to ask?' : k === 'idea' ? 'Share your idea with the class…' : 'Write a comment for the class…'}" aria-label="Write a ${KINDS[k].toLowerCase()} for the class">${esc(drafts[a.id] || '')}</textarea>
+          <textarea data-wall-draft="${esc(a.id)}" rows="2" maxlength="2000" placeholder="${k === 'question' ? 'What would you like to ask?' : k === 'idea' ? 'Share your idea with the class…' : window.IELTS_GATE?.firstName ? `What’s on your mind, ${esc(window.IELTS_GATE.firstName)}?` : 'Write a comment for the class…'}" aria-label="Write a ${KINDS[k].toLowerCase()} for the class">${esc(drafts[a.id] || '')}</textarea>
           <div class="wall-form-bar"><small class="wall-typing" data-wall-typing="${esc(a.id)}" aria-live="polite">${typingHTML(a.id)}</small><button class="btn" type="submit">Post ${icon('arrow')}</button></div></div></form>
       <div class="wall-tools-slot" data-wall-tools="${esc(a.id)}">${status === 'ready' ? toolsHTML(a.id) : ''}</div>
       <div class="wall-list" data-wall-list="${esc(a.id)}">${listHTML(a.id)}</div>`;
@@ -332,7 +332,7 @@ window.createDEC15Wall = function ({ getCloud, lessonId, esc, toast, icon, signI
     if (d.wallAnswered) { const p = posts.find(x => x.id === d.wallAnswered); menuFor = null; if (p) mark(p.id, { answered: !p.answered }, p.answered ? '' : 'Marked as answered.'); return; }
     if (d.wallKind) { kindOf[d.thread] = d.wallKind; const sec = t.closest('.wall');
       sec?.querySelectorAll('[data-wall-kind]').forEach(b => b.setAttribute('aria-checked', String(b === t)));
-      const ta = sec?.querySelector(`[data-wall-draft="${CSS.escape(d.thread)}"]`); if (ta) { ta.placeholder = d.wallKind === 'question' ? 'What would you like to ask?' : d.wallKind === 'idea' ? 'Share your idea with the class…' : 'Write a comment for the class…'; ta.setAttribute('aria-label', `Write a ${KINDS[d.wallKind].toLowerCase()} for the class`); ta.focus(); }
+      const ta = sec?.querySelector(`[data-wall-draft="${CSS.escape(d.thread)}"]`); if (ta) { ta.placeholder = d.wallKind === 'question' ? 'What would you like to ask?' : d.wallKind === 'idea' ? 'Share your idea with the class…' : window.IELTS_GATE?.firstName ? `What’s on your mind, ${window.IELTS_GATE.firstName}?` : 'Write a comment for the class…'; ta.setAttribute('aria-label', `Write a ${KINDS[d.wallKind].toLowerCase()} for the class`); ta.focus(); }
       return; }
     if (d.wallFilter) { filter[d.thread] = d.wallFilter; expanded.add(d.thread); paint(); return; }
     if (d.wallSort) { sortBy[d.wallSort] = sortBy[d.wallSort] === 'top' ? 'new' : 'top'; paint(); return; }

@@ -351,7 +351,7 @@ window.DEC15Planner = (() => {
     if (!tabs().includes(ui.tab)) ui.tab = 'calendar';
     root.innerHTML = `<div class="pl" data-tab="${ui.tab}">
       <header class="pl-head">
-        <div class="pl-title"><span class="pl-brand" aria-hidden="true">${BRAND_ART}</span><div><h1>My workspace</h1><span class="pl-private" title="Only you can see this page, unless you share a note">${ctx.icon('lock')}Private</span>${D10() ? `<p class="pl-sub" data-pl-sub>${TAB_SUB[ui.tab] || ''}</p>` : ''}</div></div>
+        <div class="pl-title"><span class="pl-brand" aria-hidden="true">${BRAND_ART}</span><div><h1>${window.IELTS_GATE?.firstName ? `${ctx.esc(window.IELTS_GATE.firstName)}’s workspace` : 'My workspace'}</h1><span class="pl-private" title="Only you can see this page, unless you share a note">${ctx.icon('lock')}Private</span>${D10() ? `<p class="pl-sub" data-pl-sub>${TAB_SUB[ui.tab] || ''}</p>` : ''}</div></div>
         <div class="pl-tabs" role="tablist" aria-label="My workspace">
           ${tabs().map(t => `<button type="button" role="tab" id="pl-tab-${t}" aria-controls="pl-panel" data-tab="${t}" aria-selected="${ui.tab === t}">${TAB_ICON[t]}<span>${TAB_NAME[t]}</span><small class="pl-tabn" data-tabn="${t}"></small></button>`).join('')}
         </div>
@@ -738,7 +738,7 @@ window.DEC15Planner = (() => {
           <div class="pl-day-card"><span class="pl-today-tile big" aria-hidden="true"><small>${d.toLocaleDateString('en-AU', { weekday: 'short' })}</small><b>${d.getDate()}</b></span>
             <div><b>${ds === t ? 'Today' : esc(niceDate(ds))}</b><span>Week ${isoWeek(ds)} · ${MONTHS[d.getMonth()]}</span></div></div>
           <div class="pl-day-stats"><div>${ring(doneN, all.length, 40)}<b>${doneN}<small>/${all.length}</small></b><span>done</span></div><div><b>${Math.floor(busy / 60)}<small>h</small> ${pad(busy % 60)}<small>m</small></b><span>planned</span></div><div><b>${untimed.length}</b><span>no time</span></div></div>
-          <h2 class="pl-h">Plan your day</h2>
+          <h2 class="pl-h">Plan your day${window.IELTS_GATE?.firstName ? `, ${ctx.esc(window.IELTS_GATE.firstName)}` : ''}</h2>
           <p class="pl-day-tip">Drag a to-do onto the hours to block out time for it. Drag the bottom edge of a block to make it longer.</p>
           ${late.length ? `<h3 class="pl-h late">${GI.late}Late <small>${late.length}</small></h3><div class="pl-dchips">${late.map(chip).join('')}</div>` : ''}
           <h3 class="pl-h">${GI.nodate}No date <small>${free.length}</small></h3>
@@ -891,7 +891,7 @@ window.DEC15Planner = (() => {
   }
   function onChange(e) {
     const t = e.target, d = t.dataset;
-    if (d.toggleTask) { put(d.toggleTask, 'task', { done: t.checked, doneAt: t.checked ? nowIso() : null }); if (t.checked) ctx.toast('Done — nice work.'); return; }
+    if (d.toggleTask) { put(d.toggleTask, 'task', { done: t.checked, doneAt: t.checked ? nowIso() : null }); if (t.checked) ctx.toast(`Done — nice work${window.IELTS_GATE?.firstName ? ', ' + window.IELTS_GATE.firstName : ''}.`); return; }
     if (tb.change(t)) return;
     if (d.moveNote !== undefined) { put(ui.openNoteId, 'note', { folderId: t.value || null }); return; }
     if (d.calShow) { hidden[d.calShow] = !t.checked; try { localStorage.setItem('dec15-planner-hidden', JSON.stringify(hidden)); } catch (e2) { /* ignore */ } paintPanel(); return; }
