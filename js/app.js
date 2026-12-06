@@ -2315,7 +2315,8 @@ function morph(id, change) {   // re-draw the page, then let the box with this i
   const before = document.getElementById(id)?.offsetHeight; change();
   const el = document.getElementById(id); if (el && before) slideHeight(el, before, el.offsetHeight);
 }
-document.addEventListener('click', e => {   // every <details> (page guide, notebook sections) slides
+document.addEventListener('click', e => {   // every <details> (page guide, notebook sections) slides; lesson toggles are done in js/sheet.js
+  if (e.defaultPrevented) return;
   const sum = e.target.closest('summary'); const det = sum?.parentElement;
   if (!det || det.tagName !== 'DETAILS' || calm() || det.dataset.sliding) return;
   e.preventDefault(); det.dataset.sliding = '1';
