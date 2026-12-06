@@ -476,7 +476,8 @@ a.sk-row:hover .sk-n:not(.is-done) { background: var(--accent); color: #fff; }
 .ma-two { display: grid; grid-template-columns: minmax(0, 1fr) clamp(280px, 42%, 480px); gap: 20px; align-items: start; }
 .ma-paper { padding: 20px 22px; border-radius: 6px 16px 16px 6px; background: #fffdf7; border: 1px solid #efe3c3; border-left: 4px solid var(--xs-acc); font-family: Georgia, 'Times New Roman', serif; }
 .ma-paper p { margin: 0 0 12px; font-size: 1.02rem; line-height: 1.75; color: #22283f; }
-.ma-paper mark { background: linear-gradient(180deg, transparent 52%, color-mix(in srgb, var(--xs-acc) 26%, #fff3b0) 52%); color: inherit; padding: 0 .12em; border-radius: 3px; }
+.ma-paper mark { background: linear-gradient(180deg, transparent 52%, color-mix(in srgb, #c2562f 26%, #fff3b0) 52%);   /* one highlight colour for every kind (the bar charts' warm one) */
+  color: inherit; padding: 0 .12em; border-radius: 3px; }
 .ma-paper .ma-words { margin: 14px 0 0; text-align: right; font: 600 .8rem/1 Outfit, system-ui, sans-serif; color: var(--muted, #5a6382); }
 .ma-fig { margin: 0; position: sticky; top: calc(var(--fold-top, 80px) + 14px); display: grid; gap: 6px; justify-items: center; }
 .ma-fig figcaption { font-size: .76rem; color: var(--muted, #5a6382); }
