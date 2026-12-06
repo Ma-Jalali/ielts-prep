@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The diagram below shows how a daily newspaper is made.*",
-    "src": "assets/lessons/wt1/models/s85.svg",
+    "src": "assets/lessons/wt1/models/p85.webp",
     "alt": "The process diagram for this task: Making a daily newspaper.",
     "size": "chart"
    },
@@ -51,7 +51,7 @@ window.DEC15_LESSON = {
     "intro": "Read it with the diagram beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "To create a daily newspaper the necessary material is taken from two sources, timber and recycled paper, ==and then== passed through a series of machines. Trees are cut down to provide timber. In the first machine, the bark is removed and ==then== the timber is chopped up into small pieces. These chippings are put into a mechanical refiner, and ==subsequently== a Hydrapulper where they are mixed with water and made into a pulp. ==At the next stage==, the pulp is put into a blend chest where it is mixed with pulp from recycled paper. The mixture is ==then== refined, cleaned and screened, before going into a large piece of machinery where it is made into rolls of paper. ==Once== the newspaper has been printed, it is distributed. After the reader has finished with the paper, it is recycled. The recycling ==process first involves== the paper being put into a Hydrapulper to turn it into a pulp.\n\nA de-inking cell ==then== extracts the ink. ==After that==, the solution is put into the blend chest, and the whole process is repeated.",
     "words": "178 words",
-    "chart": "assets/lessons/wt1/models/s85.svg",
+    "chart": "assets/lessons/wt1/models/p85.webp",
     "chartAlt": "The process diagram: Making a daily newspaper.",
     "chartWord": "diagram"
    },
