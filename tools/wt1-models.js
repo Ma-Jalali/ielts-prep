@@ -13,7 +13,8 @@
    own hundred of day numbers (line 101…, bar 201…): an answer's place in its kind gives its number, so add new answers at
    the end of their kind and never reorder them (the day id is the key of a student's "I have finished" tick).
    Underlined phrases of the teacher's booklet are marked ==like this== (highlighted on the page).
-   The charts are in assets/lessons/wt1/models/ (cropped from the teacher's scanned booklet). */
+   The charts are in assets/lessons/wt1/models/ (sNN.svg, drawn by tools/wt1-model-charts.py from the booklet's data). Each
+   page shows the chart large under the task, and again small beside the model answer (tap it to see it large). */
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const KINDS = {
@@ -34,7 +35,8 @@ data.forEach(m => {
   const marks = []; m.paras.join(' ').replace(/==(.+?)==/g, (_, x) => { const t = x.trim().replace(/[,.;:]$/, ''); if (t && !marks.some(y => y.toLowerCase() === t.toLowerCase())) marks.push(t); });
   const blocks = [
     { type: 'image', anchor: 'xl-task', kicker: 'The task', intro: `*${m.prompt}*`, src: `assets/lessons/wt1/models/${m.img}`, alt: m.alt || `The ${k.name} for this task: ${m.title}.`, size: 'chart' },
-    { type: 'model', anchor: 'xl-model', kicker: 'Model answer', title: m.title, intro: marks.length ? 'Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.' : 'Read it with the chart beside you.', text: m.paras.join('\n\n'), words: m.words ? `${m.words} words` : '' }
+    { type: 'model', anchor: 'xl-model', kicker: 'Model answer', title: m.title, intro: marks.length ? 'Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.' : 'Read it with the chart beside you.', text: m.paras.join('\n\n'), words: m.words ? `${m.words} words` : '',
+      chart: `assets/lessons/wt1/models/${m.img}`, chartAlt: m.alt || `The ${k.name}: ${m.title}.` }
   ];
   if (marks.length) blocks.push({ type: 'chips', anchor: 'xl-words', kicker: 'Useful language', title: 'Words to reuse', intro: 'The highlighted words from this answer, in order. Say each one in a sentence about a different chart.', groups: [{ items: marks }] });
   const L = { id, week: 3, day, sheet: true, illus: k.illus, title: m.title, duration: 'About 10 minutes',

@@ -1032,3 +1032,27 @@ details.is-flash > summary { animation: foldFlash 1.4s ease-out; }
 /* Writing Task 1 · Model answers (tools/wt1-models.js): the chart from the teacher's booklet, on white, not too wide */
 .xl-img.is-chart img { width: auto; max-width: min(100%, 900px); padding: 14px; background: #fff; }
 @media (max-width: 720px) { .xl-img.is-chart img { padding: 6px; } }
+
+/* A model answer with its chart beside it (js/sheet.js, model.chart): the answer on the left, the chart small on the right.
+   The chart stays in view while you read the answer; tap it to see it large. On phones it sits above the answer. */
+.xl-model-two { display: grid; grid-template-columns: minmax(0, 1fr) clamp(240px, 30%, 340px); gap: 18px; align-items: start; }
+.xl-model-fig { position: sticky; top: calc(var(--fold-top, 80px) + 14px); display: grid; gap: 6px; justify-items: center; }
+.xl-model-fig small { font-size: .74rem; color: var(--muted, #5a6382); }
+.xl-zoom { position: relative; display: block; width: 100%; padding: 8px; border: 1px solid var(--xs-line, #e6e8ef); border-radius: 14px; background: #fff; cursor: zoom-in;
+  box-shadow: 0 10px 24px -18px rgba(24, 33, 63, .45); transition: box-shadow .2s, transform .2s; }
+.xl-zoom:hover { transform: translateY(-1px); box-shadow: 0 16px 30px -18px rgba(24, 33, 63, .55); }
+.xl-zoom img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.xl-zoom-ic { position: absolute; right: 8px; bottom: 8px; width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; background: rgba(24, 33, 63, .78); color: #fff; }
+.xl-zoom-ic svg { width: 16px; height: 16px; }
+.xl-lightbox { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 24px; background: rgba(16, 22, 44, .62); animation: xlLbIn .2s ease both; cursor: zoom-out; }
+.xl-lightbox.is-out { animation: xlLbOut .18s ease both; }
+.xl-lightbox figure { position: relative; margin: 0; max-width: min(1100px, 100%); max-height: 100%; padding: 16px; border-radius: 18px; background: #fff; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .5); cursor: default; overflow: auto; }
+.xl-lightbox img { display: block; max-width: 100%; max-height: calc(100vh - 90px); width: auto; height: auto; margin: 0 auto; }
+.xl-lb-x { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border: 0; border-radius: 11px; display: grid; place-items: center; background: #f1f3f9; color: #18213f; cursor: pointer; }
+.xl-lb-x svg { width: 18px; height: 18px; }
+@keyframes xlLbIn { from { opacity: 0; } } @keyframes xlLbOut { to { opacity: 0; } }
+@media (max-width: 720px) {
+  .xl-model-two { grid-template-columns: 1fr; gap: 10px; }
+  .xl-model-fig { position: static; order: -1; justify-self: center; width: min(100%, 340px); }
+}
+@media (prefers-reduced-motion: reduce) { .xl-lightbox, .xl-lightbox.is-out { animation: none; } .xl-zoom { transition: none; } }

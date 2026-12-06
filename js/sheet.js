@@ -45,7 +45,7 @@
                  exercises (js/sheet.js page(), embedded), with its answers folded at the bottom
      Any block may have kicker, title, intro. A video's "I watched this video" is saved as <lesson id>-v<n>. */
   /* the icons of Learn pages (also used by js/pagebuilder.js through window.IELTSSheetIcon) */
-  const SV = { play: '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/>', ok: '<path d="M20 6 9 17l-5-5"/>', no: '<path d="M6 6l12 12M18 6 6 18"/>',
+  const SV = { zoom: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4M11 8.5v5M8.5 11h5"/>', play: '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/>', ok: '<path d="M20 6 9 17l-5-5"/>', no: '<path d="M6 6l12 12M18 6 6 18"/>',
       chat: '<path d="M4 5h16v11H9l-5 4z"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', people: '<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2.5 19c.8-3.4 3-5 5.5-5s4.7 1.6 5.5 5M11 19c.8-3.4 2.6-5 5-5s4.4 1.6 5.2 5"/>', lecture: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/>',
       tip: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>', warn: '<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
       ear: '<path d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-6 0"/><path d="M10 10a2 2 0 0 1 4 0"/>', pen: '<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>', eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
@@ -104,7 +104,9 @@
       spot: b => `<ol class="xl-spot">${(b.items || []).map((s, i) => `<li data-xl-right="${Number(s.answer) || 0}"><div class="xl-talk">${(s.lines || []).map(([who, said], j) => `<p class="${j % 2 ? 'is-b' : 'is-a'}"><b>${esc(who)}</b><span>${fmt(said)}</span></p>`).join('')}</div>
           <p class="xl-spot-q"><span class="xl-cn">${i + 1}</span>${fmt(s.q)}</p><div class="xl-opts">${(s.options || []).map((o, j) => `<button type="button" data-xl-opt="${j}"><span class="xs-let">${['i', 'ii', 'iii', 'iv'][j] || j + 1}</span><span>${fmt(o)}</span></button>`).join('')}</div><p class="xl-why" hidden><b class="xl-verdict"></b> ${fmt(s.why)}</p></li>`).join('')}</ol>`,
       image: b => b.src ? `<figure class="xl-img${b.size ? ' is-' + esc(b.size) : ''}"><img src="${esc(b.src)}" alt="${esc(b.alt || '')}" loading="lazy">${b.caption ? `<figcaption>${fmt(b.caption)}</figcaption>` : ''}</figure>` : (ED ? '<p class="pb-unknown">Add a picture link in Edit.</p>' : ''),
-      model: b => { const body = `<div class="xl-model-paper">${b.label ? `<span class="xl-model-k">${esc(b.label)}</span>` : ''}${paras(b.text)}${b.words ? `<span class="xl-model-n">${esc(b.words)}</span>` : ''}</div>${(b.notes || []).length ? `<ul class="xl-model-notes">${b.notes.map(n => `<li>${fmt(n)}</li>`).join('')}</ul>` : ''}`;
+      /* chart: the task's picture, small, beside the answer (it stays in view while you read; tap it to see it large) */
+      model: b => { const paper = `<div class="xl-model-paper">${b.label ? `<span class="xl-model-k">${esc(b.label)}</span>` : ''}${paras(b.text)}${b.words ? `<span class="xl-model-n">${esc(b.words)}</span>` : ''}</div>`;
+        const body = `${b.chart ? `<div class="xl-model-two">${paper}<aside class="xl-model-fig"><button type="button" class="xl-zoom" data-xl-zoom="${esc(b.chart)}" data-xl-alt="${esc(b.chartAlt || '')}" aria-label="See the chart larger"><img src="${esc(b.chart)}" alt="${esc(b.chartAlt || 'The chart for this task')}" loading="lazy"><span class="xl-zoom-ic" aria-hidden="true">${sv('zoom', 2)}</span></button><small>The chart · tap to enlarge</small></aside></div>` : paper}${(b.notes || []).length ? `<ul class="xl-model-notes">${b.notes.map(n => `<li>${fmt(n)}</li>`).join('')}</ul>` : ''}`;
         return b.fold ? `<details class="xl-model is-fold"${ED ? ' open' : ''}><summary>${sv('eye', 1.9)}<span>${esc(b.show || 'Show the model answer')}</span><i class="xs-chev" aria-hidden="true"></i></summary>${body}</details>` : `<div class="xl-model">${body}</div>`; },
       write: b => { const k = `${L.id}-${b.key || 'write'}`, v = String(ctx.val(k) ?? ''), n = v.trim() ? v.trim().split(/\s+/).length : 0, min = Number(b.minWords) || 0;
         return `<div class="xl-write" data-xl-min="${min}"><div class="xl-task">${b.label ? `<span class="xl-task-k">${esc(b.label)}</span>` : ''}${paras(b.prompt)}${b.src ? `<img src="${esc(b.src)}" alt="${esc(b.alt || 'The task picture')}" loading="lazy">` : ''}${b.minutes || min ? `<p class="xl-task-rule">${[b.minutes ? `Spend about ${esc(b.minutes)} minutes on this task.` : '', min ? `Write at least ${min} words.` : ''].filter(Boolean).join(' ')}</p>` : ''}</div>
@@ -157,6 +159,13 @@
     const o = e.target.closest?.('[data-xl-opt]');
     if (o) { const li = o.closest('li'), right = +li.dataset.xlRight, j = +o.dataset.xlOpt; li.querySelectorAll('[data-xl-opt]').forEach(b => { b.classList.toggle('is-pick', b === o); b.classList.toggle('is-ans', +b.dataset.xlOpt === right); });
       li.classList.toggle('is-right', j === right); li.classList.toggle('is-wrong', j !== right); const w = li.querySelector('.xl-why'); w.hidden = false; w.querySelector('.xl-verdict').textContent = j === right ? 'Right.' : 'Not quite.'; return; }
+    const z = e.target.closest?.('[data-xl-zoom]');   // the small chart beside a model answer: see it large
+    if (z) { const box = document.createElement('div'); box.className = 'xl-lightbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'The chart');
+      box.innerHTML = `<figure><img src="${z.dataset.xlZoom}" alt="${z.dataset.xlAlt || ''}"><button type="button" class="xl-lb-x" aria-label="Close">${sv('no', 2.4)}</button></figure>`;
+      const close = () => { box.classList.add('is-out'); setTimeout(() => box.remove(), 180); removeEventListener('keydown', esc); z.focus(); };
+      const esc = k => { if (k.key === 'Escape') close(); };
+      box.addEventListener('click', ev => { if (ev.target === box || ev.target.closest('.xl-lb-x')) close(); });
+      addEventListener('keydown', esc); document.body.appendChild(box); box.querySelector('.xl-lb-x').focus(); return; }
     const a = e.target.closest?.('[data-xl-jump]');
     if (a) { const el = document.getElementById(a.getAttribute('href').slice(1)); if (el) { e.preventDefault(); if (el.tagName === 'DETAILS') el.open = true; scrollTo({ top: el.getBoundingClientRect().top + scrollY - navTop() - 64, behavior: 'smooth' }); } }
   });

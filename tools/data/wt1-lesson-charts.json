@@ -1,0 +1,91 @@
+[
+ {
+  "file": "l5-applications.svg",
+  "title": "Student statistics: tourism, transport and travel courses, 2000–2002",
+  "panels": [
+   {
+    "type": "table",
+    "head": [
+     "Year",
+     "Applications: men",
+     "Applications: women",
+     "Acceptances: men",
+     "Acceptances: women",
+     "% of applications accepted"
+    ],
+    "rows": [
+     [
+      "2000",
+      "3,400",
+      "900",
+      "550",
+      "150",
+      "16.2%"
+     ],
+     [
+      "2001",
+      "3,200",
+      "800",
+      "600",
+      "200",
+      "20%"
+     ],
+     [
+      "2002",
+      "2,750",
+      "750",
+      "580",
+      "170",
+      "21.4%"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "file": "l5-shanghai.svg",
+  "title": "Passenger kilometres by mode of transport in Shanghai",
+  "panels": [
+   {
+    "type": "table",
+    "head": [
+     "Mode of transport",
+     "1996",
+     "2020 (prediction)"
+    ],
+    "rows": [
+     [
+      "Walking",
+      "7%",
+      "3%"
+     ],
+     [
+      "Bicycle",
+      "27%",
+      "3%"
+     ],
+     [
+      "Scooter",
+      "12%",
+      "7%"
+     ],
+     [
+      "Bus",
+      "39%",
+      "22%"
+     ],
+     [
+      "Train",
+      "–",
+      "13%"
+     ],
+     [
+      "Car",
+      "15%",
+      "52%"
+     ]
+    ]
+   }
+  ]
+ }
+]
