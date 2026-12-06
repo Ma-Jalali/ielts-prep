@@ -39,7 +39,11 @@ data.forEach(m => {
   if (marks.length) blocks.push({ type: 'chips', anchor: 'xl-words', kicker: 'Useful language', title: 'Words to reuse', intro: 'The highlighted words from this answer, in order. Say each one in a sentence about a different chart.', groups: [{ items: marks }] });
   const L = { id, week: 3, day, sheet: true, illus: k.illus, title: m.title, duration: 'About 10 minutes',
     journey: `A model answer for a ${k.name}. Look at the task and the chart first, then read the answer and notice the highlighted language.`,
-    learn: { tags: ['Model answer', k.tag], blocks } };
+    learn: { tags: ['Model answer', k.tag], jump: [['xl-task', 'The task', 'eye'], ['xl-model', 'Model answer', 'model'], ...(marks.length ? [['xl-words', 'Useful language', 'star']] : [])], blocks },
+    sections: [{ id: 'learn', number: String(n).padStart(2, '0'), minutes: 10, tone: 'clay', art: 'chart', title: m.title, subtitle: `Model answer · ${k.tag}`,
+      outcome: 'Study how a strong answer describes this chart.',
+      activities: [{ id: 'read', short: 'Read', minutes: 10, grouping: 'Alone', title: 'Read the model answer', goal: 'Study the task, the chart and the model answer.', blocks: [{ type: 'text', title: 'Model answer', text: m.title }] }] }],
+    extras: [], glossary: [] };
   const head = `/* IELTS · Writing Task 1 (Academic) · Model answers · ${k.tag} ${n} — ${m.title}.
    Built by tools/wt1-models.js from tools/data/wt1-models.json (sample ${m.num} of the teacher's booklet "Classified & Standard
    Samples - Task 1 (AC)"): change the data and run it again rather than editing this file. The id is the key of a student's

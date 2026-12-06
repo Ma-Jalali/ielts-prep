@@ -1030,4 +1030,5 @@ details.is-flash > summary { animation: foldFlash 1.4s ease-out; }
 @media (prefers-reduced-motion: reduce) { details.is-flash > summary, .xl-fold-in, .xl-ex-in { animation: none; } }
 
 /* Writing Task 1 · Model answers (tools/wt1-models.js): the chart from the teacher's booklet, on white, not too wide */
-.xl-img.is-chart img { width: auto; max-width: min(100%, 760px); padding: 14px; background: #fff; }
+.xl-img.is-chart img { width: auto; max-width: min(100%, 900px); padding: 14px; background: #fff; }
+@media (max-width: 720px) { .xl-img.is-chart img { padding: 6px; } }

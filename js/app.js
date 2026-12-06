@@ -1084,7 +1084,7 @@ function learnList(g, at, w) {
 function sectionPage(w, secId, grpId) {
   const S = secOf(w), remember = CLS.id + '-sec-' + w.n;
   const sec = S.find(x => x.id === secId) || S.find(x => x.id === lsGet(remember, '')) || S[0]; lsSet(remember, sec.id);
-  const all = groupStats(w, S.flatMap(x => x.groups)), art = window.IELTSSheetArt ? window.IELTSSheetArt(w.illus || ({ listening: 'headset', reading: 'books' })[w.art] || 'books', 'sk-art') : '';
+  const all = groupStats(w, S.flatMap(x => x.groups)), art = window.IELTSSheetArt ? window.IELTSSheetArt(w.illus || ({ listening: 'headset', reading: 'books', chart: 'survey', essay: 'stamp' })[w.art] || 'books', 'sk-art') : '';
   const head = `<header class="sk-hero" style="${partStyle(w)}"><div class="sk-hero-tx"><span class="eyebrow">${esc(course.code)} · ${esc((partGroups().find(g => g.parts.includes(w)) || {}).title || UW)}</span>
       <h1>${partIcon(w, 'is-on sk-ic')}${esc(w.theme)}</h1>${w.tag ? `<p class="sk-tag">${esc(w.tag)}</p>` : ''}${w.summary ? `<p>${esc(w.summary)}</p>` : ''}
       <div class="sk-stats">${ME() ? '<span class="sk-me">Your progress</span>' : ''}<span><b>${all.ready}</b> ready</span><span><b>${all.done}</b> done</span>${all.ready ? `<span class="sk-bar" aria-label="${Math.round(100 * all.done / all.ready)}% done"><i style="width:${Math.round(100 * all.done / all.ready)}%"></i></span>` : ''}</div></div>${art}</header>`;
