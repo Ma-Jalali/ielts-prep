@@ -87,6 +87,26 @@ Listening is organised in three sections. Rename anything in `lessons/course.js`
 
 **Changing the plan:** change `size` (how many places are shown) or `slots` (the Learn lesson names). Never change a `base` once students have started, because the number is part of each lesson's id. The same structure can be given to Reading, Writing and the other parts later.
 
+## Writing Task 1 (Academic): Learn
+
+Nine Learn lessons, `ieb2w3d1`–`ieb2w3d9`, in `lessons/b2/writing-task1/`. Each is one Learn page (`learnPage` in `js/sheet.js`).
+
+| Lesson | Topic | What is in it |
+|---|---|---|
+| 1 | Introduction to Task 1 | Course aims video; the task, the marking, the four-paragraph plan, five mistakes |
+| 2 | Line graphs | Video; words of change (tabs), prepositions, two sentence patterns, adjectives and adverbs; 6 exercises; model answer |
+| 3 | Bar charts | Video; comparison structures, percentage verbs, adding figures, number / amount / rate; 5 exercises; model answer |
+| 4 | Pie charts | Video; fractions and approximations, ranking; 3 exercises; model answer |
+| 5 | Tables | Video; selecting and grouping, rounding, predictions; 3 exercises; 2 model answers |
+| 6 | Two different charts | Video only: training to come |
+| 7 | Process diagrams | Video; the passive, sequencers, once / where clauses; 3 exercises; model answer |
+| 8 | Maps | Video; verbs for change, location, paragraph starters, noun forms; 4 exercises; model answer |
+| 9 | Overview | Video only: training to come |
+
+- **Order on every page:** the video, then the training (tables, tabs, folds), then the exercises (each a fold that marks itself), then the model answer in a fold. In model answers, `==…==` highlights the useful expressions.
+- **Every model answer puts the overview second**, straight after the introduction, and says so where the teacher's booklet put it at the end.
+- **Charts** are in `assets/lessons/wt1/`. The SVG charts are drawn by `tools/wt1-charts.py` (`python3 tools/wt1-charts.py`): change a number there and in the lesson together. The Youngsville map is a picture cropped from the booklet.
+
 ## Cambridge IELTS 21 (Listening and Academic Reading, Tests 1–4)
 
 The four tests of Cambridge IELTS 21 are Listening and Reading Tests 1–4 (lessons `ieb2w1d2001`–`2004` and `ieb2w2d2001`–`2004`). Writing and Speaking are not added. Reading is marked as **Academic**.

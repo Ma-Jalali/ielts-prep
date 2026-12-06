@@ -990,7 +990,7 @@ details.is-sliding > summary { position: relative !important; top: auto !importa
 .fold-end { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 6px 14px 14px; padding: 10px 10px 10px 16px; border-radius: 14px;
   background: color-mix(in srgb, var(--xs-acc, #e2552f) 9%, #fff); border: 1px dashed color-mix(in srgb, var(--xs-acc, #e2552f) 50%, transparent); }
 details:not(.is-long) > .fold-end { display: none; }
-.fold-end-tx { min-width: 0; font-size: .9rem; line-height: 1.35; color: var(--xs-ink, #18213f); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fold-end-tx { flex: 1 1 0; width: 0; min-width: 0; font-size: .9rem; line-height: 1.35; color: var(--xs-ink, #18213f); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .fold-end-tx small { font: 750 .7rem/1 var(--sans, system-ui); letter-spacing: .09em; text-transform: uppercase; color: var(--xs-acc, #e2552f); margin-right: 4px; }
 .fold-end-btn { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px 0 14px; border: 0; border-radius: 999px; background: var(--xs-acc, #e2552f); color: #fff; font: 700 .82rem/1 var(--sans, system-ui); cursor: pointer; }
 .fold-end-btn:hover { filter: brightness(1.08); } .fold-end-btn svg { width: 16px; height: 16px; }
