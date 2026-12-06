@@ -354,7 +354,7 @@ window.DEC15_COURSE = {
         { id: 'ieb2w3d6', day: 6, status: 'ready', title: 'Two different charts', sub: 'Linking two charts in one report', art: 'chart', parts: ['Lesson 6'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task1/ieb2w3d6.js'] },
         { id: 'ieb2w3d7', day: 7, status: 'ready', title: 'Process diagrams', sub: 'Stages, sequencing words and the passive', art: 'chart', parts: ['Lesson 7'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task1/ieb2w3d7.js'] },
         { id: 'ieb2w3d8', day: 8, status: 'ready', title: 'Maps', sub: 'How a place has changed', art: 'chart', parts: ['Lesson 8'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task1/ieb2w3d8.js'] },
-        { id: 'ieb2w3d9', day: 9, status: 'ready', title: 'Overview', sub: 'The key to band 7, and a course summary', art: 'chart', parts: ['Lesson 9'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task1/ieb2w3d9.js'] },
+        { id: 'ieb2w3d9', day: 9, status: 'ready', title: 'Overview', sub: 'Writing the overview paragraph: the key to band 7', art: 'chart', parts: ['Lesson 9'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task1/ieb2w3d9.js'] },
       ] },
     { n: 4, theme: 'Writing Task 2', color: '#c2185b', group: 'skills', art: 'essay', short: 'Writing Task 2', tag: '250+ words · about 40 minutes', tone: 'clay', folder: 'lessons/b2/writing-task2', summary: '', 
       /* pages are built in Studio and published online (table ielts_pages): an open group lists only the pages that exist */

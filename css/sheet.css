@@ -967,3 +967,34 @@ p.xl-eg-why { display: flex; gap: 8px; align-items: flex-start; padding: 2px 4px
 .xs-facts li.is-mod { background: var(--xs-acc, #2b67d1); color: #fff; box-shadow: none; }
 .xs-facts li.is-mod b { color: #fff; letter-spacing: .06em; text-transform: uppercase; font-size: .78rem; }
 .xs-foot.is-exam { margin-top: 4px; }
+
+/* ───────── Toggles: a smooth slide, and a clear start and end while open (js/sheet.js, fold) ───────── */
+details.is-sliding { overflow: hidden; }
+/* a long open exercise keeps its title in view, just under the page's top bars (--fold-top, js/sheet.js spy) */
+.xl-ex[open] > summary { top: var(--fold-top, 0px); }
+@media (max-width: 720px) { .xl-ex[open] > summary { top: var(--fold-top, 57px); } }
+details.is-sliding > summary { position: relative !important; top: auto !important; }
+.xl-fold-in, .xl-ex-in { animation: xlFoldIn .45s cubic-bezier(.25, .8, .25, 1); }
+@keyframes xlFoldIn { from { opacity: 0; transform: translateY(-8px); } }
+.xs-chev, .lg-fold-chev { transition: transform .4s cubic-bezier(.25, .8, .25, 1); }
+/* open: framed in the course colour, so the start is easy to see */
+.xl-ex[open] { border-color: var(--xs-acc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--xs-acc) 16%, transparent), 0 18px 40px -30px rgba(24, 33, 63, .45); }
+.xl-ex[open] > summary { background: color-mix(in srgb, var(--xs-acc) 9%, #fff); border-bottom-color: color-mix(in srgb, var(--xs-acc) 30%, var(--xs-line)); }
+.xl-ex[open] > .xl-ex-in { background: color-mix(in srgb, var(--xs-acc) 2.5%, #fff); }
+.xl-fold[open] { background: color-mix(in srgb, var(--xs-acc) 3%, #fff); box-shadow: inset 4px 0 0 var(--xs-acc); }
+.xl-fold[open] > summary { background: color-mix(in srgb, var(--xs-acc) 10%, #fff); }
+.xs-fold[open] { border-color: var(--xs-acc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--xs-acc) 14%, transparent); }
+.xs-fold[open] > summary { background: color-mix(in srgb, var(--xs-acc) 8%, #fff); }
+.lg-fold[open] { box-shadow: inset 4px 0 0 var(--xs-acc, var(--accent, #e2552f)), 0 0 0 .5px rgba(24, 33, 63, .12); }
+/* the end of a long toggle */
+.fold-end { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 6px 14px 14px; padding: 10px 10px 10px 16px; border-radius: 14px;
+  background: color-mix(in srgb, var(--xs-acc, #e2552f) 9%, #fff); border: 1px dashed color-mix(in srgb, var(--xs-acc, #e2552f) 50%, transparent); }
+details:not(.is-long) > .fold-end { display: none; }
+.fold-end-tx { min-width: 0; font-size: .9rem; line-height: 1.35; color: var(--xs-ink, #18213f); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fold-end-tx small { font: 750 .7rem/1 var(--sans, system-ui); letter-spacing: .09em; text-transform: uppercase; color: var(--xs-acc, #e2552f); margin-right: 4px; }
+.fold-end-btn { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px 0 14px; border: 0; border-radius: 999px; background: var(--xs-acc, #e2552f); color: #fff; font: 700 .82rem/1 var(--sans, system-ui); cursor: pointer; }
+.fold-end-btn:hover { filter: brightness(1.08); } .fold-end-btn svg { width: 16px; height: 16px; }
+/* a toggle closed from its end bar lights up for a moment where it now is */
+details.is-flash > summary { animation: foldFlash 1.4s ease-out; }
+@keyframes foldFlash { 0%, 35% { background: color-mix(in srgb, var(--xs-acc, #e2552f) 22%, #fff); } }
+@media (prefers-reduced-motion: reduce) { details.is-flash > summary, .xl-fold-in, .xl-ex-in { animation: none; } }

@@ -164,7 +164,7 @@
   /* the "on this page" bar: it sticks under the page header, lights up the section you are reading and fills as you read */
   const navTop = () => document.querySelector('.masthead')?.offsetHeight || 0;
   let spyQ = false;
-  const spy = () => { spyQ = false; const nav = document.querySelector('[data-xl-nav]'); if (!nav) return; const top = navTop(); nav.style.top = top + 'px';
+  const spy = () => { spyQ = false; const nav = document.querySelector('[data-xl-nav]'), top = navTop(); document.documentElement.style.setProperty('--fold-top', `${top + (nav ? nav.offsetHeight + 2 : 0)}px`); if (!nav) return; nav.style.top = top + 'px';
     const links = [...nav.querySelectorAll('[data-xl-jump]')], line = top + nav.offsetHeight + 90; let on = -1;
     links.forEach((l, i) => { const el = document.getElementById(l.getAttribute('href').slice(1)); if (el && el.getBoundingClientRect().top < line) on = i; });
     links.forEach((l, i) => l.classList.toggle('is-on', i === on)); nav.classList.toggle('is-stuck', nav.getBoundingClientRect().top <= top + 1);
@@ -174,11 +174,46 @@
   addEventListener('resize', () => requestAnimationFrame(spy)); addEventListener('hashchange', () => setTimeout(spy, 400)); setTimeout(spy, 600);
   document.addEventListener('keydown', e => { const t = e.target.closest?.('[data-xl-tab]'); if (!t || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return; e.preventDefault();
     const tabs = [...t.parentElement.querySelectorAll('[data-xl-tab]')], i = tabs.indexOf(t), n = tabs.length, j = e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + n) % n; tabs[j].focus(); tabs[j].click(); });
-  /* an exercise opened: the others in the page close, so only one recording and one set of questions is open at a time */
-  document.addEventListener('toggle', e => { const d = e.target; if (!(d instanceof HTMLDetailsElement) || !d.open) return;
-    if (d.matches('.xl-ex')) { document.querySelectorAll('details.xl-ex[open]').forEach(x => { if (x !== d) { x.open = false; x.querySelectorAll('audio').forEach(a => a.pause()); } }); setTimeout(() => { const r = d.getBoundingClientRect(); if (r.top < 60 || r.top > innerHeight * .6) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); }
-    else if (d.matches('.xl-fold')) d.parentElement.querySelectorAll(':scope > details.xl-fold[open]').forEach(x => { if (x !== d) x.open = false; }); }, true);
-  document.addEventListener('toggle', e => { const d = e.target; if (d instanceof HTMLDetailsElement && !d.open && d.matches('.xl-ex')) d.querySelectorAll('audio, video').forEach(a => a.pause()); }, true);
+  /* Toggles (fold-out sections). The toggle that was clicked never moves on the screen: its content slides open below it.
+     Only one exercise is open at a time (and one fold in a list), so opening one closes the other; if that one is above,
+     the page is scrolled by the same amount at once, so nothing seems to move. A long open toggle is framed in the
+     course colour and ends with an "End of …" bar that can close it. */
+  const FOLDS = 'details.xl-ex, details.xl-fold, details.xl-model.is-fold, .xl-faq details, details.xs-fold, details.lg-fold';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const sumOf = d => d.querySelector(':scope > summary');
+  const keep = (el, fn) => { const y = el.getBoundingClientRect().top; fn(); const dy = el.getBoundingClientRect().top - y; if (Math.abs(dy) > .5) scrollBy({ top: dy, behavior: 'instant' }); };
+  const quiet = x => x.querySelectorAll('audio, video').forEach(a => a.pause());
+  const others = d => d.matches('.xl-ex') ? [...document.querySelectorAll('details.xl-ex[open]')] : d.matches('.xl-fold') ? [...d.parentElement.querySelectorAll(':scope > details.xl-fold[open]')] : [];
+  const closeOthers = d => { const o = others(d).filter(x => x !== d); if (o.length) keep(sumOf(d), () => o.forEach(x => { stop(x); x.open = false; quiet(x); })); };
+  const stop = d => { if (d._fold) { d._fold.cancel(); d._fold = null; } d.classList.remove('is-sliding'); };
+  const endBar = d => { if (d.querySelector(':scope > .fold-end') || !d.matches('.xl-ex, .xl-fold, .xs-fold, .lg-fold')) return;
+    const t = (sumOf(d)?.querySelector('b')?.textContent || '').trim(), bar = document.createElement('div');
+    bar.className = 'fold-end'; bar.innerHTML = `<span class="fold-end-tx"><small>End of</small> <b></b></span><button type="button" class="fold-end-btn" data-fold-close>Close<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>`;
+    bar.querySelector('b').textContent = t; d.appendChild(bar); };
+  const mark = d => { const tall = d.scrollHeight - (sumOf(d)?.offsetHeight || 0) > 420; d.classList.toggle('is-long', tall); if (tall) endBar(d); };
+  const slide = (d, from, to, done) => { if (calm.matches || Math.abs(to - from) < 2) { done && done(); return; }
+    const ms = Math.round(Math.min(520, Math.max(300, 240 + Math.abs(to - from) * .12)));
+    d.classList.add('is-sliding');
+    const a = d._fold = d.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: ms, easing: 'cubic-bezier(.25, .8, .25, 1)' });
+    a.onfinish = () => { d._fold = null; d.classList.remove('is-sliding'); done && done(); }; };
+  function fold(d, open) { const s = sumOf(d), h0 = d.offsetHeight; stop(d); d._closing = false;
+    if (open) { closeOthers(d); const from = d.open ? h0 : d.offsetHeight; d.open = true; mark(d); slide(d, from, d.offsetHeight); return; }
+    const shut = () => { d._closing = false; d.open = false; quiet(d); }, y = s.getBoundingClientRect().top, top = d.getBoundingClientRect().top;
+    if (top < y - 1 || top < 0) { shut(); keep2(d, y); return; }   // closed from far down a long toggle: no slide; the closed toggle takes the place of its title
+    d.open = false; const to = d.offsetHeight; d.open = true;
+    if (calm.matches || h0 - to < 2) { shut(); return; }
+    d._closing = true; slide(d, h0, to, shut); }
+  /* put the closed toggle where the reader was looking (y on the screen), and light it up for a moment */
+  const keep2 = (d, y) => { scrollBy({ top: d.getBoundingClientRect().top - Math.max(y, navTop() + 12), behavior: 'instant' }); d.classList.remove('is-flash'); void d.offsetWidth; d.classList.add('is-flash'); };
+  document.addEventListener('click', e => {
+    const c = e.target.closest?.('[data-fold-close]');
+    if (c) { const d = c.closest('details'); if (d) { e.preventDefault(); const y = c.getBoundingClientRect().top; stop(d); d.open = false; quiet(d); keep2(d, y - 20); } return; }
+    const s = e.target.closest?.('summary'); if (!s || e.defaultPrevented || e.button) return; const d = s.parentElement;
+    if (!d || !d.matches(FOLDS) || e.target.isContentEditable || d.closest('[contenteditable="true"]')) return;
+    e.preventDefault(); fold(d, !d.open || d._closing); });
+  /* opened some other way (a link, the keyboard, Studio): the same rules, without the slide */
+  document.addEventListener('toggle', e => { const d = e.target; if (!(d instanceof HTMLDetailsElement) || !d.matches(FOLDS)) return;
+    if (d.open) { closeOthers(d); mark(d); } else quiet(d); }, true);
 
   /* Learn videos: the cover starts the video; one video at a time; finishing a video ticks "I watched this video";
      if the relay cannot play it, Drive's own player takes its place */
