@@ -597,7 +597,8 @@ const isSheet = () => !!(lesson.sheet && window.IELTSSheet && !labHere && (!STUD
 function sheetPage() {
   const w = course.weeks.find(x => x.n === lesson.week), pl = UNITS && place(lesson.week, lesson.day), nx = nextLesson();
   const setHref = pl ? `#/skill/${lesson.week}/${pl.s.id}${pl.g.slots || pl.g.test ? '' : '/' + pl.g.id}` : '#/';
-  const trail = [w && { href: `#/skill/${lesson.week}`, label: w.theme }, pl && { href: `#/skill/${lesson.week}/${pl.s.id}`, label: pl.s.title }, pl && !pl.g.slots && !pl.g.test && { href: setHref, label: pl.g.title }].filter(Boolean);
+  /* the path at the top of the page: Home › the skill › Learn / Practise / Test › (a type of question) › this page */
+  const trail = [{ href: '#/', label: 'Home', home: true, ic: icon('home') }, w && { href: `#/skill/${lesson.week}`, label: w.short || w.theme, ic: partSvg(w), skill: true }, pl && { href: `#/skill/${lesson.week}/${pl.s.id}`, label: pl.s.title, ic: icon(pl.s.icon || 'book') }, pl && !pl.g.slots && !pl.g.test && { href: setHref, label: pl.g.title }].filter(Boolean);
   const tone = TONES[lesson.sections?.[0]?.tone] || TONES.teal;
   return window.IELTSSheet.page(lesson, { esc, icon, val: k => state.values[k], done: id => !!state.done[id], trail, inner: (bl, a) => inner(bl, a), edit: !!(builder && STUDIO() && lesson.learn), builder, name: pl ? pl.name : lesson.title,
     back: { href: setHref, label: pl && pl.g.open ? `All ${pl.g.title.toLowerCase()}` : pl && !pl.g.slots && !pl.g.test ? `${pl.g.title} exercises` : pl ? pl.s.title : 'Course map' },
@@ -1156,7 +1157,7 @@ function sectionPage(w, secId, grpId) {
 }
 /* the crumb of a lesson page: Course map / Listening / Part 2 / Exercise 7 */
 function lessonTrail() { if (!UNITS || !lesson.week || labHere) return ''; const w = course.weeks.find(x => x.n === lesson.week), pl = place(lesson.week, lesson.day);
-  return `<a href="#/skill/${lesson.week}">${esc(w?.theme || unitName(lesson.week))}</a><i>/</i>${pl && !pl.g.slots && !pl.g.test ? `<a href="#/skill/${lesson.week}/${pl.s.id}/${pl.g.id}">${esc(pl.g.title)}</a><i>/</i>` : pl ? `<a href="#/skill/${lesson.week}/${pl.s.id}">${esc(pl.s.title)}</a><i>/</i>` : ''}`; }
+  return `<a class="cr-skill" href="#/skill/${lesson.week}">${w ? `<span class="cr-ic">${partSvg(w)}</span>` : ''}<span>${esc(w?.short || w?.theme || unitName(lesson.week))}</span></a><i>/</i>${pl && !pl.g.slots && !pl.g.test ? `<a href="#/skill/${lesson.week}/${pl.s.id}/${pl.g.id}">${esc(pl.g.title)}</a><i>/</i>` : pl ? `<a href="#/skill/${lesson.week}/${pl.s.id}">${esc(pl.s.title)}</a><i>/</i>` : ''}`; }
 const crumbName = () => { if (!UNITS || !lesson.week) return whereLong(); const pl = place(lesson.week, lesson.day); return pl ? pl.name : `${DW} ${lesson.day}`; };
 /* The road map of one skill: its lessons in order. Done lessons are ticked, the first unfinished one is "Up next". */
 function skillMap(w) {
@@ -1765,8 +1766,9 @@ function weekPanel(n, route) {
 /* A skill with sections (Listening, Reading, Writing): a vertical-tab menu.
    Left: Learn · Practise · Test (point at one, or focus it, to see what is inside; click it to open its page).
    Middle: everything inside the section you point at: every lesson, every part or type of question, every test.
-   Right: two picture cards: what is up next, and the skill's own page. */
+   Right: one picture for the section you point at. */
 let mgSec = {};   // the section shown for each skill while the menu is open (by skill number)
+const MG_PIC = { learn: 'grad', practise: 'survey', test: 'watch' };
 const MG_ART = { listening: 'headset', reading: 'books', chart: 'survey', essay: 'laptop', discussion: 'chat', research: 'globe', critical: 'stamp' };
 function skillPanel(w, col, route) {
   const S = secOf(w), here = lesson.week === w.n && route !== 'home' && UNITS ? place(lesson.week, lesson.day) : null;
@@ -1801,22 +1803,21 @@ function skillPanel(w, col, route) {
       const list = [...Array(g.size)].map((_, i) => ({ n: i + 1, d: at[i + 1] })).filter(o => g.open || g.test ? o.d && o.d.status === 'ready' : true);
       const soon = g.test ? [...Array(g.size)].map((_, i) => i + 1).filter(n => !(at[n] && at[n].status === 'ready')) : [];
       body = list.length ? `<ol class="mg-grid${g.test ? ' is-tests' : ''}">${list.map(({ n, d }) => { const ready = d && d.status === 'ready';
-          const name = g.test ? `Test ${n}` : ready ? d.title : g.slots?.[n - 1] || `${g.noun || 'Lesson'} ${n}`, sub = g.test ? (ready ? d.book || d.sub : '') : ready ? d.sub : 'Coming soon';
+          const name = g.test ? `Test ${n}` : ready ? d.title : g.slots?.[n - 1] || `${g.noun || 'Lesson'} ${n}`, sub = g.test ? (ready ? d.book || d.sub : '') : ready ? '' : 'Coming soon';   // lessons: the name only
           return item(ready ? '#/' + d.id : '', n, name, sub, state(d)); }).join('')}</ol>` : `<p class="mg-empty">Coming soon.</p>`;
       if (soon.length && list.length) body += `<p class="mg-soon">${icon('clock')}${soon.length === 1 ? `Test ${soon[0]}` : `Tests ${soon[0]}–${soon[soon.length - 1]}`}: coming soon</p>`;
     }
     return `<section class="mg-pane" data-mg-pane="${x.id}"${x === on ? '' : ' hidden'}>${head}${body}</section>`; };
-  /* the picture cards */
-  const d = here ? w.days.find(x => x.id === lesson.id) : w.days.find(x => x.status === 'ready' && !isDone(x)) || w.days.find(x => x.status === 'ready');
-  const pl = d && place(w.n, d.day), art = k => window.IELTSSheetArt ? window.IELTSSheetArt(k, 'mg-art') : '';
-  const next = d ? `<a class="mg-card is-next" href="#/${d.id}"><span class="mg-card-pic">${art('mountain')}</span><span class="mg-card-tx"><small>${here ? 'You are here' : ME() ? `Up next for ${esc(ME())}` : 'Up next'}</small><b>${esc(d.title)}</b><em>${esc(pl ? [pl.s.title, pl.g.slots || pl.g.test ? null : pl.g.title].filter(Boolean).join(' · ') : '')}</em><span class="mg-card-go">${here ? 'Back to it' : 'Start'} ${icon('arrow')}</span></span></a>` : '';
-  const home = `<a class="mg-card is-skill" href="#/skill/${w.n}"><span class="mg-card-pic">${art(w.illus || MG_ART[w.art] || 'books')}</span><span class="mg-card-tx"><small>${esc(w.tag || 'All of it')}</small><b>${esc(w.theme)}</b><em>${all.ready ? `${pct}% done` : 'Coming soon'}</em><span class="mg-card-go">Open ${icon('arrow')}</span></span></a>`;
-  return `<div class="wb-grid is-mega" data-mg-skill="${w.n}" style="--wk:${col};--tc:${partColor(w)}">${rail}<div class="mg-body">${S.map(pane).join('')}</div><aside class="mg-cards">${next}${home}</aside></div>`;
+  /* one picture on the right, a different one for Learn, Practise and Test; it changes with the tab */
+  const art = k => window.IELTSSheetArt ? window.IELTSSheetArt(k, 'mg-art') : '';
+  const pics = S.map(x => `<figure class="mg-pic" data-mg-pic="${x.id}"${x === on ? '' : ' hidden'}>${art(MG_PIC[x.id] || MG_ART[w.art] || 'books')}</figure>`).join('');
+  return `<div class="wb-grid is-mega" data-mg-skill="${w.n}" style="--wk:${col};--tc:${partColor(w)}">${rail}<div class="mg-body">${S.map(pane).join('')}</div><aside class="mg-cards" aria-hidden="true">${pics}</aside></div>`;
 }
 /* show a section's contents (pointing, focus or a first tap) */
 function mgShow(tab) {
   const grid = tab.closest('.is-mega'); if (!grid || tab.classList.contains('is-on')) return; mgSec[+grid.dataset.mgSkill] = tab.dataset.mgSec;
   grid.querySelectorAll('.mg-tab').forEach(t => { const yes = t === tab; t.classList.toggle('is-on', yes); t.setAttribute('aria-current', yes ? 'true' : 'false'); });
+  grid.querySelectorAll('.mg-pic').forEach(p => { p.hidden = p.dataset.mgPic !== tab.dataset.mgSec; });
   grid.querySelectorAll('.mg-pane').forEach(p => { const yes = p.dataset.mgPane === tab.dataset.mgSec; p.hidden = !yes; if (yes) { p.classList.remove('in'); void p.offsetWidth; p.classList.add('in'); } });
 }
 /* the mouse on its way from a tab to the contents may cross another tab: wait a moment before switching then (menu aim) */
@@ -1962,6 +1963,7 @@ function parseRoute() {
 }
 function render() {
   const r = parseRoute();
+  $('#crumb')?.style.removeProperty('--cr');   // the breadcrumb's colour: set again below on a skill or lesson page
   { const sh = $('#side-home .side-tx'); if (sh && ME()) sh.textContent = MAP_NAME(); }   // "Isla’s course map"
   if (r.other) {
     const d = days.find(x => x.id === r.other);
@@ -1985,7 +1987,7 @@ function render() {
   if (route === 'planner' || route === 'notebook') {   // My workspace = the planner (Notes, Calendar, To-dos) + this lesson's Notebook; kept open across re-renders
     document.body.dataset.page = 'planner'; document.body.style.removeProperty('--accent'); document.body.style.removeProperty('--accent-bg');
     const nbTab = route === 'notebook', whereNb = labHere ? lesson.title : whereLong();
-    $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}</a><i>/</i>${nbTab ? `<a href="#/planner">My workspace</a><i>/</i><b>Notebook · ${esc(whereNb)}</b>` : '<b>My workspace</b>'}`;
+    $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}<span class="cr-home">Home</span></a><i>/</i>${nbTab ? `<a href="#/planner">My workspace</a><i>/</i><b>Notebook · ${esc(whereNb)}</b>` : '<b>My workspace</b>'}`;
     document.title = `${TAB()} · My workspace${nbTab ? ' · Notebook' : ''}`; paintStatus();
     const main = $('#main'), changed = main.dataset.route !== route; main.dataset.route = route;
     const P = window.DEC15Planner;
@@ -2003,7 +2005,7 @@ function render() {
   if (window.DEC15Planner?.mounted) window.DEC15Planner.unmount();
   if (route === 'board') {   // the class board: the teacher's whiteboard, live
     document.body.dataset.page = 'board'; document.body.style.removeProperty('--accent'); document.body.style.removeProperty('--accent-bg');
-    $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}</a><i>/</i><b>Class board</b>`;
+    $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}<span class="cr-home">Home</span></a><i>/</i><b>Class board</b>`;
     document.title = `${TAB()} · Class board`; paintStatus(); $('#main').dataset.route = 'board';
     $('#teacher-toggle').hidden = !isTeacher(); $('#present-toggle').hidden = !isTeacher(); document.body.classList.toggle('is-teacher', isTeacher());
     klass?.setWhere('board', 'Class board');
@@ -2015,7 +2017,7 @@ function render() {
   if (window.DEC15Board?.mounted) window.DEC15Board.unmount();
   if (route === 'chats') {   // Chats: class chat, study groups, private chats (js/chats.js); kept open across re-renders
     document.body.dataset.page = 'chats'; document.body.style.removeProperty('--accent'); document.body.style.removeProperty('--accent-bg');
-    $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}</a><i>/</i><b>Chats</b>`;
+    $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}<span class="cr-home">Home</span></a><i>/</i><b>Chats</b>`;
     document.title = `${TAB()} · Chats`; paintStatus(); $('#main').dataset.route = 'chats';
     $('#teacher-toggle').hidden = !isTeacher(); $('#present-toggle').hidden = !isTeacher(); document.body.classList.toggle('is-teacher', isTeacher());
     klass?.setWhere('chats', 'Chats');
@@ -2025,7 +2027,7 @@ function render() {
   if (chats?.mounted) chats.unmount();
   if (route === 'shared') {   // "Shared with me": forms classmates sent to this student (js/forms.js)
     document.body.dataset.page = 'shared'; document.body.style.removeProperty('--accent'); document.body.style.removeProperty('--accent-bg');
-    $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}</a><i>/</i><b>Shared with me</b>`;
+    $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}<span class="cr-home">Home</span></a><i>/</i><b>Shared with me</b>`;
     document.title = `${TAB()} · Shared with me`; paintStatus();
     const main = $('#main'), changed = main.dataset.route !== 'shared'; main.dataset.route = 'shared';
     main.innerHTML = forms ? forms.pageHTML(location.hash.slice(1)) : '';
@@ -2036,7 +2038,7 @@ function render() {
   }
   if (route === 'picker') {   // Name wheel (js/picker.js): pick a student or a group at random
     document.body.dataset.page = 'picker'; document.body.style.removeProperty('--accent'); document.body.style.removeProperty('--accent-bg');
-    $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}</a><i>/</i><b>Name wheel</b>`;
+    $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}<span class="cr-home">Home</span></a><i>/</i><b>Name wheel</b>`;
     document.title = `${TAB()} · Name wheel`; paintStatus();
     const main = $('#main'), changed = main.dataset.route !== route; main.dataset.route = route;
     if (changed) { main.innerHTML = '<div class="pk-root"></div>'; window.DEC15Picker.mount(main.firstChild); window.scrollTo(0, 0); }
@@ -2046,7 +2048,7 @@ function render() {
   }
   if (route === 'print') {   // Photocopiables: printable class activities for the teacher (course.printables)
     document.body.dataset.page = 'print'; document.body.style.removeProperty('--accent'); document.body.style.removeProperty('--accent-bg');
-    $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}</a><i>/</i><b>Photocopiables</b>`;
+    $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}<span class="cr-home">Home</span></a><i>/</i><b>Photocopiables</b>`;
     document.title = `${TAB()} · Photocopiables`; paintStatus();
     const main = $('#main'), changed = main.dataset.route !== route; main.dataset.route = route;
     main.innerHTML = printPage();
@@ -2057,7 +2059,7 @@ function render() {
   }
   if (route === 'downloads') {   // Downloads: forms to download and fill in (course.downloads)
     document.body.dataset.page = 'downloads'; document.body.style.removeProperty('--accent'); document.body.style.removeProperty('--accent-bg');
-    $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}</a><i>/</i><b>Downloads</b>`;
+    $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}<span class="cr-home">Home</span></a><i>/</i><b>Downloads</b>`;
     document.title = `${TAB()} · Downloads`; paintStatus();
     const main = $('#main'), changed = main.dataset.route !== route; main.dataset.route = route;
     main.innerHTML = downloadsPage();
@@ -2068,7 +2070,7 @@ function render() {
   }
   if (route === 'lab') {   // Skills Lab: the list of self-study lessons (course.lab)
     document.body.dataset.page = 'lab'; document.body.style.removeProperty('--accent'); document.body.style.removeProperty('--accent-bg');
-    $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}</a><i>/</i><b>${LABT}</b>`;
+    $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}<span class="cr-home">Home</span></a><i>/</i><b>${LABT}</b>`;
     document.title = `${TAB()} · ${LABT}`; paintStatus();
     const main = $('#main'), changed = main.dataset.route !== route; main.dataset.route = route;
     main.innerHTML = labPage();
@@ -2079,7 +2081,7 @@ function render() {
   }
   if (route === 'studio') {   // Studio home: drafts, new pages, export (js/studio.js)
     document.body.dataset.page = 'studio'; document.body.style.removeProperty('--accent'); document.body.style.removeProperty('--accent-bg');
-    $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}</a><i>/</i><b>Studio</b>`;
+    $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}<span class="cr-home">Home</span></a><i>/</i><b>Studio</b>`;
     document.title = `${TAB()} · Studio`; paintStatus();
     const main = $('#main'), changed = main.dataset.route !== route; main.dataset.route = route;
     main.innerHTML = studio.pageHTML();
@@ -2090,7 +2092,7 @@ function render() {
   }
   if (route === 'students') {   // Students (teacher only, js/students.js): add and remove who may sign in
     document.body.dataset.page = 'students'; document.body.style.removeProperty('--accent'); document.body.style.removeProperty('--accent-bg');
-    $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(MAP_NAME())}" title="${esc(MAP_NAME())}">${icon('home')}</a><i>/</i><b>Students</b>`;
+    $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(MAP_NAME())}" title="${esc(MAP_NAME())}">${icon('home')}<span class="cr-home">Home</span></a><i>/</i><b>Students</b>`;
     document.title = `${TAB()} · Students`; paintStatus();
     const main = $('#main'), changed = main.dataset.route !== route; main.dataset.route = route;
     if (changed || !main.querySelector('.stu-page')) { main.innerHTML = '<div class="stu-root"></div>'; window.scrollTo(0, 0); }
@@ -2099,7 +2101,7 @@ function render() {
   }
   if (route === 'band') {   // Band score calculator (js/band.js)
     document.body.dataset.page = 'band'; document.body.style.removeProperty('--accent'); document.body.style.removeProperty('--accent-bg');
-    $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}</a><i>/</i><b>Band calculator</b>`;
+    $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}<span class="cr-home">Home</span></a><i>/</i><b>Band calculator</b>`;
     document.title = `${TAB()} · Band calculator`; paintStatus();
     const main = $('#main'), changed = main.dataset.route !== route; main.dataset.route = route;
     if (changed || !main.querySelector('.bc-page')) { main.innerHTML = bandCalc.html(); window.scrollTo(0, 0); }
@@ -2111,7 +2113,9 @@ function render() {
   if (route === 'skill') {   // a skill's page: its map and its lessons (course.units)
     const w = course.weeks.find(x => x.n === skillRoute); homeWeek = w.n;
     document.body.dataset.page = 'skill'; document.body.style.setProperty('--accent', partColor(w)); document.body.style.setProperty('--accent-bg', `color-mix(in srgb, ${partColor(w)} 9%, #fff)`);
-    $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}</a><i>/</i><b>${esc(w.theme)}</b>`;
+    { const S = secOf(w), sec = S && (S.find(x => x.id === skillSec) || S.find(x => x.id === lsGet(CLS.id + '-sec-' + w.n, '')) || S[0]);
+      $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}<span class="cr-home">Home</span></a><i>/</i>${sec ? `<a class="cr-skill" href="#/skill/${w.n}"><span class="cr-ic">${partSvg(w)}</span><span>${esc(w.short || w.theme)}</span></a><i>/</i><b>${esc(sec.title)}</b>` : `<b class="cr-skill"><span class="cr-ic">${partSvg(w)}</span><span>${esc(w.theme)}</span></b>`}`; }
+    $('#crumb').style.setProperty('--cr', partColor(w));
     document.title = `${TAB()} · ${w.theme}`; paintStatus();
     const key = route + w.n + (secOf(w) ? '/' + (skillSec || '') : ''), main = $('#main'), changed = main.dataset.route !== key; main.dataset.route = key;
     main.innerHTML = `<div class="skill-page">${secOf(w) ? sectionPage(w, skillSec, skillGrp) : weekTabs()}</div>`;
@@ -2124,7 +2128,7 @@ function render() {
   if (route === 'calendar' || route === 'assessments') {   // DEC10 course guide (js/guide.js)
     const name = route === 'calendar' ? 'Course calendar' : 'Assessments';
     document.body.dataset.page = 'guide'; document.body.style.removeProperty('--accent'); document.body.style.removeProperty('--accent-bg');
-    $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}</a><i>/</i><b>${name}</b>`;
+    $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}<span class="cr-home">Home</span></a><i>/</i><b>${name}</b>`;
     document.title = `${TAB()} · ${name}`; paintStatus();
     const main = $('#main'), changed = main.dataset.route !== route; main.dataset.route = route;
     main.innerHTML = `<div class="gd-page${changed ? '' : ' no-anim'}">${route === 'calendar' ? guide.calendarHTML() : guide.assessmentsHTML()}</div>`;   // entrance animations only when the page opens
@@ -2142,10 +2146,11 @@ function render() {
   if (s) { document.body.style.setProperty('--accent', TONES[s.tone][0]); document.body.style.setProperty('--accent-bg', TONES[s.tone][1]); }
   else { document.body.style.removeProperty('--accent'); document.body.style.removeProperty('--accent-bg'); }
   const pageName = route === 'home' ? '' : s ? s.title : pageNames[route];
-  $('#crumb').innerHTML = route === 'home' ? `<a href="#/" aria-label="${esc(MAP_NAME())}" title="${esc(MAP_NAME())}">${icon('home')}</a><i>/</i><b>${esc(MAP_NAME())}</b>`
-    : sheet ? `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}</a><i>/</i>${lessonTrail()}<b>${esc(crumbName())}</b>`
-    : labHere && s ? `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}</a><i>/</i><a href="#/lab">${LABT}</a><i>/</i><b>${esc(lesson.title)}</b>`
-    : `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}</a><i>/</i>${labHere ? `<a href="#/lab">${LABT}</a><i>/</i>` : ''}${lessonTrail()}${route === 'overview' ? `<b>${esc(labHere ? lesson.title : crumbName())}</b>` : `<a href="${L('overview')}">${esc(labHere ? lesson.title : crumbName())}</a><i>/</i><b>${esc(pageName)}</b>`}`;
+  { const cw = UNITS && route !== 'home' && course.weeks.find(x => x.n === lesson.week); if (cw) $('#crumb').style.setProperty('--cr', partColor(cw)); else $('#crumb').style.removeProperty('--cr'); }
+  $('#crumb').innerHTML = route === 'home' ? `<a href="#/" aria-label="${esc(MAP_NAME())}" title="${esc(MAP_NAME())}">${icon('home')}<span class="cr-home">Home</span></a><i>/</i><b>${esc(MAP_NAME())}</b>`
+    : sheet ? `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}<span class="cr-home">Home</span></a><i>/</i>${lessonTrail()}<b>${esc(crumbName())}</b>`
+    : labHere && s ? `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}<span class="cr-home">Home</span></a><i>/</i><a href="#/lab">${LABT}</a><i>/</i><b>${esc(lesson.title)}</b>`
+    : `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}<span class="cr-home">Home</span></a><i>/</i>${labHere ? `<a href="#/lab">${LABT}</a><i>/</i>` : ''}${lessonTrail()}${route === 'overview' ? `<b>${esc(labHere ? lesson.title : crumbName())}</b>` : `<a href="${L('overview')}">${esc(labHere ? lesson.title : crumbName())}</a><i>/</i><b>${esc(pageName)}</b>`}`;
   document.title = `${TAB()} · ${route === 'home' ? 'Course map' : labHere ? LABT + ' · ' + lesson.title : `${whereLong(', ')}${route === 'overview' ? '' : ' · ' + pageName}`}`;
   if (!isTeacher() && state.teacher) state.teacher = false;
   $('#teacher-toggle').hidden = !isTeacher(); $('#present-toggle').hidden = !isTeacher();

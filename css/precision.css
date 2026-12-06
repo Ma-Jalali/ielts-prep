@@ -775,8 +775,18 @@
 [data-course="ielts"] .masthead .crumb > b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 5px 11px; border-radius: 999px; background: rgba(24, 33, 63, .06); color: var(--ink, #18213f); font-weight: 700; }
 [data-course="ielts"] .masthead .crumb > a:not(:first-child) { flex: none; }   /* the steps stay readable; only the current page shortens */
 [data-course="ielts"] .masthead .crumb > b { flex: 0 1 auto; min-width: 5ch; }
-.xs-trail .xs-crumbs { display: none; }   /* the bar at the top already shows where you are: one breadcrumb only */
 [data-course="ielts"] .masthead .crumb { container: crumb / inline-size; }
 @container crumb (max-width: 420px) {   /* not much room (the Dictionary docked beside the page): home › current page */
   [data-course="ielts"] .masthead .crumb > a:not(:first-child), [data-course="ielts"] .masthead .crumb > a:not(:first-child) + i { display: none; }
 }
+
+/* ── the breadcrumb, 2: "Home" beside its icon, the skill with its coloured icon tile, and the page you are on as a soft
+   pill in the skill's colour (--cr, set by app.js render) ── */
+[data-course="ielts"] .masthead .crumb > a:first-child { width: auto; display: inline-flex; align-items: center; gap: 6px; padding: 0 11px 0 8px; border-radius: 10px; font-weight: 650; }
+[data-course="ielts"] .masthead .crumb > a:first-child .icon { width: 15px; height: 15px; }
+[data-course="ielts"] .masthead .crumb .cr-skill { display: inline-flex; align-items: center; gap: 7px; max-width: none; padding: 3px 9px 3px 4px; color: var(--ink, #18213f); font-weight: 700; }
+[data-course="ielts"] .masthead .crumb .cr-ic { flex: none; width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; background: var(--cr, #18213f); color: #fff; }
+[data-course="ielts"] .masthead .crumb .cr-ic svg { width: 14px; height: 14px; }
+[data-course="ielts"] .masthead .crumb > b { background: color-mix(in srgb, var(--cr, #18213f) 11%, #fff); color: color-mix(in srgb, var(--cr, #18213f) 80%, #18213f); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cr, #18213f) 18%, transparent); }
+[data-course="ielts"] .masthead .crumb > b.cr-skill { display: inline-flex; padding: 3px 11px 3px 4px; }
+@container crumb (max-width: 520px) { [data-course="ielts"] .masthead .crumb .cr-home { display: none; } [data-course="ielts"] .masthead .crumb > a:first-child { padding: 0; width: 30px; justify-content: center; } }
