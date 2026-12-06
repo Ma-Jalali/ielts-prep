@@ -337,14 +337,25 @@ window.DEC15_COURSE = {
         { id: 'ieb2w2d2004', day: 2004, status: 'ready', title: 'Cambridge IELTS 21 · Test 4', book: 'Cambridge IELTS 21', sub: 'Academic · 3 passages · 40 questions · 60 min', art: 'reading', parts: ['Test 4'], stages: ['test'], tones: ['blue'], scripts: ['lessons/b2/reading/ieb2w2d2004.js'] },
       ] },
     { n: 3, theme: 'Writing Task 1 (Academic)', color: '#e2552f', group: 'skills', art: 'chart', short: 'Writing Task 1', tag: '150+ words · about 20 minutes', tone: 'clay', folder: 'lessons/b2/writing-task1', summary: '', 
-      /* pages are built in Studio and published online (table ielts_pages): an open group lists only the pages that exist */
+      /* Learn: nine lessons, each with the teacher's video (Google Drive folder 1G34gAQJ3Qc0ghn6vpNfyfXQYTdnmeY37), then
+         training and model answers. Never change a base once students have started. */
       sections: [
-        { id: 'learn', title: 'Learn', icon: 'book', blurb: 'Lessons: how Task 1 works and how to write it well.', groups: [
-          { id: 'learn', title: 'Lessons', base: 0, size: 99, open: true, noun: 'Lesson' }] },
+        { id: 'learn', title: 'Learn', icon: 'book', blurb: 'Lessons: how Task 1 works, then one lesson for each kind of chart or diagram, each with a video, training and model answers.', groups: [
+          { id: 'learn', title: 'Lessons', base: 0, size: 9, map: true, slots: ['Introduction to Task 1', 'Line graphs', 'Bar charts', 'Pie charts', 'Tables', 'Two different charts', 'Process diagrams', 'Maps', 'Overview'] }] },
         { id: 'practise', title: 'Practise', icon: 'target', blurb: 'Writing tasks to practise, with tips and model answers.', groups: [
           { id: 'tasks', title: 'Tasks', base: 100, size: 99, open: true, noun: 'Task' }] }
       ],
-      days: [] },
+      days: [
+        { id: 'ieb2w3d1', day: 1, status: 'ready', title: 'Introduction to Task 1', sub: 'The task, the marking and the four-paragraph plan', art: 'chart', parts: ['Lesson 1'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task1/ieb2w3d1.js'] },
+        { id: 'ieb2w3d2', day: 2, status: 'ready', title: 'Line graphs', sub: 'Changes over time: trends, verbs and adverbs', art: 'chart', parts: ['Lesson 2'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task1/ieb2w3d2.js'] },
+        { id: 'ieb2w3d3', day: 3, status: 'ready', title: 'Bar charts', sub: 'Comparing amounts between groups', art: 'chart', parts: ['Lesson 3'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task1/ieb2w3d3.js'] },
+        { id: 'ieb2w3d4', day: 4, status: 'ready', title: 'Pie charts', sub: 'Proportions, percentages and fractions', art: 'chart', parts: ['Lesson 4'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task1/ieb2w3d4.js'] },
+        { id: 'ieb2w3d5', day: 5, status: 'ready', title: 'Tables', sub: 'Choosing and grouping the key numbers', art: 'chart', parts: ['Lesson 5'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task1/ieb2w3d5.js'] },
+        { id: 'ieb2w3d6', day: 6, status: 'ready', title: 'Two different charts', sub: 'Linking two charts in one report', art: 'chart', parts: ['Lesson 6'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task1/ieb2w3d6.js'] },
+        { id: 'ieb2w3d7', day: 7, status: 'ready', title: 'Process diagrams', sub: 'Stages, sequencing words and the passive', art: 'chart', parts: ['Lesson 7'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task1/ieb2w3d7.js'] },
+        { id: 'ieb2w3d8', day: 8, status: 'ready', title: 'Maps', sub: 'How a place has changed', art: 'chart', parts: ['Lesson 8'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task1/ieb2w3d8.js'] },
+        { id: 'ieb2w3d9', day: 9, status: 'ready', title: 'Overview', sub: 'The key to band 7, and a course summary', art: 'chart', parts: ['Lesson 9'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task1/ieb2w3d9.js'] },
+      ] },
     { n: 4, theme: 'Writing Task 2', color: '#c2185b', group: 'skills', art: 'essay', short: 'Writing Task 2', tag: '250+ words · about 40 minutes', tone: 'clay', folder: 'lessons/b2/writing-task2', summary: '', 
       /* pages are built in Studio and published online (table ielts_pages): an open group lists only the pages that exist */
       sections: [
