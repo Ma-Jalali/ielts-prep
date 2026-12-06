@@ -59,12 +59,12 @@ window.DEC15_LESSON = {
     "anchor": "xl-words",
     "kicker": "Useful language",
     "title": "Words to reuse",
-    "intro": "The highlighted words from this answer, in order. Say each one in a sentence about a different chart.",
+    "intro": "The highlighted words from this answer, in order, with verbs in their base form (*rise*, not *rose*). Say each one in a sentence about a different chart.",
     "groups": [
      {
       "items": [
-       "outnumbered",
-       "made up a particularly large proportion",
+       "outnumber",
+       "make up a particularly large proportion",
        "gap was particularly large",
        "five times as many male students as",
        "equally represented",

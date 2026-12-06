@@ -12,7 +12,11 @@
    kind is one of the groups of the Model answers section (line, bar, pie, table, mixed, process, maps). Each kind has its
    own hundred of day numbers (line 101…, bar 201…): an answer's place in its kind gives its number, so add new answers at
    the end of their kind and never reorder them (the day id is the key of a student's "I have finished" tick).
-   Underlined phrases of the teacher's booklet are marked ==like this== (highlighted on the page).
+   Underlined phrases of the teacher's booklet are marked ==like this== (highlighted on the page). Include the article when it
+   belongs to the phrase (==a greater percentage of==, ==the majority==): students often leave it out.
+   "Words to reuse" lists those phrases again; tools/data/wt1-reuse-forms.json gives a verb phrase its base form there
+   ("rose to almost": "rise to almost"). Add a line to it for a new answer's past or -ing verb phrases; leave adjectives
+   (a marked increase), fixed phrases (according to, followed by) and whole clauses as they are.
    The charts are in assets/lessons/wt1/models/ (sNN.svg, drawn by tools/wt1-model-charts.py from the booklet's data). Each
    page shows the chart large under the task, and again small beside the model answer (tap it to see it large). */
 const fs = require('fs'), path = require('path');
@@ -27,18 +31,19 @@ const KINDS = {
   maps: { base: 700, name: 'map', tag: 'Maps', illus: 'map' }
 };
 const data = JSON.parse(fs.readFileSync(path.join(__dirname, 'data/wt1-models.json'), 'utf8'));
+const FORMS = JSON.parse(fs.readFileSync(path.join(__dirname, 'data/wt1-reuse-forms.json'), 'utf8'));
 const seen = {}, days = [];
 data.forEach(m => {
   const k = KINDS[m.kind]; if (!k) throw new Error(`Unknown kind "${m.kind}" (sample ${m.num})`);
   seen[m.kind] = (seen[m.kind] || 0) + 1;
   const n = seen[m.kind], day = k.base + n, id = `ieb2w3d${day}`;
-  const marks = []; m.paras.join(' ').replace(/==(.+?)==/g, (_, x) => { const t = x.trim().replace(/[,.;:]$/, ''); if (t && !marks.some(y => y.toLowerCase() === t.toLowerCase())) marks.push(t); });
+  const marks = []; m.paras.join(' ').replace(/==(.+?)==/g, (_, x) => { let t = x.trim().replace(/[,.;:]$/, ''); t = FORMS[t] || t; if (t && !marks.some(y => y.toLowerCase() === t.toLowerCase())) marks.push(t); });
   const blocks = [
     { type: 'image', anchor: 'xl-task', kicker: 'The task', intro: `*${m.prompt}*`, src: `assets/lessons/wt1/models/${m.img}`, alt: m.alt || `The ${k.name} for this task: ${m.title}.`, size: 'chart' },
     { type: 'model', anchor: 'xl-model', kicker: 'Model answer', title: m.title, intro: marks.length ? 'Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.' : 'Read it with the chart beside you.', text: m.paras.join('\n\n'), words: m.words ? `${m.words} words` : '',
       chart: `assets/lessons/wt1/models/${m.img}`, chartAlt: m.alt || `The ${k.name}: ${m.title}.` }
   ];
-  if (marks.length) blocks.push({ type: 'chips', anchor: 'xl-words', kicker: 'Useful language', title: 'Words to reuse', intro: 'The highlighted words from this answer, in order. Say each one in a sentence about a different chart.', groups: [{ items: marks }] });
+  if (marks.length) blocks.push({ type: 'chips', anchor: 'xl-words', kicker: 'Useful language', title: 'Words to reuse', intro: 'The highlighted words from this answer, in order, with verbs in their base form (*rise*, not *rose*). Say each one in a sentence about a different chart.', groups: [{ items: marks }] });
   const L = { id, week: 3, day, sheet: true, illus: k.illus, title: m.title, duration: 'About 10 minutes',
     journey: `A model answer for a ${k.name}. Look at the task and the chart first, then read the answer and notice the highlighted language.`,
     learn: { tags: ['Model answer', k.tag], jump: [['xl-task', 'The task', 'eye'], ['xl-model', 'Model answer', 'model'], ...(marks.length ? [['xl-words', 'Useful language', 'star']] : [])], blocks },

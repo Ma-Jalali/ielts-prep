@@ -59,7 +59,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-words",
     "kicker": "Useful language",
     "title": "Words to reuse",
-    "intro": "The highlighted words from this answer, in order. Say each one in a sentence about a different chart.",
+    "intro": "The highlighted words from this answer, in order, with verbs in their base form (*rise*, not *rose*). Say each one in a sentence about a different chart.",
     "groups": [
      {
       "items": [
@@ -68,21 +68,21 @@ window.DEC15_LESSON = {
        "for example",
        "Twenty years later",
        "though",
-       "remained unchanged",
-       "rose to",
+       "remain unchanged",
+       "rise to",
        "A similar situation",
-       "rose",
+       "rise",
        "almost",
-       "remained stable over the period",
+       "remain stable over the period",
        "at around",
        "Whereas",
-       "increased to",
+       "increase to",
        "by",
-       "grew only marginally",
+       "grow only marginally",
        "over the same period",
-       "declined",
+       "decline",
        "while",
-       "retained stable",
+       "retain stable (numbers)",
        "Thus"
       ]
      }

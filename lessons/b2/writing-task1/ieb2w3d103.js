@@ -59,7 +59,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-words",
     "kicker": "Useful language",
     "title": "Words to reuse",
-    "intro": "The highlighted words from this answer, in order. Say each one in a sentence about a different chart.",
+    "intro": "The highlighted words from this answer, in order, with verbs in their base form (*rise*, not *rose*). Say each one in a sentence about a different chart.",
     "groups": [
      {
       "items": [
@@ -70,25 +70,25 @@ window.DEC15_LESSON = {
        "while",
        "just over",
        "However",
-       "fell dramatically",
+       "fall dramatically",
        "approximately",
        "respectively",
-       "declined",
+       "decline",
        "significantly",
        "just below",
        "so",
        "although",
-       "remained the least popular",
+       "remain the least popular",
        "the most stable",
        "on the other hand",
-       "showed an upward trend",
-       "overtaking",
+       "show an upward trend",
+       "overtake",
        "By",
-       "soared",
+       "soar",
        "almost",
        "Overall",
-       "increased dramatically while",
-       "decreased",
+       "increase dramatically while",
+       "decrease",
        "over the period"
       ]
      }

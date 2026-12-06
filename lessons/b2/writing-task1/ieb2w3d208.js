@@ -49,7 +49,7 @@ window.DEC15_LESSON = {
     "kicker": "Model answer",
     "title": "Main reasons for choosing a career",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
-    "text": "The bar charts ==provide information== from a Greek survey about the main reasons for choosing a career among two age groups, 20-35 and 40-50.\n\n==It is clear that== the two groups were influenced by the various factors to different degrees, with the most influential factors which contributed to career choice for the 20-35 age group being money (27 per cent) and then parents (23 per cent). ==However==, the factors were the ==reverse== for the 40-50 age group, with parents affecting them most ==at== 30 per cent.\n\n==As regards== teachers and role models, the relative importance of each was again the other way round; nine and fifteen per cent ==respectively== for the younger group, and fourteen and eleven per cent for the older.\n\n==The only similarity between== the two age groups was that friends had less influence over career choice for the younger and older groups than any other factor, seven and ten per cent ==respectively==.",
+    "text": "The bar charts ==provide information== from a Greek survey about the main reasons for choosing a career among two age groups, 20-35 and 40-50.\n\n==It is clear that== the two groups were influenced by the various factors to different degrees, with the most influential factors which contributed to career choice for the 20-35 age group being money (27 per cent) and then parents (23 per cent). ==However==, the factors were ==the reverse== for the 40-50 age group, with parents affecting them most ==at== 30 per cent.\n\n==As regards== teachers and role models, the relative importance of each was again the other way round; nine and fifteen per cent ==respectively== for the younger group, and fourteen and eleven per cent for the older.\n\n==The only similarity between== the two age groups was that friends had less influence over career choice for the younger and older groups than any other factor, seven and ten per cent ==respectively==.",
     "words": "156 words",
     "chart": "assets/lessons/wt1/models/s14.svg",
     "chartAlt": "The bar chart: Main reasons for choosing a career."
@@ -59,14 +59,14 @@ window.DEC15_LESSON = {
     "anchor": "xl-words",
     "kicker": "Useful language",
     "title": "Words to reuse",
-    "intro": "The highlighted words from this answer, in order. Say each one in a sentence about a different chart.",
+    "intro": "The highlighted words from this answer, in order, with verbs in their base form (*rise*, not *rose*). Say each one in a sentence about a different chart.",
     "groups": [
      {
       "items": [
        "provide information",
        "It is clear that",
        "However",
-       "reverse",
+       "the reverse",
        "at",
        "As regards",
        "respectively",

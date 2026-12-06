@@ -59,14 +59,14 @@ window.DEC15_LESSON = {
     "anchor": "xl-words",
     "kicker": "Useful language",
     "title": "Words to reuse",
-    "intro": "The highlighted words from this answer, in order. Say each one in a sentence about a different chart.",
+    "intro": "The highlighted words from this answer, in order, with verbs in their base form (*rise*, not *rose*). Say each one in a sentence about a different chart.",
     "groups": [
      {
       "items": [
        "show the changes in the proportions of",
        "The most striking feature of the chart",
        "It is expected to see a dramatic increase",
-       "climbing from",
+       "climb from",
        "By contrast",
        "it is predicted that",
        "shrink",
@@ -74,7 +74,7 @@ window.DEC15_LESSON = {
        "will see the most significant fall",
        "it is anticipated that",
        "fare",
-       "represented",
+       "represent",
        "the projected figure",
        "a drop of more than",
        "compares with",

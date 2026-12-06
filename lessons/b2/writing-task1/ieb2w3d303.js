@@ -59,13 +59,13 @@ window.DEC15_LESSON = {
     "anchor": "xl-words",
     "kicker": "Useful language",
     "title": "Words to reuse",
-    "intro": "The highlighted words from this answer, in order. Say each one in a sentence about a different chart.",
+    "intro": "The highlighted words from this answer, in order, with verbs in their base form (*rise*, not *rose*). Say each one in a sentence about a different chart.",
     "groups": [
      {
       "items": [
        "The pie chart gives a breakdown of",
        "The most striking feature",
-       "accounted for",
+       "account for",
        "well over",
        "respectively",
        "a fifth",
@@ -76,8 +76,7 @@ window.DEC15_LESSON = {
        "the most significant",
        "insignificant",
        "at",
-       "the smallest of all",
-       "accounting for"
+       "the smallest of all"
       ]
      }
     ]

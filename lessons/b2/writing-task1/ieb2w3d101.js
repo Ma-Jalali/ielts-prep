@@ -49,7 +49,7 @@ window.DEC15_LESSON = {
     "kicker": "Model answer",
     "title": "Children's television viewing",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
-    "text": "The graph ==shows the number of== hours per day on average that children spent watching television.\n\n==The graph covers the period between== 1950 and 2010, and ==the vertical axis indicates== the number of hours per day spent on watching television.\n\nFrom 1950 to 1960, there was a ==modest rise== in the average number of hours children spent in front of the television set. This ==was followed by== a ==marked increase== from ==approximately== one hour to four hours of viewing per day among children between 1965 and 1985. ==Over the next five years==, there was a ==decrease==. ==However==, this trend proved ==negligible== as the viewing figure then ==rose again marginally==. ==Then==, there was another ==modest decline== in the hours children spent watching television.\n\n==Overall==, ==it can be concluded that== there has been a ==significant rise== in television viewing over the sixty-year period, though ==there is some indication that== this trend may be changing.",
+    "text": "The graph ==shows the number of== hours per day on average that children spent watching television.\n\n==The graph covers the period between== 1950 and 2010, and ==the vertical axis indicates== the number of hours per day spent on watching television.\n\nFrom 1950 to 1960, there was ==a modest rise== in the average number of hours children spent in front of the television set. This ==was followed by== ==a marked increase== from ==approximately== one hour to four hours of viewing per day among children between 1965 and 1985. ==Over the next five years==, there was ==a decrease==. ==However==, this trend proved ==negligible== as the viewing figure then ==rose again marginally==. ==Then==, there was another ==modest decline== in the hours children spent watching television.\n\n==Overall==, ==it can be concluded that== there has been ==a significant rise== in television viewing over the sixty-year period, though ==there is some indication that== this trend may be changing.",
     "words": "152 words",
     "chart": "assets/lessons/wt1/models/s01.svg",
     "chartAlt": "The line graph: Children's television viewing."
@@ -59,27 +59,27 @@ window.DEC15_LESSON = {
     "anchor": "xl-words",
     "kicker": "Useful language",
     "title": "Words to reuse",
-    "intro": "The highlighted words from this answer, in order. Say each one in a sentence about a different chart.",
+    "intro": "The highlighted words from this answer, in order, with verbs in their base form (*rise*, not *rose*). Say each one in a sentence about a different chart.",
     "groups": [
      {
       "items": [
        "shows the number of",
        "The graph covers the period between",
        "the vertical axis indicates",
-       "modest rise",
-       "was followed by",
-       "marked increase",
+       "a modest rise",
+       "be followed by",
+       "a marked increase",
        "approximately",
        "Over the next five years",
-       "decrease",
+       "a decrease",
        "However",
        "negligible",
-       "rose again marginally",
+       "rise again marginally",
        "Then",
        "modest decline",
        "Overall",
        "it can be concluded that",
-       "significant rise",
+       "a significant rise",
        "there is some indication that"
       ]
      }

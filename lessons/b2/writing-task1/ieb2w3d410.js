@@ -59,12 +59,12 @@ window.DEC15_LESSON = {
     "anchor": "xl-words",
     "kicker": "Useful language",
     "title": "Words to reuse",
-    "intro": "The highlighted words from this answer, in order. Say each one in a sentence about a different chart.",
+    "intro": "The highlighted words from this answer, in order, with verbs in their base form (*rise*, not *rose*). Say each one in a sentence about a different chart.",
     "groups": [
      {
       "items": [
        "shows changes in the percentages of",
-       "were divided into",
+       "be divided into",
        "The most common",
        "more than half",
        "The next most",
@@ -72,10 +72,10 @@ window.DEC15_LESSON = {
        "nearly half of",
        "higher than",
        "The least required skills involved",
-       "increased",
+       "increase",
        "So",
        "almost all",
-       "grew over the period",
+       "grow over the period",
        "the biggest rise"
       ]
      }

@@ -59,17 +59,16 @@ window.DEC15_LESSON = {
     "anchor": "xl-words",
     "kicker": "Useful language",
     "title": "Words to reuse",
-    "intro": "The highlighted words from this answer, in order. Say each one in a sentence about a different chart.",
+    "intro": "The highlighted words from this answer, in order, with verbs in their base form (*rise*, not *rose*). Say each one in a sentence about a different chart.",
     "groups": [
      {
       "items": [
-       "steadily increased",
+       "steadily increase",
        "The greatest increase",
-       "rising",
+       "rise",
        "Next",
-       "rose",
        "over the same period",
-       "increased",
+       "increase",
        "respectively",
        "The significant social changes reflected",
        "the proportion of",
