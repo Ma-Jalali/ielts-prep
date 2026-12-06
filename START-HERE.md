@@ -113,6 +113,27 @@ Nine Learn lessons, `ieb2w3d1`–`ieb2w3d9`, in `lessons/b2/writing-task1/`. Eac
 - **Every model answer puts the overview second**, straight after the introduction, and says so where the teacher's booklet put it at the end.
 - **Charts** are in `assets/lessons/wt1/`. The SVG charts are drawn by `tools/wt1-charts.py` (`python3 tools/wt1-charts.py`): change a number there and in the lesson together. The Youngsville map is a picture cropped from the booklet.
 
+## Writing Task 2: Learn
+
+Eleven Learn lessons, `ieb2w4d1`–`ieb2w4d11`, in `lessons/b2/writing-task2/`, built the same way as Writing Task 1: each is one Learn page with the teacher's video first. The videos are in the Google Drive folder `1fn7Z6-IOTQy9Fna-GJSFTvjAVR0-i4tD`, and each video's id is in `public.ielts_audio`.
+
+| Lesson | Topic |
+|---|---|
+| 1 | Course aims |
+| 2 | Introductions |
+| 3 | Main body paragraphs |
+| 4 | Conclusions |
+| 5 | Planning |
+| 6 | Opinion essays |
+| 7 | Discussion essays |
+| 8 | Problem and solution essays |
+| 9 | Two-part questions |
+| 10 | Extra help for agree or disagree questions |
+| 11 | Course summary (not a new lesson: it closes the course) |
+
+- **For now each lesson is the video only.** The training (tables, exercises) and model answers go below the video, in the same order as Task 1.
+- **Model answers** (the second tab) has one group for each kind of essay: Opinion (lessons 101–199), Discussion (201–), Problem and solution (301–), Two-part questions (401–). They are empty and say "will appear here soon" until the answers are added.
+
 ## Cambridge IELTS 21 (Listening and Academic Reading, Tests 1–4)
 
 The four tests of Cambridge IELTS 21 are Listening and Reading Tests 1–4 (lessons `ieb2w1d2001`–`2004` and `ieb2w2d2001`–`2004`). Writing and Speaking are not added. Reading is marked as **Academic**.
