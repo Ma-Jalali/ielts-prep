@@ -49,7 +49,7 @@ window.DEC15_LESSON = {
     "kicker": "Model answer",
     "title": "Consumption of fats",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
-    "text": "The diagram shows the consumption of fat including butter, margarine and low-fat spreads between 1971 and 1997.\n\n==Over the period== 1971 to 1997 ==as a whole==, there was a ==slight decline== in the consumption of butter and margarine and a ==corresponding rise== in the consumption of low-fat spreads. Butter was the most popular fat ==at the beginning of the period==, and consumption ==reached a peak of== about 150 grams per person per week in about 1975. ==Since then==, there has been a ==steady decline==. In 1981, the consumption of margarine exceeded that of butter for the first time, but ==since== 1987 there has been a ==marked fall== in the consumption of margarine, which seems ==set to continue==. Low-fat spreads were introduced in about 1984, and there has been a ==steady increase== in their consumption ==since then==, so that by about 1994, they were more ==popular== than butter and margarine.",
+    "text": "The diagram shows the consumption of fat including butter, margarine and low-fat spreads between 1971 and 1997.\n\n==Over the period== 1971 to 1997 ==as a whole==, there was ==a slight decline== in the consumption of butter and margarine and ==a corresponding rise== in the consumption of low-fat spreads. Butter was the most popular fat ==at the beginning of the period==, and consumption ==reached a peak of== about 150 grams per person per week in about 1975. ==Since then==, there has been ==a steady decline==. In 1981, the consumption of margarine exceeded that of butter for the first time, but ==since== 1987 there has been ==a marked fall== in the consumption of margarine, which seems ==set to continue==. Low-fat spreads were introduced in about 1984, and there has been ==a steady increase== in their consumption ==since then==, so that by about 1994, they were more ==popular== than butter and margarine.",
     "words": "151 words",
     "chart": "assets/lessons/wt1/models/s02.svg",
     "chartAlt": "The line graph: Consumption of fats."
@@ -59,22 +59,22 @@ window.DEC15_LESSON = {
     "anchor": "xl-words",
     "kicker": "Useful language",
     "title": "Words to reuse",
-    "intro": "The highlighted words from this answer, in order. Say each one in a sentence about a different chart.",
+    "intro": "The highlighted words from this answer, in order, with verbs in their base form (*rise*, not *rose*). Say each one in a sentence about a different chart.",
     "groups": [
      {
       "items": [
        "Over the period",
        "as a whole",
-       "slight decline",
-       "corresponding rise",
+       "a slight decline",
+       "a corresponding rise",
        "at the beginning of the period",
-       "reached a peak of",
+       "reach a peak of",
        "Since then",
-       "steady decline",
+       "a steady decline",
        "since",
-       "marked fall",
+       "a marked fall",
        "set to continue",
-       "steady increase",
+       "a steady increase",
        "popular"
       ]
      }

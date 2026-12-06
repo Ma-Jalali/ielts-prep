@@ -4187,5 +4187,1609 @@
     ]
    }
   ]
+ },
+ {
+  "num": 79,
+  "title": "Production of photographs using digital equipment",
+  "panels": [
+   {
+    "type": "flow",
+    "w": 780,
+    "cols": 3,
+    "nodes": [
+     {
+      "id": "cam",
+      "row": 0,
+      "col": 0,
+      "step": 1,
+      "group": 0,
+      "title": "Digital camera",
+      "lines": [
+       "Smart card",
+       "Capturing image",
+       "Recording"
+      ]
+     },
+     {
+      "id": "pc",
+      "row": 0,
+      "col": 1,
+      "step": 2,
+      "group": 1,
+      "title": "Computer",
+      "lines": [
+       "Editing (cutting, improving, formatting)"
+      ]
+     },
+     {
+      "id": "mail",
+      "row": 0,
+      "col": 2,
+      "kind": "io",
+      "title": "Sending (e-mail)"
+     },
+     {
+      "id": "cd",
+      "row": 1,
+      "col": 2,
+      "kind": "io",
+      "title": "Storing (CD)"
+     },
+     {
+      "id": "pr",
+      "row": 2,
+      "col": 1,
+      "step": 3,
+      "group": 2,
+      "title": "Printer",
+      "lines": [
+       "Printing"
+      ]
+     },
+     {
+      "id": "paper",
+      "row": 2,
+      "col": 2,
+      "kind": "io",
+      "title": "Photo paper"
+     },
+     {
+      "id": "out",
+      "row": 2,
+      "col": 0,
+      "kind": "io",
+      "title": "Photos",
+      "lines": [
+       "in colour",
+       "or black and white"
+      ]
+     }
+    ],
+    "edges": [
+     {
+      "from": "cam",
+      "to": "pc",
+      "label": "Downloading image"
+     },
+     {
+      "from": "pc",
+      "to": "mail"
+     },
+     {
+      "from": "pc",
+      "to": "cd",
+      "via": "v"
+     },
+     {
+      "from": "pc",
+      "to": "pr"
+     },
+     {
+      "from": "paper",
+      "to": "pr"
+     },
+     {
+      "from": "pr",
+      "to": "out"
+     }
+    ],
+    "gap": 100
+   }
+  ]
+ },
+ {
+  "num": 80,
+  "title": "Dry method of coffee production",
+  "panels": [
+   {
+    "type": "flow",
+    "w": 860,
+    "cols": 4,
+    "nodes": [
+     {
+      "id": "s1",
+      "row": 0,
+      "col": 0,
+      "step": 1,
+      "group": 2,
+      "title": "Beans sorted",
+      "lines": [
+       "by hand"
+      ]
+     },
+     {
+      "id": "s2",
+      "row": 0,
+      "col": 1,
+      "step": 2,
+      "group": 2,
+      "title": "Cleaned",
+      "lines": [
+       "sieve"
+      ]
+     },
+     {
+      "id": "s3",
+      "row": 0,
+      "col": 2,
+      "step": 3,
+      "group": 2,
+      "title": "Dried in sun",
+      "lines": [
+       "4 weeks"
+      ]
+     },
+     {
+      "id": "s4",
+      "row": 0,
+      "col": 3,
+      "step": 4,
+      "group": 2,
+      "title": "Raked and turned"
+     },
+     {
+      "id": "s5",
+      "row": 1,
+      "col": 3,
+      "step": 5,
+      "group": 2,
+      "title": "Stored in silo"
+     },
+     {
+      "id": "s6",
+      "row": 1,
+      "col": 2,
+      "step": 6,
+      "group": 2,
+      "title": "Sent to mill"
+     },
+     {
+      "id": "s7",
+      "row": 1,
+      "col": 1,
+      "step": 7,
+      "group": 0,
+      "title": "Hulling"
+     },
+     {
+      "id": "s8",
+      "row": 1,
+      "col": 0,
+      "step": 8,
+      "group": 0,
+      "title": "Grading"
+     },
+     {
+      "id": "s9",
+      "row": 2,
+      "col": 0,
+      "step": 9,
+      "group": 0,
+      "title": "Bagging"
+     },
+     {
+      "id": "s10",
+      "row": 2,
+      "col": 1,
+      "step": 10,
+      "group": 1,
+      "title": "Coffee sold"
+     },
+     {
+      "id": "s11",
+      "row": 2,
+      "col": 2,
+      "step": 11,
+      "group": 1,
+      "title": "Roast"
+     },
+     {
+      "id": "s12",
+      "row": 2,
+      "col": 3,
+      "step": 12,
+      "group": 1,
+      "title": "Packed and sold"
+     }
+    ],
+    "edges": [
+     {
+      "from": "s1",
+      "to": "s2"
+     },
+     {
+      "from": "s2",
+      "to": "s3"
+     },
+     {
+      "from": "s3",
+      "to": "s4"
+     },
+     {
+      "from": "s4",
+      "to": "s5"
+     },
+     {
+      "from": "s5",
+      "to": "s6"
+     },
+     {
+      "from": "s6",
+      "to": "s7"
+     },
+     {
+      "from": "s7",
+      "to": "s8"
+     },
+     {
+      "from": "s8",
+      "to": "s9"
+     },
+     {
+      "from": "s9",
+      "to": "s10"
+     },
+     {
+      "from": "s10",
+      "to": "s11"
+     },
+     {
+      "from": "s11",
+      "to": "s12"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 83,
+  "title": "Producing sugar from sugar beets",
+  "panels": [
+   {
+    "type": "flow",
+    "w": 860,
+    "cols": 4,
+    "nodes": [
+     {
+      "id": "dirt",
+      "row": 0,
+      "col": 1,
+      "kind": "io",
+      "title": "Dirt and rocks"
+     },
+     {
+      "id": "s1",
+      "row": 1,
+      "col": 0,
+      "step": 1,
+      "group": 0,
+      "title": "Beets",
+      "lines": [
+       "arrive by truck"
+      ]
+     },
+     {
+      "id": "s2",
+      "row": 1,
+      "col": 1,
+      "step": 2,
+      "group": 0,
+      "title": "Shaken",
+      "lines": [
+       "to remove dirt"
+      ]
+     },
+     {
+      "id": "s3",
+      "row": 1,
+      "col": 2,
+      "step": 3,
+      "group": 0,
+      "title": "Beet washer"
+     },
+     {
+      "id": "s4",
+      "row": 1,
+      "col": 3,
+      "step": 4,
+      "group": 1,
+      "title": "Cut up",
+      "lines": [
+       "to make cossettes (small pieces of beet)"
+      ]
+     },
+     {
+      "id": "s5",
+      "row": 2,
+      "col": 3,
+      "step": 5,
+      "group": 1,
+      "title": "Sugar juice",
+      "lines": [
+       "water at 70°C"
+      ]
+     },
+     {
+      "id": "s6",
+      "row": 2,
+      "col": 2,
+      "step": 6,
+      "group": 2,
+      "title": "Milk of lime added",
+      "lines": [
+       "to clean"
+      ]
+     },
+     {
+      "id": "s7",
+      "row": 2,
+      "col": 1,
+      "step": 7,
+      "group": 2,
+      "title": "Filter",
+      "lines": [
+       "pure clean sugar juice"
+      ]
+     },
+     {
+      "id": "s8",
+      "row": 2,
+      "col": 0,
+      "step": 8,
+      "group": 3,
+      "title": "Heated several times",
+      "lines": [
+       "to evaporate water"
+      ]
+     },
+     {
+      "id": "s9",
+      "row": 3,
+      "col": 0,
+      "step": 9,
+      "group": 3,
+      "title": "Centrifuge",
+      "lines": [
+       "to crystallize"
+      ]
+     },
+     {
+      "id": "sugar",
+      "row": 3,
+      "col": 1,
+      "kind": "io",
+      "title": "Sugar"
+     }
+    ],
+    "edges": [
+     {
+      "from": "s1",
+      "to": "s2"
+     },
+     {
+      "from": "s2",
+      "to": "s3"
+     },
+     {
+      "from": "s3",
+      "to": "s4"
+     },
+     {
+      "from": "s4",
+      "to": "s5"
+     },
+     {
+      "from": "s5",
+      "to": "s6"
+     },
+     {
+      "from": "s6",
+      "to": "s7"
+     },
+     {
+      "from": "s7",
+      "to": "s8"
+     },
+     {
+      "from": "s8",
+      "to": "s9"
+     },
+     {
+      "from": "s9",
+      "to": "sugar"
+     },
+     {
+      "from": "s2",
+      "to": "dirt"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 84,
+  "title": "Recycling aluminum cans",
+  "panels": [
+   {
+    "type": "flow",
+    "w": 760,
+    "cols": 3,
+    "nodes": [
+     {
+      "id": "s1",
+      "row": 0,
+      "col": 0,
+      "step": 1,
+      "group": 0,
+      "title": "Collection"
+     },
+     {
+      "id": "s2",
+      "row": 0,
+      "col": 1,
+      "step": 2,
+      "group": 0,
+      "title": "Cleaning, sorting, shredding and compression"
+     },
+     {
+      "id": "s3",
+      "row": 0,
+      "col": 2,
+      "step": 3,
+      "group": 1,
+      "title": "Heating"
+     },
+     {
+      "id": "s4",
+      "row": 1,
+      "col": 2,
+      "step": 4,
+      "group": 1,
+      "title": "Rolling",
+      "lines": [
+       "2.5 mm – 6 mm thick"
+      ]
+     },
+     {
+      "id": "s5",
+      "row": 1,
+      "col": 1,
+      "step": 5,
+      "group": 2,
+      "title": "Recycling",
+      "lines": [
+       "new drink cans"
+      ]
+     },
+     {
+      "id": "s6",
+      "row": 1,
+      "col": 0,
+      "step": 6,
+      "group": 2,
+      "title": "Refuse",
+      "lines": [
+       "74% recycled (UK)"
+      ]
+     }
+    ],
+    "edges": [
+     {
+      "from": "s1",
+      "to": "s2"
+     },
+     {
+      "from": "s2",
+      "to": "s3"
+     },
+     {
+      "from": "s3",
+      "to": "s4"
+     },
+     {
+      "from": "s4",
+      "to": "s5"
+     },
+     {
+      "from": "s5",
+      "to": "s6"
+     },
+     {
+      "from": "s6",
+      "to": "s1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 85,
+  "title": "How a daily newspaper is made",
+  "panels": [
+   {
+    "type": "flow",
+    "w": 860,
+    "cols": 4,
+    "nodes": [
+     {
+      "id": "tim",
+      "row": 0,
+      "col": 0,
+      "kind": "io",
+      "title": "Timber",
+      "lines": [
+       "trees cut down"
+      ]
+     },
+     {
+      "id": "s1",
+      "row": 0,
+      "col": 1,
+      "step": 1,
+      "group": 0,
+      "title": "De-barker"
+     },
+     {
+      "id": "s2",
+      "row": 0,
+      "col": 2,
+      "step": 2,
+      "group": 0,
+      "title": "Chipping machine"
+     },
+     {
+      "id": "s3",
+      "row": 0,
+      "col": 3,
+      "step": 3,
+      "group": 0,
+      "title": "Mechanical pulping process refiner"
+     },
+     {
+      "id": "s4",
+      "row": 1,
+      "col": 3,
+      "step": 4,
+      "group": 0,
+      "title": "Hydrapulper",
+      "lines": [
+       "pulp"
+      ]
+     },
+     {
+      "id": "s5",
+      "row": 1,
+      "col": 2,
+      "step": 5,
+      "group": 1,
+      "title": "Blend chest"
+     },
+     {
+      "id": "s6",
+      "row": 1,
+      "col": 1,
+      "step": 6,
+      "group": 1,
+      "title": "Refining"
+     },
+     {
+      "id": "s7",
+      "row": 1,
+      "col": 0,
+      "step": 7,
+      "group": 1,
+      "title": "Screening & cleaning"
+     },
+     {
+      "id": "s8",
+      "row": 2,
+      "col": 0,
+      "step": 8,
+      "group": 2,
+      "title": "Paper machine",
+      "lines": [
+       "wire, press and dryer sections",
+       "calendar rolls"
+      ]
+     },
+     {
+      "id": "s9",
+      "row": 3,
+      "col": 0,
+      "step": 9,
+      "group": 3,
+      "title": "Printing"
+     },
+     {
+      "id": "s10",
+      "row": 3,
+      "col": 1,
+      "step": 10,
+      "group": 3,
+      "title": "Distribution"
+     },
+     {
+      "id": "s11",
+      "row": 3,
+      "col": 2,
+      "step": 11,
+      "group": 4,
+      "title": "Recycling",
+      "lines": [
+       "old newspapers"
+      ]
+     },
+     {
+      "id": "s12",
+      "row": 2,
+      "col": 3,
+      "step": 12,
+      "group": 4,
+      "title": "Hydrapulper",
+      "lines": [
+       "pulp"
+      ]
+     },
+     {
+      "id": "s13",
+      "row": 2,
+      "col": 2,
+      "step": 13,
+      "group": 4,
+      "title": "De-inking cell"
+     }
+    ],
+    "edges": [
+     {
+      "from": "tim",
+      "to": "s1"
+     },
+     {
+      "from": "s1",
+      "to": "s2"
+     },
+     {
+      "from": "s2",
+      "to": "s3"
+     },
+     {
+      "from": "s3",
+      "to": "s4"
+     },
+     {
+      "from": "s4",
+      "to": "s5"
+     },
+     {
+      "from": "s5",
+      "to": "s6"
+     },
+     {
+      "from": "s6",
+      "to": "s7"
+     },
+     {
+      "from": "s7",
+      "to": "s8"
+     },
+     {
+      "from": "s8",
+      "to": "s9"
+     },
+     {
+      "from": "s9",
+      "to": "s10"
+     },
+     {
+      "from": "s10",
+      "to": "s11"
+     },
+     {
+      "from": "s11",
+      "to": "s12"
+     },
+     {
+      "from": "s12",
+      "to": "s13"
+     },
+     {
+      "from": "s13",
+      "to": "s5"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 86,
+  "title": "Recycling waste paper to make better quality paper",
+  "panels": [
+   {
+    "type": "flow",
+    "w": 860,
+    "cols": 4,
+    "nodes": [
+     {
+      "id": "in",
+      "row": 0,
+      "col": 0,
+      "kind": "io",
+      "title": "Waste paper",
+      "lines": [
+       "loose sheets"
+      ]
+     },
+     {
+      "id": "s1",
+      "row": 0,
+      "col": 1,
+      "step": 1,
+      "group": 0,
+      "title": "Remove clips, plastic, staples"
+     },
+     {
+      "id": "s2",
+      "row": 0,
+      "col": 2,
+      "step": 2,
+      "group": 0,
+      "title": "Sort into categories",
+      "lines": [
+       "e.g. newspaper, computer paper"
+      ]
+     },
+     {
+      "id": "s3",
+      "row": 0,
+      "col": 3,
+      "step": 3,
+      "group": 1,
+      "title": "Remove ink",
+      "lines": [
+       "by soaking paper and breaking up",
+       "adding chemicals"
+      ]
+     },
+     {
+      "id": "s4",
+      "row": 1,
+      "col": 3,
+      "step": 4,
+      "group": 1,
+      "title": "Other materials added to pulp",
+      "lines": [
+       "bleach, dyes"
+      ]
+     },
+     {
+      "id": "s5",
+      "row": 1,
+      "col": 2,
+      "step": 5,
+      "group": 2,
+      "title": "Pass through heavy roller",
+      "lines": [
+       "squeeze water"
+      ]
+     },
+     {
+      "id": "s6",
+      "row": 1,
+      "col": 1,
+      "step": 6,
+      "group": 2,
+      "title": "Press and flatten",
+      "lines": [
+       "into thin sheets"
+      ]
+     },
+     {
+      "id": "s7",
+      "row": 1,
+      "col": 0,
+      "step": 7,
+      "group": 2,
+      "title": "Dry in furnaces"
+     },
+     {
+      "id": "s8",
+      "row": 2,
+      "col": 0,
+      "step": 8,
+      "group": 3,
+      "title": "Polish and treat final products"
+     },
+     {
+      "id": "s9",
+      "row": 2,
+      "col": 1,
+      "step": 9,
+      "group": 3,
+      "title": "Cut into sheets or rolls"
+     },
+     {
+      "id": "s10",
+      "row": 2,
+      "col": 2,
+      "step": 10,
+      "group": 3,
+      "title": "Package product",
+      "lines": [
+       "for distribution to customers"
+      ]
+     }
+    ],
+    "edges": [
+     {
+      "from": "in",
+      "to": "s1"
+     },
+     {
+      "from": "s1",
+      "to": "s2"
+     },
+     {
+      "from": "s2",
+      "to": "s3"
+     },
+     {
+      "from": "s3",
+      "to": "s4"
+     },
+     {
+      "from": "s4",
+      "to": "s5"
+     },
+     {
+      "from": "s5",
+      "to": "s6"
+     },
+     {
+      "from": "s6",
+      "to": "s7"
+     },
+     {
+      "from": "s7",
+      "to": "s8"
+     },
+     {
+      "from": "s8",
+      "to": "s9"
+     },
+     {
+      "from": "s9",
+      "to": "s10"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 87,
+  "title": "Production of a lead pencil",
+  "panels": [
+   {
+    "type": "flow",
+    "w": 860,
+    "cols": 3,
+    "nodes": [
+     {
+      "id": "s1",
+      "row": 0,
+      "col": 0,
+      "step": 1,
+      "group": 2,
+      "title": "Seeds cultivated",
+      "lines": [
+       "in nursery"
+      ]
+     },
+     {
+      "id": "s2",
+      "row": 0,
+      "col": 1,
+      "step": 2,
+      "group": 2,
+      "title": "Replanted"
+     },
+     {
+      "id": "s3",
+      "row": 0,
+      "col": 2,
+      "step": 3,
+      "group": 2,
+      "title": "Thinned"
+     },
+     {
+      "id": "s4",
+      "row": 1,
+      "col": 2,
+      "step": 4,
+      "group": 7,
+      "title": "Cut down",
+      "lines": [
+       "logs"
+      ]
+     },
+     {
+      "id": "s5",
+      "row": 1,
+      "col": 1,
+      "step": 5,
+      "group": 7,
+      "title": "Thin 'slats'"
+     },
+     {
+      "id": "s6",
+      "row": 1,
+      "col": 0,
+      "step": 6,
+      "group": 7,
+      "title": "Treated",
+      "lines": [
+       "dried"
+      ]
+     },
+     {
+      "id": "s7",
+      "row": 2,
+      "col": 0,
+      "step": 7,
+      "group": 0,
+      "title": "Groove cut",
+      "lines": [
+       "glue added"
+      ]
+     },
+     {
+      "id": "s8",
+      "row": 2,
+      "col": 1,
+      "step": 8,
+      "group": 0,
+      "title": "Black lead",
+      "lines": [
+       "put in groove"
+      ]
+     },
+     {
+      "id": "s9",
+      "row": 2,
+      "col": 2,
+      "step": 9,
+      "group": 0,
+      "title": "Sandwich",
+      "lines": [
+       "new slat on top"
+      ]
+     },
+     {
+      "id": "s10",
+      "row": 3,
+      "col": 2,
+      "step": 10,
+      "group": 0,
+      "title": "Heat",
+      "lines": [
+       "hard-pressed"
+      ]
+     },
+     {
+      "id": "s11",
+      "row": 3,
+      "col": 1,
+      "step": 11,
+      "group": 1,
+      "title": "Cut",
+      "lines": [
+       "into pencils"
+      ]
+     },
+     {
+      "id": "s12",
+      "row": 3,
+      "col": 0,
+      "step": 12,
+      "group": 1,
+      "title": "Painted, sharpened, stamped"
+     }
+    ],
+    "edges": [
+     {
+      "from": "s1",
+      "to": "s2",
+      "label": "4 months"
+     },
+     {
+      "from": "s2",
+      "to": "s3",
+      "label": "3 years"
+     },
+     {
+      "from": "s3",
+      "to": "s4",
+      "label": "14 years"
+     },
+     {
+      "from": "s4",
+      "to": "s5"
+     },
+     {
+      "from": "s5",
+      "to": "s6"
+     },
+     {
+      "from": "s6",
+      "to": "s7",
+      "label": "60 days"
+     },
+     {
+      "from": "s7",
+      "to": "s8"
+     },
+     {
+      "from": "s8",
+      "to": "s9"
+     },
+     {
+      "from": "s9",
+      "to": "s10"
+     },
+     {
+      "from": "s10",
+      "to": "s11"
+     },
+     {
+      "from": "s11",
+      "to": "s12"
+     }
+    ],
+    "gap": 90
+   }
+  ]
+ },
+ {
+  "num": 88,
+  "title": "Pencil making",
+  "panels": [
+   {
+    "type": "flow",
+    "w": 860,
+    "cols": 4,
+    "nodes": [
+     {
+      "id": "gr",
+      "row": 0,
+      "col": 0,
+      "kind": "io",
+      "title": "Ground graphite",
+      "lines": [
+       "clay, H2O"
+      ]
+     },
+     {
+      "id": "s1",
+      "row": 0,
+      "col": 1,
+      "step": 1,
+      "group": 0,
+      "title": "Graphite dough"
+     },
+     {
+      "id": "s2",
+      "row": 0,
+      "col": 2,
+      "step": 2,
+      "group": 0,
+      "title": "Forming press",
+      "lines": [
+       "graphite rod"
+      ]
+     },
+     {
+      "id": "s3",
+      "row": 0,
+      "col": 3,
+      "step": 3,
+      "group": 0,
+      "title": "Leads",
+      "lines": [
+       "cut to pencil length"
+      ]
+     },
+     {
+      "id": "s4",
+      "row": 1,
+      "col": 3,
+      "step": 4,
+      "group": 0,
+      "title": "Drying"
+     },
+     {
+      "id": "s5",
+      "row": 1,
+      "col": 2,
+      "step": 5,
+      "group": 0,
+      "title": "Oven",
+      "lines": [
+       "800°C"
+      ]
+     },
+     {
+      "id": "wood",
+      "row": 2,
+      "col": 0,
+      "kind": "io",
+      "title": "Pencil cases",
+      "lines": [
+       "wood"
+      ]
+     },
+     {
+      "id": "s6",
+      "row": 2,
+      "col": 1,
+      "step": 6,
+      "group": 1,
+      "title": "Groove cut in wooden slat"
+     },
+     {
+      "id": "s7",
+      "row": 2,
+      "col": 2,
+      "step": 7,
+      "group": 1,
+      "title": "Glue and leads",
+      "lines": [
+       "in each groove"
+      ]
+     },
+     {
+      "id": "s8",
+      "row": 2,
+      "col": 3,
+      "step": 8,
+      "group": 1,
+      "title": "'Sandwich' of slats"
+     },
+     {
+      "id": "s9",
+      "row": 3,
+      "col": 3,
+      "step": 9,
+      "group": 1,
+      "title": "Separated",
+      "lines": [
+       "into pencils"
+      ]
+     },
+     {
+      "id": "s10",
+      "row": 3,
+      "col": 2,
+      "step": 10,
+      "group": 1,
+      "title": "Shaping machine",
+      "lines": [
+       "creates smooth finish"
+      ]
+     },
+     {
+      "id": "fin",
+      "row": 3,
+      "col": 1,
+      "kind": "io",
+      "title": "Finished pencil"
+     }
+    ],
+    "edges": [
+     {
+      "from": "gr",
+      "to": "s1"
+     },
+     {
+      "from": "s1",
+      "to": "s2"
+     },
+     {
+      "from": "s2",
+      "to": "s3"
+     },
+     {
+      "from": "s3",
+      "to": "s4"
+     },
+     {
+      "from": "s4",
+      "to": "s5"
+     },
+     {
+      "from": "s5",
+      "to": "s7"
+     },
+     {
+      "from": "wood",
+      "to": "s6"
+     },
+     {
+      "from": "s6",
+      "to": "s7"
+     },
+     {
+      "from": "s7",
+      "to": "s8"
+     },
+     {
+      "from": "s8",
+      "to": "s9"
+     },
+     {
+      "from": "s9",
+      "to": "s10"
+     },
+     {
+      "from": "s10",
+      "to": "fin"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 89,
+  "title": "How sewage passes through a sewage treatment unit",
+  "panels": [
+   {
+    "type": "flow",
+    "w": 860,
+    "cols": 4,
+    "nodes": [
+     {
+      "id": "cro",
+      "row": 0,
+      "col": 1,
+      "kind": "io",
+      "title": "Sewage",
+      "lines": [
+       "from Cronulla"
+      ]
+     },
+     {
+      "id": "kur",
+      "row": 1,
+      "col": 2,
+      "kind": "io",
+      "title": "Sewage",
+      "lines": [
+       "from Kurnell"
+      ]
+     },
+     {
+      "id": "s1",
+      "row": 1,
+      "col": 1,
+      "step": 1,
+      "group": 0,
+      "title": "Screening filter"
+     },
+     {
+      "id": "sd",
+      "row": 1,
+      "col": 0,
+      "group": 1,
+      "title": "Screening dewatering"
+     },
+     {
+      "id": "t1",
+      "row": 0,
+      "col": 0,
+      "kind": "io",
+      "title": "Trucked to landfill"
+     },
+     {
+      "id": "s2",
+      "row": 2,
+      "col": 1,
+      "step": 2,
+      "group": 0,
+      "title": "Grit tanks"
+     },
+     {
+      "id": "gd",
+      "row": 2,
+      "col": 2,
+      "group": 1,
+      "title": "Grit dewatering"
+     },
+     {
+      "id": "t2",
+      "row": 2,
+      "col": 3,
+      "kind": "io",
+      "title": "Trucked to landfill"
+     },
+     {
+      "id": "s3",
+      "row": 3,
+      "col": 1,
+      "step": 3,
+      "group": 0,
+      "title": "Sedimentation tanks",
+      "lines": [
+       "chemicals added"
+      ]
+     },
+     {
+      "id": "dig",
+      "row": 3,
+      "col": 2,
+      "group": 1,
+      "title": "Sludge digester"
+     },
+     {
+      "id": "s4",
+      "row": 4,
+      "col": 1,
+      "step": 4,
+      "group": 0,
+      "title": "Fine screens"
+     },
+     {
+      "id": "out",
+      "row": 4,
+      "col": 2,
+      "kind": "io",
+      "title": "To outlet at Potter's Point"
+     }
+    ],
+    "edges": [
+     {
+      "from": "cro",
+      "to": "s1"
+     },
+     {
+      "from": "kur",
+      "to": "s1"
+     },
+     {
+      "from": "s1",
+      "to": "sd"
+     },
+     {
+      "from": "sd",
+      "to": "t1"
+     },
+     {
+      "from": "s1",
+      "to": "s2"
+     },
+     {
+      "from": "s2",
+      "to": "gd"
+     },
+     {
+      "from": "gd",
+      "to": "t2"
+     },
+     {
+      "from": "s2",
+      "to": "s3"
+     },
+     {
+      "from": "s3",
+      "to": "dig",
+      "label": "sludge"
+     },
+     {
+      "from": "s3",
+      "to": "s4"
+     },
+     {
+      "from": "s4",
+      "to": "out"
+     },
+     {
+      "from": "s4",
+      "to": "sd",
+      "dashed": true
+     }
+    ],
+    "gap": 56
+   }
+  ],
+  "note": "Sedimentation: the process of depositing sediment, the solid material that settles at the bottom of a liquid. Grit: very small pieces of stone or sand. Sludge: thick, soft, wet mud or a substance that looks like it."
+ },
+ {
+  "num": 90,
+  "title": "Producing energy from coal",
+  "panels": [
+   {
+    "type": "flow",
+    "w": 860,
+    "cols": 4,
+    "nodes": [
+     {
+      "id": "ox",
+      "row": 0,
+      "col": 1,
+      "kind": "io",
+      "title": "Oxygen"
+     },
+     {
+      "id": "coal",
+      "row": 1,
+      "col": 0,
+      "kind": "io",
+      "title": "Coal",
+      "lines": [
+       "mined, carried by conveyor belt"
+      ]
+     },
+     {
+      "id": "s1",
+      "row": 1,
+      "col": 1,
+      "step": 1,
+      "group": 0,
+      "title": "Furnace"
+     },
+     {
+      "id": "slag",
+      "row": 1,
+      "col": 2,
+      "kind": "io",
+      "title": "Slag"
+     },
+     {
+      "id": "bad",
+      "row": 2,
+      "col": 0,
+      "kind": "io",
+      "title": "CO2, mercury, sulphur"
+     },
+     {
+      "id": "s2",
+      "row": 2,
+      "col": 1,
+      "step": 2,
+      "group": 0,
+      "title": "Removal"
+     },
+     {
+      "id": "s3",
+      "row": 3,
+      "col": 1,
+      "step": 3,
+      "group": 1,
+      "title": "Gas turbine"
+     },
+     {
+      "id": "s4",
+      "row": 3,
+      "col": 2,
+      "step": 4,
+      "group": 1,
+      "title": "Generator"
+     },
+     {
+      "id": "el",
+      "row": 4,
+      "col": 3,
+      "kind": "io",
+      "title": "Electricity"
+     },
+     {
+      "id": "flue",
+      "row": 4,
+      "col": 0,
+      "kind": "io",
+      "title": "Flue gases"
+     },
+     {
+      "id": "s5",
+      "row": 4,
+      "col": 1,
+      "step": 5,
+      "group": 2,
+      "title": "Heat recovery steam generator"
+     },
+     {
+      "id": "s6",
+      "row": 5,
+      "col": 1,
+      "step": 6,
+      "group": 2,
+      "title": "Steam turbine"
+     },
+     {
+      "id": "s7",
+      "row": 5,
+      "col": 2,
+      "step": 7,
+      "group": 2,
+      "title": "Generator"
+     }
+    ],
+    "edges": [
+     {
+      "from": "coal",
+      "to": "s1"
+     },
+     {
+      "from": "ox",
+      "to": "s1"
+     },
+     {
+      "from": "s1",
+      "to": "slag"
+     },
+     {
+      "from": "s1",
+      "to": "s2",
+      "label": "raw syngas"
+     },
+     {
+      "from": "s2",
+      "to": "bad"
+     },
+     {
+      "from": "s2",
+      "to": "s3",
+      "label": "purified syngas"
+     },
+     {
+      "from": "s3",
+      "to": "s4"
+     },
+     {
+      "from": "s4",
+      "to": "el"
+     },
+     {
+      "from": "s3",
+      "to": "s5",
+      "label": "hot exhaust gases"
+     },
+     {
+      "from": "s5",
+      "to": "flue"
+     },
+     {
+      "from": "s5",
+      "to": "s6",
+      "label": "steam"
+     },
+     {
+      "from": "s6",
+      "to": "s7"
+     },
+     {
+      "from": "s7",
+      "to": "el"
+     }
+    ]
+   }
+  ]
  }
 ]

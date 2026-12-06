@@ -59,7 +59,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-words",
     "kicker": "Useful language",
     "title": "Words to reuse",
-    "intro": "The highlighted words from this answer, in order. Say each one in a sentence about a different chart.",
+    "intro": "The highlighted words from this answer, in order, with verbs in their base form (*rise*, not *rose*). Say each one in a sentence about a different chart.",
     "groups": [
      {
       "items": [
@@ -67,16 +67,16 @@ window.DEC15_LESSON = {
        "the figures show",
        "an upward trend",
        "However",
-       "reached a peak of",
+       "reach a peak of",
        "just under",
-       "falling back",
+       "fall back",
        "A similar pattern was repeated",
        "except",
        "decline",
        "marked",
        "as against",
        "by comparison",
-       "experienced",
+       "experience",
        "a continual rise",
        "respectively",
        "the rate of increase",

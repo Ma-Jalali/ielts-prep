@@ -49,7 +49,7 @@ window.DEC15_LESSON = {
     "kicker": "Model answer",
     "title": "Water use in different countries",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
-    "text": "The two diagrams ==give figures== for water use in different parts of the world in 2000. The first ==indicates== that ==almost three-quarters== of world consumption (70%) was for agriculture ==while== 22% was used for industry and a mere 8% for domestic purposes.\n\nThis ==pattern== is almost ==identical== to that for China in 2000, ==whereas== India used even more water (92%) for agriculture and only 8% for industrial and domestic sectors. ==In contrast==, New Zealand used ==almost== ==equal proportions== for agriculture and household use, 44% and 46% ==respectively== and ==a slightly higher== 10% was consumed by industry. The ==pattern== in Canada is almost ==the reverse of== the world average, with a mere 8% of water consumed by agriculture and a ==massive== 80% by industry. ==Only== 12% was used by the domestic sector, which was almost a ==quarter== of the NZ industrial consumption. ==Overall==, ==the data shows that== water use in the two developing countries ==is closer to== the world patterns of consumption.",
+    "text": "The two diagrams ==give figures== for water use in different parts of the world in 2000. The first ==indicates== that ==almost three-quarters== of world consumption (70%) was for agriculture ==while== 22% was used for industry and a mere 8% for domestic purposes.\n\nThis ==pattern== is almost ==identical== to that for China in 2000, ==whereas== India used even more water (92%) for agriculture and only 8% for industrial and domestic sectors. ==In contrast==, New Zealand used ==almost== ==equal proportions== for agriculture and household use, 44% and 46% ==respectively== and ==a slightly higher== 10% was consumed by industry. The ==pattern== in Canada is almost ==the reverse of== the world average, with a mere 8% of water consumed by agriculture and ==a massive== 80% by industry. ==Only== 12% was used by the domestic sector, which was almost ==a quarter== of the NZ industrial consumption. ==Overall==, ==the data shows that== water use in the two developing countries ==is closer to== the world patterns of consumption.",
     "words": "161 words",
     "chart": "assets/lessons/wt1/models/s53.svg",
     "chartAlt": "The task with two different charts: Water use in different countries."
@@ -76,9 +76,9 @@ window.DEC15_LESSON = {
        "respectively",
        "a slightly higher",
        "the reverse of",
-       "massive",
+       "a massive",
        "Only",
-       "quarter",
+       "a quarter",
        "Overall",
        "the data shows that",
        "is closer to"

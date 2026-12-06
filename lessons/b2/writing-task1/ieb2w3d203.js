@@ -59,7 +59,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-words",
     "kicker": "Useful language",
     "title": "Words to reuse",
-    "intro": "The highlighted words from this answer, in order. Say each one in a sentence about a different chart.",
+    "intro": "The highlighted words from this answer, in order, with verbs in their base form (*rise*, not *rose*). Say each one in a sentence about a different chart.",
     "groups": [
      {
       "items": [
@@ -75,20 +75,18 @@ window.DEC15_LESSON = {
        "However",
        "by",
        "trend",
-       "changed considerably",
-       "doubled",
+       "change considerably",
        "over this period",
        "an increase",
        "while",
-       "fell",
+       "fall",
        "the downward trend",
-       "falling",
        "at the end of this period",
-       "fell sharply",
+       "fall sharply",
        "just under",
-       "rose only slightly",
+       "rise only slightly",
        "On the other hand",
-       "rose significantly",
+       "rise significantly",
        "throughout this time",
        "more than"
       ]

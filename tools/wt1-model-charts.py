@@ -22,6 +22,13 @@ A panel is one of:
   pie   { "type": "pie", "title": "1985", "slices": [{ "label": "Privately owned", "value": 55 }], "note": "22 million homes",
           "fmt": "{}%" }
   table { "type": "table", "title": "…", "head": ["", "1996", "1997"], "rows": [["Asian", "64,814", …], …] }
+  flow  (a process diagram) { "type": "flow", "w": 760, "cols": 4,
+          "nodes": [{ "id": "cam", "row": 0, "col": 0, "span": 1, "step": 1, "title": "Digital camera", "lines": ["Smart card"],
+                      "kind": "step" | "io" (an input or output: a dashed pill) | "text" (words only), "group": 0 (colour) }],
+          "edges": [{ "from": "cam", "to": "pc", "label": "Downloading", "dashed": false, "via": "v" (go down first) }],
+          "gap": 46 (the space between boxes side by side: make it wider for a label on a short arrow) }
+        Nodes sit on a grid (row, col); an arrow between two nodes goes straight when they share a row or column, else
+        across and then down (or down and then across with "via": "v").
 """
 import json, math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -235,9 +242,63 @@ def table_panel(p, x, y, W, H):
     out += f'<rect x="{x0}" y="{y0}" width="{W - 20}" height="{hh + len(rows) * rh}" rx="8" fill="none" stroke="{GRID}"/>'
     return out
 
-DRAW = {'line': line_panel, 'bar': bar_panel, 'pie': pie_panel, 'table': table_panel}
+# process diagrams: boxes on a grid, joined by arrows
+FLOW_GAP_X, FLOW_GAP_Y = 46, 54
+def flow_layout(p, W):
+    th = 10 + 19 * len(wrap(p['title'], 15, W - 20)) if p.get('title') else 0
+    gx = p.get('gap', FLOW_GAP_X); C = p.get('cols') or 1 + max(n['col'] + n.get('span', 1) - 1 for n in p['nodes']); cw = W / C
+    R = 1 + max(n['row'] for n in p['nodes'])
+    for n in p['nodes']:
+        kind = n.get('kind', 'step'); w = n.get('span', 1) * cw - gx
+        n['_w'] = w; tl = wrap(n.get('title', ''), 13.5, w - (64 if n.get('step') else 22)) if n.get('title') else []
+        ll = [l for x in n.get('lines', []) for l in wrap(x, 12, w - 22)]
+        n['_tl'], n['_ll'] = tl, ll
+        n['_h'] = 18 + 18 * len(tl) + 16 * len(ll) + (4 if tl and ll else 0) if kind != 'text' else 6 + 18 * len(tl) + 16 * len(ll)
+    rowh = [max([n['_h'] for n in p['nodes'] if n['row'] == r] or [30]) for r in range(R)]
+    top = th + 8; ys = []
+    for r in range(R): ys.append(top + rowh[r] / 2); top += rowh[r] + FLOW_GAP_Y
+    for n in p['nodes']: n['_cx'] = (n['col'] + n.get('span', 1) / 2) * cw; n['_cy'] = ys[n['row']]
+    return th, top - FLOW_GAP_Y + 6
+def flow_panel(p, x, y, W, H):
+    out, th = frame_title(p, x, y, W); flow_layout(p, W)
+    N = {n['id']: n for n in p['nodes']}; arrow = '#7c849e'
+    out += f'<defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="{arrow}"/></marker></defs>'
+    box = lambda n: (x + n['_cx'] - n['_w'] / 2, y + n['_cy'] - n['_h'] / 2, n['_w'], n['_h'])
+    for e in p.get('edges', []):
+        a, b = N[e['from']], N[e['to']]; ax, ay, aw, ah = box(a); bx, by, bw, bh = box(b)
+        acx, acy, bcx, bcy = ax + aw / 2, ay + ah / 2, bx + bw / 2, by + bh / 2
+        if a['row'] == b['row']:
+            x1, x2 = (ax + aw, bx) if bcx > acx else (ax, bx + bw); pts = [(x1, acy), (x2, acy)]
+        elif abs(acx - bcx) < 1:
+            y1, y2 = (ay + ah, by) if bcy > acy else (ay, by + bh); pts = [(acx, y1), (acx, y2)]
+        elif e.get('via') == 'v':   # down/up first, then across
+            y1 = ay + ah if bcy > acy else ay; x2 = bx if bcx > acx else bx + bw; pts = [(acx, y1), (acx, bcy), (x2, bcy)]
+        else:   # across first, then down/up
+            x1 = ax + aw if bcx > acx else ax; y2 = by if bcy > acy else by + bh; pts = [(x1, acy), (bcx, acy), (bcx, y2)]
+        d = 'M' + ' L'.join(f'{px:.1f} {py:.1f}' for px, py in pts)
+        out += f'<path d="{d}" fill="none" stroke="{arrow}" stroke-width="2" stroke-linejoin="round"{" stroke-dasharray=\"5 4\"" if e.get("dashed") else ""} marker-end="url(#fa)"/>'
+        if e.get('label'):
+            (p1x, p1y), (p2x, p2y) = pts[0], pts[1]; mx, my = (p1x + p2x) / 2, (p1y + p2y) / 2
+            ls = wrap(e['label'], 11.5, max(60, abs(p2x - p1x) - 6) if p1y == p2y else 120)
+            if p1y == p2y: out += ''.join(text(mx, my - 8 - 14 * (len(ls) - 1 - i), l, 11.5, MUTED, weight=600) for i, l in enumerate(ls))
+            else: out += ''.join(text(mx + 8, my + 4 + 14 * (i - (len(ls) - 1) / 2), l, 11.5, MUTED, 'start', 600) for i, l in enumerate(ls))
+    for n in p['nodes']:
+        bx, by, bw, bh = box(n); kind = n.get('kind', 'step'); c = PAL[n.get('group', 0) % len(PAL)]
+        if kind == 'step': out += f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="10" fill="#fff"/><rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="10" fill="{c}" fill-opacity=".07" stroke="{c}" stroke-width="2"/>'
+        elif kind == 'io': out += f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="{min(bh / 2, 16):.1f}" fill="{SOFT}" stroke="{AXIS}" stroke-width="1.4" stroke-dasharray="4 3"/>'
+        tx = bx + bw / 2; yy = by + (22 if kind != 'text' else 16) - (0 if n['_tl'] else 4)
+        if n.get('step'):
+            out += f'<circle cx="{bx + 22:.1f}" cy="{by + 19:.1f}" r="11" fill="{c}"/>' + text(bx + 22, by + 23.5, n['step'], 12, '#fff', weight=700)
+        if n.get('step'): tx = bx + (bw + 30) / 2   # the title sits to the right of the number
+        for l in n['_tl']: out += text(tx, yy + 2, l, 13.5, INK, weight=650); yy += 18
+        if n['_tl'] and n['_ll']: yy += 4
+        for l in n['_ll']: out += text(bx + bw / 2, yy, l, 12, MUTED); yy += 16
+    return out
+
+DRAW = {'line': line_panel, 'bar': bar_panel, 'pie': pie_panel, 'table': table_panel, 'flow': flow_panel}
 def size(p):
     t = p['type']; tl = len(wrap(p.get('title', ''), 15, 520)) if p.get('title') else 0
+    if t == 'flow': w = p.get('w', 760); return w, flow_layout(p, w)[1]
     if t == 'table': return p.get('w', 640), (10 + 19 * tl if tl else 0) + 12 + 12 + 15 * table_cols(p, p.get('w', 640))[1] + 28 * len(p['rows']) + 10
     if t == 'pie': return p.get('w', 520), p.get('h', 300 + 19 * tl)
     if t == 'bar' and p.get('orient') == 'h': return p.get('w', 640), p.get('h', 90 + 19 * tl + len(p['cats']) * max(30, 14 * len(p['series']) + 12))

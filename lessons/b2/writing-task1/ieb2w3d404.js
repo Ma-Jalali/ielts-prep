@@ -49,7 +49,7 @@ window.DEC15_LESSON = {
     "kicker": "Model answer",
     "title": "Mobile phone market share",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
-    "text": "The table ==gives information== on the market share of mobile phone manufacturers for two consecutive years, 2005 and 2006.\n\nIn both years Nokia was ==clearly== the market leader, selling 32.5% of all mobile phones in 2005, and ==slightly more== (35%) in 2006. This is a ==greater== market share than its two closest competitors, Motorola and Samsung, added together.\n\nMotorola ==increased== its market share from 17.7% in 2005 to 21.1% in 2006. ==In contrast==, Samsung saw its share of the market ==decline slightly== from 12.7% to 11.8%.\n\nThe other companies listed each had a smaller share of the market. Sony Ericsson's share ==increased== from 6.3% in 2005 to 7.4% in 2006, ==whereas== L.G.'s ==decreased slightly== from 6.7% to 6.3%. BenQ Mobile's share ==halved== from 2005 to 2006; from 4.9% of the market to only 2.4%.\n\nOther mobile phone manufacturers ==accounted for== 19.2% of the market in 2005 – ==more than== all the companies mentioned except Nokia. ==However==, in 2006 the other companies only made 16.2% of mobile phone sales – less than both Nokia and Motorola.",
+    "text": "The table ==gives information== on the market share of mobile phone manufacturers for two consecutive years, 2005 and 2006.\n\nIn both years Nokia was ==clearly== the market leader, selling 32.5% of all mobile phones in 2005, and ==slightly more== (35%) in 2006. This is ==a greater== market share than its two closest competitors, Motorola and Samsung, added together.\n\nMotorola ==increased== its market share from 17.7% in 2005 to 21.1% in 2006. ==In contrast==, Samsung saw its share of the market ==decline slightly== from 12.7% to 11.8%.\n\nThe other companies listed each had a smaller share of the market. Sony Ericsson's share ==increased== from 6.3% in 2005 to 7.4% in 2006, ==whereas== L.G.'s ==decreased slightly== from 6.7% to 6.3%. BenQ Mobile's share ==halved== from 2005 to 2006; from 4.9% of the market to only 2.4%.\n\nOther mobile phone manufacturers ==accounted for== 19.2% of the market in 2005 – ==more than== all the companies mentioned except Nokia. ==However==, in 2006 the other companies only made 16.2% of mobile phone sales – less than both Nokia and Motorola.",
     "words": "176 words",
     "chart": "assets/lessons/wt1/models/s34.svg",
     "chartAlt": "The table: Mobile phone market share."
@@ -59,21 +59,21 @@ window.DEC15_LESSON = {
     "anchor": "xl-words",
     "kicker": "Useful language",
     "title": "Words to reuse",
-    "intro": "The highlighted words from this answer, in order. Say each one in a sentence about a different chart.",
+    "intro": "The highlighted words from this answer, in order, with verbs in their base form (*rise*, not *rose*). Say each one in a sentence about a different chart.",
     "groups": [
      {
       "items": [
        "gives information",
        "clearly",
        "slightly more",
-       "greater",
-       "increased",
+       "a greater",
+       "increase",
        "In contrast",
        "decline slightly",
        "whereas",
-       "decreased slightly",
-       "halved",
-       "accounted for",
+       "decrease slightly",
+       "halve",
+       "account for",
        "more than",
        "However"
       ]

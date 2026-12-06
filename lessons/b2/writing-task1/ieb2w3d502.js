@@ -49,7 +49,7 @@ window.DEC15_LESSON = {
     "kicker": "Model answer",
     "title": "Fast food consumption in Britain",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
-    "text": "The chart shows that high income earners consumed ==considerably more== fast foods than the other income groups, spending ==more than twice== as much on hamburgers (43 pence per person per week) as on fish and chips or pizza (both under 20 pence). Average income earners also favoured hamburgers, spending 33 pence per person per week, ==followed by== fish and chips at 24 pence, then pizza at 11 pence. Low income earners appear to spend ==less than== other income groups on fast foods, ==though== fish and chips ==remains their most popular== fast food, ==followed by== hamburgers and then pizza.\n\nFrom the graph we can see that in 1970, fish and chips were ==twice as popular as== burgers, pizza being at that time ==the least popular== fast food. The consumption of hamburgers and pizza ==has risen steadily== ==over the 20 year period to 1990 while== the consumption of fish and chips has been ==in decline over that same period== with a ==slight increase in popularity== ==since== 1985.",
+    "text": "The chart shows that high income earners consumed ==considerably more== fast foods than the other income groups, spending ==more than twice== as much on hamburgers (43 pence per person per week) as on fish and chips or pizza (both under 20 pence). Average income earners also favoured hamburgers, spending 33 pence per person per week, ==followed by== fish and chips at 24 pence, then pizza at 11 pence. Low income earners appear to spend ==less than== other income groups on fast foods, ==though== fish and chips ==remains their most popular== fast food, ==followed by== hamburgers and then pizza.\n\nFrom the graph we can see that in 1970, fish and chips were ==twice as popular as== burgers, pizza being at that time ==the least popular== fast food. The consumption of hamburgers and pizza ==has risen steadily== ==over the 20 year period to 1990 while== the consumption of fish and chips has been ==in decline over that same period== with ==a slight increase in popularity== ==since== 1985.",
     "words": "165 words",
     "chart": "assets/lessons/wt1/models/s48.svg",
     "chartAlt": "The task with two different charts: Fast food consumption in Britain."
@@ -59,7 +59,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-words",
     "kicker": "Useful language",
     "title": "Words to reuse",
-    "intro": "The highlighted words from this answer, in order. Say each one in a sentence about a different chart.",
+    "intro": "The highlighted words from this answer, in order, with verbs in their base form (*rise*, not *rose*). Say each one in a sentence about a different chart.",
     "groups": [
      {
       "items": [
@@ -71,10 +71,10 @@ window.DEC15_LESSON = {
        "remains their most popular",
        "twice as popular as",
        "the least popular",
-       "has risen steadily",
+       "rise steadily",
        "over the 20 year period to 1990 while",
        "in decline over that same period",
-       "slight increase in popularity",
+       "a slight increase in popularity",
        "since"
       ]
      }

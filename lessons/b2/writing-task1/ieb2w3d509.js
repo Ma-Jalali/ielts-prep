@@ -59,14 +59,14 @@ window.DEC15_LESSON = {
     "anchor": "xl-words",
     "kicker": "Useful language",
     "title": "Words to reuse",
-    "intro": "The highlighted words from this answer, in order. Say each one in a sentence about a different chart.",
+    "intro": "The highlighted words from this answer, in order, with verbs in their base form (*rise*, not *rose*). Say each one in a sentence about a different chart.",
     "groups": [
      {
       "items": [
        "shows the proportion of",
        "Generally speaking",
        "appear to be popular",
-       "were followed by",
+       "be followed by",
        "at approximately",
        "respectively",
        "A smaller proportion",

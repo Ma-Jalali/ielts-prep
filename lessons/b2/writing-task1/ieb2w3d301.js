@@ -59,14 +59,14 @@ window.DEC15_LESSON = {
     "anchor": "xl-words",
     "kicker": "Useful language",
     "title": "Words to reuse",
-    "intro": "The highlighted words from this answer, in order. Say each one in a sentence about a different chart.",
+    "intro": "The highlighted words from this answer, in order, with verbs in their base form (*rise*, not *rose*). Say each one in a sentence about a different chart.",
     "groups": [
      {
       "items": [
        "the proportion",
        "the greatest proportion of",
        "while",
-       "accounted for",
+       "account for",
        "In contrast",
        "the greatest single expense",
        "at",
@@ -78,7 +78,7 @@ window.DEC15_LESSON = {
        "the smallest percentage",
        "Overall",
        "indicates",
-       "took up a higher proportion"
+       "take up a higher proportion"
       ]
      }
     ]

@@ -49,7 +49,7 @@ window.DEC15_LESSON = {
     "kicker": "Model answer",
     "title": "Employment in Tanzania and Ireland",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
-    "text": "The information in the pie charts ==shows the relative importance of== different types of employment in two very different countries.\n\nIn Tanzania, agriculture employs ==by far== the most people. ==Nearly== four out of five (79%) work in this sector, ==whereas== only two percent of Irish people are in agriculture. In Ireland, ==the largest== employer is the service sector, ==where== ==over== 70% of the population work. In Tanzania, ==the figure is only== 14.2%, ==despite the fact== that Tanzania has a ==significant== tourist trade, and this ==is included== in the services figure.\n\n==Although== manufacturing is ==quite significant== in Ireland, employing ==over a fifth (21.5%) of== the population, not many people are employed in this sector in Tanzania. Other industries are not very significant in either country. Construction, ==for example==, is ==less than== 5% in Ireland, but is even ==less important== in Tanzania, with only ==a very small number of== people (0.6%) employed in this industry. There is also some employment in the energy and water industries in Ireland. ==However==, ==this is not mentioned in the Tanzania data==.",
+    "text": "The information in the pie charts ==shows the relative importance of== different types of employment in two very different countries.\n\nIn Tanzania, agriculture employs ==by far== the most people. ==Nearly== four out of five (79%) work in this sector, ==whereas== only two percent of Irish people are in agriculture. In Ireland, ==the largest== employer is the service sector, ==where== ==over== 70% of the population work. In Tanzania, ==the figure is only== 14.2%, ==despite the fact== that Tanzania has ==a significant== tourist trade, and this ==is included== in the services figure.\n\n==Although== manufacturing is ==quite significant== in Ireland, employing ==over a fifth (21.5%) of== the population, not many people are employed in this sector in Tanzania. Other industries are not very significant in either country. Construction, ==for example==, is ==less than== 5% in Ireland, but is even ==less important== in Tanzania, with only ==a very small number of== people (0.6%) employed in this industry. There is also some employment in the energy and water industries in Ireland. ==However==, ==this is not mentioned in the Tanzania data==.",
     "words": "174 words",
     "chart": "assets/lessons/wt1/models/s24.svg",
     "chartAlt": "The pie chart: Employment in Tanzania and Ireland."
@@ -72,7 +72,7 @@ window.DEC15_LESSON = {
        "over",
        "the figure is only",
        "despite the fact",
-       "significant",
+       "a significant",
        "is included",
        "Although",
        "quite significant",

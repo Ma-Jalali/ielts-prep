@@ -49,7 +49,7 @@ window.DEC15_LESSON = {
     "kicker": "Model answer",
     "title": "Part-time workers in the UK",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
-    "text": "The bar chart shows the percentage of people who have part-time jobs in the countries that make up the United Kingdom, both in 1980 and in 2010. There has generally been a ==small increase== in part-time workers from 1980 to 2010, except in Northern Ireland. The graph also shows that England and Wales have ==far more== part-time workers than Northern Ireland and Scotland.\n\nIn 1980, 25% of people in England worked part time. The only country with a ==greater percentage of== part-time workers was Wales, with around 33% working part time. Both countries ==saw an increase== in the percentage of people working part time in 2010. In England, the percentage ==rose to over== 30% and in Wales the percentage ==rose to just over== 35%.\n\nScotland had the ==smallest percentage== of part-time workers in 1980, with ==just over== ten percent. ==However==, this ==rose to almost== 20% in 2010 which is a ==large increase==. Lastly, Northern Ireland was the only country which had a ==decreasing percentage== of part-time workers. In 1980, it had ==around== 15% of people in part-time work.\n\nThis ==decreased== by a couple of per cent in 2010.",
+    "text": "The bar chart shows the percentage of people who have part-time jobs in the countries that make up the United Kingdom, both in 1980 and in 2010. There has generally been ==a small increase== in part-time workers from 1980 to 2010, except in Northern Ireland. The graph also shows that England and Wales have ==far more== part-time workers than Northern Ireland and Scotland.\n\nIn 1980, 25% of people in England worked part time. The only country with ==a greater percentage of== part-time workers was Wales, with around 33% working part time. Both countries ==saw an increase== in the percentage of people working part time in 2010. In England, the percentage ==rose to over== 30% and in Wales the percentage ==rose to just over== 35%.\n\nScotland had ==the smallest percentage== of part-time workers in 1980, with ==just over== ten percent. ==However==, this ==rose to almost== 20% in 2010 which is ==a large increase==. Lastly, Northern Ireland was the only country which had ==a decreasing percentage== of part-time workers. In 1980, it had ==around== 15% of people in part-time work.\n\nThis ==decreased== by a couple of per cent in 2010.",
     "words": "186 words",
     "chart": "assets/lessons/wt1/models/s07.svg",
     "chartAlt": "The bar chart: Part-time workers in the UK."
@@ -59,24 +59,24 @@ window.DEC15_LESSON = {
     "anchor": "xl-words",
     "kicker": "Useful language",
     "title": "Words to reuse",
-    "intro": "The highlighted words from this answer, in order. Say each one in a sentence about a different chart.",
+    "intro": "The highlighted words from this answer, in order, with verbs in their base form (*rise*, not *rose*). Say each one in a sentence about a different chart.",
     "groups": [
      {
       "items": [
-       "small increase",
+       "a small increase",
        "far more",
-       "greater percentage of",
-       "saw an increase",
-       "rose to over",
-       "rose to just over",
-       "smallest percentage",
+       "a greater percentage of",
+       "see an increase",
+       "rise to over",
+       "rise to just over",
+       "the smallest percentage",
        "just over",
        "However",
-       "rose to almost",
-       "large increase",
-       "decreasing percentage",
+       "rise to almost",
+       "a large increase",
+       "a decreasing percentage",
        "around",
-       "decreased"
+       "decrease"
       ]
      }
     ]
