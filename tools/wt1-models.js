@@ -27,8 +27,8 @@ const KINDS = {
   pie: { base: 300, name: 'pie chart', tag: 'Pie chart', illus: 'science' },
   table: { base: 400, name: 'table', tag: 'Table', illus: 'books' },
   mixed: { base: 500, name: 'task with two different charts', tag: 'Two different charts', illus: 'grad' },
-  process: { base: 600, name: 'process diagram', tag: 'Process diagram', illus: 'science' },
-  maps: { base: 700, name: 'map', tag: 'Maps', illus: 'map' }
+  process: { base: 600, name: 'process diagram', tag: 'Process diagram', illus: 'science', word: 'diagram' },
+  maps: { base: 700, name: 'map', tag: 'Maps', illus: 'map', word: 'map' }
 };
 const data = JSON.parse(fs.readFileSync(path.join(__dirname, 'data/wt1-models.json'), 'utf8'));
 const FORMS = JSON.parse(fs.readFileSync(path.join(__dirname, 'data/wt1-reuse-forms.json'), 'utf8'));
@@ -37,19 +37,20 @@ data.forEach(m => {
   const k = KINDS[m.kind]; if (!k) throw new Error(`Unknown kind "${m.kind}" (sample ${m.num})`);
   seen[m.kind] = (seen[m.kind] || 0) + 1;
   const n = seen[m.kind], day = k.base + n, id = `ieb2w3d${day}`;
-  const marks = []; m.paras.join(' ').replace(/==(.+?)==/g, (_, x) => { let t = x.trim().replace(/[,.;:]$/, ''); t = FORMS[t] || t; if (t && !marks.some(y => y.toLowerCase() === t.toLowerCase())) marks.push(t); });
+  const pic = k.word || 'chart'; let based = false;
+  const marks = []; m.paras.join(' ').replace(/==(.+?)==/g, (_, x) => { let t = x.trim().replace(/[,.;:]$/, ''); if (FORMS[t]) { t = FORMS[t]; based = true; } if (t && !marks.some(y => y.toLowerCase() === t.toLowerCase())) marks.push(t); });
   const blocks = [
     { type: 'image', anchor: 'xl-task', kicker: 'The task', intro: `*${m.prompt}*`, src: `assets/lessons/wt1/models/${m.img}`, alt: m.alt || `The ${k.name} for this task: ${m.title}.`, size: 'chart' },
-    { type: 'model', anchor: 'xl-model', kicker: 'Model answer', title: m.title, intro: marks.length ? 'Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.' : 'Read it with the chart beside you.', text: m.paras.join('\n\n'), words: m.words ? `${m.words} words` : '',
-      chart: `assets/lessons/wt1/models/${m.img}`, chartAlt: m.alt || `The ${k.name}: ${m.title}.` }
+    { type: 'model', anchor: 'xl-model', kicker: 'Model answer', title: m.title, intro: marks.length ? `Read it with the ${pic} beside you. The **highlighted** words are useful language you can use in your own answers.` : `Read it with the ${pic} beside you.`, text: m.paras.join('\n\n'), words: m.words ? `${m.words} words` : '',
+      chart: `assets/lessons/wt1/models/${m.img}`, chartAlt: m.alt || `The ${k.name}: ${m.title}.`, ...(k.word ? { chartWord: k.word } : {}) }
   ];
-  if (marks.length) blocks.push({ type: 'chips', anchor: 'xl-words', kicker: 'Useful language', title: 'Words to reuse', intro: 'The highlighted words from this answer, in order, with verbs in their base form (*rise*, not *rose*). Say each one in a sentence about a different chart.', groups: [{ items: marks }] });
+  if (marks.length) blocks.push({ type: 'chips', anchor: 'xl-words', kicker: 'Useful language', title: 'Words to reuse', intro: `The highlighted words from this answer, in order${based ? ', with verbs in their base form (*rise*, not *rose*)' : ''}. Say each one in a sentence about a different ${pic}.`, groups: [{ items: marks }] });
   const L = { id, week: 3, day, sheet: true, illus: k.illus, title: m.title, duration: 'About 10 minutes',
-    journey: `A model answer for a ${k.name}. Look at the task and the chart first, then read the answer and notice the highlighted language.`,
+    journey: `A model answer for a ${k.name}. Look at the task and the ${pic} first, then read the answer and notice the highlighted language.`,
     learn: { tags: ['Model answer', k.tag], jump: [['xl-task', 'The task', 'eye'], ['xl-model', 'Model answer', 'model'], ...(marks.length ? [['xl-words', 'Useful language', 'star']] : [])], blocks },
     sections: [{ id: 'learn', number: String(n).padStart(2, '0'), minutes: 10, tone: 'clay', art: 'chart', title: m.title, subtitle: `Model answer · ${k.tag}`,
       outcome: 'Study how a strong answer describes this chart.',
-      activities: [{ id: 'read', short: 'Read', minutes: 10, grouping: 'Alone', title: 'Read the model answer', goal: 'Study the task, the chart and the model answer.', blocks: [{ type: 'text', title: 'Model answer', text: m.title }] }] }],
+      activities: [{ id: 'read', short: 'Read', minutes: 10, grouping: 'Alone', title: 'Read the model answer', goal: `Study the task, the ${pic} and the model answer.`, blocks: [{ type: 'text', title: 'Model answer', text: m.title }] }] }],
     extras: [], glossary: [] };
   const head = `/* IELTS · Writing Task 1 (Academic) · Model answers · ${k.tag} ${n} — ${m.title}.
    Built by tools/wt1-models.js from tools/data/wt1-models.json (sample ${m.num} of the teacher's booklet "Classified & Standard

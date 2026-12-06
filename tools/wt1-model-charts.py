@@ -289,6 +289,7 @@ def flow_panel(p, x, y, W, H):
         tx = bx + bw / 2; yy = by + (22 if kind != 'text' else 16) - (0 if n['_tl'] else 4)
         if n.get('step'):
             out += f'<circle cx="{bx + 22:.1f}" cy="{by + 19:.1f}" r="11" fill="{c}"/>' + text(bx + 22, by + 23.5, n['step'], 12, '#fff', weight=700)
+        if n.get('step'): tx = bx + (bw + 30) / 2   # the title sits to the right of the number
         for l in n['_tl']: out += text(tx, yy + 2, l, 13.5, INK, weight=650); yy += 18
         if n['_tl'] and n['_ll']: yy += 4
         for l in n['_ll']: out += text(bx + bw / 2, yy, l, 12, MUTED); yy += 16
