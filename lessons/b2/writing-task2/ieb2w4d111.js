@@ -1,4 +1,4 @@
-/* IELTS · Writing Task 2 · Model answers · Opinion essay 11 — Vegetarianism.
+/* IELTS · Writing Task 2 · Model answers · Opinion essay 11 — Paying taxes.
    Built by tools/wt2-models.js from tools/data/wt2-models.json: change the data and run it again rather than editing
    this file. The id is the key of a student's "I have finished" tick: never rename it. */
 window.DEC15_LESSON = {
@@ -7,7 +7,7 @@ window.DEC15_LESSON = {
  "day": 111,
  "sheet": true,
  "illus": "books",
- "title": "Vegetarianism",
+ "title": "Paying taxes",
  "duration": "About 10 minutes",
  "journey": "A model answer for an opinion essay. Read the task first, then the answer.",
  "learn": {
@@ -38,16 +38,16 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "title": "The task",
-    "text": "*Every one of us should become a vegetarian because eating meat can cause serious health problems.*\n\n*To what extent do you agree or disagree?*"
+    "text": "*Some people believe that they should be able to keep all the money they earn, and should not have to pay tax to the state.*\n\n*To what extent do you agree or disagree?*"
    },
    {
     "type": "model",
     "anchor": "xl-model",
     "kicker": "Model answer",
-    "title": "Vegetarianism",
+    "title": "Paying taxes",
     "intro": "Read the task again, then the answer. The **highlighted** words are useful language you can use in your own essays.",
-    "text": "Vegetarianism is ==becoming more and more popular== for many people, particularly because of the harm that some people believe meat can cause to the body. However, I strongly believe that it is not necessary for everybody to be a vegetarian.\n\nVegetarians believe that meat is unhealthy because of the diseases it has been connected with. There has been much research to suggest that red meat is particularly bad, for example, and that consumption should be limited to eating it just a few times a week to avoid such things as cancer. Meats can also be high in saturated fats so they ==have been linked to health problems== such as cardiovascular disease and diabetes.\n\nHowever, ==there are strong arguments for== eating meat. The first reason is that as humans we are designed to eat meat, which suggests it is not unhealthy, and we have been eating meat for thousands of years. For example, cavemen made hunting implements so that they could kill animals and eat their meat. Secondly, meat is ==a rich source of protein== which helps to build muscles and bones. Vegetarians often have to take supplements to get all the essential vitamins and minerals. Finally, it may be the case that too much meat is harmful, but we can easily limit the amount we have without having to ==cut it out of our diet== completely.\n\nTo sum up, I do not agree that everyone should turn to a vegetarian diet. Although the overconsumption of meat could possibly be unhealthy, a ==balanced diet== of meat and vegetables should result in a healthy body.",
-    "words": "263 words"
+    "text": "People work hard and earn money which ideally they would like to retain for themselves. However, ==a significant portion of== this usually has to be given to the state. In my view, it is right that people ==pay their fair share of taxes==.\n\nMoney is everything in today’s world. This is because money is used to buy all the necessities such as food, water, and shelter. Money is also used to help a family’s children in the form of school fees and other activities. In addition to this, people do not only need money to ==cater for their necessities==, but also for future investments. The more that people have to invest, the more they believe they can accumulate in the long term. As a result, many ==are reluctant to== lose some of their income through the deduction of tax.\n\nNevertheless, citizens ==should be obliged to== pay taxes to the government for a number of reasons. They should accept that the taxes they pay help the government offer them the public services all over the country. These public services are things such as the construction of roads, bridges, public hospitals, parks and other public services. The same tax money helps the country’s economy to be stable. Through taxes, the government can also pay off its debts. ==In short==, money received through taxes is a way of ensuring that people have comfortable livelihoods.\n\nIn conclusion, even though many people think that they should not pay taxes, that money is useful to the stability of any country. Therefore, people should not avoid paying taxes as it may affect the country’s economy and services that it provides.",
+    "words": "273 words"
    },
    {
     "type": "chips",
@@ -58,12 +58,12 @@ window.DEC15_LESSON = {
     "groups": [
      {
       "items": [
-       "becoming more and more popular",
-       "have been linked to health problems",
-       "there are strong arguments for",
-       "a rich source of protein",
-       "cut it out of our diet",
-       "balanced diet"
+       "a significant portion of",
+       "pay their fair share of taxes",
+       "cater for their necessities",
+       "are reluctant to",
+       "should be obliged to",
+       "In short"
       ]
      }
     ]
@@ -77,7 +77,7 @@ window.DEC15_LESSON = {
    "minutes": 10,
    "tone": "clay",
    "art": "essay",
-   "title": "Vegetarianism",
+   "title": "Paying taxes",
    "subtitle": "Model answer · Opinion essay",
    "outcome": "Study how a strong essay answers this task.",
    "activities": [
@@ -92,7 +92,7 @@ window.DEC15_LESSON = {
       {
        "type": "text",
        "title": "Model answer",
-       "text": "Vegetarianism"
+       "text": "Paying taxes"
       }
      ]
     }

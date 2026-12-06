@@ -1,4 +1,4 @@
-/* IELTS · Writing Task 2 · Model answers · Opinion essay 8 — Scientific research.
+/* IELTS · Writing Task 2 · Model answers · Opinion essay 8 — Banning smoking in public places.
    Built by tools/wt2-models.js from tools/data/wt2-models.json: change the data and run it again rather than editing
    this file. The id is the key of a student's "I have finished" tick: never rename it. */
 window.DEC15_LESSON = {
@@ -7,7 +7,7 @@ window.DEC15_LESSON = {
  "day": 108,
  "sheet": true,
  "illus": "books",
- "title": "Scientific research",
+ "title": "Banning smoking in public places",
  "duration": "About 10 minutes",
  "journey": "A model answer for an opinion essay. Read the task first, then the answer.",
  "learn": {
@@ -38,16 +38,16 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "title": "The task",
-    "text": "*Governments should be responsible for funding and controlling scientific research rather than private organizations.*\n\n*To what extent do you agree or disagree?*"
+    "text": "*Smoking not only harms the smoker, but also those who are nearby. Therefore, smoking should be banned in public places.*\n\n*To what extent do you agree or disagree?*"
    },
    {
     "type": "model",
     "anchor": "xl-model",
     "kicker": "Model answer",
-    "title": "Scientific research",
+    "title": "Banning smoking in public places",
     "intro": "Read the task again, then the answer. The **highlighted** words are useful language you can use in your own essays.",
-    "text": "Undertaking scientific research is imperative if countries want to progress and compete in a globalized world. However, the funding and controlling of this research ==remain contentious issues==. In my opinion, the government should have the predominant responsibility for these.\n\nOne of the first issues is the knowledge that we gain from research. If governments are responsible then they are driven by the need to make advances in knowledge in order to improve people’s lives. This is because they ==are accountable to the public== and the research is paid for by taxes. On the other hand, private organizations ==are driven by profit==. This may mean that some research that could be valuable to society may not begin because there is no monetary gain.\n\nAnother issue related to this is the research process. When the funding for research comes from the same organization that is going to gain from a favorable outcome, there is ==a strong potential for biased results==. Taking drugs companies as an example, legislation usually requires rigorous trials for new drugs that can take many years to complete. The companies have large amounts of money invested in such research and the need for positive results is paramount. It is difficult for a scientist to ==remain impartial== in these circumstances. However, if this is controlled and funded by governments, their accountability means that such ==conflicts of interest== are less likely to occur.\n\n==On balance==, I would argue that although it is not realistic to remove all opportunities for privately funded research, governments should have the main responsibility for the monitoring and controlling of this. Strong checks and balances need to be in place to ensure future research is ethical and productive.",
-    "words": "281 words"
+    "text": "Medical studies have shown that smoking not only ==leads to health problems== for the smoker, but also for people close by. As a result of this, many believe that smoking should not be allowed in public places. Although there are arguments on both sides, I strongly agree that a ban is ==the most appropriate course of action==.\n\n==Opponents of such a ban== argue against it for several reasons. Firstly, they say that passive smokers make the choice to breathe in other people’s smoke by going to places where it is allowed. If they would prefer not to smoke passively, then they do not need to visit places where smoking is permitted. In addition, they believe a ban would possibly drive many bars and pubs ==out of business== as smokers would not go there anymore. They also argue it is ==a matter of freedom of choice==. Smoking is not against the law, so individuals should have the freedom to smoke where they wish.\n\nHowever, ==there are more convincing arguments in favour of== a ban. First and foremost, it has been proven that tobacco consists of carcinogenic compounds which cause serious harm to a person’s health, not only the smoker. Anyone around them can develop cancers of the lungs, mouth and throat, and other sites in the body. ==It is simply not fair to== impose this upon another person. It is also the case that people’s health is more important than businesses. In any case, pubs and restaurants could adapt to a ban by, for example, allowing smoking areas.\n\nIn conclusion, it is clear that it should be made illegal to smoke in public places. This would improve the health of thousands of people, and that is most definitely a positive development.",
+    "words": "290 words"
    },
    {
     "type": "chips",
@@ -58,13 +58,13 @@ window.DEC15_LESSON = {
     "groups": [
      {
       "items": [
-       "remain contentious issues",
-       "are accountable to the public",
-       "are driven by profit",
-       "a strong potential for biased results",
-       "remain impartial",
-       "conflicts of interest",
-       "On balance"
+       "leads to health problems",
+       "the most appropriate course of action",
+       "Opponents of such a ban",
+       "out of business",
+       "a matter of freedom of choice",
+       "there are more convincing arguments in favour of",
+       "It is simply not fair to"
       ]
      }
     ]
@@ -78,7 +78,7 @@ window.DEC15_LESSON = {
    "minutes": 10,
    "tone": "clay",
    "art": "essay",
-   "title": "Scientific research",
+   "title": "Banning smoking in public places",
    "subtitle": "Model answer · Opinion essay",
    "outcome": "Study how a strong essay answers this task.",
    "activities": [
@@ -93,7 +93,7 @@ window.DEC15_LESSON = {
       {
        "type": "text",
        "title": "Model answer",
-       "text": "Scientific research"
+       "text": "Banning smoking in public places"
       }
      ]
     }

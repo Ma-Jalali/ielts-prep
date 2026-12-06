@@ -575,7 +575,6 @@ const PRECACHE = [
   "lessons/b2/writing-task2/ieb2w4d115.js?v=3.75",
   "lessons/b2/writing-task2/ieb2w4d116.js?v=3.75",
   "lessons/b2/writing-task2/ieb2w4d117.js?v=3.75",
-  "lessons/b2/writing-task2/ieb2w4d118.js?v=3.75",
   "lessons/b2/writing-task2/ieb2w4d2.js?v=3.75",
   "lessons/b2/writing-task2/ieb2w4d201.js?v=3.75",
   "lessons/b2/writing-task2/ieb2w4d202.js?v=3.75",

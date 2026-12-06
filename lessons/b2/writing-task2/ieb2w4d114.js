@@ -1,4 +1,4 @@
-/* IELTS · Writing Task 2 · Model answers · Opinion essay 14 — Multinational organisations and culture.
+/* IELTS · Writing Task 2 · Model answers · Opinion essay 14 — The internet or newspapers.
    Built by tools/wt2-models.js from tools/data/wt2-models.json: change the data and run it again rather than editing
    this file. The id is the key of a student's "I have finished" tick: never rename it. */
 window.DEC15_LESSON = {
@@ -7,7 +7,7 @@ window.DEC15_LESSON = {
  "day": 114,
  "sheet": true,
  "illus": "books",
- "title": "Multinational organisations and culture",
+ "title": "The internet or newspapers",
  "duration": "About 10 minutes",
  "journey": "A model answer for an opinion essay. Read the task first, then the answer.",
  "learn": {
@@ -38,16 +38,16 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "title": "The task",
-    "text": "*The best way to understand other cultures is to work for a multinational organisation.*\n\n*To what extent do you agree or disagree?*"
+    "text": "*Although more and more people read news on the internet, newspapers will remain the most important source of news.*\n\n*To what extent do you agree or disagree?*"
    },
    {
     "type": "model",
     "anchor": "xl-model",
     "kicker": "Model answer",
-    "title": "Multinational organisations and culture",
+    "title": "The internet or newspapers",
     "intro": "Read the task again, then the answer. The **highlighted** words are useful language you can use in your own essays.",
-    "text": "Multinational organisations can be found in most major cities around the world these days. Although working for such a company provides the opportunity to mix with people ==from a variety of cultural backgrounds==, ==I would argue that== this is not necessarily the best way to learn about other cultures.\n\n==There is no doubt that== for some people, working for a multinational organisation will ==enhance their understanding of== other cultures. The first reason is that in a multinational organisation one can learn about the customs and traditions of other countries through mixing with people from different backgrounds who work in the company or in liaising with colleagues abroad. Exposure to other languages is also likely, something that gives a much greater depth of understanding of a culture. There may also be the chance to relocate to work in another country, which would mean ==complete immersion in== that culture.\n\nHowever, there are a number of reasons that it is not necessarily the best way. Firstly, ==there is no guarantee that== you will be a person who gets such exposure to other cultures as it depends on your position within the company. Not all employees have roles where they regularly mix with other cultures. Also, there are other excellent ways to achieve such a goal. For example, many people these days travel the world, and this is an opportunity to meet and spend time with people from other countries. It is also possible to do voluntary work with organisations and charities that work in other countries, something that would mean you meet a mix of people rather than just those who work in companies.\n\nIn conclusion, despite the potential ways in which working for a multinational company can result in contact with people from other cultures, I believe that ==it cannot be assumed== it is the best way as there are other options to do this.",
-    "words": "313 words"
+    "text": "==It is common at the present time to== see people getting updates on the latest news from the internet rather than ==the traditional method of== reading a newspaper. I would argue that electronic sources of news ==will gradually replace== that of the newspaper.\n\nNewspapers remain an important source of news for several reasons. The first of these is that the older generation still prefer to read their news this way, which is because they have traditionally bought a newspaper over the years and so do not wish to change or simply do not know how to do so online in some cases. In addition to this, a newspaper also comes with other supplements, such as magazines and television guides, and sources of entertainment, such as crosswords. This makes it more attractive for some than going online.\n\nHowever, though newspapers may not disappear completely, the Internet is likely to become ==the more dominant source of== news over time. ==This is primarily because== younger people tend to read the news online and prefer not to pay for it, so those reading newspapers, the older generations, will gradually decline. This links in with the second reason, which is that as media companies start to see a drop in income from newspapers, printing them ==will become unprofitable== and they will be forced to find ways to make money from news online.\n\nIn conclusion, although newspapers remain popular today, they will gradually be replaced by the desire to read the news through electronic sources. This may be a sad loss given their history, but unfortunately it is ==an unavoidable development==.",
+    "words": "265 words"
    },
    {
     "type": "chips",
@@ -58,13 +58,13 @@ window.DEC15_LESSON = {
     "groups": [
      {
       "items": [
-       "from a variety of cultural backgrounds",
-       "I would argue that",
-       "There is no doubt that",
-       "enhance their understanding of",
-       "complete immersion in",
-       "there is no guarantee that",
-       "it cannot be assumed"
+       "It is common at the present time to",
+       "the traditional method of",
+       "will gradually replace",
+       "the more dominant source of",
+       "This is primarily because",
+       "will become unprofitable",
+       "an unavoidable development"
       ]
      }
     ]
@@ -78,7 +78,7 @@ window.DEC15_LESSON = {
    "minutes": 10,
    "tone": "clay",
    "art": "essay",
-   "title": "Multinational organisations and culture",
+   "title": "The internet or newspapers",
    "subtitle": "Model answer · Opinion essay",
    "outcome": "Study how a strong essay answers this task.",
    "activities": [
@@ -93,7 +93,7 @@ window.DEC15_LESSON = {
       {
        "type": "text",
        "title": "Model answer",
-       "text": "Multinational organisations and culture"
+       "text": "The internet or newspapers"
       }
      ]
     }

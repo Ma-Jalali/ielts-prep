@@ -1,4 +1,4 @@
-/* IELTS · Writing Task 2 · Model answers · Opinion essay 17 — Dying languages.
+/* IELTS · Writing Task 2 · Model answers · Opinion essay 17 — Skills and vocational training.
    Built by tools/wt2-models.js from tools/data/wt2-models.json: change the data and run it again rather than editing
    this file. The id is the key of a student's "I have finished" tick: never rename it. */
 window.DEC15_LESSON = {
@@ -7,7 +7,7 @@ window.DEC15_LESSON = {
  "day": 117,
  "sheet": true,
  "illus": "books",
- "title": "Dying languages",
+ "title": "Skills and vocational training",
  "duration": "About 10 minutes",
  "journey": "A model answer for an opinion essay. Read the task first, then the answer.",
  "learn": {
@@ -38,16 +38,16 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "title": "The task",
-    "text": "*Languages are dying out all the time. The result of this is a world with fewer languages. This is a good thing for people everywhere.*\n\n*To what extent do you agree or disagree?*"
+    "text": "*It is better for a country to spend money on skills training and vocational training for practical work (e.g. car maintenance, hairdressing) than on university education.*\n\n*To what extent do you agree or disagree?*"
    },
    {
     "type": "model",
     "anchor": "xl-model",
     "kicker": "Model answer",
-    "title": "Dying languages",
+    "title": "Skills and vocational training",
     "intro": "Read the task again, then the answer. The **highlighted** words are useful language you can use in your own essays.",
-    "text": "There are thousands of languages in the world today. Some of them are strong languages spoken by many millions of people, while others are spoken by smaller groups of people, sometimes numbering in the hundreds. As languages die, ==benefits accrue to== human society, but also drawbacks. It is certainly not advantageous for everybody everywhere.\n\n==From a practical point of view==, having fewer languages can lead to greater ease in communication. This is because when people share a language, then information and ideas can flow more easily, which ==is of utmost importance== in a globalised world. In addition, there is an economic advantage, or ==economies of scale==, since information can be presented in written form in greater bulk, meaning there is no need for translations, which can be costly. Thus, internationally, the flow of ideas and information is facilitated through the common language.\n\n==There is another side, though==. First of all, those who have lost a language have also lost a culture, a way of expressing themselves, and a way of understanding the world and their experience of the world. They will never be able to express themselves fully in their new language. Secondly, the quality of communication in the common language is limited. The reason for this is that people are writing and reading in an acquired language, not the mother tongue. Also, this acquired language may simply be unable to express some of the culturally-bound ideas of the non-native speaker.\n\nIn brief, then, language death is a tragedy. Those whose language dies ==lose part of their identity==, and a way to give expression to their deep thoughts and feelings. For the rest of the world, there is ==a loss of diversity==. Along with the language, a whole culture and way of expressing this culture die. Things of deep human value that could be expressed before are now silenced.",
-    "words": "309 words"
+    "text": "Countries ==face the challenge of== whether to focus on training their citizens in practical skills for the workplace or ==place the emphasis on== university education for a more academically oriented workforce. In my view, governments need to ==maintain a balance== in order to keep their country functioning smoothly.\n\nA university education trains people in traditionally “important” careers. Investing in highly skilled professionals such as doctors, lawyers and accountants ==is critical for any economy== and society. These services bring in higher incomes, thus encouraging consumerism and spending. This aids in a country’s growth and prosperity. They also ==provide vital services== to keep citizens healthy, financially secure, and well-educated, for example with doctors, accountants and financial advisors, and teachers. Without services such as these, economies would struggle to ==compete on the global market==.\n\nAt the same time, no society could function without the medium and low-skilled workers that ensure sewage systems work correctly, keep our cars and industrial machines running, make daily trade and commerce possible in stores, and provide natural resources to manufacturers. While they may not need a formal university education to perform their tasks, the services that these individuals provide ensure cities are able to function, and that manufacturing and distribution are possible. They allow highly skilled labourers to perform their jobs and live in a civilised society.\n\nWhen planning for their future labour force, I believe governments should always ensure they are investing in both types of work discussed above. Some countries may choose to invest more heavily into one over the other ==based on their societal needs==, but it will always be important to have a mix of qualified people for a successful country to grow.",
+    "words": "279 words"
    },
    {
     "type": "chips",
@@ -58,13 +58,13 @@ window.DEC15_LESSON = {
     "groups": [
      {
       "items": [
-       "benefits accrue to",
-       "From a practical point of view",
-       "is of utmost importance",
-       "economies of scale",
-       "There is another side, though",
-       "lose part of their identity",
-       "a loss of diversity"
+       "face the challenge of",
+       "place the emphasis on",
+       "maintain a balance",
+       "is critical for any economy",
+       "provide vital services",
+       "compete on the global market",
+       "based on their societal needs"
       ]
      }
     ]
@@ -78,7 +78,7 @@ window.DEC15_LESSON = {
    "minutes": 10,
    "tone": "clay",
    "art": "essay",
-   "title": "Dying languages",
+   "title": "Skills and vocational training",
    "subtitle": "Model answer · Opinion essay",
    "outcome": "Study how a strong essay answers this task.",
    "activities": [
@@ -93,7 +93,7 @@ window.DEC15_LESSON = {
       {
        "type": "text",
        "title": "Model answer",
-       "text": "Dying languages"
+       "text": "Skills and vocational training"
       }
      ]
     }
