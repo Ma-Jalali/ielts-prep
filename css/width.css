@@ -1,0 +1,26 @@
+/* ── Page width on computers (screens wider than 900px; phones and small tablets are not changed) ──
+   Two settings, one for each state of the side panel (js/app.js setMini() puts html.side-mini on the page):
+     --content  the widest the page column may be (dec15.css: main; also the Calendar, Assessments, Guide, Downloads,
+                Library and Lab pages, which use it directly)
+     --read     the longest a line of running text may be, so long reading stays comfortable
+   To make every page wider or narrower, change only the four numbers below. */
+@media (min-width: 901px) {
+  :root { --content: 1320px; --read: 82ch; --main-pad: clamp(20px, 2.6vw, 44px); }   /* side panel open (was 1180px, 72ch) */
+  html.side-mini { --content: 1640px; --read: 92ch; }                                 /* side panel folded (was 1400px) */
+
+  /* the page column: a little less empty space at the sides, and the new widest size */
+  main { padding-left: var(--main-pad); padding-right: var(--main-pad); max-width: calc(var(--content) + 2 * var(--main-pad)); }
+
+  /* running text in lessons and guides follows --read instead of its old fixed line length */
+  html[data-course="ielts"] :is(.xl-text, .xl-lead, .xl-text p, .xl-h p, .xl-faq details p, .xs-rubric p, .sec-blurb, .kit-hint, .gd-lead,
+    .ix-script-body, .cloze-text, .cloze-why, .rule-explain, .dlx-what, .week-head p, .act-body .steps li p, .act-body .kit-hint,
+    .bd .bd-paper :is(p, li), .gd-fold-body > p:not(.gd-warn):not(.gd-links), .gd-fold-body > :is(ol, ul) > li) { max-width: var(--read); }
+
+  /* small tables in Learn lessons (sheet.css: 520px) get room to keep each phrase on one line */
+  html[data-course="ielts"] .xl-table:not(.is-wide) { max-width: 780px; }
+  html[data-course="ielts"] .xl-table:not(.is-wide) tbody th { width: auto; }
+
+  /* pages that had their own narrower limit */
+  html[data-course="ielts"] :is(.sx-page) { max-width: min(var(--content), 1240px); }
+  html[data-course="ielts"] :is(.pr-page) { max-width: var(--content); }
+}
