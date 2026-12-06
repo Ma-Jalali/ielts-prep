@@ -750,5 +750,110 @@
   ],
   "words": 161,
   "img": "p90.webp"
+ },
+ {
+  "kind": "maps",
+  "num": 113,
+  "title": "Changes in Eastminster",
+  "prompt": "The maps show the transformation of the village of Eastminster over a ten year period.",
+  "paras": [
+   "The maps ==show changes that took place in== the town of Eastminster between the years 1999 and 2009.",
+   "==It is clear that== Eastminster became more urbanised with fewer open spaces over the decade. North of the river, which divides the town, the woodland in the northwest was turned into an adventure park. ==Moreover==, by 2009 the large house with gardens had been replaced with a hotel and a golf course. More houses were also built encroaching on the park in the northeast. The other main development north of the river was the relocation of the school from the south bank of the river.",
+   "The area south of the river experienced greater urbanisation. To the east, the streets of houses were demolished to make way for blocks of flats. By 2009, where a public garden stood south of the old streets of houses, there were more houses. Further developments that occurred were the construction of factories and warehouses along the railway line together with the conversion of the school on the river into a new shopping complex. The final transformation was the expansion of the hospital west of the old school situated on the river."
+  ],
+  "words": 199,
+  "img": "m113.webp"
+ },
+ {
+  "kind": "maps",
+  "num": 114,
+  "title": "Changes at Laguna Beach",
+  "prompt": "The pictures below show the changes that took place at Laguna Beach from 1950 to 1990.",
+  "paras": [
+   "==As can be seen from the maps==, the area of Laguna Beach ==witnessed considerable change== over the 40-year period from 1950 to 1990.",
+   "In 1950, there were only a few beach huts at the back of the beach between the sand dunes and the woodland, but by 1970, these had been replaced by villas. By 1990, the villas themselves, in turn, had given way to a hotel with an adjacent swimming-pool. The dunes, which occupied the area on the western side of the beach, remained until 1970. ==Then== between 1970 and 1990, they were replaced with landscaped gardens.",
+   "To the east of the beach, the track which originally led to the beach huts became a main road. The woodland, which in 1950 covered the area east of the track, had been cleared by 1970 to make way for a caravan park. This, in turn, had been converted into a car park by 1990, and ==in addition,== a surfing school appeared on the beach itself."
+  ],
+  "words": 164,
+  "img": "m114.webp"
+ },
+ {
+  "kind": "maps",
+  "num": 115,
+  "title": "Fishing village to tourist resort",
+  "prompt": "The diagrams below show the development of a small fishing village and its surrounding area into a large European tourist resort.",
+  "paras": [
+   "The two plans ==illustrate== how a small coastal village in Europe grew into a large tourist centre between 1974 and 2004.",
+   "==As can be observed,== during this period large numbers of high-rise hotels were built along the coastline on both sides of the original village. The harbour and coastal woodlands were replaced by a sandy beach and a golf course for the tourists. ==Similarly==, the olive groves inland were replaced with fruit and vegetable farms for the tourist market.",
+   "The original village and those further inland on the hillsides were developed with more homes for locals and more shops for the tourist trade. A main road leading from the hill to the coast was built to cope with the increased traffic to the village.",
+   "==In conclusion==, not only the original village, but also the whole surrounding area had been transformed into a well-populated tourist resort by 2004."
+  ],
+  "words": 150,
+  "img": "m115.webp"
+ },
+ {
+  "kind": "maps",
+  "num": 116,
+  "title": "Changes in Youngsville",
+  "prompt": "The diagram below shows changes that took place in Youngsville in New Zealand over a 25-year period from 1980 to 2005.",
+  "paras": [
+   "The maps ==show the developments which took place== in the coastal town of Youngsville between 1980 and 2005. In 1980, the town was a much greener residential area with a large number of trees and individual houses, but during the next 25 years the town experienced a number of dramatic changes. ==The most noticeable is== that all of the trees south of the River Alanah were cut, with all the houses along the railway line being knocked down and replaced by skyscrapers. ==Moreover==, a new residential estate with factories and warehouses sprang up around the airport and school. Only a few trees north of the river remained. The woodland was cleared to make way for a park, a golf course, and car parking facilities. ==Further developments were== the construction of a stadium near the north-east corner of the lake and a new stretch of railway from the river running directly north. A marina was also built at the mouth of the river.",
+   "==Overall==, a comparison of the two maps reveals a change from a largely rural to a mainly urban landscape."
+  ],
+  "words": 181,
+  "img": "m116.webp"
+ },
+ {
+  "kind": "maps",
+  "num": 117,
+  "title": "Changes in Barton Bingham",
+  "prompt": "The two maps below show the area of Barton Bingham in 1937 and 1995.",
+  "paras": [
+   "==As can be seen== from the maps, the area of Barton Bingham changed significantly between 1937 and 1995.",
+   "The road bisecting the area was straightened and on both sides various developments took place. On the north side, the manor house was converted into a health farm and part of the surrounding scrubland and adjacent woodland became a golf course. The area immediately adjacent to the road gave way to housing along its entire length.",
+   "On the south side of the road, a railway station was constructed in 1990, which was connected by a minor road to the main thoroughfare. In 1991, the disused railway line was reopened, with a bridge being built across the road. In the scrubland to the east of the lake, a leisure complex was completed and opened in 1993.",
+   "==In addition==, the area of agricultural land which existed in 1937 was halved to make way for the construction of a new hospital and a car park both also with road access to the main highway. A farmhouse was built on the remaining agricultural land. Next to the agricultural land, the marshes that were there in 1937, were turned over to a wildfowl sanctuary."
+  ],
+  "words": 197,
+  "img": "m117.webp"
+ },
+ {
+  "kind": "maps",
+  "num": 118,
+  "title": "Changes in Westerling",
+  "prompt": "The maps show the changes that took place in Westerling between 2000 and 2011.",
+  "paras": [
+   "The maps ==illustrate how Westerling developed over== a decade up to 2011. ==A major development is that== the road in the north of Westerling was converted into a motorway. ==Looking first at== the west of Green Street, a number of changes occurred. ==For example==, the open space which was situated in the northwest was replaced with blocks of flats. The factories west of the shops were demolished and turned into a multi-storey car park.",
+   "East of Green Street, even greater changes took place. Most of the woodland was cut down and instead a golf club was built. The detached houses to the south of the woodland were converted into a hotel. The school east of the woodland remained the same, ==but== the street market and the car park disappeared. ==A further addition to the town by 2011 is== the technopark.",
+   "==Overall==, Westerling underwent a complete transformation with new additions to the town."
+  ],
+  "words": 150,
+  "img": "m118.webp"
+ },
+ {
+  "kind": "maps",
+  "num": 119,
+  "title": "Sorrel Cottage and garden",
+  "prompt": "Diagram A below shows Sorrel Cottage and the surrounding land in 1980, diagram B shows the changes that took place from 1980 to 2002 followed by a key.",
+  "paras": [
+   "==According to diagrams A and B==, a number of changes took place at Sorrel Cottage between 1980 and 2002.",
+   "The purchase of two plots of land enlarged the garden. The one adjacent to the southern border was bought in 1983 and almost equalled in size the original garden. ==Then== in the year 1985 the area covered by the garden was effectively doubled by the acquisition of a plot of land on the eastern border.",
+   "Between 1986 and 1988, the cottage was extended on the southern side and the following year saw planting of an orchard in the northern part of the land acquired in 1985. A pond was added to the garden in 1990 and in the same year a vegetable garden was added on the other side of the garden from the orchard. In 1996, two lines of trees were planted one along the southern edge of the garden and the other above the orchard.",
+   "Between 2000 and 2001, an open-air swimming pool was built in the land purchased in 1983."
+  ],
+  "words": 170,
+  "img": "m119.webp"
+ },
+ {
+  "kind": "maps",
+  "num": 120,
+  "title": "Health centre changes",
+  "prompt": "Plan A below shows a health centre in 2005. Plan B shows the same place in the present day. (CR-Consulting Room)",
+  "paras": [
+   "The plans ==show the changes== to a health centre over the last six years. Since 2005, the centre has expanded in a number of different ways. ==Firstly==, an extension has been added to accommodate a minor operations room. ==Also==, the interior has been significantly remodelled. In 2005, there was a large entrance area with wide doors and a lot of open space for waiting, with the reception desk in the middle. There were only three consulting rooms and a physiotherapy room. This room has stayed the same size but the consulting rooms have been made smaller and increased to four in number. The office has been made smaller and the reception desk put in front of it. A children's play area has been added in the corner near the entrance.",
+   "Outside there have also been changes. The car park has been expanded with room for 18 more cars. The garden has been decreased in size to accommodate the extra parking space."
+  ],
+  "words": 160,
+  "img": "m120.webp"
  }
 ]
