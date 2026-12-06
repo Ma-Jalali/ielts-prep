@@ -17,8 +17,7 @@ window.DEC15_LESSON = {
  "learn": {
   "tags": [
    "Part 2",
-   "Part 3",
-   "Person"
+   "Part 3"
   ],
   "jump": [
    [
@@ -210,7 +209,7 @@ window.DEC15_LESSON = {
    "tone": "plum",
    "art": "discussion",
    "title": "Someone older you admire",
-   "subtitle": "Part 2 & 3 · Person",
+   "subtitle": "Part 2 & 3",
    "outcome": "Talk for two minutes on the card, then discuss related questions.",
    "activities": [
     {

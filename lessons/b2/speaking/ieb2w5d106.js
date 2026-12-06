@@ -16,8 +16,7 @@ window.DEC15_LESSON = {
  },
  "learn": {
   "tags": [
-   "Part 1",
-   "Reported in recent tests"
+   "Part 1"
   ],
   "jump": [
    [
@@ -136,7 +135,7 @@ window.DEC15_LESSON = {
    "tone": "plum",
    "art": "discussion",
    "title": "Parks and gardens",
-   "subtitle": "Part 1 · Reported in recent tests",
+   "subtitle": "Part 1",
    "outcome": "Answer Part 1 questions on this topic in 2–4 sentences each.",
    "activities": [
     {

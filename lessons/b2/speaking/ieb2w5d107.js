@@ -16,8 +16,7 @@ window.DEC15_LESSON = {
  },
  "learn": {
   "tags": [
-   "Part 1",
-   "A common topic"
+   "Part 1"
   ],
   "jump": [
    [
@@ -136,7 +135,7 @@ window.DEC15_LESSON = {
    "tone": "plum",
    "art": "discussion",
    "title": "Cooking and food",
-   "subtitle": "Part 1 · A common topic",
+   "subtitle": "Part 1",
    "outcome": "Answer Part 1 questions on this topic in 2–4 sentences each.",
    "activities": [
     {

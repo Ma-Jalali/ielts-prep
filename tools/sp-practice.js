@@ -35,14 +35,14 @@ P1.forEach((t, i) => {
   const L = { id, week: 5, day, sheet: true, illus: t.illus, title: t.title, duration: 'About 15 minutes',
     journey: `Part 1 practice: ${t.title.toLowerCase()}. Answer the questions aloud, then compare with the sample answers.`,
     ...(next ? { finish: { title: 'Next topic', text: next.title } } : {}),
-    learn: { tags: ['Part 1', t.sub], jump: [['sp-q', 'Questions', 'mic'], ['sp-lang', 'Useful language', 'abc'], ['sp-model', 'Sample answers', 'eye']], blocks },
-    sections: sections(n, t.title, `Part 1 · ${t.sub}`, 15, 'Answer Part 1 questions on this topic in 2–4 sentences each.',
+    learn: { tags: ['Part 1'], jump: [['sp-q', 'Questions', 'mic'], ['sp-lang', 'Useful language', 'abc'], ['sp-model', 'Sample answers', 'eye']], blocks },
+    sections: sections(n, t.title, 'Part 1', 15, 'Answer Part 1 questions on this topic in 2–4 sentences each.',
       [['speak', 'Speak', 10, 'Answer the questions', 'Record your answers.'], ['compare', 'Compare', 5, 'Compare with the samples', 'Notice useful phrases.']]),
     extras: [], glossary: [] };
   write(id, `/* IELTS · Speaking · Practise · Part 1 topic ${n} — ${t.title}.
    Built by tools/sp-practice.js from tools/data/sp-part1.js: change the data and run it again rather than editing this file.
    The id is the key of students' recordings and their "I have finished" tick: never rename it. */\n`, L);
-  days.push(`        { id: '${id}', day: ${day}, status: 'ready', title: ${JSON.stringify(t.title)}, sub: ${JSON.stringify(t.sub)}, art: 'discussion', parts: ['Topic ${n}'], stages: ['learn'], tones: ['plum'], scripts: ['${FOLDER}/${id}.js'] },`);
+  days.push(`        { id: '${id}', day: ${day}, status: 'ready', title: ${JSON.stringify(t.title)}, sub: '', art: 'discussion', parts: ['Topic ${n}'], stages: ['learn'], tones: ['plum'], scripts: ['${FOLDER}/${id}.js'] },`);
 });
 
 /* Part 2 & 3 sets */
@@ -68,14 +68,14 @@ P23.forEach((s, i) => {
   const L = { id, week: 5, day, sheet: true, illus: s.illus, title: s.title, duration: 'About 25 minutes',
     journey: `Part 2 and 3 practice: ${s.card.topic.replace(/\.$/, '').replace(/^Describe/, 'describe')}, then a discussion about ${s.p3topic.toLowerCase()}.`,
     ...(next ? { finish: { title: 'Next set', text: next.title } } : {}),
-    learn: { tags: ['Part 2', 'Part 3', s.type === 'Imagined' ? 'Imagined situation' : s.type], jump: [['sp-card', 'Cue card', 'mic'], ['sp-notes', 'Notes', 'pen'], ['sp-lang', 'Useful language', 'abc'], ['sp-model', 'Model answer', 'eye'], ['sp-p3', 'Part 3', 'chat'], ['sp-p3model', 'Part 3 answers', 'eye']], blocks },
-    sections: sections(n, s.title, `Part 2 & 3 · ${s.type}`, 25, 'Talk for two minutes on the card, then discuss related questions.',
+    learn: { tags: ['Part 2', 'Part 3'], jump: [['sp-card', 'Cue card', 'mic'], ['sp-notes', 'Notes', 'pen'], ['sp-lang', 'Useful language', 'abc'], ['sp-model', 'Model answer', 'eye'], ['sp-p3', 'Part 3', 'chat'], ['sp-p3model', 'Part 3 answers', 'eye']], blocks },
+    sections: sections(n, s.title, 'Part 2 & 3', 25, 'Talk for two minutes on the card, then discuss related questions.',
       [['part2', 'Part 2', 12, 'Prepare and talk', 'One minute of notes, two minutes of talk.'], ['part3', 'Part 3', 13, 'Discuss', 'Answer the Part 3 questions.']]),
     extras: [], glossary: [] };
   write(id, `/* IELTS · Speaking · Practise · Part 2 & 3 set ${n} — ${s.title} (${s.type}).
    Built by tools/sp-practice.js from tools/data/sp-part23-*.js: change the data and run it again rather than editing this
    file. The id is the key of students' recordings and their "I have finished" tick: never rename it. */\n`, L);
-  days.push(`        { id: '${id}', day: ${day}, status: 'ready', title: ${JSON.stringify(s.title)}, sub: ${JSON.stringify(`${s.type === 'Imagined' ? 'Imagined situation' : s.type} · ${s.sub}`)}, art: 'discussion', parts: ['Set ${n}'], stages: ['learn'], tones: ['plum'], scripts: ['${FOLDER}/${id}.js'] },`);
+  days.push(`        { id: '${id}', day: ${day}, status: 'ready', title: ${JSON.stringify(s.title)}, sub: '', art: 'discussion', parts: ['Set ${n}'], stages: ['learn'], tones: ['plum'], scripts: ['${FOLDER}/${id}.js'] },`);
 });
 
 const cf = path.join(ROOT, 'lessons/course.js'), src = fs.readFileSync(cf, 'utf8');

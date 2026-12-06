@@ -16,8 +16,7 @@ window.DEC15_LESSON = {
  },
  "learn": {
   "tags": [
-   "Part 1",
-   "Asked in most tests"
+   "Part 1"
   ],
   "jump": [
    [
@@ -139,7 +138,7 @@ window.DEC15_LESSON = {
    "tone": "plum",
    "art": "discussion",
    "title": "Where you live",
-   "subtitle": "Part 1 · Asked in most tests",
+   "subtitle": "Part 1",
    "outcome": "Answer Part 1 questions on this topic in 2–4 sentences each.",
    "activities": [
     {
