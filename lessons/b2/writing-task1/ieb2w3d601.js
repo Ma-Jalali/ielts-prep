@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The diagram below shows how photographs can be produced using digital photographic equipment.*",
-    "src": "assets/lessons/wt1/models/s79.svg",
+    "src": "assets/lessons/wt1/models/p79.webp",
     "alt": "The process diagram for this task: Production of photographs using digital equipment.",
     "size": "chart"
    },
@@ -51,7 +51,7 @@ window.DEC15_LESSON = {
     "intro": "Read it with the diagram beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "In order to produce photographs from a digital camera, three pieces of equipment are needed: the camera, computer and a printer.\n\n==In the first part of the process==, the image is recorded by the digital camera using a smart card. The image is ==then== downloaded onto a computer. Here the image can be shown on the screen and edited. The picture may be cut so that less interesting parts are removed, and the quality of the picture can be improved. ==In addition==, the sizing of the picture can be changed so that it is larger or smaller.\n\n==When== the editing has been completed, the picture can be transmitted in three different ways. It could be sent to other people electronically in an e-mail, or it could be stored on the computer itself or on a CD.\n\n==Alternatively==, the image can be sent to a printer for printing on photographic paper. The image may be printed either in colour or in black and white in order to produce the finished photograph on paper.\n\n==Overall==, the diagram shows that this process is carried out in three main stages, using the camera, the computer and the printer.",
     "words": "195 words",
-    "chart": "assets/lessons/wt1/models/s79.svg",
+    "chart": "assets/lessons/wt1/models/p79.webp",
     "chartAlt": "The process diagram: Production of photographs using digital equipment.",
     "chartWord": "diagram"
    },

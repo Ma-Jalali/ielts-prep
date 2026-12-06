@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The diagram below shows how sugar is produced from sugar beets.*",
-    "src": "assets/lessons/wt1/models/s83.svg",
+    "src": "assets/lessons/wt1/models/p83.webp",
     "alt": "The process diagram for this task: Sugar production from sugar beets.",
     "size": "chart"
    },
@@ -51,7 +51,7 @@ window.DEC15_LESSON = {
     "intro": "Read it with the diagram beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "The diagram shows the process of extracting sugar from beets. ==First==, the sugar beets arrive at the plant and are unloaded from the trucks. They are dirty because they have come straight from the farm, so they are shaken in order to remove the dirt and then washed in a machine called a beet washer.\n\n==Next==, the beets are cut up into small pieces, which are called cossettes. ==After this==, sugar is drawn from the beets using hot water, which makes a kind of sugar 'juice'. As this juice may still be dirty, milk of lime is added in order to clean it. The mixture is ==then== filtered so that the milk of lime can be removed. ==Following this==, the sugar juice is heated several times, which evaporates the water. This results in a purer sugar solution.\n\n==Finally==, the sugar is boiled and spun in a centrifuge to create crystals.",
     "words": "150 words",
-    "chart": "assets/lessons/wt1/models/s83.svg",
+    "chart": "assets/lessons/wt1/models/p83.webp",
     "chartAlt": "The process diagram: Sugar production from sugar beets.",
     "chartWord": "diagram"
    },

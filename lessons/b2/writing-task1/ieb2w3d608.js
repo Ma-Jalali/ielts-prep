@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The following diagram shows how pencils are manufactured.*",
-    "src": "assets/lessons/wt1/models/s88.svg",
+    "src": "assets/lessons/wt1/models/p88.webp",
     "alt": "The process diagram for this task: Pencil making.",
     "size": "chart"
    },
@@ -51,7 +51,7 @@ window.DEC15_LESSON = {
     "intro": "Read it with the diagram beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "Pencils are made from graphite and wood. ==During the manufacturing process==, ground graphite is ==first== mixed with clay and water to make dough. Once the dough has reached the required consistency, it is passed through a forming press and emerges as a long, thin rod. This rod is ==then== cut into pencil-length pieces called leads, and these are allowed to dry. ==After== drying, the leads are placed in an oven and heated to 800 degrees Celsius.\n\n==Meanwhile==, the pencil case is prepared, wood is sawn into wide slats, and a number of grooves are cut lengthwise into each one. ==Next==, a layer of glue is applied, and a pencil lead is placed in each groove. Another slat is ==then== placed on top, making a sandwich. ==Finally==, the slats are separated into individual pencils, and these are sent through a shaping machine to create a smooth finish. The pencils are ==then== ready for use.",
     "words": "154 words",
-    "chart": "assets/lessons/wt1/models/s88.svg",
+    "chart": "assets/lessons/wt1/models/p88.webp",
     "chartAlt": "The process diagram: Pencil making.",
     "chartWord": "diagram"
    },

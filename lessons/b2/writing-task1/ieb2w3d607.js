@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The diagram below shows the production of a lead pencil.*",
-    "src": "assets/lessons/wt1/models/s87.svg",
+    "src": "assets/lessons/wt1/models/p87.webp",
     "alt": "The process diagram for this task: Production of a lead pencil.",
     "size": "chart"
    },
@@ -51,7 +51,7 @@ window.DEC15_LESSON = {
     "intro": "Read it with the diagram beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "The picture shows how pencils are produced from logs and leads. ==On the whole==, the process is ==not only== efficient, because all parts of the tree are used ==but also== eco-friendly. ==First==, the seeds are cultivated in nurseries before being planted four months later. ==After three years== the plantation is thinned facilitating the growth and improving the quality of the wood. Once the trees are fourteen years old, they are now ready to be used for the manufacturing of pencils and so are cut down to make logs. The wood obtained is cut into thin pieces, treated to become dry, and ==then== left sixty days before being used for the production of pencils. ==At this stage==, a groove is cut into the slat and a special glue is injected. ==After that==, a black lead is put into the slat followed by the placement of an empty slat on top to form a sandwich which is heated and hard-pressed. By this action the two slats are converted into one piece which is ==then== cut to produce individual pencils which in turn are ==finally== painted, sharpened and stamped before reaching the consumers.",
     "words": "190 words",
-    "chart": "assets/lessons/wt1/models/s87.svg",
+    "chart": "assets/lessons/wt1/models/p87.webp",
     "chartAlt": "The process diagram: Production of a lead pencil.",
     "chartWord": "diagram"
    },

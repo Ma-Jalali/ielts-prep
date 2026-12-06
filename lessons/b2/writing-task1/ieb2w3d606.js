@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The diagram below shows how waste paper is recycled to make better quality paper.*",
-    "src": "assets/lessons/wt1/models/s86.svg",
+    "src": "assets/lessons/wt1/models/p86.webp",
     "alt": "The process diagram for this task: Recycling waste paper.",
     "size": "chart"
    },
@@ -51,7 +51,7 @@ window.DEC15_LESSON = {
     "intro": "Read it with the diagram beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "==In order to== make better quality paper from waste paper, the following process takes place:\n\n==First of all==, the paper is collected. ==After== this it is very important that paper clips, plastic and staples are removed. The waste paper is ==then== sorted into specific categories such as newspapers, computer paper and magazines. ==Next==, the ink must be removed. This is done by soaking the paper and ==then== breaking it up in large washers and adding chemicals. Depending on the end paper product, other materials are added such as bleach or dyes as well as other chemicals. The materials are ==then== passed through a heavy roller which squeezes out all the water ==before== the pulp is pressed and flattened into thin sheets. ==After that== these sheets are dried in furnaces and the final paper product is polished and treated before being cut into sheets or rolls. ==Finally==, the product is packaged for distribution.",
     "words": "150 words",
-    "chart": "assets/lessons/wt1/models/s86.svg",
+    "chart": "assets/lessons/wt1/models/p86.webp",
     "chartAlt": "The process diagram: Recycling waste paper.",
     "chartWord": "diagram"
    },

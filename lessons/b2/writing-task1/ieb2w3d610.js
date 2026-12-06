@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The diagram below shows how energy is produced from coal.*",
-    "src": "assets/lessons/wt1/models/s90.svg",
+    "src": "assets/lessons/wt1/models/p90.webp",
     "alt": "The process diagram for this task: Energy production from coal.",
     "size": "chart"
    },
@@ -51,7 +51,7 @@ window.DEC15_LESSON = {
     "intro": "Read it with the diagram beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "The diagram shows various stages in the production of clean energy from coal.\n\n==First of all==, the coal is mined in deep pits underground and ==then== carried to the surface. ==After that== it is carried along a conveyor belt to a power plant, where it is burned in a large furnace to which oxygen is added. From this, raw syngas is produced. ==At the next stage== of the process, harmful substances like carbon dioxide, mercury, and sulphur are removed. ==Following that==, the purified gas is used to drive a gas turbine. The turbine in turn powers a generator, producing electricity. The gas turbine ==also== produces hot exhaust gases. These are ==then== piped to a heat recovery steam generator, which converts the heat into steam. The steam is ==subsequently== used to power a steam turbine, which again is used to generate electricity.\n\nThe energy is clean because harmful products are removed and the coal is not transported to another site to produce electricity.",
     "words": "161 words",
-    "chart": "assets/lessons/wt1/models/s90.svg",
+    "chart": "assets/lessons/wt1/models/p90.webp",
     "chartAlt": "The process diagram: Energy production from coal.",
     "chartWord": "diagram"
    },

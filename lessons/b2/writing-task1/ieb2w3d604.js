@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The diagram shows the recycling process of aluminum cans.*",
-    "src": "assets/lessons/wt1/models/s84.svg",
+    "src": "assets/lessons/wt1/models/p84.webp",
     "alt": "The process diagram for this task: Recycling of aluminum cans.",
     "size": "chart"
    },
@@ -51,7 +51,7 @@ window.DEC15_LESSON = {
     "intro": "Read it with the diagram beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "The flowchart shows how aluminum cans are recycled. ==First==, the cans need to be taken to special collection centres instead of being thrown away with the normal refuse. The cans are collected from here and taken to a factory where they are ==first== sorted and ==then== cleaned. ==Next==, the cans are shredded and crushed in a special machine until they form one solid block. The metal is ==then== heated to a high enough temperature to allow the aluminum to melt. It is ==then== rolled out flat to a thickness of between 2.5 mm and 6 mm, depending on what it is going to be used for. The aluminum is now ready to be recycled into new packaging, such as drink containers. ==Finally==, the new cans are delivered to a soft drinks factory where they are filled. The cans can now be sold to the public and reused. In the UK, 74 percent of aluminum cans that are sold are recycled.",
     "words": "160 words",
-    "chart": "assets/lessons/wt1/models/s84.svg",
+    "chart": "assets/lessons/wt1/models/p84.webp",
     "chartAlt": "The process diagram: Recycling of aluminum cans.",
     "chartWord": "diagram"
    },

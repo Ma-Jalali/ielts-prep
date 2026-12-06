@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The process below shows how coffee is sometimes produced.*",
-    "src": "assets/lessons/wt1/models/s80.svg",
+    "src": "assets/lessons/wt1/models/p80.webp",
     "alt": "The process diagram for this task: Dry method of coffee production.",
     "size": "chart"
    },
@@ -51,7 +51,7 @@ window.DEC15_LESSON = {
     "intro": "Read it with the diagram beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "These stages show the method by which coffee can be produced. This is the dry method. ==First== the beans are sorted by hand and ==then== cleaned using a sieve, ==next== they are laid out on concrete or bricks to be dried in the sun. ==While== they are drying, they are raked and turned to get an even drying process. This process can take up to four weeks. ==After this==, they are stored in a silo before being sent to the mill. Once they are transported to the mill, they are hulled by a machine so that the outer layers are removed. ==Then== they are graded for quality, as not all the beans will be the same. Once they have been graded, they are bagged and sent to companies which sell the coffee commercially. It is ==at this stage==, when they have been sent to the commercial companies, that the beans are roasted and packaged for sale to the general public.",
     "words": "160 words",
-    "chart": "assets/lessons/wt1/models/s80.svg",
+    "chart": "assets/lessons/wt1/models/p80.webp",
     "chartAlt": "The process diagram: Dry method of coffee production.",
     "chartWord": "diagram"
    },

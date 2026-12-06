@@ -17,7 +17,8 @@
    "Words to reuse" lists those phrases again; tools/data/wt1-reuse-forms.json gives a verb phrase its base form there
    ("rose to almost": "rise to almost"). Add a line to it for a new answer's past or -ing verb phrases; leave adjectives
    (a marked increase), fixed phrases (according to, followed by) and whole clauses as they are.
-   The charts are in assets/lessons/wt1/models/ (sNN.svg, drawn by tools/wt1-model-charts.py from the booklet's data). Each
+   The charts are in assets/lessons/wt1/models/ (sNN.svg, drawn by tools/wt1-model-charts.py from the booklet's data;
+   process diagrams are the booklet's own pictures, pNN.webp, because students must learn to read pictures, not only flowcharts). Each
    page shows the chart large under the task, and again small beside the model answer (tap it to see it large). */
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');

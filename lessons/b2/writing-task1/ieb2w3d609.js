@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The diagram below shows how sewage passes through a sewage treatment unit.*",
-    "src": "assets/lessons/wt1/models/s89.svg",
+    "src": "assets/lessons/wt1/models/p89.webp",
     "alt": "The process diagram for this task: Sewage treatment unit.",
     "size": "chart"
    },
@@ -51,7 +51,7 @@ window.DEC15_LESSON = {
     "intro": "Read it with the diagram beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "The sewage passes through a number of treatment procedures ==after== it enters the sewage treatment plant. ==Firstly==, sewage from Cronulla and Kurnell passes through screens which separate large objects or debris from the water. These screenings are ==then== transferred to tanks where the water is removed, and are taken by truck to a landfill site.\n\nSewage that has passed through the first screen enters the grit tanks where grits, or fine particles, are removed. The grit is ==then== taken to be dewatered and ==subsequently== trucked to a landfill site. ==Meanwhile==, the sewage still in treatment flows from the grit tanks to sedimentation tanks in which chemicals are added to assist the separation of sludge from waste water. The sludge is ==then== transferred to a sludge digester.\n\nFrom the sedimentation tanks the waste water continues through fine screens which filter out any remaining solids. The solids are sent back to the screenings dewatering unit and also trucked to a landfill site. The treated waste water is released at Potter's Point. This completes the process of sewage treatment at Cronulla.",
     "words": "178 words",
-    "chart": "assets/lessons/wt1/models/s89.svg",
+    "chart": "assets/lessons/wt1/models/p89.webp",
     "chartAlt": "The process diagram: Sewage treatment unit.",
     "chartWord": "diagram"
    },
