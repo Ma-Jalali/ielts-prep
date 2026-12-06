@@ -430,22 +430,31 @@ window.DEC15_COURSE = {
         { id: 'ieb2w3d708', day: 708, status: 'ready', title: "Health centre changes", sub: 'Maps', art: 'chart', parts: ['Model answer 8'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task1/ieb2w3d708.js'] },        /* wt1-models:end */
       ] },
     { n: 4, theme: 'Writing Task 2', color: '#c2185b', group: 'skills', art: 'essay', short: 'Writing Task 2', tag: '250+ words · about 40 minutes', tone: 'clay', folder: 'lessons/b2/writing-task2', summary: '', 
-      /* pages are built in Studio and published online (table ielts_pages): an open group lists only the pages that exist */
+      /* Learn: eleven lessons, each with the teacher's video (Google Drive folder 1fn7Z6-IOTQy9Fna-GJSFTvjAVR0-i4tD);
+         Lesson 11 is the course summary. Training and model answers come next. Never change a base once students have started. */
       sections: [
-        { id: 'learn', title: 'Learn', icon: 'book', blurb: 'Lessons: how Task 2 works and how to write it well.', groups: [
-          { id: 'learn', title: 'Lessons', base: 0, size: 99, open: true, noun: 'Lesson' }] },
-        /* Model answers: the teacher's samples ("Classified & Standard Samples - Task 1 (AC)"), one kind of chart each.
-           The pages are built by tools/wt1-models.js from tools/data/wt1-models.json. */
-        { id: 'practise', title: 'Model answers', icon: 'model', blurb: 'Model answers for each kind of chart, with the useful language highlighted: choose a kind of chart, then a model answer.', groups: [
-          { id: 'line', title: 'Line graphs', sub: 'Changes over time', base: 100, size: 99, open: true, noun: 'Model answer', inline: 'lessons/b2/writing-task1/wt1-models-data.js', learn: 'ieb2w3d2' },
-          { id: 'bar', title: 'Bar charts', sub: 'Comparing amounts', base: 200, size: 99, open: true, noun: 'Model answer', inline: 'lessons/b2/writing-task1/wt1-models-data.js', learn: 'ieb2w3d3' },
-          { id: 'pie', title: 'Pie charts', sub: 'Proportions and percentages', base: 300, size: 99, open: true, noun: 'Model answer', inline: 'lessons/b2/writing-task1/wt1-models-data.js', learn: 'ieb2w3d4' },
-          { id: 'table', title: 'Tables', sub: 'Choosing the key numbers', base: 400, size: 99, open: true, noun: 'Model answer', inline: 'lessons/b2/writing-task1/wt1-models-data.js', learn: 'ieb2w3d5' },
-          { id: 'mixed', title: 'Two different charts', sub: 'Linking two charts', base: 500, size: 99, open: true, noun: 'Model answer', inline: 'lessons/b2/writing-task1/wt1-models-data.js', learn: 'ieb2w3d6' },
-          { id: 'process', title: 'Process diagrams', sub: 'Stages in order', base: 600, size: 99, open: true, noun: 'Model answer', inline: 'lessons/b2/writing-task1/wt1-models-data.js', learn: 'ieb2w3d7' },
-          { id: 'maps', title: 'Maps', sub: 'How a place has changed', base: 700, size: 99, open: true, noun: 'Model answer', inline: 'lessons/b2/writing-task1/wt1-models-data.js', learn: 'ieb2w3d8' }] }
+        { id: 'learn', title: 'Learn', icon: 'book', blurb: 'Lessons: how to write each part of the essay, then one lesson for each kind of question, each with a video from your teacher.', groups: [
+          { id: 'learn', title: 'Lessons', base: 0, size: 11, map: true, slots: ['Course aims', 'Introductions', 'Main body paragraphs', 'Conclusions', 'Planning', 'Opinion essays', 'Discussion essays', 'Problem and solution essays', 'Two-part questions', 'Extra help for agree or disagree questions', 'Course summary'] }] },
+        /* Model answers: one group for each kind of essay; a group lists only the pages that exist. */
+        { id: 'practise', title: 'Model answers', icon: 'model', blurb: 'Model answers for each kind of essay, with the useful language highlighted: choose a kind of essay, then a model answer.', groups: [
+          { id: 'opinion', title: 'Opinion essays', sub: 'Agree or disagree', base: 100, size: 99, open: true, noun: 'Model answer', learn: 'ieb2w4d6' },
+          { id: 'discussion', title: 'Discussion essays', sub: 'Discuss both views', base: 200, size: 99, open: true, noun: 'Model answer', learn: 'ieb2w4d7' },
+          { id: 'problem', title: 'Problem and solution essays', sub: 'Problems and solutions', base: 300, size: 99, open: true, noun: 'Model answer', learn: 'ieb2w4d8' },
+          { id: 'twopart', title: 'Two-part questions', sub: 'Two questions in one task', base: 400, size: 99, open: true, noun: 'Model answer', learn: 'ieb2w4d9' }] }
       ],
-      days: [] },
+      days: [
+        { id: 'ieb2w4d1', day: 1, status: 'ready', title: 'Course aims', sub: 'What the course covers and how Task 2 is marked', art: 'essay', parts: ['Lesson 1'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task2/ieb2w4d1.js'] },
+        { id: 'ieb2w4d2', day: 2, status: 'ready', title: 'Introductions', sub: 'How to start your essay', art: 'essay', parts: ['Lesson 2'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task2/ieb2w4d2.js'] },
+        { id: 'ieb2w4d3', day: 3, status: 'ready', title: 'Main body paragraphs', sub: 'One clear idea, explained and supported', art: 'essay', parts: ['Lesson 3'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task2/ieb2w4d3.js'] },
+        { id: 'ieb2w4d4', day: 4, status: 'ready', title: 'Conclusions', sub: 'How to finish your essay', art: 'essay', parts: ['Lesson 4'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task2/ieb2w4d4.js'] },
+        { id: 'ieb2w4d5', day: 5, status: 'ready', title: 'Planning', sub: 'Plan your essay before you write', art: 'essay', parts: ['Lesson 5'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task2/ieb2w4d5.js'] },
+        { id: 'ieb2w4d6', day: 6, status: 'ready', title: 'Opinion essays', sub: 'Agree or disagree: give your opinion', art: 'essay', parts: ['Lesson 6'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task2/ieb2w4d6.js'] },
+        { id: 'ieb2w4d7', day: 7, status: 'ready', title: 'Discussion essays', sub: 'Discuss both views', art: 'essay', parts: ['Lesson 7'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task2/ieb2w4d7.js'] },
+        { id: 'ieb2w4d8', day: 8, status: 'ready', title: 'Problem and solution essays', sub: 'Explain the problems and suggest solutions', art: 'essay', parts: ['Lesson 8'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task2/ieb2w4d8.js'] },
+        { id: 'ieb2w4d9', day: 9, status: 'ready', title: 'Two-part questions', sub: 'Answer both questions fully', art: 'essay', parts: ['Lesson 9'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task2/ieb2w4d9.js'] },
+        { id: 'ieb2w4d10', day: 10, status: 'ready', title: 'Extra help for agree or disagree questions', sub: 'More help with opinion essays', art: 'essay', parts: ['Lesson 10'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task2/ieb2w4d10.js'] },
+        { id: 'ieb2w4d11', day: 11, status: 'ready', title: 'Course summary', sub: 'The whole course in one video', art: 'essay', parts: ['Lesson 11'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task2/ieb2w4d11.js'] }
+      ] },
     { n: 5, theme: 'Speaking', color: '#7a4fd0', group: 'skills', art: 'discussion', short: 'Speaking', tag: 'Parts 1, 2 and 3', tone: 'plum', folder: 'lessons/b2/speaking', summary: '', days: [] },
     { n: 6, theme: 'Vocabulary', color: '#1f9254', group: 'language', art: 'research', short: 'Vocabulary', tag: '', tone: 'green', folder: 'lessons/b2/vocabulary', summary: '', days: [] },
     { n: 7, theme: 'Grammar', color: '#c97a0a', group: 'language', art: 'critical', short: 'Grammar', tag: '', tone: 'amber', folder: 'lessons/b2/grammar', summary: '', days: [] }
