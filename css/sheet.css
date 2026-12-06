@@ -669,6 +669,9 @@ mark.xs-hl.has-note.is-hl { background: #ffd65c; }
 .xs.xl { grid-template-columns: minmax(0, 1fr); }
 .xl-band, .xl-tabs, .xl-panel, .xl-sub, .xl-fold-in, .xl-ex-in, .xl-exbody { min-width: 0; }
 .xl-table.is-wide { max-width: none; }
+/* example first (head 'Example'): the sentence reads as plain text, the pattern or words after it are bold */
+.xl-table.is-ex tbody th { font: inherit; font-weight: 400; width: 46%; }
+.xl-table.is-ex tbody td:nth-child(2) { font-weight: 650; color: var(--xs-ink, inherit); }
 .xl-table tbody th { width: 40%; } .xl-table.is-wide tbody th { width: auto; }
 .xl-cn.is-eg { width: auto; padding: 0 7px; background: var(--xs-acc); }
 

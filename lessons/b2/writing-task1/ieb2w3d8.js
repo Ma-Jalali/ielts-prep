@@ -29,35 +29,35 @@ window.DEC15_LESSON = {
       { type: 'tabs', anchor: 'xl-words', kicker: 'Training · Words', title: 'Words for change', intro: 'Learn them in the passive: that is how you will use them. Tap a tab.',
         items: [
           { label: 'Buildings', icon: 'hash', lead: 'Things that are built, removed or changed.', blocks: [
-            { type: 'table', head: ['Meaning', 'Verbs', 'Example'], rows: [
-              ['Removed', 'demolish, knock down, pull down', 'The houses ==were demolished==.'],
-              ['New', 'build, construct, erect, open', 'A stadium ==was built== in the north-east.'],
-              ['Changed', 'renovate, modernise, convert into', 'The old factory ==was converted into== flats.'],
-              ['Made bigger', 'extend, expand, enlarge', 'The railway ==was extended== northwards.'],
-              ['One thing in the place of another', 'replace (A **with / by** B)', 'The houses ==were replaced by== skyscrapers.']] }] },
+            { type: 'table', head: ['Example', 'Verbs', 'Meaning'], rows: [
+              ['The houses ==were demolished==.', 'demolish, knock down, pull down', 'Removed'],
+              ['A stadium ==was built== in the north-east.', 'build, construct, erect, open', 'New'],
+              ['The old factory ==was converted into== flats.', 'renovate, modernise, convert into', 'Changed'],
+              ['The railway ==was extended== northwards.', 'extend, expand, enlarge', 'Made bigger'],
+              ['The houses ==were replaced by== skyscrapers.', 'replace (A **with / by** B)', 'One thing in the place of another']] }] },
           { label: 'Trees and land', icon: 'map', lead: 'Green areas and open land.', blocks: [
-            { type: 'table', head: ['Meaning', 'Verbs', 'Example'], rows: [
-              ['New trees', 'plant', 'Trees ==were planted== along the river.'],
-              ['Trees removed', 'cut down, clear', 'All of the trees ==were cut down==.'],
-              ['Land made ready for something', 'clear (land) to make way for', 'The woodland ==was cleared to make way for== a park.'],
-              ['A whole area changed', 'develop, redevelop, transform, urbanise', 'The area ==was transformed== into an industrial estate.']] }] },
+            { type: 'table', head: ['Example', 'Verbs', 'Meaning'], rows: [
+              ['Trees ==were planted== along the river.', 'plant', 'New trees'],
+              ['All of the trees ==were cut down==.', 'cut down, clear', 'Trees removed'],
+              ['The woodland ==was cleared to make way for== a park.', 'clear (land) to make way for', 'Land made ready for something'],
+              ['The area ==was transformed== into an industrial estate.', 'develop, redevelop, transform, urbanise', 'A whole area changed']] }] },
           { label: 'No change', icon: 'ok', lead: 'Say what stayed the same: it helps the reader.', blocks: [
-            { type: 'table', head: ['Expression', 'Example'], rows: [
-              ['remain (unchanged)', 'The hospital ==remained unchanged==.'],
-              ['was left / stayed as it was', 'The school ==was left as it was==.'],
-              ['disappear', 'The picnic area ==disappeared==.']] },
+            { type: 'table', head: ['Example', 'Expression'], rows: [
+              ['The hospital ==remained unchanged==.', 'remain (unchanged)'],
+              ['The school ==was left as it was==.', 'was left / stayed as it was'],
+              ['The picnic area ==disappeared==.', 'disappear']] },
             { type: 'note', tone: 'warn', title: 'No passive with these', text: '*remain*, *disappear*, *happen*, *occur*, *take place* have no object, so they are never passive: ~~was disappeared~~, ~~was happened~~.' }] }] },
 
       { type: 'table', anchor: 'xl-where', kicker: 'Training · Location', title: 'Where is it?', wide: true,
-        head: ['Expression', 'Meaning', 'Example'],
+        head: ['Example', 'Expression', 'Meaning'],
         rows: [
-          ['in the north of', 'inside the area', 'The stadium is ==in the north-east of== the town.'],
-          ['to the north of', 'outside the area, next to it', 'The marina is ==to the east of== the station.'],
-          ['north of the river', 'on that side of something', 'The trees ==north of the river== were cleared.'],
-          ['next to / beside / near', 'close to', 'A car park was built ==next to== the stadium.'],
-          ['opposite', 'facing, on the other side', 'The school is ==opposite== the factory.'],
-          ['along', 'in a line beside', 'The houses ==along== the railway line were demolished.'],
-          ['at the mouth of', 'where a river meets the sea', 'A marina was built ==at the mouth of== the river.']] },
+          ['The stadium is ==in the north-east of== the town.', 'in the north of', 'inside the area'],
+          ['The marina is ==to the east of== the station.', 'to the north of', 'outside the area, next to it'],
+          ['The trees ==north of the river== were cleared.', 'north of the river', 'on that side of something'],
+          ['A car park was built ==next to== the stadium.', 'next to / beside / near', 'close to'],
+          ['The school is ==opposite== the factory.', 'opposite', 'facing, on the other side'],
+          ['The houses ==along== the railway line were demolished.', 'along', 'in a line beside'],
+          ['A marina was built ==at the mouth of== the river.', 'at the mouth of', 'where a river meets the sea']] },
       { type: 'chips', title: 'Start a body paragraph', intro: 'Use one of these to move the reader to a new area of the map.',
         groups: [{ label: 'Followed by a noun', items: ['Turning to the north, …', 'With regard to the south, …', 'As regards the town centre, …', 'Regarding the area around the lake, …', 'In terms of transport, …'] }] },
 

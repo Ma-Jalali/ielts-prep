@@ -34,21 +34,21 @@ window.DEC15_LESSON = {
               ['Go down fast and far', 'plummet, plunge, slump', 'a plunge, a slump']] },
             { type: 'note', tone: 'warn', title: 'Not *dive* or *nosedive*', text: 'They are informal. *Plummet* and *plunge* say the same thing in an academic way.' }] },
           { label: 'No change', icon: 'list', lead: 'When the line is flat, or becomes flat after a rise or fall.', blocks: [
-            { type: 'table', head: ['Meaning', 'Expressions', 'Example'], rows: [
-              ['Stay the same', 'remain stable, remain steady, remain constant (at)', 'Sales ==remained stable at== 15% until 2003.'],
-              ['Become flat after a change', 'level off (at), flatten out, stabilise (at)', 'The figure rose, then ==levelled off at== 25%.'],
-              ['A long flat period at the top', 'reach a plateau (at)', 'Prices ==reached a plateau== in 2010.']] },
+            { type: 'table', head: ['Example', 'Expressions', 'Meaning'], rows: [
+              ['Sales ==remained stable at== 15% until 2003.', 'remain stable, remain steady, remain constant (at)', 'Stay the same'],
+              ['The figure rose, then ==levelled off at== 25%.', 'level off (at), flatten out, stabilise (at)', 'Become flat after a change'],
+              ['Prices ==reached a plateau== in 2010.', 'reach a plateau (at)', 'A long flat period at the top']] },
             { type: 'note', tone: 'info', title: 'British spelling', text: 'IELTS accepts British or American spelling, but use one. This course uses British: *levelled off*, *stabilise*, *modernise*.' }] },
           { label: 'Peaks and ups and downs', icon: 'star', lead: 'The highest and lowest points, irregular lines, and one line passing another.', blocks: [
-            { type: 'table', head: ['Meaning', 'Expressions', 'Example'], rows: [
-              ['The highest point', 'reach a peak of, peak at', 'Visitors ==reached a peak of== 3 million in 2001.'],
-              ['The lowest point', 'hit a low of, fall to a low of', 'Sales ==hit a low of== $15 million in 2003.'],
-              ['Up and down again and again', 'fluctuate (between X and Y); fluctuations', 'Prices ==fluctuated between== $20 and $30.'],
-              ['One line passes another', 'overtake, outstrip', 'Sales ==overtook== costs in 2003.']] }] },
+            { type: 'table', head: ['Example', 'Expressions', 'Meaning'], rows: [
+              ['Visitors ==reached a peak of== 3 million in 2001.', 'reach a peak of, peak at', 'The highest point'],
+              ['Sales ==hit a low of== $15 million in 2003.', 'hit a low of, fall to a low of', 'The lowest point'],
+              ['Prices ==fluctuated between== $20 and $30.', 'fluctuate (between X and Y); fluctuations', 'Up and down again and again'],
+              ['Sales ==overtook== costs in 2003.', 'overtake, outstrip', 'One line passes another']] }] },
           { label: 'Start and finish', icon: 'clock', lead: 'For the first and last figures on the graph.', blocks: [
-            { type: 'table', head: ['Meaning', 'Expressions', 'Example'], rows: [
-              ['The first figure', 'start at, stand at', 'In 1990, sales ==stood at== $25 million.'],
-              ['The last figure', 'finish at, end at, end the period at', 'The figure ==finished at== 32%.']] }] }] },
+            { type: 'table', head: ['Example', 'Expressions', 'Meaning'], rows: [
+              ['In 1990, sales ==stood at== $25 million.', 'start at, stand at', 'The first figure'],
+              ['The figure ==finished at== 32%.', 'finish at, end at, end the period at', 'The last figure']] }] }] },
       { type: 'folds', title: 'Three grammar rules', intro: 'These cause most of the mistakes examiners see in line-graph answers.',
         items: [
           { icon: 'warn', title: 'No passive with these verbs', sub: 'Not: Sales were increased', blocks: [
@@ -59,23 +59,23 @@ window.DEC15_LESSON = {
             { type: 'text', text: '*The figure **reached** 50%*, *Sales **reached a peak of** $3 million*. Never *reached to*.' }] }] },
 
       { type: 'table', anchor: 'xl-preps', kicker: 'Training · Prepositions', title: 'Small words, big difference', intro: 'Each preposition tells the reader something different about the number.', wide: true,
-        head: ['Preposition', 'It tells you', 'Example'],
+        head: ['Example', 'Preposition', 'It tells you'],
         rows: [
-          ['from … to', 'the first and last figures', 'Profit rose ==from== $2 billion ==to== $5 billion.'],
-          ['by', 'the **size** of the change', 'Prices increased ==by== 25% (from 80 to 100).'],
-          ['of', 'the size, after a **noun**', 'There was an increase ==of== 25% in prices.'],
-          ['in', 'the **thing** that changed, after a noun', 'There was a sharp rise ==in== house prices.'],
-          ['at', 'a **level** (with stand, level off, peak, remain)', 'The figure levelled off ==at== 25%.'],
-          ['between … and', 'the two limits of a fluctuation', 'Temperatures fluctuated ==between== 20 ==and== 30 degrees.'],
-          ['(nothing)', 'after *reach*', 'Accidents reached ==a peak of== 50,000.']] },
+          ['Profit rose ==from== $2 billion ==to== $5 billion.', 'from … to', 'the first and last figures'],
+          ['Prices increased ==by== 25% (from 80 to 100).', 'by', 'the **size** of the change'],
+          ['There was an increase ==of== 25% in prices.', 'of', 'the size, after a **noun**'],
+          ['There was a sharp rise ==in== house prices.', 'in', 'the **thing** that changed, after a noun'],
+          ['The figure levelled off ==at== 25%.', 'at', 'a **level** (with stand, level off, peak, remain)'],
+          ['Temperatures fluctuated ==between== 20 ==and== 30 degrees.', 'between … and', 'the two limits of a fluctuation'],
+          ['Accidents reached ==a peak of== 50,000.', '(nothing)', 'after *reach*']] },
 
       { type: 'table', anchor: 'xl-patterns', kicker: 'Training · Structures', title: 'One change, four sentences', intro: 'Use more than one pattern in your answer: the examiner gives marks for a **range** of grammar.', wide: true,
-        head: ['Pattern', 'Example'],
+        head: ['Example', 'Pattern'],
         rows: [
-          ['noun + verb + adverb', 'Sales ==rose sharply== in 2001.'],
-          ['There + be + **a** + adjective + noun + **in** + noun', 'There ==was a sharp rise in== sales in 2001.'],
-          ['noun + experienced + a + adjective + noun', 'Sales ==experienced a sharp rise== in 2001.'],
-          ['time + saw / witnessed + a + adjective + noun + in', '2001 ==saw a sharp rise in== sales.']],
+          ['Sales ==rose sharply== in 2001.', 'noun + verb + adverb'],
+          ['There ==was a sharp rise in== sales in 2001.', 'There + be + **a** + adjective + noun + **in** + noun'],
+          ['Sales ==experienced a sharp rise== in 2001.', 'noun + experienced + a + adjective + noun'],
+          ['2001 ==saw a sharp rise in== sales.', 'time + saw / witnessed + a + adjective + noun + in']],
         foot: 'The verb becomes a noun (*rose* → *a rise*), and the adverb becomes an adjective (*sharply* → *sharp*).' },
       { type: 'examples', title: 'See it work', intro: 'Tap to see the same change in the other pattern.', hide: true, qLabel: 'Pattern 1', aLabel: 'Pattern 2',
         items: [

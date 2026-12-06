@@ -68,15 +68,15 @@ window.DEC15_LESSON = {
           { label: 'Time & place', icon: 'clock', lead: 'Prepositions often come just before an answer. Knowing them helps you predict.', blocks: [
             { type: 'folds', open: 0, items: [
               { icon: 'clock', title: 'Prepositions of time', sub: 'in, on, at, and no preposition', blocks: [
-                { type: 'table', head: ['', 'Use it with', 'Examples'], wide: true, rows: [
-                  ['**in**', 'parts of the day, months, years, seasons, decades, centuries', 'in the morning · in August · in 1989 · in (the) summer · in the 1980s · in the 21st century'],
-                  ['**on**', 'days, dates, special days', 'on Tuesday · on 27 July · on my birthday · on Christmas Day · on holiday'],
-                  ['**at**', 'clock times, and some fixed phrases', 'at 7 o\'clock · at night · at midnight · at noon · at the weekend (British) · at Christmas · at lunchtime'],
-                  ['**no preposition**', 'next, last, this, every, ago', 'next week · last year · this morning · every Sunday · 20 years ago']] },
+                { type: 'table', head: ['Examples', 'Preposition', 'Use it with'], wide: true, rows: [
+                  ['in the morning · in August · in 1989 · in (the) summer · in the 1980s · in the 21st century', '**in**', 'parts of the day, months, years, seasons, decades, centuries'],
+                  ['on Tuesday · on 27 July · on my birthday · on Christmas Day · on holiday', '**on**', 'days, dates, special days'],
+                  ['at 7 o\'clock · at night · at midnight · at noon · at the weekend (British) · at Christmas · at lunchtime', '**at**', 'clock times, and some fixed phrases'],
+                  ['next week · last year · this morning · every Sunday · 20 years ago', '**no preposition**', 'next, last, this, every, ago']] },
                 { type: 'note', tone: 'warn', text: 'No "the" with years and months: **in 1989**, **in June** (not *in the 1989*). But: **in the 1980s** (a decade) and **in the 18th century**.' },
                 { type: 'chips', groups: [{ items: ['a fortnight = 14 days', 'the Middle Ages = medieval times', 'BC / AD', 'at the weekend (British) = on the weekend (American)'] }] }] },
               { icon: 'map', title: 'Prepositions of place', sub: 'on a street, in a building, at an address', blocks: [
-                { type: 'table', head: ['', 'Examples'], rows: [['**on** + a street', 'on Park Street · on the corner of'], ['**in** + an area or building', 'in the city centre · in the library'], ['**at** + an address or point', 'at 25 Park Street · at the entrance'], ['**through · across · along**', 'through the park · across the bridge · along the river']] },
+                { type: 'table', head: ['Examples', 'Pattern'], rows: [['on Park Street · on the corner of', '**on** + a street'], ['in the city centre · in the library', '**in** + an area or building'], ['at 25 Park Street · at the entrance', '**at** + an address or point'], ['through the park · across the bridge · along the river', '**through · across · along**']] },
                 { type: 'note', tone: 'tip', text: 'We say **behind** and **beyond**, not *behind of* or *beyond of*.' }] }
             ] }] },
           { label: 'Materials', icon: 'book', lead: 'Talks about buildings, objects and history often ask what something is made of. Learn the spelling.', blocks: [

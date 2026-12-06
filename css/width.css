@@ -2,23 +2,27 @@
    Two settings, one for each state of the side panel (js/app.js setMini() puts html.side-mini on the page):
      --content  the widest the page column may be (dec15.css: main; also the Calendar, Assessments, Guide, Downloads,
                 Library and Lab pages, which use it directly)
-     --read     the longest a line of running text may be, so long reading stays comfortable
+     --read-line     the longest a line of running text may be, so long reading stays comfortable
    To make every page wider or narrower, change only the four numbers below. */
 @media (min-width: 901px) {
-  :root { --content: 1320px; --read: 82ch; --main-pad: clamp(20px, 2.6vw, 44px); }   /* side panel open (was 1180px, 72ch) */
-  html.side-mini { --content: 1640px; --read: 92ch; }                                 /* side panel folded (was 1400px) */
+  :root { --content: 1320px; --read-line: 82ch; --main-pad: clamp(20px, 2.6vw, 44px); }   /* side panel open (was 1180px, 72ch) */
+  html.side-mini { --content: 1640px; --read-line: 92ch; }                                 /* side panel folded (was 1400px) */
 
   /* the page column: a little less empty space at the sides, and the new widest size */
   main { padding-left: var(--main-pad); padding-right: var(--main-pad); max-width: calc(var(--content) + 2 * var(--main-pad)); }
 
-  /* running text in lessons and guides follows --read instead of its old fixed line length */
+  /* running text in lessons and guides follows --read-line instead of its old fixed line length */
   html[data-course="ielts"] :is(.xl-text, .xl-lead, .xl-text p, .xl-h p, .xl-faq details p, .xs-rubric p, .sec-blurb, .kit-hint, .gd-lead,
     .ix-script-body, .cloze-text, .cloze-why, .rule-explain, .dlx-what, .week-head p, .act-body .steps li p, .act-body .kit-hint,
-    .bd .bd-paper :is(p, li), .gd-fold-body > p:not(.gd-warn):not(.gd-links), .gd-fold-body > :is(ol, ul) > li) { max-width: var(--read); }
+    .bd .bd-paper :is(p, li), .gd-fold-body > p:not(.gd-warn):not(.gd-links), .gd-fold-body > :is(ol, ul) > li) { max-width: var(--read-line); }
 
-  /* small tables in Learn lessons (sheet.css: 520px) get room to keep each phrase on one line */
-  html[data-course="ielts"] .xl-table:not(.is-wide) { max-width: 780px; }
-  html[data-course="ielts"] .xl-table:not(.is-wide) tbody th { width: auto; }
+  /* tables in Learn lessons (sheet.css: 520px) use the full width of their box, in a tab or a toggle too,
+     so an example sentence stays on one line */
+  html[data-course="ielts"] .xl-table { max-width: none; }
+  html[data-course="ielts"] .xl-table tbody th { width: auto; }
+
+  /* Learn videos: a comfortable size, not the whole width of the page (full screen is one click away) */
+  html[data-course="ielts"] .xl-video { max-width: 720px; }
 
   /* pages that had their own narrower limit */
   html[data-course="ielts"] :is(.sx-page) { max-width: min(var(--content), 1240px); }
