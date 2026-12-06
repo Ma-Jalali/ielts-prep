@@ -134,10 +134,9 @@
     const blocks = L.learn.blocks || [], acts = (L.sections || []).flatMap(s => s.activities || []), doneAll = acts.length && acts.every(a => ctx.done(a.id));
     const walk = bs => (bs || []).flatMap(b => [b, ...walk(b.blocks), ...(b.items || []).flatMap(t => walk(t && t.blocks))]);
     const all = walk(blocks), nVid = all.filter(b => b.type === 'videos').reduce((n, b) => n + (b.items || []).length, 0), nEx = all.filter(b => b.type === 'exercises').reduce((n, b) => n + (b.items || []).length, 0);
-    const crumbs = (ctx.trail || []).map(t => `<a href="${esc(t.href)}">${esc(t.label)}</a><span aria-hidden="true">›</span>`).join('');
     const jump = (L.learn.jump || []).length ? `<nav class="xl-jump" aria-label="On this page" data-xl-nav><span class="xl-jump-k">On this page</span><div class="xl-jump-in">${L.learn.jump.map(([href, label, ic], i) => `<a href="#${esc(href)}" data-xl-jump><i>${i + 1}</i><span>${esc(label)}</span></a>`).join('')}</div><span class="xl-jump-bar" aria-hidden="true"><b></b></span></nav>` : '';
     return `<article class="xs xl" style="--xs-soft:${ctx.soft || '#e6f3f1'}${ctx.acc ? `;--xs-acc:${ctx.acc}` : ''}">
-      <nav class="xs-trail" aria-label="Where you are">${ctx.back ? `<a class="xs-back" href="${esc(ctx.back.href)}">${icon('left')}<span>${esc(ctx.back.label)}</span></a>` : ''}<span class="xs-crumbs">${crumbs}<b>${esc(ctx.name || '')}</b></span></nav>
+      ${trailNav(ctx)}
       <header class="xs-hero"><div class="xs-hero-tx"><span class="xs-eyebrow">${esc(ctx.eyebrow || 'Learn')}</span><h1>${esc(L.title)}</h1>${L.journey ? `<p>${esc(L.journey)}</p>` : ''}
         <ul class="xs-facts">${nVid ? `<li><b>${nVid}</b> video${nVid === 1 ? '' : 's'}</li>` : ''}${L.duration ? `<li>${esc(L.duration)}</li>` : ''}${(L.learn.tags || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
         ${window.IELTSSheetArt ? window.IELTSSheetArt(L.illus) : ''}</header>
@@ -233,14 +232,20 @@
     li.classList.toggle('is-right', right); li.classList.toggle('is-wrong', !right);
     const w = li.querySelector('.xl-why'); w.hidden = false; w.querySelector('.xl-verdict').textContent = right ? 'Right.' : `Not quite: it’s ${li.dataset.xlAns === 'T' ? 'true' : 'false'}.`; });
 
+  /* where you are: Home › Writing Task 1 › Learn › Bar charts. Each step is a link; the page you are on is the last,
+     in the skill's colour. Without a trail (a page outside the course map) it is a plain Back button. */
+  function trailNav(ctx) {
+    const { esc, icon } = ctx, t = ctx.trail || [];
+    if (!t.length) return ctx.back ? `<nav class="xs-trail" aria-label="Where you are"><a class="xs-back" href="${esc(ctx.back.href)}">${icon('left')}<span>${esc(ctx.back.label)}</span></a></nav>` : '';
+    return `<nav class="xs-trail is-path" aria-label="Breadcrumb"><ol class="xs-path">${t.map(x => `<li><a class="xs-crumb${x.home ? ' is-home' : ''}${x.skill ? ' is-skill' : ''}" href="${esc(x.href)}">${x.ic ? `<span class="xs-crumb-ic">${x.ic}</span>` : ''}<span class="xs-crumb-tx">${esc(x.label)}</span></a></li>`).join('')}<li><span class="xs-crumb is-here" aria-current="page"><span class="xs-crumb-tx">${esc(ctx.name || '')}</span></span></li></ol></nav>`;
+  }
   /* a whole published test (an ieExam block, e.g. Cambridge IELTS 21): the page's header, then the test in its tabs */
   function examPage(L, ctx, act) {
     const { esc, icon } = ctx, ex = act.blocks.find(b => b.type === 'ieExam'), isL = ex.skill !== 'reading', n = (ex.tabs || []).filter(t => !t.key).length;
-    const crumbs = (ctx.trail || []).map(t => `<a href="${esc(t.href)}">${esc(t.label)}</a><span aria-hidden="true">›</span>`).join('');
     const facts = [ex.module ? `<li class="is-mod"><b>${esc(ex.module)}</b></li>` : '', `<li><b>40</b> questions</li>`, `<li><b>${n}</b> ${isL ? 'parts' : 'passages'}</li>`, `<li><b>${esc(ex.minutes || (isL ? 30 : 60))}</b> minutes</li>`, isL ? '<li>Answer key and audio scripts</li>' : '<li>Answer key and band score</li>'].join('');
     const doneAll = ctx.done(act.id);
     return `<article class="xs is-exam" style="--xs-soft:${ctx.soft || '#e6f3f1'}${ctx.acc ? `;--xs-acc:${ctx.acc}` : ''}">
-      <nav class="xs-trail" aria-label="Where you are">${ctx.back ? `<a class="xs-back" href="${esc(ctx.back.href)}">${icon('left')}<span>${esc(ctx.back.label)}</span></a>` : ''}<span class="xs-crumbs">${crumbs}<b>${esc(ctx.name || '')}</b></span></nav>
+      ${trailNav(ctx)}
       <header class="xs-hero"><div class="xs-hero-tx"><span class="xs-eyebrow">${esc(ctx.eyebrow || '')}</span><h1>${esc(L.title)}</h1>${L.journey ? `<p>${esc(L.journey)}</p>` : ''}
         <ul class="xs-facts">${facts}</ul></div>${window.IELTSSheetArt ? window.IELTSSheetArt(L.illus) : ''}</header>
       ${ctx.inner([ex], act)}
@@ -430,12 +435,11 @@
         <ul class="xs-tips4">${items.map(([k, t, d]) => `<li class="${k === 'tip' ? 'is-tip' : ''}"><span class="xs-t4-ic">${ic(k)}</span><span><b>${esc(t)}</b>${esc(d)}</span></li>`).join('')}</ul></section>`; }
     /* ── the page ── */
     const sec = (L.sections || [])[0] || {}, doneAll = acts.length && acts.every(a => ctx.done(a.id));
-    const crumbs = (ctx.trail || []).map(t => `<a href="${esc(t.href)}">${esc(t.label)}</a><span aria-hidden="true">›</span>`).join('');
     /* inside a Learn page: only the recording(s), the questions and the answers (see learnPage, 'exercises') */
     if (ctx.embed) return `<div class="xl-exbody">${READ ? `<div class="xs-read is-embed"><div class="xs-read-p">${passageHTML}</div><div class="xs-read-q">${body}</div></div>` : passageHTML + body}<details class="xs-fold is-key xl-key"${ctx.open ? ' open' : ''}><summary><span class="xs-fold-ic">${icon('check')}</span><span class="xs-fold-tx"><b>Answers</b><small>Open them when you have finished</small></span><i class="xs-chev" aria-hidden="true"></i></summary><p class="xs-key-note">Spelling counts; capital letters do not. Other right answers are shown underneath.</p>${keyHTML}</details></div>`;
     return `<article class="xs" style="--xs-soft:${ctx.soft || '#e6f3f1'}${ctx.acc ? `;--xs-acc:${ctx.acc}` : ''}" data-total="${total}">
 
-      <nav class="xs-trail" aria-label="Where you are">${ctx.back ? `<a class="xs-back" href="${esc(ctx.back.href)}">${icon('left')}<span>${esc(ctx.back.label)}</span></a>` : ''}<span class="xs-crumbs">${crumbs}<b>${esc(ctx.name || '')}</b></span></nav>
+      ${trailNav(ctx)}
       <header class="xs-hero"><div class="xs-hero-tx"><span class="xs-eyebrow">${esc(ctx.eyebrow || 'Listening')}</span><h1>${esc(L.title)}</h1>${L.journey ? `<p>${esc(L.journey)}</p>` : ''}
         <ul class="xs-facts"><li><b>${total}</b> questions</li>${READ ? `<li><b>1</b> passage</li>${L.duration ? `<li>${esc(L.duration)}</li>` : ''}` : `<li><b>${audios.length || 1}</b> recording${audios.length === 1 ? '' : 's'}</li>`}${kinds.map(k => `<li>${esc(k)}</li>`).join('')}</ul></div>
         ${window.IELTSSheetArt ? window.IELTSSheetArt(L.illus) : ''}</header>
