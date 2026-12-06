@@ -17,8 +17,7 @@ window.DEC15_LESSON = {
  "learn": {
   "tags": [
    "Part 2",
-   "Part 3",
-   "Event"
+   "Part 3"
   ],
   "jump": [
    [
@@ -210,7 +209,7 @@ window.DEC15_LESSON = {
    "tone": "plum",
    "art": "discussion",
    "title": "A happy childhood memory",
-   "subtitle": "Part 2 & 3 · Event",
+   "subtitle": "Part 2 & 3",
    "outcome": "Talk for two minutes on the card, then discuss related questions.",
    "activities": [
     {
