@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The pie charts below show average household expenditure in Hong Kong and Britain in the year 2000.*",
-    "src": "assets/lessons/wt1/models/s23.webp",
+    "src": "assets/lessons/wt1/models/s23.svg",
     "alt": "The pie chart for this task: Household expenditure in Hong Kong and Britain.",
     "size": "chart"
    },
@@ -50,7 +50,9 @@ window.DEC15_LESSON = {
     "title": "Household expenditure in Hong Kong and Britain",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "The pie charts show ==the proportion== of money spent on various household expenses in Hong Kong and Britain in 2000.\n\nWe can see that in Hong Kong ==the greatest proportion of== expenditure (32%) was on housing, ==while== in Britain housing ==accounted for== just 18% of the total.\n\n==In contrast==, in Britain ==the greatest single expense== was other goods and services ==at== 36%, ==compared with== 28% in Hong Kong. Food came ==in second place== in Britain, ==at== 22%, ==while== in Hong Kong the actual ==proportion== was ==higher== (27%). In Britain another major expense was transport, ==at== 17%, but this was much ==lower== in Hong Kong (9%). In both countries ==the smallest percentage== of expenditure was on clothing.\n\n==Overall==, the data ==indicates== that in both cases food, housing and other goods and services were the main expenses, but in Britain, transport and other goods and services ==took up a higher proportion== of total expenditure than in Hong Kong.",
-    "words": "156 words"
+    "words": "156 words",
+    "chart": "assets/lessons/wt1/models/s23.svg",
+    "chartAlt": "The pie chart: Household expenditure in Hong Kong and Britain."
    },
    {
     "type": "chips",

@@ -97,7 +97,7 @@ def line_panel(p, x, y, W, H):
     w, h = W - (x0 - x) - 24 - endw, H - (y0 - y) - 44
     lo, hi, _ = ticks(p['y'])
     if 'xnum' in p:
-        xs = p['xnum']; a, b = min(xs), max(xs); X = lambda v: x0 + (v - a) / (b - a) * w
+        xs = p["xnum"]; xa, xb = min(xs), max(xs); X = lambda v, xa=xa, xb=xb: x0 + (v - xa) / (xb - xa) * w
         xl = [(v, str(v)) for v in xs]
     else:
         n = len(p['x']); X = lambda i: x0 + (i / (n - 1) if n > 1 else .5) * w
@@ -238,7 +238,7 @@ def table_panel(p, x, y, W, H):
 DRAW = {'line': line_panel, 'bar': bar_panel, 'pie': pie_panel, 'table': table_panel}
 def size(p):
     t = p['type']; tl = len(wrap(p.get('title', ''), 15, 520)) if p.get('title') else 0
-    if t == 'table': return p.get('w', 640), 30 + 19 * tl + 12 + 15 * table_cols(p, p.get('w', 640))[1] + 28 * len(p['rows']) + 10
+    if t == 'table': return p.get('w', 640), (10 + 19 * tl if tl else 0) + 12 + 12 + 15 * table_cols(p, p.get('w', 640))[1] + 28 * len(p['rows']) + 10
     if t == 'pie': return p.get('w', 520), p.get('h', 300 + 19 * tl)
     if t == 'bar' and p.get('orient') == 'h': return p.get('w', 640), p.get('h', 90 + 19 * tl + len(p['cats']) * max(30, 14 * len(p['series']) + 12))
     return p.get('w', 640), p.get('h', 400)
@@ -270,9 +270,10 @@ def chart(c):
         lg, lh = legend([(k, v, 'box', None) for k, v in COLOR_OF.items()], 0, head + H + 26, W)
         lw = max(len(lg) and 0, 0)
         body.append(f'<g>{lg}</g>'); H += lh + 16
-    tot_h = head + H + (26 if c.get('note') else 6)
-    if c.get('note'): body.append(text(12, tot_h - 8, c['note'], 11.5, MUTED, 'start'))
     W = max(W, 360)
+    nl = wrap(c['note'], 11.5, W - 24) if c.get('note') else []   # the footnote, wrapped to the drawing's width
+    tot_h = head + H + (26 + 16 * (len(nl) - 1) if nl else 6)
+    body += [text(12, tot_h - 8 - 16 * (len(nl) - 1 - i), l, 11.5, MUTED, 'start') for i, l in enumerate(nl)]
     # centre the overall title and subtitle
     out = []
     for part in body[: (1 if c.get('title') else 0) + (1 if c.get('sub') else 0)]:

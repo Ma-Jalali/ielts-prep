@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The graph and table below give information about water use worldwide and water consumption in two different countries.*",
-    "src": "assets/lessons/wt1/models/s47.webp",
+    "src": "assets/lessons/wt1/models/s47.svg",
     "alt": "The task with two different charts for this task: Water use worldwide.",
     "size": "chart"
    },
@@ -50,7 +50,9 @@ window.DEC15_LESSON = {
     "title": "Water use worldwide",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "The graph shows how the amount of water used worldwide changed between 1900 and 2000.\n\nThroughout the century, ==the largest quantity== of water was used for agricultural purposes, and this ==increased dramatically== from about 500 km³ to ==around== 3,000 km³ in the year 2000. Water used in the industrial and domestic sectors also ==increased==, but consumption was ==minimal== until mid-century. ==From 1950 onwards==, industrial use ==grew steadily== to ==just over== 1,000 km³, ==while== domestic use ==rose more slowly== to only 300 km³, both ==far below== the levels of consumption by agriculture.\n\nThe table ==illustrates== ==the differences== in agriculture consumption in some areas of the world by ==contrasting== the amount of irrigated land in Brazil (26,500 km²) with that in the D.R.C. (100 km²). ==This means that== ==a huge amount of== water is used in agriculture in Brazil, and this ==is reflected== in the figures for water consumption per person: 359 m³ ==compared with== only 8 m³ in the Congo. With a population of 176 million, the figures for Brazil indicate how high agriculture water consumption can be in some countries.",
-    "words": "180 words"
+    "words": "180 words",
+    "chart": "assets/lessons/wt1/models/s47.svg",
+    "chartAlt": "The task with two different charts: Water use worldwide."
    },
    {
     "type": "chips",

@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The table gives information on how internet users spend their time online in 2007 and 2009.*",
-    "src": "assets/lessons/wt1/models/s36.webp",
+    "src": "assets/lessons/wt1/models/s36.svg",
     "alt": "The table for this task: How internet users spend time online.",
     "size": "chart"
    },
@@ -50,7 +50,9 @@ window.DEC15_LESSON = {
     "title": "How internet users spend time online",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "The table shows that there were ==significant changes== in how Internet users spend their time online ==over a two-year period.==\n\n==The most significant change== was in the way users communicated online. The use of social networking ==increased significantly== from fourteen percent to twenty-four percent. ==However==, ==this appears== to be ==at the expense of== other forms of online communication, ==namely== email and instant messaging, which both ==declined sharply== to only nine percent and six percent ==respectively== of total activity.\n\n==Another noticeable trend== was the ==relatively small increase== in entertainment-related activities, such as watching videos and downloading music, with each ==climbing== one percentage point. Other activities, which can be seen as more practical, such as searching for information, online banking, and accessing the news remained constant ==at a relatively low== four, three, and two percent ==respectively==.\n\n==Overall==, in 2009 users continued to spend a large share of their time online interacting with others (==nearly== forty percent ==in total==); ==however==, their preferred way of doing so had changed.",
-    "words": "167 words"
+    "words": "167 words",
+    "chart": "assets/lessons/wt1/models/s36.svg",
+    "chartAlt": "The table: How internet users spend time online."
    },
    {
     "type": "chips",

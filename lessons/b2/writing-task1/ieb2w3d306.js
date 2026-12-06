@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The charts show the world traffic volume measured in passenger-kilometer-miles.*",
-    "src": "assets/lessons/wt1/models/s28.webp",
+    "src": "assets/lessons/wt1/models/s28.svg",
     "alt": "The pie chart for this task: World traffic volume.",
     "size": "chart"
    },
@@ -50,7 +50,9 @@ window.DEC15_LESSON = {
     "title": "World traffic volume",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "The pie charts ==show the changes in the proportions of== pkm for a range of different forms of transport every thirty years between 1990 and 2050 along with the total number of passenger kilometres.\n\n==The most striking feature of the chart== is the rise in traffic volume from high-speed transport. ==It is expected to see a dramatic increase==, ==climbing from== just 9% of traffic volume in 1990 to 25%, and then 41% in 2020 and 2050 respectively. ==By contrast==, ==it is predicted that== there will be fewer automobile pkm, which will ==shrink== from 53% of market share to 43% and to 35% in 2050.\n\n==While== railways ==will see the most significant fall== in traffic volume percentage-wise, ==it is anticipated that== buses will ==fare== better. The former ==represented== 9% of total traffic volume in 1990, but ==the projected figure== for 2050 is just 4%, ==a drop of more than== 50%. This ==compares with== traffic volume for buses in 2050 of 20% against 26% in 2020, and 29% in 1990.\n\n==It is clear that== high-speed transport ==is expected to== increasingly ==dominate== the market.",
-    "words": "184 words"
+    "words": "184 words",
+    "chart": "assets/lessons/wt1/models/s28.svg",
+    "chartAlt": "The pie chart: World traffic volume."
    },
    {
     "type": "chips",

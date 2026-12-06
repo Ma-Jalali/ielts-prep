@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The pie charts below show the percentage of housing owned and rented in the UK in 1985 and 2005.*",
-    "src": "assets/lessons/wt1/models/s30.webp",
+    "src": "assets/lessons/wt1/models/s30.svg",
     "alt": "The pie chart for this task: Housing owned and rented in the UK.",
     "size": "chart"
    },
@@ -50,7 +50,9 @@ window.DEC15_LESSON = {
     "title": "Housing owned and rented in the UK",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "The pie charts ==compare== home ownership and renting for 1985 and 2005 ==in percentage terms==.\n\nIn 1985, privately owned homes were ==the most popular type== of housing, ==accounting for== 55%, or ==more than half of== all homes. ==The next largest sector== was council rented homes, ==amounting to== 33% or ==nearly== ==one-third of== homes. ==The remaining== homes were ==mostly== privately rented (10%) with a ==tiny fraction== being social housing (2%).\n\nTwenty years later, in 2005, the number of privately owned homes ==had risen to== 73%, or ==almost== ==three quarters== of all homes. Much of the ==increase== in private ownership ==can be explained by== the ==decrease== in council rented homes, which ==had dropped== from 33% to 11%. The percentage of privately rented homes had ==remained unchanged== ==at== 10%. ==However==, there were 5 million ==more== homes in 2005 ==compared with== 1985 ==so== the number of rented homes ==had increased== ==despite== the same percentage. Social housing ==has increased three-fold== from 2% in 1985 to 6% in 2005, but it ==remains the least popular type of== housing.",
-    "words": "173 words"
+    "words": "173 words",
+    "chart": "assets/lessons/wt1/models/s30.svg",
+    "chartAlt": "The pie chart: Housing owned and rented in the UK."
    },
    {
     "type": "chips",

@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The diagram below shows the age profiles of tourists on backpacking holidays and guided tours in New Zealand in 2005, and the pie chart gives the satisfaction rating of their stay.*",
-    "src": "assets/lessons/wt1/models/s56.webp",
+    "src": "assets/lessons/wt1/models/s56.svg",
     "alt": "The task with two different charts for this task: Tourist age profiles in New Zealand.",
     "size": "chart"
    },
@@ -50,7 +50,9 @@ window.DEC15_LESSON = {
     "title": "Tourist age profiles in New Zealand",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "The table ==provides a breakdown== by selected age group of those on backpacking and guided tours in New Zealand in 2005, with the pie chart ==indicating== whether they enjoyed their holiday.\n\n==As can be seen== from the table, the age profile of people on the two different types of holiday ==varies considerably==. ==For example, the majority== (62 percent) of those on backpacking holidays belong to the 18-30 age range, but the same age group ==accounts for== a small ==proportion== (seven percent) of those on guided tours. ==However==, the ==pattern== is the complete ==reverse when it comes to== 41-50 year-olds. These people ==make up== 57 percent of those on guided tours, ==despite accounting for== only ten percent of backpackers.\n\n==By contrast==, the profile for both backpacking and guided tours ==includes== ==roughly equal proportions== from the 31-40 age group; 23 and 22 percent ==respectively==.\n\n==It is clear== from the pie chart that New Zealand ==is rated== as a popular holiday destination among the ==majority== of all holiday-makers, with a ==massive== 83 percent from both groups stating they enjoyed their holiday.",
-    "words": "178 words"
+    "words": "178 words",
+    "chart": "assets/lessons/wt1/models/s56.svg",
+    "chartAlt": "The task with two different charts: Tourist age profiles in New Zealand."
    },
    {
     "type": "chips",

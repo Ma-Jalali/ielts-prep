@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The graph shows the teleworking rates by sex in the United Kingdom between 1997 and 2005 and the rates by occupation and location of workplace in 2005.*",
-    "src": "assets/lessons/wt1/models/s49.webp",
+    "src": "assets/lessons/wt1/models/s49.svg",
     "alt": "The task with two different charts for this task: Teleworking rates in the UK.",
     "size": "chart"
    },
@@ -50,7 +50,9 @@ window.DEC15_LESSON = {
     "title": "Teleworking rates in the UK",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "The data ==compares== the involvement of both genders in teleworking and of various professions by location in the United Kingdom between 1997 and 2005.\n\n==It is clear that== the participation of workers generally in teleworking ==increased steadily== ==over the period== with men being more involved than women. In 1997, ==for example==, just under 5 per cent of men did teleworking, ==but by the end of the period== ==that proportion increased more than twofold== to approximately 12 per cent. ==A similar pattern is seen== for women where there was also an ==approximate twofold rise== from about 3 per cent to about 6 per cent.\n\n==As regards the bar chart==, ==a greater proportion of== workers are involved in teleworking away from home but using home as a base, than those working mainly at home. ==This is clearly seen== among skilled trades/occupations, with about 17 per cent teleworking in different places and about 1 per cent working mainly from home. For managers and senior officials and professional occupations, ==the pattern is the same==, about 7 per cent compared to 3 per cent ==in both cases==.",
-    "words": "182 words"
+    "words": "182 words",
+    "chart": "assets/lessons/wt1/models/s49.svg",
+    "chartAlt": "The task with two different charts: Teleworking rates in the UK."
    },
    {
     "type": "chips",

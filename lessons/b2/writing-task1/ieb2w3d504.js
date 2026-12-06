@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The figures below show the changing trends in leisure in Europe for certain industries.*",
-    "src": "assets/lessons/wt1/models/s50.webp",
+    "src": "assets/lessons/wt1/models/s50.svg",
     "alt": "The task with two different charts for this task: Leisure trends in Europe.",
     "size": "chart"
    },
@@ -50,7 +50,9 @@ window.DEC15_LESSON = {
     "title": "Leisure trends in Europe",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "==It is predicted that== European Internet music sales will ==increase dramatically== ==over the period covered by the graph==. ==Rising fitfully== ==at first==, the sales will then ==leap in two stages== to ==reach a high of== $3900 million in 2022, before ==rocketing to a new peak of== $8000 million at the end of 2024. Album sales, ==on the other hand==, ==initially climbing== until the end of 2016, are then set to ==drop steadily== ==throughout the next five years==, before ==bottoming out== to ==end the period considerably== below the $1000 million mark.\n\n==As regards== attendances at European cinemas, there are two ==diverging forecasts==. ==The first estimate== is for numbers to ==rise steadily== between the year 2013 and 2018, ==increasing== from ==just below== 900 million people to 1200 million with ==the largest rise== in numbers going to cinemas ==expected to be== in the year 2018. ==By contrast, the second forecast== ==paints a different picture. The projection== for the first three years of the period ==shows a rise==, but after that cinema attendances ==are forecast to fall to below== 400 million people.",
-    "words": "180 words"
+    "words": "180 words",
+    "chart": "assets/lessons/wt1/models/s50.svg",
+    "chartAlt": "The task with two different charts: Leisure trends in Europe."
    },
    {
     "type": "chips",

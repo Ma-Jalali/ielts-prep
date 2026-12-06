@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The charts below show the results of a survey about what men and women say makes them most happy.*",
-    "src": "assets/lessons/wt1/models/s26.webp",
+    "src": "assets/lessons/wt1/models/s26.svg",
     "alt": "The pie chart for this task: What makes men and women happy.",
     "size": "chart"
    },
@@ -50,7 +50,9 @@ window.DEC15_LESSON = {
     "title": "What makes men and women happy",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "==There are a number of similarities== between what men and women say makes them most happy. There are also ==several striking differences==.\n\n==Firstly==, ==significant percentages== of both men and women mention the same two factors: achievement at work and financial security. ==Exactly the same proportion of== men and women (25%) feel that doing well at work brings them most happiness. ==However==, ==a slightly lower percentage of== women (12%) than men (15%) identify financial security as ==the most important factor== in making them happy.\n\n==Turning now to the major differences==, many women regard being with family as extremely important: 37% of them state this brings them most happiness, which is ==the largest percentage of== all the factors mentioned by this group. ==Also a significant minority of== women (11%) mention that having a good appearance makes them happiest. Neither of these two factors is mentioned by men. ==Instead==, 17% of them report that doing hobbies is important and 18% feel most happy when their sports team is doing well.",
-    "words": "167 words"
+    "words": "167 words",
+    "chart": "assets/lessons/wt1/models/s26.svg",
+    "chartAlt": "The pie chart: What makes men and women happy."
    },
    {
     "type": "chips",

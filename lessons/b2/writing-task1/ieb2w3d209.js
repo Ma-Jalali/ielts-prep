@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The chart below shows the amount of leisure time enjoyed by men and women of different employment status.*",
-    "src": "assets/lessons/wt1/models/s15.webp",
+    "src": "assets/lessons/wt1/models/s15.svg",
     "alt": "The bar chart for this task: Leisure time by employment status.",
     "size": "chart"
    },
@@ -50,7 +50,9 @@ window.DEC15_LESSON = {
     "title": "Leisure time by employment status",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "The chart shows the number of hours of leisure enjoyed by men and women in a typical week in 1998-9 ==according to== gender and employment status.\n\n==Among== those employed full-time, men ==on average== had fifty hours of leisure, ==whereas== women had ==approximately== thirty-seven hours. There were ==no figures given for== male part-time workers, but female part-timers had forty hours of leisure time, ==only slightly more than== women in full-time employment, ==perhaps reflecting== their work in the home.\n\nIn the unemployed and retired ==categories==, leisure time ==showed an increase== for both sexes, ==as might have been expected==. Here too, men enjoyed more leisure time, ==over== eighty hours, ==compared with== seventy hours for women, perhaps once again ==reflecting the fact that== women spend more time working in the home than men. ==Lastly==, housewives enjoyed approximately fifty-four hours of leisure, ==on average==. There were ==no figures given== for househusbands! ==Overall==, ==the chart demonstrates that== in the categories for which statistics on male leisure time were available, men enjoyed at least ten hours of extra leisure time.",
-    "words": "173 words"
+    "words": "173 words",
+    "chart": "assets/lessons/wt1/models/s15.svg",
+    "chartAlt": "The bar chart: Leisure time by employment status."
    },
    {
     "type": "chips",

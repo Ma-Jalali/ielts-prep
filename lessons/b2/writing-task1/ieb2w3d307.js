@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The pie charts below show the share of Oscar winners by film genre for 2003 and 2008.*",
-    "src": "assets/lessons/wt1/models/s29.webp",
+    "src": "assets/lessons/wt1/models/s29.svg",
     "alt": "The pie chart for this task: Oscar winners by genre.",
     "size": "chart"
    },
@@ -50,7 +50,9 @@ window.DEC15_LESSON = {
     "title": "Oscar winners by genre",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "The pie charts ==show the proportions== of Oscar winners for seven different genres of film in 2003 and 2008. ==Between== 2003 and 2008 the proportion of films that won Oscars changed for ==nearly== all the genres.\n\n==In particular==, ==many more== action films and science fiction films gained Oscars in 2008 than in 2003.\n\n==The proportion of== thrillers that won Oscars ==went down== from ==about half of== the total in 2003 to a third in 2008. The number of horror films that won Oscars ==also== ==decreased== ==by about half== from 2003 to 2008. Action, documentary and science fiction films all ==increased== their share of Oscars between 2003 and 2008. Action films ==increased== from about 20 per cent of the total in 2003 to almost a quarter in 2008. The proportion of Oscar winners for documentaries, romance and science fiction all ==increased by approximately fifty percent== between 2003 and 2008. The percentage for comedy films which won Oscars ==stayed the same== in 2003 and 2008 ==at about== 5 per cent.",
-    "words": "168 words"
+    "words": "168 words",
+    "chart": "assets/lessons/wt1/models/s29.svg",
+    "chartAlt": "The pie chart: Oscar winners by genre."
    },
    {
     "type": "chips",

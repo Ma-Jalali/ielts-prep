@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The charts below give information about workforce composition in the UK, and about average hourly earnings.*",
-    "src": "assets/lessons/wt1/models/s54.webp",
+    "src": "assets/lessons/wt1/models/s54.svg",
     "alt": "The task with two different charts for this task: UK workforce and hourly earnings.",
     "size": "chart"
    },
@@ -50,7 +50,9 @@ window.DEC15_LESSON = {
     "title": "UK workforce and hourly earnings",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "The pie chart and bar chart show ==the proportion of== men and women doing full- and part-time work in the UK, ==comparing== the amount earned by each of these groups in 2010.\n\n==Of a total== workforce of ==nearly== 25 million, ==just over== half are men, the ==majority== working in full-time employment. ==In contrast==, women ==make up== 49% of the workforce and are ==more likely== than men to have a part-time job, 21% ==of the total== ==compared to== only 6% ==of the total== for men.\n\n==The figures== for average hourly pay are ==noticeably greater== for full-time work than part-time work. ==Interestingly==, men with full-time jobs earn ==slightly more than== women, £13 an hour ==compared to== ==almost== £12 an hour. ==However==, for part-time work ==the opposite is true==, with women earning an average of £8 an hour, ==a little more than== part-time men.\n\n==Overall==, the information in the charts shows small but ==significant differences== between the different groups in the workforce.",
-    "words": "158 words"
+    "words": "158 words",
+    "chart": "assets/lessons/wt1/models/s54.svg",
+    "chartAlt": "The task with two different charts: UK workforce and hourly earnings."
    },
    {
     "type": "chips",

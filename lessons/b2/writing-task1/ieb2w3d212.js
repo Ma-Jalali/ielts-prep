@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The chart below shows the numbers of male and female research students studying six science-related subjects at a UK university in 2009.*",
-    "src": "assets/lessons/wt1/models/s18.webp",
+    "src": "assets/lessons/wt1/models/s18.svg",
     "alt": "The bar chart for this task: Male and female research students.",
     "size": "chart"
    },
@@ -50,7 +50,9 @@ window.DEC15_LESSON = {
     "title": "Male and female research students",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "The bar chart shows the gender distribution of students doing scientific research across a range of disciplines at a UK university in 2009.\n\nIn five of the six disciplines, males ==outnumbered== females. Male students ==made up a particularly large proportion== of the student group in subjects related to the study of inanimate objects and materials: physics, astronomy, and geology. The gender ==gap was particularly large== in the field of physics, where there were ==five times as many male students as== female students.\n\nMen and women were more ==equally represented== in subjects related to the study of living things: biology, medicine, and veterinary medicine. In biology, there were ==nearly as many women (approximately 200) as== men (approximately 240). This was also true of medicine. Veterinary medicine was the only discipline in which women ==outnumbered== men (==roughly== 110 women vs. 90 men).\n\n==Overall==, the chart shows that at this university, science-related subjects continue to be male-dominated; ==however==, women have a significant presence in fields related to medicine and the life sciences.",
-    "words": "168 words"
+    "words": "168 words",
+    "chart": "assets/lessons/wt1/models/s18.svg",
+    "chartAlt": "The bar chart: Male and female research students."
    },
    {
     "type": "chips",

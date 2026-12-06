@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The diagram below shows the average growth in domestic product in wealthy countries; countries that have adopted a global approach to business and countries that have not.*",
-    "src": "assets/lessons/wt1/models/s09.webp",
+    "src": "assets/lessons/wt1/models/s09.svg",
     "alt": "The bar chart for this task: Average annual GDP growth.",
     "size": "chart"
    },
@@ -50,7 +50,9 @@ window.DEC15_LESSON = {
     "title": "Average annual GDP growth",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "The chart shows the ==average== GDP ==growth== per decade for three different types of countries ==over a period of 40 years==.\n\nIn the 1960s the ==figures== for the wealthy countries were ==by far the highest== ==at== close to five percent per annum. The ==figure== is ==double== that of the non-global countries and ==three times== that of the countries operating on a global level.\n\n==However==, ==by== the 1970s this ==trend== had ==changed considerably==; the globalisers ==doubled== their annual GDP ==over this period== and there was also ==an increase== in the GDP of non-global countries, ==while== the wealthy countries ==fell== to three percent per year. In the 1980s and 90s, as technology made globalisation even easier, ==the downward trend== for the wealthy countries continued ==falling== to a low of two percent ==at the end of this period==. For the countries who resisted using a global approach to business, the GDP ==fell sharply== to ==just under== one percent in the 1980s and ==rose only slightly== in the 1990s to 1.5 percent. ==On the other hand==, for the countries that embraced globalisation, the GDP figures ==rose significantly== ==throughout this time==, and by the 1990s had ==more than== matched the GDP figures for the wealthy countries of the 1960s.",
-    "words": "211 words"
+    "words": "211 words",
+    "chart": "assets/lessons/wt1/models/s09.svg",
+    "chartAlt": "The bar chart: Average annual GDP growth."
    },
    {
     "type": "chips",

@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The table below shows the percentage participation of women in senior management in three companies between 1960 and the year 2000.*",
-    "src": "assets/lessons/wt1/models/s31.webp",
+    "src": "assets/lessons/wt1/models/s31.svg",
     "alt": "The table for this task: Women in senior management.",
     "size": "chart"
    },
@@ -50,7 +50,9 @@ window.DEC15_LESSON = {
     "title": "Women in senior management",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "The table shows the percentage of women in senior management positions in three companies from 1960 to 2000.\n\n==While== more women were in senior positions at Eastman Ltd than the other two companies in 1960 ==at== 15%, the trend was ==fairly erratic== with a 2% ==drop== to 13% in 1965, ==followed by a rise of== 1% five years later. In 1975, women held 7% more top management jobs than in 1970. After a ==slight drop== back to 19% in 1985, ==by== 2000, 25% of top posts were filled by women.\n\n==By contrast==, at Macrohard Ltd women ==fared== much better. In 1960, 2% of senior posts were occupied by women with no change five years on. ==By== 1970, ==the figure== had ==increased to== 13%, ==doubling to== 26 percent in 1975.\n\nTen years afterwards, there was a 6% ==increase== in female senior management jobs with ==a near twofold jump== in 2000 to ==stand at== 63%, ==the highest== for the three companies.\n\nThe situation was ==less remarkable== at Barnes Ltd than the other two firms ==except== for the year 2000. In 1960, the percentage of senior posts held by women was 8% ==climbing== ==at the rate of== 2% in each subsequent period until 1985, after which it ==leapt to== 45%.\n\n==From the data, it is clear that== women dominated senior posts at Macrohard ==by== 2000.",
-    "words": "222 words"
+    "words": "222 words",
+    "chart": "assets/lessons/wt1/models/s31.svg",
+    "chartAlt": "The table: Women in senior management."
    },
    {
     "type": "chips",

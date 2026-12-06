@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The graph below gives information about changes in the birth and death rates in New Zealand between 1901 and 2101.*",
-    "src": "assets/lessons/wt1/models/s04.webp",
+    "src": "assets/lessons/wt1/models/s04.svg",
     "alt": "The line graph for this task: Birth and death rates in New Zealand.",
     "size": "chart"
    },
@@ -50,7 +50,9 @@ window.DEC15_LESSON = {
     "title": "Birth and death rates in New Zealand",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "The graph ==shows changes== in the birth and death rates in New Zealand ==since== 1901, and ==forecasts== trends up until 2101.\n\n==Between 1901 and the present day==, the birth rate has been ==consistently higher than== the death rate. ==It stood at== 20,000 ==at the start of this period== and ==increased to a peak of== 66,000 in 1961. ==Since then== ==the rate== has ==fluctuated== between 65 and 50 thousand and ==it is expected== to ==decline slowly to around== 45,000 births ==by the end of the century==.\n\n==In contrast==, the death rate ==started below== 10,000 and has ==increased steadily== until the present time.\n\nThis ==increase== ==is expected== to be more ==rapid== between 2021 and 2051 when ==the rate== ==will probably level off== ==at around== 60,000, before ==dropping slightly== in 2101.\n\n==Overall==, these ==opposing trends== mean that the death rate will probably ==overtake== the birth rate in around 2041 and the large gap between the two levels will be ==reversed== ==in the later part of this century==.",
-    "words": "166 words"
+    "words": "166 words",
+    "chart": "assets/lessons/wt1/models/s04.svg",
+    "chartAlt": "The line graph: Birth and death rates in New Zealand."
    },
    {
     "type": "chips",

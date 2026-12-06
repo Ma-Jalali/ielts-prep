@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The table below shows the results of surveys in 2000, 2005 and 2010 about one university.*",
-    "src": "assets/lessons/wt1/models/s37.webp",
+    "src": "assets/lessons/wt1/models/s37.svg",
     "alt": "The table for this task: Student ratings of a university.",
     "size": "chart"
    },
@@ -50,7 +50,9 @@ window.DEC15_LESSON = {
     "title": "Student ratings of a university",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "The table ==shows the change in== attitude, ==over ten years==, of students at a particular university to different aspects of its academic provision.\n\n==Firstly==, ==the most striking set of statistics relates to== approval for electronic resources. There was a ==sharp increase== in the number of students giving these resources a good rating, ==particularly== in the first five years: from 45 percent in 2000, to 72 percent in 2005, and 88 percent in 2010. There was also an ==overall improvement== in ratings for teaching quality, ==though== ==the increase was relatively small== (65 percent in 2000 rising to 69 percent in 2010) and there was a ==decline== in the interim (63 percent in 2005). There was also a ==fluctuation== in attitudes to print resources, ==rising== from 87 percent to 89 percent in the first five years and then ==falling== by one percent in 2010. Good ratings for the university's buildings and teaching facilities were ==identical throughout==, ==at== 77 percent. ==Finally==, there were poor ratings ==at the beginning of the period== for the range of modules offered (32 percent in 2000) and they got worse, ==falling steadily== to 30 percent in 2005 and 27 percent in 2010.",
-    "words": "195 words"
+    "words": "195 words",
+    "chart": "assets/lessons/wt1/models/s37.svg",
+    "chartAlt": "The table: Student ratings of a university."
    },
    {
     "type": "chips",

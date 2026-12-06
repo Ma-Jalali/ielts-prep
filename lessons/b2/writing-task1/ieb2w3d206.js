@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The bar chart illustrates the number of students studying different subjects at university level over a five-year period.*",
-    "src": "assets/lessons/wt1/models/s12.webp",
+    "src": "assets/lessons/wt1/models/s12.svg",
     "alt": "The bar chart for this task: University students by subject.",
     "size": "chart"
    },
@@ -50,7 +50,9 @@ window.DEC15_LESSON = {
     "title": "University students by subject",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "The graph shows how many students were studying five different subjects at university level between 1996 and 2001. ==According to the chart== some subjects ==became more popular== over these years, ==while== others ==dropped in popularity==.\n\nThere was ==a slight increase== in the number of students taking Medicine and Dentistry, from ==just under== 40,000 in 1996 to nearly 50,000 in 2001, ==although== this ==remained the least popular== subject of the five. Biological Sciences ==showed a steady increase== ==over the five-year period==, from 80,000 to over 90,000 and there was ==a sharp increase== in the popularity of Computer Sciences, especially between 99/00 and 00/01 when numbers ==increased== by nearly 30,000.\n\n==In contrast==, there was ==a slight fall== in the number of students studying Physical Sciences, and Engineering and Technology ==showed a steady drop in popularity==, from ==nearly== 140,000 to ==just over== 120,000. ==However==, together with Computer Sciences, Engineering and Technology was still one of the two most popular subjects in 2001.",
-    "words": "159 words"
+    "words": "159 words",
+    "chart": "assets/lessons/wt1/models/s12.svg",
+    "chartAlt": "The bar chart: University students by subject."
    },
    {
     "type": "chips",

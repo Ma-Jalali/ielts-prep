@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The chart below shows the different levels of post-school qualifications in Australia and the proportion of men and women who held them in 1999.*",
-    "src": "assets/lessons/wt1/models/s16.webp",
+    "src": "assets/lessons/wt1/models/s16.svg",
     "alt": "The bar chart for this task: Post-school qualifications in Australia.",
     "size": "chart"
    },
@@ -50,7 +50,9 @@ window.DEC15_LESSON = {
     "title": "Post-school qualifications in Australia",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "The chart ==gives information about== post-school qualifications in terms of the different levels of further education reached by men and women in Australia in 1999.\n\nWe can see immediately there were ==substantial differences in the proportion of== men and women ==at different levels==. The ==biggest gender difference== is at the lowest post-school level, ==where== 90% of those who held a skilled vocational diploma were men, ==compared with== only 10% of women. ==By contrast==, more women held undergraduate diplomas (70%) and ==marginally more== women reached degree level (55%).\n\nAt the higher levels of education, men with postgraduate diplomas ==clearly== ==outnumbered== their female counterparts (70% and 30% ==respectively==), and also ==constituted== 60% of Master's graduates.\n\nThus we can see that more men than women hold qualifications at the lower and higher levels of education, ==while== more women reached undergraduate diploma level than men. The gender ==difference is smallest== at the level of Bachelor's degree, ==however==.",
-    "words": "153 words"
+    "words": "153 words",
+    "chart": "assets/lessons/wt1/models/s16.svg",
+    "chartAlt": "The bar chart: Post-school qualifications in Australia."
    },
    {
     "type": "chips",

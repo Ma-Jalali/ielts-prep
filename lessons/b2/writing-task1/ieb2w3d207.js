@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The bar chart below shows employment figures in different tourism-related industries between 1989 and 1999.*",
-    "src": "assets/lessons/wt1/models/s13.webp",
+    "src": "assets/lessons/wt1/models/s13.svg",
     "alt": "The bar chart for this task: Employment in tourism-related industries.",
     "size": "chart"
    },
@@ -50,7 +50,9 @@ window.DEC15_LESSON = {
     "title": "Employment in tourism-related industries",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "The chart ==provides a breakdown of== employment in a number of tourism-related industries ==over a ten year period==. ==Overall== we can see that the total level of employment ==increased by== about twenty percent ==during the period==. ==However==, there was ==some variation in the figures== for the individual sectors. ==For example==, ==while== the travel industry ==increased== its workforce ==substantially== ==over the decade==, there was ==relatively little growth== in that associated with hotels and other tourist accommodation.\n\nTravel ==represented== ==the biggest area of expansion==, having almost ==doubled== its number of employees ==by== 1999. The food industry ==also saw a significant increase==, and the sports industry enjoyed an almost ==equal level of growth==. The least successful sector was culture, including museums and art galleries, where the figures actually ==fell slightly== ==over the period==.\n\n==The data suggests that==, ==despite== ==minor fluctuations== in the various sectors, employment in the tourism industry ==as a whole== will ==continue to grow==.",
-    "words": "152 words"
+    "words": "152 words",
+    "chart": "assets/lessons/wt1/models/s13.svg",
+    "chartAlt": "The bar chart: Employment in tourism-related industries."
    },
    {
     "type": "chips",

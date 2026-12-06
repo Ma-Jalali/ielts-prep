@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The table below gives information about a hotel (1975-2010).*",
-    "src": "assets/lessons/wt1/models/s32.webp",
+    "src": "assets/lessons/wt1/models/s32.svg",
     "alt": "The table for this task: Shore Hotel staff statistics.",
     "size": "chart"
    },
@@ -50,7 +50,9 @@ window.DEC15_LESSON = {
     "title": "Shore Hotel staff statistics",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "The table ==provides some background information on== the staff working in a global hotel chain. The information goes back to 1975 and ==covers== languages spoken and qualifications, ==as well as== previous work experience.\n\nBetween 1975 and 2000, there was a ==significant rise== in the percentage of employees who held a qualification in a foreign language, from 5 percent to 22 percent. ==After this==, there was a ==slight fall== of 2 percent ==over the next ten years.==\n\nTen percent of staff were able to speak at least two languages in 1975. ==At first==, ==this figure== ==rose by== 13 percent to 23 percent in 1990. ==However==, from 1990 to 2010, it ==rocketed to== 79 percent.\n\n==Finally==, the percentages of staff with experience in the hotel industry ==fluctuated== between 1975 and 2010. In 1985, there was a ==peak at== 78 percent, and this was ==followed by a sudden fall== to 55 percent ==five years later==. Figures then ==went up and down== ==over the next 15 years.==\n\nLanguages have become more important than experience in the hotel industry ==since== 1975, but ==far more== staff can speak other languages than have qualifications.",
-    "words": "187 words"
+    "words": "187 words",
+    "chart": "assets/lessons/wt1/models/s32.svg",
+    "chartAlt": "The table: Shore Hotel staff statistics."
    },
    {
     "type": "chips",

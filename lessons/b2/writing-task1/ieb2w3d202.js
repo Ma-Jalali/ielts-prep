@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The chart shows students expenditure over a three-year period in the United Kingdom (1996-1999).*",
-    "src": "assets/lessons/wt1/models/s08.webp",
+    "src": "assets/lessons/wt1/models/s08.svg",
     "alt": "The bar chart for this task: Student expenditure.",
     "size": "chart"
    },
@@ -50,7 +50,9 @@ window.DEC15_LESSON = {
     "title": "Student expenditure",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "The chart shows ==the changes which took place== in student spending in the United Kingdom during the three-year period from 1996 to 1999.\n\nStudents spent 3% less on accommodation, which ==fell== from 23% to 20% of total expenditure and there was a 2% ==decrease== in spending on food, bills and household goods, which ==fell== from 20% to 18%.\n\n==At the same time== course expenditure ==went down== by 3% from 10% to 7%. Children, who ==constituted== 1% of students' expenditure in 1996, are not ==represented== in 1999.\n\n==On the other hand==, there was a 5% ==growth== in spending on entertainment, which ==stood at== 26% of total expenditure in 1996 but ==rose== to 31% in 1999. Spending on other non-essential items and credit repayments ==grew== by 4% to ==make up== 16% of total expenditure. Spending on essential travel ==went up by== 3% ==while== non-essential travel ==underwent== a 1% ==fall==.\n\n==Overall==, with the exception of expenditure on travel, the most ==significant general change== was a shift from spending on essential items to spending on non-essential items.",
-    "words": "173 words"
+    "words": "173 words",
+    "chart": "assets/lessons/wt1/models/s08.svg",
+    "chartAlt": "The bar chart: Student expenditure."
    },
    {
     "type": "chips",

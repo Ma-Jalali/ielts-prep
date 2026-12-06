@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The chart below shows the proportions of one country's main energy supplies derived from different sources in 2006.*",
-    "src": "assets/lessons/wt1/models/s25.webp",
+    "src": "assets/lessons/wt1/models/s25.svg",
     "alt": "The pie chart for this task: Main energy sources in Burnland.",
     "size": "chart"
    },
@@ -50,7 +50,9 @@ window.DEC15_LESSON = {
     "title": "Main energy sources in Burnland",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "==The pie chart gives a breakdown of== the sources which Burnland's primary energy came from during the year 2006. All figures are percentages of the total. The country has a heavy reliance on fossil fuels and there is a clear lack of alternative sources.\n\n==The most striking feature== is Burnland's massive dependence on fossil fuels, which ==accounted for== ==well over== 80% of primary energy supplies. More than 60% came from oil and natural gas combined (36.8% and 23.2% ==respectively==). Coal supplied about ==a fifth==.\n\n==The proportion of== primary supplies from alternative sources, ==at under== 11% was ==very low==. ==More than three-quarters== of this was supplied by traditional biomass – in other words, only about 2% of the national total was from modern renewables. Of these ==the most significant== was hydro-electric (1.2%); and about half that amount was supplied by geothermal energy. Modern biomass was ==insignificant== ==at== only 0.2% while wind and solar energy were ==the smallest of all==, ==at== 0.01% each.\n\nThe other primary energy source was nuclear power, ==accounting for== 7.9% of the national total.",
-    "words": "175 words"
+    "words": "175 words",
+    "chart": "assets/lessons/wt1/models/s25.svg",
+    "chartAlt": "The pie chart: Main energy sources in Burnland."
    },
    {
     "type": "chips",

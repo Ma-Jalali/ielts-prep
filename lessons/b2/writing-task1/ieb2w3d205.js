@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*This bar chart shows the percentage of Australian graduates in full-time employment four months after graduating, between 1995 and 2001.*",
-    "src": "assets/lessons/wt1/models/s11.webp",
+    "src": "assets/lessons/wt1/models/s11.svg",
     "alt": "The bar chart for this task: Australian graduate employment.",
     "size": "chart"
    },
@@ -50,7 +50,9 @@ window.DEC15_LESSON = {
     "title": "Australian graduate employment",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "The chart shows the numbers of recent graduates who found full-time work within a four-month period after graduating. ==In general==, employment levels have ==risen== during the six-year period for both sexes, but the percentage of women in work was ==consistently lower== than it was for men, except in 2001.\n\nIn 1995, ==just over== 80% of recent male graduates were working. There was a ==steady overall increase== ==during the six-year period==, with ==sharper rises== in 1996 and 2000, ==followed by== ==falls==. This was ==especially marked== in 2000, when there was an ==increase of around== two percent to a ==peak of== ==just over== 84% which ==dropped== to 83% the following year.\n\nThe ==trends== were ==similar== for female graduates, with a ==steady overall increase== from 78% in 1995 to 83.5% in 2001. As for men, there was a ==sharper rise== in 1996. ==In contrast== to male graduates, numbers for women ==remained constant== from 2000 to 2001, and in the final year employment ==figures== were ==equal== for men and women.",
-    "words": "169 words"
+    "words": "169 words",
+    "chart": "assets/lessons/wt1/models/s11.svg",
+    "chartAlt": "The bar chart: Australian graduate employment."
    },
    {
     "type": "chips",

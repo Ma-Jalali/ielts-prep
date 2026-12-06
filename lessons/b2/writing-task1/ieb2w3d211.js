@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The chart shows the percentage of male and female teachers in six different types of educational setting in the UK in 2010.*",
-    "src": "assets/lessons/wt1/models/s17.webp",
+    "src": "assets/lessons/wt1/models/s17.svg",
     "alt": "The bar chart for this task: Male and female teachers in the UK.",
     "size": "chart"
    },
@@ -50,7 +50,9 @@ window.DEC15_LESSON = {
     "title": "Male and female teachers in the UK",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "The chart ==compares== the percentage of male and female teachers in different educational settings from nursery school to university. ==Significant differences== between men and women are evident.\n\nWomen held ==nearly all== of the teaching posts in nursery and primary schools and the majority of posts in secondary schools (==approximately== 56 percent). They held ==the same percentage== of posts as did men at college level. ==However==, ==a smaller proportion of== women held teaching positions at training institutes, and, at universities, female lecturers ==were outnumbered by== male lecturers by ==roughly== two to one.\n\nFor men, ==the pattern== of employment was the ==reverse==. Only 2 percent of nursery school teachers and 10 percent of primary teachers were men. They were ==more equally== ==represented== at secondary and college level. ==However==, a ==significantly higher percentage of== university lecturers were male (==roughly== 70 percent).\n\n==Overall==, the ==figure== shows that gender is a ==significant factor== in patterns of employment within the education sector.",
-    "words": "151 words"
+    "words": "151 words",
+    "chart": "assets/lessons/wt1/models/s17.svg",
+    "chartAlt": "The bar chart: Male and female teachers in the UK."
    },
    {
     "type": "chips",

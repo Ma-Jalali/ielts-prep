@@ -39,7 +39,7 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "intro": "*The graph below shows the consumption of fish and some different kinds of meat in a European country between 1979 and 2004.*",
-    "src": "assets/lessons/wt1/models/s03.webp",
+    "src": "assets/lessons/wt1/models/s03.svg",
     "alt": "The line graph for this task: Fish and meat consumption.",
     "size": "chart"
    },
@@ -50,7 +50,9 @@ window.DEC15_LESSON = {
     "title": "Fish and meat consumption",
     "intro": "Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.",
     "text": "The graph ==illustrates changes in the amounts of== beef, lamb, chicken and fish consumed in a particular European country between 1979 and 2004.\n\nIn 1979 beef was ==by far the most popular== of these foods, with about 225 grams consumed per person per week. Lamb and chicken were eaten in ==similar quantities== (==around== 150 grams), ==while== much less fish was consumed (==just over== 50 grams).\n\n==However==, during this 25-year period the consumption of beef and lamb ==fell dramatically== to ==approximately== 100 grams and 55 grams ==respectively==. The consumption of fish also ==declined==, but much less ==significantly== to ==just below== 50 grams, ==so== ==although== it ==remained the least popular== food, consumption levels were ==the most stable==.\n\nThe consumption of chicken, ==on the other hand==, ==showed an upward trend==, ==overtaking== that of lamb in 1980 and that of beef in 1989. ==By== 2004 it had ==soared== to ==almost== 250 grams per person per week.\n\n==Overall==, the graph shows how the consumption of chicken ==increased dramatically while== the popularity of these other foods ==decreased== ==over the period==.",
-    "words": "174 words"
+    "words": "174 words",
+    "chart": "assets/lessons/wt1/models/s03.svg",
+    "chartAlt": "The line graph: Fish and meat consumption."
    },
    {
     "type": "chips",
