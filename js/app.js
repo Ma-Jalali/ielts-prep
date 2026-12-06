@@ -1055,7 +1055,12 @@ const PI = { part1: '<path d="M4 6h10v7H8l-4 3z"/><path d="M14 9h6v7l-3-2h-6v-2"
       sumbox: '<path d="M4 6h9M4 10h9M4 14h6M4 18h8"/><rect x="15.5" y="5" width="5.5" height="14" rx="1.5"/>', match: '<circle cx="6" cy="7" r="2"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="12" r="2"/><path d="M8 7.8l8 3.4M8 16.2l8-3.4"/>',
       class: '<rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/>',
       para: '<path d="M4 6h10M4 10h8M4 14h5"/><circle cx="15.5" cy="14.5" r="3.5"/><path d="M18 17l3 3"/>', head: '<path d="M5 5v14M12 5v14M5 12h7"/><path d="M16 8h5M16 12h5M16 16h3"/>',
-      mcq: '<circle cx="5.5" cy="7" r="1.8"/><circle cx="5.5" cy="12" r="1.8" fill="currentColor"/><circle cx="5.5" cy="17" r="1.8"/><path d="M10 7h10M10 12h10M10 17h10"/>' };
+      mcq: '<circle cx="5.5" cy="7" r="1.8"/><circle cx="5.5" cy="12" r="1.8" fill="currentColor"/><circle cx="5.5" cy="17" r="1.8"/><path d="M10 7h10M10 12h10M10 17h10"/>',
+      /* Writing Task 1 · Model answers: one kind of chart each */
+      line: '<path d="M4 4v16h16"/><path d="M7 15l4-5 3 3 5-6"/>', bar: '<path d="M4 20h16"/><rect x="6" y="11" width="3" height="9" rx=".6"/><rect x="11" y="6" width="3" height="14" rx=".6"/><rect x="16" y="13" width="3" height="7" rx=".6"/>',
+      pie: '<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>', table: '<rect x="3.5" y="5" width="17" height="14" rx="1.5"/><path d="M3.5 10h17M3.5 14.5h17M9.5 5v14"/>',
+      mixed: '<rect x="3" y="4" width="8" height="16" rx="1.5"/><path d="M5 16l2-3 2 1.5"/><path d="M17 13a4 4 0 1 0 4 4h-4z"/><path d="M14 4h7M14 7.5h7"/>', process: '<circle cx="5" cy="7" r="2"/><circle cx="12" cy="17" r="2"/><circle cx="19" cy="7" r="2"/><path d="M6.5 8.5l4 6.5M13.5 15.5l4-6.5"/>',
+      maps: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>' };
 /* Practise: each part has its own colour; each exercise shows its question types as coloured chips */
 const PART_TINT = ['#1f8a7a', '#c2562f', '#7a4a8c', '#2f6db5', '#b07d12', '#2e7d4f', '#c0396f', '#4652c0', '#cf6519', '#1b8aa6', '#6c7f1d', '#b8363b'];
 const partTint = i => { const c = PART_TINT[i % PART_TINT.length]; return `--accent:${c};--accent-bg:color-mix(in srgb, ${c} 9%, #fff);--pc:${c}`; };
@@ -1079,11 +1084,11 @@ function learnList(g, at, w) {
 function sectionPage(w, secId, grpId) {
   const S = secOf(w), remember = CLS.id + '-sec-' + w.n;
   const sec = S.find(x => x.id === secId) || S.find(x => x.id === lsGet(remember, '')) || S[0]; lsSet(remember, sec.id);
-  const all = groupStats(w, S.flatMap(x => x.groups)), art = window.IELTSSheetArt ? window.IELTSSheetArt(w.illus || ({ listening: 'headset', reading: 'books' })[w.art] || 'books', 'sk-art') : '';
+  const all = groupStats(w, S.flatMap(x => x.groups)), art = window.IELTSSheetArt ? window.IELTSSheetArt(w.illus || ({ listening: 'headset', reading: 'books', chart: 'survey', essay: 'stamp' })[w.art] || 'books', 'sk-art') : '';
   const head = `<header class="sk-hero" style="${partStyle(w)}"><div class="sk-hero-tx"><span class="eyebrow">${esc(course.code)} · ${esc((partGroups().find(g => g.parts.includes(w)) || {}).title || UW)}</span>
       <h1>${partIcon(w, 'is-on sk-ic')}${esc(w.theme)}</h1>${w.tag ? `<p class="sk-tag">${esc(w.tag)}</p>` : ''}${w.summary ? `<p>${esc(w.summary)}</p>` : ''}
       <div class="sk-stats">${ME() ? '<span class="sk-me">Your progress</span>' : ''}<span><b>${all.ready}</b> ready</span><span><b>${all.done}</b> done</span>${all.ready ? `<span class="sk-bar" aria-label="${Math.round(100 * all.done / all.ready)}% done"><i style="width:${Math.round(100 * all.done / all.ready)}%"></i></span>` : ''}</div></div>${art}</header>`;
-  const tabs = `<nav class="sk-tabs" aria-label="${esc(w.theme)}: sections" style="${partStyle(w)}">${S.map(x => { const st = groupStats(w, x.groups), on = x.id === sec.id;
+  const tabs = `<nav class="sk-tabs" aria-label="${esc(w.theme)}: sections" style="${partStyle(w)}"><i class="sk-ink" aria-hidden="true"></i>${S.map(x => { const st = groupStats(w, x.groups), on = x.id === sec.id;
     const what = st.ready ? '' : 'Coming soon';   // no counts: just the name (and "Coming soon" when nothing is ready)
     return `<a class="sk-tab${on ? ' is-on' : ''}${st.ready ? '' : ' is-soon'}" href="#/skill/${w.n}/${x.id}"${on ? ' aria-current="page"' : ''}><span class="sk-tab-ic">${icon(x.icon || 'book')}</span><b>${esc(x.title)}</b>${what ? `<small>${esc(what)}</small>` : ''}</a>`; }).join('')}</nav>`;
   let body = `<p class="sec-blurb">${esc(sec.blurb || '')}</p>`;
@@ -1153,8 +1158,26 @@ function sectionPage(w, secId, grpId) {
       ${filters}${g.open && !items.length ? `<p class="sk-empty">${icon('sprout')}<span>The ${esc(noun.toLowerCase())}s for ${esc(w.theme)} will appear here soon.</span></p>` : view === 'grid' ? grid : list}
       ${g.open && builder?.on() ? `<button type="button" class="sk-new" data-pb-new="${w.n}:${g.base}:${esc(noun)}">${icon('plus')}New ${esc(noun.toLowerCase())}</button>` : ''}</section>`;
   }
-  return `<section class="week sec-page" aria-label="${esc(w.theme)}">${head}${tabs}${body}</section>`;
+  return `<section class="week sec-page" aria-label="${esc(w.theme)}">${head}${tabs}<div class="sk-body">${body}</div></section>`;
 }
+/* Smooth moves on a skill's page. Going from Learn to Practise or Test, or from one part or type to another, the top of the
+   page (its title, the tabs, the cards of parts) stays where it is: the old tabs and cards are kept and only their state
+   changes, so the highlight slides from the old tab to the new one and the cards change colour gently. Only what is below
+   eases in: from the side the tab is on for a new tab, a quick fade for a new part. Nothing moves up or down. */
+function placeInk(nav, slide) { const ink = nav?.querySelector('.sk-ink'), on = nav?.querySelector('.sk-tab.is-on'); if (!ink) return;
+  if (!on) { ink.style.opacity = '0'; return; }
+  ink.classList.toggle('is-go', !!slide && !calm());
+  ink.style.cssText = `opacity:1;width:${on.offsetWidth}px;height:${on.offsetHeight}px;transform:translate(${on.offsetLeft}px,${on.offsetTop}px)`; }
+const inkWatch = window.ResizeObserver ? new ResizeObserver(es => es.forEach(e => placeInk(e.target))) : null;   // a new size (window, fonts): put it back without sliding
+function keepTop(main, old, how) {   // put the kept tabs and part cards back in place of the new ones, with the new state
+  ['.sk-tabs', '.sk-parts'].forEach(sel => { const was = old[sel], now = main.querySelector(sel); if (!was || !now) return;
+    const a = [...was.querySelectorAll(':scope > a, :scope > li > a')], b = [...now.querySelectorAll(':scope > a, :scope > li > a')];
+    if (a.length !== b.length || a.some((x, i) => x.getAttribute('href') !== b[i].getAttribute('href'))) return;
+    a.forEach((x, i) => { x.className = b[i].className; ['aria-current', 'style', 'aria-label'].forEach(k => b[i].hasAttribute(k) ? x.setAttribute(k, b[i].getAttribute(k)) : x.removeAttribute(k)); });
+    now.replaceWith(was); });
+  const nav = main.querySelector('.sk-tabs'); placeInk(nav, how === 'tab'); if (nav && inkWatch) { inkWatch.disconnect(); inkWatch.observe(nav); }
+  const body = main.querySelector('.sk-body'); if (!body || calm() || !how) return;
+  body.classList.add(how === 'tab' ? (old.dir < 0 ? 'is-in-back' : 'is-in-fwd') : 'is-in-fade'); }
 /* the crumb of a lesson page: Course map / Listening / Part 2 / Exercise 7 */
 function lessonTrail() { if (!UNITS || !lesson.week || labHere) return ''; const w = course.weeks.find(x => x.n === lesson.week), pl = place(lesson.week, lesson.day);
   return `<a class="cr-skill" href="#/skill/${lesson.week}">${w ? `<span class="cr-ic">${partSvg(w)}</span>` : ''}<span>${esc(w?.short || w?.theme || unitName(lesson.week))}</span></a><i>/</i>${pl && !pl.g.slots && !pl.g.test ? `<a href="#/skill/${lesson.week}/${pl.s.id}/${pl.g.id}">${esc(pl.g.title)}</a><i>/</i>` : pl ? `<a href="#/skill/${lesson.week}/${pl.s.id}">${esc(pl.s.title)}</a><i>/</i>` : ''}`; }
@@ -2116,10 +2139,16 @@ function render() {
       $('#crumb').innerHTML = `<a href="#/" aria-label="${esc(course.code)} course map" title="Course map">${icon('home')}<span class="cr-home">Home</span></a><i>/</i>${sec ? `<a class="cr-skill" href="#/skill/${w.n}"><span class="cr-ic">${partSvg(w)}</span><span>${esc(w.short || w.theme)}</span></a><i>/</i><b>${esc(sec.title)}</b>` : `<b class="cr-skill"><span class="cr-ic">${partSvg(w)}</span><span>${esc(w.theme)}</span></b>`}`; }
     $('#crumb').style.setProperty('--cr', partColor(w));
     document.title = `${TAB()} · ${w.theme}`; paintStatus();
-    const key = route + w.n + (secOf(w) ? '/' + (skillSec || '') : ''), main = $('#main'), changed = main.dataset.route !== key; main.dataset.route = key;
+    const key = route + w.n + (secOf(w) ? '/' + (skillSec || '') : ''), main = $('#main'), prev = main.dataset.route || '', changed = prev !== key; main.dataset.route = key;
+    const same = secOf(w) && prev.startsWith(route + w.n + '/'), old = { '.sk-tabs': same && main.querySelector('.sk-tabs'), '.sk-parts': same && !changed && main.querySelector('.sk-parts') };   // the same skill: keep its top
+    const wasTab = old['.sk-tabs'] ? [...old['.sk-tabs'].querySelectorAll('.sk-tab')].findIndex(x => x.classList.contains('is-on')) : -1;
+    const wasGrp = main.querySelector('.sk-part.is-on')?.getAttribute('href');
+    main.classList.remove('route-in');
     main.innerHTML = `<div class="skill-page">${secOf(w) ? sectionPage(w, skillSec, skillGrp) : weekTabs()}</div>`;
-    if (changed && !matchMedia('(prefers-reduced-motion: reduce)').matches) { main.classList.remove('route-in'); void main.offsetWidth; main.classList.add('route-in'); }
-    if (changed) window.scrollTo(0, 0);
+    if (secOf(w)) { const nowTab = [...main.querySelectorAll('.sk-tab')].findIndex(x => x.classList.contains('is-on')); old.dir = nowTab - wasTab;
+      keepTop(main, old, same && changed ? 'tab' : same && wasGrp && wasGrp !== main.querySelector('.sk-part.is-on')?.getAttribute('href') ? 'part' : ''); }
+    if (changed && !same && !calm()) { void main.offsetWidth; main.classList.add('route-in'); clearTimeout(render.t); render.t = setTimeout(() => main.classList.remove('route-in'), 700); }   // another skill: the page fades in
+    if (changed && !same) window.scrollTo(0, 0);
     $('#teacher-toggle').hidden = !isTeacher(); $('#present-toggle').hidden = !isTeacher(); document.body.classList.toggle('is-teacher', isTeacher());
     klass?.setWhere('skill:' + w.n, w.theme);
     return;
@@ -2755,7 +2784,9 @@ let lastHash = location.hash;
 window.addEventListener('hashchange', () => { const a = lastHash.match(/^#\/skill\/(\d+)\/([\w-]+)/), b = location.hash.match(/^#\/skill\/(\d+)\/([\w-]+)/); lastHash = location.hash;
   const same = a && b && a[1] === b[1] && a[2] === b[2], y = window.scrollY;   // another part or type in the same section: stay where you are
   const picked = same && !!document.querySelector('.sk-pk.is-open');   // a phone chose a type from the open menu
-  render(); if (same) window.scrollTo(0, y); else window.scrollTo(0, 0);
+  const skill = a && b && a[1] === b[1];   // Learn, Practise or Test of the same skill: stay where you are, with the tabs in view
+  render(); if (same || skill) window.scrollTo(0, y); else window.scrollTo(0, 0);
+  if (skill && !same) { const nav = document.querySelector('.sk-tabs'), top = nav ? nav.getBoundingClientRect().top : 0; if (top < 64) window.scrollTo(0, Math.max(0, window.scrollY + top - 84)); }
   if (picked) { const pk = document.querySelector('.sk-pk'); if (pk) window.scrollTo(0, window.scrollY + pk.getBoundingClientRect().top - 124); }   // the menu folds up: show the button and its exercises
   $('#main').focus({ preventScroll: true }); });
 render(); save(false);

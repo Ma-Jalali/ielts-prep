@@ -1,3 +1,4 @@
 node_modules/
 .DS_Store
 *-studio-drafts-*.json
+__pycache__/

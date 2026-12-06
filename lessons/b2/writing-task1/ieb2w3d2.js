@@ -155,7 +155,7 @@ window.DEC15_LESSON = {
                 { q: '…**have been remained** constant', answer: 'B' },
                 { q: 'Participation **reached peak** in 1998.', answer: 'E' },
                 { q: 'gym activities **grew up**', answer: 'D' }] }] }] },
-      { type: 'model', fold: true, show: 'Show the corrected extract', label: 'The extract, corrected',
+      { type: 'model', chart: 'assets/lessons/wt1/l2-club.svg', chartAlt: 'The line graph: participation in three activities at a sports club, 1983 to 2003.', fold: true, show: 'Show the corrected extract', label: 'The extract, corrected',
         text: 'The graph ==shows== changes in participation ==in== different activities at a sports club.\n\nParticipation in swimming ==decreased from== 1983 to 2003. In 1983, 50% of club members ==did== swimming, but only 15% ==participated== in it in 2003. The percentage who ==did== team sports ==remained== fairly constant during the period and ==reached a peak== in 1998. Finally, participation in gym activities ==grew== from 1983 to 2003.',
         notes: ['*Firstly*, *Secondly*, *Finally* list points in an argument; they do not fit a description like this. Linking the ideas with the data is better.', 'Even corrected, this extract has **no overview** and almost no numbers for team sports and the gym: it would not reach band 6.'] },
 
@@ -165,7 +165,7 @@ window.DEC15_LESSON = {
           { t: 'Overview', d: 'The two or three main trends, with **no** numbers.' },
           { t: 'Body 1: swimming and team sports', d: 'The activity that fell, and the one that passed it.' },
           { t: 'Body 2: gym activities', d: 'The activity that grew.' }] },
-      { type: 'model', fold: true, label: 'Model answer · Sports club', words: '184 words',
+      { type: 'model', chart: 'assets/lessons/wt1/l2-club.svg', chartAlt: 'The line graph: participation in three activities at a sports club, 1983 to 2003.', fold: true, label: 'Model answer · Sports club', words: '184 words',
         text: 'The line graph ==illustrates the proportion of== members of a UK sports club who ==took part in== three activities, namely swimming, team sports and gym activities, ==over a 20-year period from== 1983 to 2003.\n\n==Overall==, swimming ==lost much of its popularity== over the period, while gym activities ==became steadily more popular==. Team sports ==remained fairly stable== and ==ended the period as the most popular activity==.\n\nIn 1983, swimming was ==by far the most popular== activity, ==with around half of all members== taking part. ==However==, this figure ==decreased steadily to== 15% in 1998 and ==remained constant at== this level until 2003. Participation in team sports, ==by contrast==, ==stood at== 32% in 1983 and ==rose gradually to a peak of== 40% in 1998, ==before dropping back to its original level== in 2003. Team sports ==overtook== swimming in the early 1990s.\n\nGym activities ==were the least popular== in 1983, at only 5%. This figure ==rose slightly to== 8% in 1988 and then ==grew rapidly==, ==levelling off at== 25% from 1998. ==As a result==, the gym ==overtook== swimming in the mid-1990s and ==finished the period in second place==.',
         notes: ['The **overview** is paragraph 2 and has no numbers.', 'Every number in the body is there to **support** a trend: the start, the peak, the end.', 'A **range** of verbs: *decreased, remained, stood at, rose, dropped back, overtook, grew, levelled off*.', 'Both patterns: *rose gradually* (verb + adverb) and *lost much of its popularity* (a noun phrase).'] },
 

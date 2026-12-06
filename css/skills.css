@@ -433,3 +433,23 @@ a.sk-row:hover .sk-n:not(.is-done) { background: var(--accent); color: #fff; }
 /* Personal touches (the student's first name): "Isla’s road to Band 7" above a road map, and a note under an empty one */
 .sk-road { margin: 0 0 8px; }
 .sk-soon-note { margin: -10px 0 22px; text-align: center; color: var(--muted, #5d6b75); font-weight: 600; }
+
+/* ───────── smooth moves on a skill's page (js/app.js placeInk, keepTop) ─────────
+   The highlight of the chosen tab is one shape (.sk-ink) that slides from tab to tab; the tabs keep their place and only
+   their colours change. What is below the tabs eases in from the side of the new tab (or simply fades, for a new part). */
+.sk-tabs { position: relative; }
+.sk-tab { position: relative; z-index: 1; transition: background .3s ease, box-shadow .3s ease, color .3s ease; }
+.sk-tab.is-on { background: none; box-shadow: none; }
+.sk-tab-ic { transition: background .35s ease, color .35s ease; }
+.sk-ink { position: absolute; z-index: 0; top: 0; left: 0; width: 0; height: 0; opacity: 0; border-radius: 13px; pointer-events: none;
+  background: color-mix(in srgb, var(--accent) 9%, #fff); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.sk-ink.is-go { transition: transform .45s cubic-bezier(.32, .72, .2, 1), width .45s cubic-bezier(.32, .72, .2, 1), height .45s cubic-bezier(.32, .72, .2, 1); }
+.sk-part { transition: border-color .3s ease, box-shadow .3s ease, background .3s ease, transform .15s; }
+.sk-part-ic { transition: background .3s ease, color .3s ease; }
+.sk-body.is-in-fwd { animation: skInFwd .42s cubic-bezier(.22, .8, .25, 1) both; }
+.sk-body.is-in-back { animation: skInBack .42s cubic-bezier(.22, .8, .25, 1) both; }
+.sk-body.is-in-fade .sk-panel { animation: skFade .3s ease both; }
+@keyframes skInFwd { from { opacity: 0; transform: translateX(28px); } }
+@keyframes skInBack { from { opacity: 0; transform: translateX(-28px); } }
+@keyframes skFade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sk-ink.is-go, .sk-tab, .sk-tab-ic, .sk-part { transition: none; } .sk-body { animation: none !important; } .sk-body .sk-panel { animation: none !important; } }

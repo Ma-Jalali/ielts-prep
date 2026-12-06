@@ -1,0 +1,4191 @@
+[
+ {
+  "num": 1,
+  "title": "Children's television viewing",
+  "panels": [
+   {
+    "type": "line",
+    "xnum": [
+     1950,
+     1960,
+     1970,
+     1980,
+     1990,
+     2000,
+     2010
+    ],
+    "y": {
+     "max": 5,
+     "step": 1,
+     "label": "Hours/day"
+    },
+    "series": [
+     {
+      "name": "Hours per day",
+      "points": [
+       [
+        1950,
+        0.15
+       ],
+       [
+        1952,
+        0.2
+       ],
+       [
+        1955,
+        0.35
+       ],
+       [
+        1958,
+        0.6
+       ],
+       [
+        1960,
+        0.75
+       ],
+       [
+        1962,
+        0.78
+       ],
+       [
+        1965,
+        1.1
+       ],
+       [
+        1970,
+        1.85
+       ],
+       [
+        1975,
+        2.9
+       ],
+       [
+        1978,
+        3.7
+       ],
+       [
+        1980,
+        4.0
+       ],
+       [
+        1981,
+        3.95
+       ],
+       [
+        1982,
+        3.97
+       ],
+       [
+        1983,
+        3.85
+       ],
+       [
+        1984,
+        3.8
+       ],
+       [
+        1986,
+        3.85
+       ],
+       [
+        1988,
+        3.98
+       ],
+       [
+        1990,
+        4.1
+       ],
+       [
+        1992,
+        4.15
+       ],
+       [
+        1994,
+        4.1
+       ],
+       [
+        1997,
+        3.9
+       ],
+       [
+        2000,
+        3.78
+       ],
+       [
+        2004,
+        3.65
+       ],
+       [
+        2007,
+        3.6
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 2,
+  "title": "Fats",
+  "sub": "Grams per person per week",
+  "panels": [
+   {
+    "type": "line",
+    "labels": "end",
+    "xnum": [
+     1971,
+     1976,
+     1981,
+     1986,
+     1991,
+     1997
+    ],
+    "y": {
+     "max": 300,
+     "step": 100
+    },
+    "series": [
+     {
+      "name": "Butter",
+      "points": [
+       [
+        1971,
+        152
+       ],
+       [
+        1972,
+        140
+       ],
+       [
+        1974,
+        158
+       ],
+       [
+        1975,
+        157
+       ],
+       [
+        1976,
+        145
+       ],
+       [
+        1978,
+        135
+       ],
+       [
+        1980,
+        118
+       ],
+       [
+        1981,
+        105
+       ],
+       [
+        1983,
+        95
+       ],
+       [
+        1986,
+        75
+       ],
+       [
+        1988,
+        65
+       ],
+       [
+        1991,
+        52
+       ],
+       [
+        1994,
+        48
+       ],
+       [
+        1997,
+        50
+       ]
+      ]
+     },
+     {
+      "name": "Margarine",
+      "points": [
+       [
+        1971,
+        85
+       ],
+       [
+        1972,
+        95
+       ],
+       [
+        1974,
+        75
+       ],
+       [
+        1975,
+        72
+       ],
+       [
+        1976,
+        85
+       ],
+       [
+        1978,
+        100
+       ],
+       [
+        1980,
+        112
+       ],
+       [
+        1981,
+        120
+       ],
+       [
+        1982,
+        125
+       ],
+       [
+        1984,
+        118
+       ],
+       [
+        1985,
+        118
+       ],
+       [
+        1986,
+        113
+       ],
+       [
+        1987,
+        118
+       ],
+       [
+        1991,
+        95
+       ],
+       [
+        1993,
+        70
+       ],
+       [
+        1994,
+        55
+       ],
+       [
+        1995,
+        45
+       ],
+       [
+        1997,
+        27
+       ]
+      ]
+     },
+     {
+      "name": "Low & reduced fat spreads",
+      "points": [
+       [
+        1984,
+        15
+       ],
+       [
+        1985,
+        17
+       ],
+       [
+        1986,
+        30
+       ],
+       [
+        1988,
+        35
+       ],
+       [
+        1990,
+        48
+       ],
+       [
+        1991,
+        52
+       ],
+       [
+        1993,
+        60
+       ],
+       [
+        1994,
+        75
+       ],
+       [
+        1995,
+        78
+       ],
+       [
+        1997,
+        82
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 3,
+  "title": "Fish and meat consumption",
+  "sub": "Grams per person per week",
+  "panels": [
+   {
+    "type": "line",
+    "labels": "end",
+    "xnum": [
+     1979,
+     1984,
+     1989,
+     1994,
+     1999,
+     2004
+    ],
+    "y": {
+     "max": 300,
+     "step": 50
+    },
+    "series": [
+     {
+      "name": "Chicken",
+      "points": [
+       [
+        1979,
+        150
+       ],
+       [
+        1980,
+        165
+       ],
+       [
+        1981,
+        145
+       ],
+       [
+        1982,
+        160
+       ],
+       [
+        1983,
+        170
+       ],
+       [
+        1984,
+        175
+       ],
+       [
+        1985,
+        180
+       ],
+       [
+        1986,
+        192
+       ],
+       [
+        1987,
+        192
+       ],
+       [
+        1988,
+        200
+       ],
+       [
+        1989,
+        205
+       ],
+       [
+        1990,
+        198
+       ],
+       [
+        1991,
+        210
+       ],
+       [
+        1992,
+        232
+       ],
+       [
+        1993,
+        230
+       ],
+       [
+        1994,
+        222
+       ],
+       [
+        1995,
+        225
+       ],
+       [
+        1996,
+        218
+       ],
+       [
+        1997,
+        232
+       ],
+       [
+        1998,
+        240
+       ],
+       [
+        1999,
+        232
+       ],
+       [
+        2000,
+        240
+       ],
+       [
+        2001,
+        258
+       ],
+       [
+        2002,
+        257
+       ],
+       [
+        2003,
+        253
+       ],
+       [
+        2004,
+        248
+       ]
+      ]
+     },
+     {
+      "name": "Beef",
+      "points": [
+       [
+        1979,
+        220
+       ],
+       [
+        1980,
+        195
+       ],
+       [
+        1981,
+        180
+       ],
+       [
+        1982,
+        210
+       ],
+       [
+        1983,
+        238
+       ],
+       [
+        1984,
+        218
+       ],
+       [
+        1985,
+        233
+       ],
+       [
+        1986,
+        235
+       ],
+       [
+        1987,
+        232
+       ],
+       [
+        1988,
+        200
+       ],
+       [
+        1989,
+        202
+       ],
+       [
+        1990,
+        190
+       ],
+       [
+        1991,
+        182
+       ],
+       [
+        1992,
+        188
+       ],
+       [
+        1993,
+        190
+       ],
+       [
+        1994,
+        175
+       ],
+       [
+        1995,
+        172
+       ],
+       [
+        1996,
+        152
+       ],
+       [
+        1997,
+        155
+       ],
+       [
+        1998,
+        143
+       ],
+       [
+        1999,
+        137
+       ],
+       [
+        2000,
+        130
+       ],
+       [
+        2001,
+        120
+       ],
+       [
+        2002,
+        105
+       ],
+       [
+        2003,
+        113
+       ],
+       [
+        2004,
+        108
+       ]
+      ]
+     },
+     {
+      "name": "Lamb",
+      "points": [
+       [
+        1979,
+        150
+       ],
+       [
+        1980,
+        128
+       ],
+       [
+        1981,
+        115
+       ],
+       [
+        1982,
+        120
+       ],
+       [
+        1983,
+        118
+       ],
+       [
+        1984,
+        112
+       ],
+       [
+        1985,
+        120
+       ],
+       [
+        1986,
+        128
+       ],
+       [
+        1987,
+        122
+       ],
+       [
+        1988,
+        105
+       ],
+       [
+        1989,
+        110
+       ],
+       [
+        1990,
+        95
+       ],
+       [
+        1991,
+        93
+       ],
+       [
+        1992,
+        85
+       ],
+       [
+        1993,
+        76
+       ],
+       [
+        1994,
+        80
+       ],
+       [
+        1995,
+        88
+       ],
+       [
+        1996,
+        86
+       ],
+       [
+        1997,
+        88
+       ],
+       [
+        1998,
+        75
+       ],
+       [
+        1999,
+        68
+       ],
+       [
+        2000,
+        58
+       ],
+       [
+        2001,
+        58
+       ],
+       [
+        2002,
+        70
+       ],
+       [
+        2003,
+        60
+       ],
+       [
+        2004,
+        57
+       ]
+      ]
+     },
+     {
+      "name": "Fish",
+      "points": [
+       [
+        1979,
+        57
+       ],
+       [
+        1980,
+        54
+       ],
+       [
+        1981,
+        50
+       ],
+       [
+        1982,
+        47
+       ],
+       [
+        1983,
+        48
+       ],
+       [
+        1984,
+        48
+       ],
+       [
+        1985,
+        47
+       ],
+       [
+        1986,
+        49
+       ],
+       [
+        1987,
+        50
+       ],
+       [
+        1988,
+        49
+       ],
+       [
+        1989,
+        48
+       ],
+       [
+        1990,
+        49
+       ],
+       [
+        1991,
+        48
+       ],
+       [
+        1992,
+        48
+       ],
+       [
+        1993,
+        47
+       ],
+       [
+        1994,
+        46
+       ],
+       [
+        1995,
+        46
+       ],
+       [
+        1996,
+        46
+       ],
+       [
+        1997,
+        44
+       ],
+       [
+        1998,
+        41
+       ],
+       [
+        1999,
+        40
+       ],
+       [
+        2000,
+        41
+       ],
+       [
+        2001,
+        44
+       ],
+       [
+        2002,
+        42
+       ],
+       [
+        2003,
+        42
+       ],
+       [
+        2004,
+        44
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 4,
+  "title": "Birth and death rates in New Zealand",
+  "panels": [
+   {
+    "type": "line",
+    "labels": "end",
+    "xnum": [
+     1901,
+     1921,
+     1941,
+     1961,
+     1981,
+     2001,
+     2021,
+     2041,
+     2061,
+     2081,
+     2101
+    ],
+    "split": 2001,
+    "y": {
+     "max": 70,
+     "step": 10,
+     "label": "Births and deaths (000s)"
+    },
+    "series": [
+     {
+      "name": "Death rates",
+      "points": [
+       [
+        1901,
+        8
+       ],
+       [
+        1906,
+        9
+       ],
+       [
+        1911,
+        10
+       ],
+       [
+        1918,
+        11
+       ],
+       [
+        1919,
+        16
+       ],
+       [
+        1920,
+        12
+       ],
+       [
+        1925,
+        13
+       ],
+       [
+        1931,
+        13.5
+       ],
+       [
+        1935,
+        14
+       ],
+       [
+        1941,
+        17
+       ],
+       [
+        1951,
+        19
+       ],
+       [
+        1961,
+        22
+       ],
+       [
+        1971,
+        25
+       ],
+       [
+        1981,
+        26
+       ],
+       [
+        1991,
+        27
+       ],
+       [
+        2001,
+        28
+       ],
+       [
+        2011,
+        30
+       ],
+       [
+        2021,
+        35
+       ],
+       [
+        2031,
+        43
+       ],
+       [
+        2041,
+        52
+       ],
+       [
+        2051,
+        58
+       ],
+       [
+        2061,
+        60
+       ],
+       [
+        2071,
+        60
+       ],
+       [
+        2081,
+        61
+       ],
+       [
+        2091,
+        60
+       ],
+       [
+        2101,
+        58
+       ]
+      ]
+     },
+     {
+      "name": "Birth rates",
+      "points": [
+       [
+        1901,
+        21
+       ],
+       [
+        1906,
+        24
+       ],
+       [
+        1911,
+        28
+       ],
+       [
+        1916,
+        30
+       ],
+       [
+        1918,
+        30
+       ],
+       [
+        1919,
+        26
+       ],
+       [
+        1920,
+        31
+       ],
+       [
+        1925,
+        30
+       ],
+       [
+        1931,
+        28.5
+       ],
+       [
+        1935,
+        30
+       ],
+       [
+        1940,
+        37
+       ],
+       [
+        1942,
+        39
+       ],
+       [
+        1943,
+        35
+       ],
+       [
+        1945,
+        45
+       ],
+       [
+        1946,
+        50
+       ],
+       [
+        1950,
+        51
+       ],
+       [
+        1955,
+        56
+       ],
+       [
+        1961,
+        66
+       ],
+       [
+        1964,
+        60
+       ],
+       [
+        1967,
+        63
+       ],
+       [
+        1970,
+        64
+       ],
+       [
+        1972,
+        60
+       ],
+       [
+        1976,
+        55
+       ],
+       [
+        1979,
+        50
+       ],
+       [
+        1983,
+        52
+       ],
+       [
+        1987,
+        59
+       ],
+       [
+        1988,
+        60
+       ],
+       [
+        1991,
+        57
+       ],
+       [
+        1995,
+        57
+       ],
+       [
+        1999,
+        54
+       ],
+       [
+        2003,
+        51.5
+       ],
+       [
+        2011,
+        52
+       ],
+       [
+        2021,
+        54
+       ],
+       [
+        2031,
+        52
+       ],
+       [
+        2041,
+        49.5
+       ],
+       [
+        2051,
+        50
+       ],
+       [
+        2061,
+        48.5
+       ],
+       [
+        2071,
+        47
+       ],
+       [
+        2081,
+        46.5
+       ],
+       [
+        2091,
+        46
+       ],
+       [
+        2101,
+        45
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 5,
+  "title": "Cinema attendance by age in Great Britain",
+  "panels": [
+   {
+    "type": "line",
+    "labels": "end",
+    "xnum": [
+     1984,
+     1986,
+     1988,
+     1990,
+     1992,
+     1994,
+     1996,
+     1998,
+     2000
+    ],
+    "y": {
+     "max": 60,
+     "step": 10,
+     "label": "Percentages"
+    },
+    "series": [
+     {
+      "name": "7-14",
+      "points": [
+       [
+        1984,
+        10
+       ],
+       [
+        1985,
+        16
+       ],
+       [
+        1986,
+        14
+       ],
+       [
+        1987,
+        12
+       ],
+       [
+        1988,
+        12
+       ],
+       [
+        1989,
+        17
+       ],
+       [
+        1990,
+        18
+       ],
+       [
+        1991,
+        14
+       ],
+       [
+        1992,
+        16
+       ],
+       [
+        1993,
+        22
+       ],
+       [
+        1994,
+        26
+       ],
+       [
+        1995,
+        30
+       ],
+       [
+        1996,
+        25
+       ],
+       [
+        1997,
+        34
+       ],
+       [
+        1998,
+        39
+       ],
+       [
+        1999,
+        37
+       ],
+       [
+        2000,
+        32
+       ]
+      ]
+     },
+     {
+      "name": "15-24",
+      "points": [
+       [
+        1984,
+        17
+       ],
+       [
+        1985,
+        22
+       ],
+       [
+        1986,
+        24.5
+       ],
+       [
+        1987,
+        25.5
+       ],
+       [
+        1988,
+        27
+       ],
+       [
+        1989,
+        30
+       ],
+       [
+        1990,
+        34
+       ],
+       [
+        1991,
+        33
+       ],
+       [
+        1992,
+        45
+       ],
+       [
+        1993,
+        35
+       ],
+       [
+        1994,
+        50
+       ],
+       [
+        1995,
+        38
+       ],
+       [
+        1996,
+        38
+       ],
+       [
+        1997,
+        52
+       ],
+       [
+        1998,
+        53
+       ],
+       [
+        1999,
+        58.5
+       ],
+       [
+        2000,
+        54
+       ]
+      ]
+     },
+     {
+      "name": "25-35",
+      "points": [
+       [
+        1984,
+        4
+       ],
+       [
+        1985,
+        6.5
+       ],
+       [
+        1986,
+        7.5
+       ],
+       [
+        1987,
+        7
+       ],
+       [
+        1988,
+        10
+       ],
+       [
+        1989,
+        11
+       ],
+       [
+        1990,
+        11
+       ],
+       [
+        1991,
+        15
+       ],
+       [
+        1992,
+        14
+       ],
+       [
+        1993,
+        18
+       ],
+       [
+        1994,
+        25
+       ],
+       [
+        1995,
+        19
+       ],
+       [
+        1996,
+        19
+       ],
+       [
+        1997,
+        34
+       ],
+       [
+        1998,
+        33
+       ],
+       [
+        1999,
+        25
+       ],
+       [
+        2000,
+        32
+       ]
+      ]
+     },
+     {
+      "name": "35 and over",
+      "points": [
+       [
+        1984,
+        1
+       ],
+       [
+        1985,
+        2
+       ],
+       [
+        1986,
+        2
+       ],
+       [
+        1987,
+        1
+       ],
+       [
+        1988,
+        2
+       ],
+       [
+        1989,
+        2
+       ],
+       [
+        1990,
+        3
+       ],
+       [
+        1991,
+        3
+       ],
+       [
+        1992,
+        4
+       ],
+       [
+        1993,
+        5
+       ],
+       [
+        1994,
+        5
+       ],
+       [
+        1995,
+        8
+       ],
+       [
+        1996,
+        6
+       ],
+       [
+        1997,
+        10
+       ],
+       [
+        1998,
+        11
+       ],
+       [
+        1999,
+        12
+       ],
+       [
+        2000,
+        14.5
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 6,
+  "title": "Employment in Freedonia by sex in 6 sectors",
+  "layout": "row",
+  "panels": [
+   {
+    "type": "bar",
+    "orient": "h",
+    "title": "1975",
+    "w": 520,
+    "cats": [
+     "Manufacturing",
+     "Communications",
+     "Finance/banking",
+     "Wholesale & retail trade",
+     "Public sector (non-defence)",
+     "Public sector (defence)"
+    ],
+    "y": {
+     "max": 1000,
+     "step": 200,
+     "label": "Number of employees (1000)"
+    },
+    "series": [
+     {
+      "name": "Women",
+      "values": [
+       300,
+       250,
+       125,
+       550,
+       650,
+       25
+      ]
+     },
+     {
+      "name": "Men",
+      "values": [
+       650,
+       300,
+       425,
+       700,
+       850,
+       225
+      ]
+     }
+    ]
+   },
+   {
+    "type": "bar",
+    "orient": "h",
+    "title": "1995",
+    "w": 520,
+    "cats": [
+     "Manufacturing",
+     "Communications",
+     "Finance/banking",
+     "Wholesale & retail trade",
+     "Public sector (non-defence)",
+     "Public sector (defence)"
+    ],
+    "y": {
+     "max": 1000,
+     "step": 200,
+     "label": "Number of employees (1000)"
+    },
+    "series": [
+     {
+      "name": "Women",
+      "values": [
+       300,
+       550,
+       450,
+       800,
+       650,
+       110
+      ]
+     },
+     {
+      "name": "Men",
+      "values": [
+       650,
+       300,
+       480,
+       700,
+       850,
+       200
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 7,
+  "title": "Part-time workers in the UK, 1980 and 2010",
+  "panels": [
+   {
+    "type": "bar",
+    "cats": [
+     "England",
+     "Northern Ireland",
+     "Scotland",
+     "Wales"
+    ],
+    "y": {
+     "max": 40,
+     "step": 5,
+     "fmt": "{}%"
+    },
+    "series": [
+     {
+      "name": "1980",
+      "values": [
+       25,
+       16,
+       12,
+       33
+      ]
+     },
+     {
+      "name": "2010",
+      "values": [
+       31,
+       14,
+       19,
+       36
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 8,
+  "title": "Student expenditure",
+  "sub": "Aged under 26 in higher education",
+  "note": "(1) Other non-essential items and credit repayments",
+  "panels": [
+   {
+    "type": "bar",
+    "orient": "h",
+    "cats": [
+     "Accommodation",
+     "Food, bills, household goods",
+     "Essential travel",
+     "Non-essential travel",
+     "Children",
+     "Course expenditure",
+     "Entertainment",
+     "Other (1)"
+    ],
+    "y": {
+     "max": 35,
+     "step": 5,
+     "label": "Percentage of total expenditure"
+    },
+    "series": [
+     {
+      "name": "1996",
+      "values": [
+       23,
+       20,
+       3,
+       4,
+       1,
+       10,
+       26,
+       12
+      ]
+     },
+     {
+      "name": "1999",
+      "values": [
+       20,
+       18,
+       6,
+       3,
+       0,
+       7,
+       31,
+       16
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 9,
+  "title": "Average annual Gross Domestic Product (GDP) growth",
+  "note": "Globalisers / Non-Globalisers: developing countries adopting a global / non-global approach to business.",
+  "panels": [
+   {
+    "type": "bar",
+    "w": 700,
+    "cats": [
+     "1960s",
+     "1970s",
+     "1980s",
+     "1990s"
+    ],
+    "y": {
+     "max": 5,
+     "step": 1,
+     "fmt": "{}%"
+    },
+    "series": [
+     {
+      "name": "Wealthy countries",
+      "values": [
+       4.8,
+       3.1,
+       2.3,
+       1.8
+      ]
+     },
+     {
+      "name": "Globalisers",
+      "values": [
+       1.5,
+       2.7,
+       3.4,
+       4.9
+      ]
+     },
+     {
+      "name": "Non-Globalisers",
+      "values": [
+       2.5,
+       3.0,
+       0.8,
+       1.5
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 10,
+  "title": "Level of education of Bulgarians planning to leave Bulgaria",
+  "panels": [
+   {
+    "type": "bar",
+    "values": true,
+    "vfmt": "{}",
+    "cats": [
+     "2002",
+     "2006",
+     "2008"
+    ],
+    "y": {
+     "max": 70,
+     "step": 10,
+     "fmt": "{}%"
+    },
+    "series": [
+     {
+      "name": "Higher education",
+      "values": [
+       17,
+       20,
+       9
+      ]
+     },
+     {
+      "name": "Secondary education",
+      "values": [
+       65,
+       61,
+       59
+      ]
+     },
+     {
+      "name": "Primary & lower education",
+      "values": [
+       18,
+       19,
+       32
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 11,
+  "title": "Australian graduates in full-time employment",
+  "sub": "Percentage in full-time work four months after graduating",
+  "panels": [
+   {
+    "type": "bar",
+    "cats": [
+     "1995",
+     "1996",
+     "1997",
+     "1998",
+     "1999",
+     "2000",
+     "2001"
+    ],
+    "y": {
+     "min": 74,
+     "max": 86,
+     "step": 2,
+     "fmt": "{}%"
+    },
+    "series": [
+     {
+      "name": "Male",
+      "values": [
+       80.4,
+       81.4,
+       80.5,
+       80.8,
+       81.9,
+       84.1,
+       83.2
+      ]
+     },
+     {
+      "name": "Female",
+      "values": [
+       78.2,
+       80.1,
+       78.5,
+       78.9,
+       80.2,
+       83.2,
+       83.2
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 12,
+  "title": "University students by subject",
+  "panels": [
+   {
+    "type": "bar",
+    "cats": [
+     "96/97",
+     "97/98",
+     "98/99",
+     "99/00",
+     "00/01"
+    ],
+    "y": {
+     "max": 160000,
+     "step": 20000
+    },
+    "series": [
+     {
+      "name": "Medicine and Dentistry",
+      "values": [
+       38000,
+       40500,
+       41000,
+       41000,
+       43000
+      ]
+     },
+     {
+      "name": "Biological Sciences",
+      "values": [
+       82000,
+       89500,
+       92000,
+       92000,
+       94000
+      ]
+     },
+     {
+      "name": "Physical Sciences",
+      "values": [
+       77000,
+       75000,
+       74000,
+       73000,
+       73000
+      ]
+     },
+     {
+      "name": "Computer Sciences",
+      "values": [
+       76000,
+       78000,
+       85000,
+       96000,
+       121000
+      ]
+     },
+     {
+      "name": "Engineering and Technology",
+      "values": [
+       138000,
+       133000,
+       130000,
+       125000,
+       122000
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 13,
+  "title": "Employment in tourism-related industries, 1989 and 1999",
+  "panels": [
+   {
+    "type": "bar",
+    "stacked": true,
+    "values": true,
+    "cats": [
+     "1989",
+     "1999"
+    ],
+    "y": {
+     "max": 1400,
+     "step": 200,
+     "label": "Employment in thousands"
+    },
+    "series": [
+     {
+      "name": "Hotel (and other accommodation)",
+      "values": [
+       299.2,
+       306.0
+      ]
+     },
+     {
+      "name": "Food",
+      "values": [
+       283.4,
+       357.7
+      ]
+     },
+     {
+      "name": "Travel",
+      "values": [
+       60.9,
+       114.2
+      ]
+     },
+     {
+      "name": "Culture (museums, galleries, etc)",
+      "values": [
+       82.8,
+       77.4
+      ]
+     },
+     {
+      "name": "Sports",
+      "values": [
+       284.7,
+       345.7
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 14,
+  "title": "Main reasons for choosing a career, Greece, 2003",
+  "layout": "row",
+  "panels": [
+   {
+    "type": "bar",
+    "title": "20–35 age group",
+    "w": 520,
+    "values": true,
+    "cats": [
+     "Teachers",
+     "Role models",
+     "Money",
+     "Friends",
+     "Parents"
+    ],
+    "y": {
+     "max": 30,
+     "step": 5,
+     "fmt": "{}%"
+    },
+    "series": [
+     {
+      "name": "20–35",
+      "values": [
+       9,
+       15,
+       27,
+       7,
+       23
+      ]
+     }
+    ]
+   },
+   {
+    "type": "bar",
+    "title": "40–50 age group",
+    "w": 520,
+    "values": true,
+    "cats": [
+     "Teachers",
+     "Role models",
+     "Money",
+     "Friends",
+     "Parents"
+    ],
+    "y": {
+     "max": 30,
+     "step": 5,
+     "fmt": "{}%"
+    },
+    "series": [
+     {
+      "name": "40–50",
+      "values": [
+       14,
+       11,
+       19,
+       10,
+       30
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 15,
+  "title": "Leisure time in a typical week: by sex and employment status, 1998–99",
+  "panels": [
+   {
+    "type": "bar",
+    "cats": [
+     "Employed full time",
+     "Employed part time",
+     "Unemployed",
+     "Retired",
+     "Housewives"
+    ],
+    "y": {
+     "max": 100,
+     "step": 20,
+     "label": "Hours of leisure time"
+    },
+    "series": [
+     {
+      "name": "Males",
+      "values": [
+       49,
+       null,
+       85,
+       85,
+       null
+      ]
+     },
+     {
+      "name": "Females",
+      "values": [
+       37,
+       41,
+       74,
+       74,
+       52
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 16,
+  "title": "Post-school qualifications in Australia, by gender, 1999",
+  "panels": [
+   {
+    "type": "bar",
+    "orient": "h",
+    "cats": [
+     "Skilled vocational diploma",
+     "Undergraduate diploma",
+     "Bachelor's degree",
+     "Postgraduate diploma",
+     "Master's degree"
+    ],
+    "y": {
+     "max": 100,
+     "step": 20,
+     "fmt": "{}%"
+    },
+    "series": [
+     {
+      "name": "Female",
+      "values": [
+       10,
+       70,
+       54,
+       30,
+       40
+      ]
+     },
+     {
+      "name": "Male",
+      "values": [
+       90,
+       35,
+       48,
+       70,
+       60
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 17,
+  "title": "Male and female teachers by type of educational setting, UK, 2010",
+  "panels": [
+   {
+    "type": "bar",
+    "cats": [
+     "Nursery/ Pre-school",
+     "Primary school",
+     "Secondary school",
+     "College",
+     "Private training institute",
+     "University"
+    ],
+    "y": {
+     "max": 100,
+     "step": 20,
+     "fmt": "{}%"
+    },
+    "series": [
+     {
+      "name": "Men",
+      "values": [
+       2,
+       10,
+       47,
+       50,
+       57,
+       70
+      ]
+     },
+     {
+      "name": "Women",
+      "values": [
+       97,
+       92,
+       52,
+       50,
+       47,
+       30
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 18,
+  "title": "Male and female research students, UK university, 2009",
+  "panels": [
+   {
+    "type": "bar",
+    "cats": [
+     "Physics",
+     "Astronomy",
+     "Geology",
+     "Biology",
+     "Medicine",
+     "Veterinary medicine"
+    ],
+    "y": {
+     "max": 250,
+     "step": 50,
+     "label": "Research students"
+    },
+    "series": [
+     {
+      "name": "Men",
+      "values": [
+       220,
+       155,
+       155,
+       240,
+       200,
+       90
+      ]
+     },
+     {
+      "name": "Women",
+      "values": [
+       45,
+       60,
+       65,
+       200,
+       185,
+       107
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 23,
+  "title": "Household expenditure in Britain and Hong Kong, 2000",
+  "note": "Clothing: 7% in Britain, 4% in Hong Kong.",
+  "panels": [
+   {
+    "type": "pie",
+    "title": "Britain 2000",
+    "slices": [
+     {
+      "label": "Housing",
+      "value": 18
+     },
+     {
+      "label": "Transport",
+      "value": 17
+     },
+     {
+      "label": "Food",
+      "value": 22
+     },
+     {
+      "label": "Other goods and services",
+      "value": 36
+     },
+     {
+      "label": "Clothing",
+      "value": 7
+     }
+    ]
+   },
+   {
+    "type": "pie",
+    "title": "Hong Kong 2000",
+    "slices": [
+     {
+      "label": "Housing",
+      "value": 32
+     },
+     {
+      "label": "Transport",
+      "value": 9
+     },
+     {
+      "label": "Food",
+      "value": 27
+     },
+     {
+      "label": "Other goods and services",
+      "value": 28
+     },
+     {
+      "label": "Clothing",
+      "value": 4
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 24,
+  "title": "Employment by sector in Tanzania and Ireland, 1999",
+  "note": "Small sectors – Tanzania: manufacturing 6.2%, construction 0.6%. Ireland: agriculture and forestry 2.0%, energy and water 1.3%, construction 4.1%.",
+  "panels": [
+   {
+    "type": "pie",
+    "title": "Tanzania (1999)",
+    "slices": [
+     {
+      "label": "Agriculture (and forestry)",
+      "value": 79
+     },
+     {
+      "label": "Services (including tourism)",
+      "value": 14.2
+     },
+     {
+      "label": "Manufacturing",
+      "value": 6.2
+     },
+     {
+      "label": "Construction",
+      "value": 0.6
+     }
+    ],
+    "w": 340
+   },
+   {
+    "type": "pie",
+    "title": "Ireland (1999)",
+    "slices": [
+     {
+      "label": "Agriculture (and forestry)",
+      "value": 2.0
+     },
+     {
+      "label": "Energy and water",
+      "value": 1.3
+     },
+     {
+      "label": "Manufacturing",
+      "value": 21.5
+     },
+     {
+      "label": "Construction",
+      "value": 4.1
+     },
+     {
+      "label": "Services (including tourism)",
+      "value": 71.1
+     }
+    ],
+    "w": 340
+   }
+  ]
+ },
+ {
+  "num": 25,
+  "title": "Main energy source for Burnland, 2006",
+  "note": "Modern renewables (2.1% of the total) are broken down in the second chart; wind and solar are 0.01% each.",
+  "panels": [
+   {
+    "type": "pie",
+    "title": "All sources",
+    "slices": [
+     {
+      "label": "Traditional biomass",
+      "value": 8.4
+     },
+     {
+      "label": "Modern renewables",
+      "value": 2.1
+     },
+     {
+      "label": "Oil",
+      "value": 36.8
+     },
+     {
+      "label": "Natural gas",
+      "value": 23.2
+     },
+     {
+      "label": "Coal",
+      "value": 21.6
+     },
+     {
+      "label": "Nuclear energy",
+      "value": 7.9
+     }
+    ],
+    "w": 420,
+    "h": 380
+   },
+   {
+    "type": "pie",
+    "title": "Modern renewables 2.1%",
+    "slices": [
+     {
+      "label": "Hydro-electric",
+      "value": 1.2
+     },
+     {
+      "label": "Geothermal",
+      "value": 0.68
+     },
+     {
+      "label": "Modern biomass",
+      "value": 0.2
+     },
+     {
+      "label": "Wind",
+      "value": 0.01
+     },
+     {
+      "label": "Solar",
+      "value": 0.01
+     }
+    ],
+    "w": 420,
+    "h": 380
+   }
+  ]
+ },
+ {
+  "num": 26,
+  "title": "What makes men and women most happy?",
+  "panels": [
+   {
+    "type": "pie",
+    "title": "What makes women most happy?",
+    "slices": [
+     {
+      "label": "Being with family",
+      "value": 37
+     },
+     {
+      "label": "Good appearance",
+      "value": 11
+     },
+     {
+      "label": "Achievement at work",
+      "value": 25
+     },
+     {
+      "label": "Financial security",
+      "value": 12
+     },
+     {
+      "label": "Other factors",
+      "value": 15
+     }
+    ]
+   },
+   {
+    "type": "pie",
+    "title": "What makes men most happy?",
+    "slices": [
+     {
+      "label": "Doing hobbies",
+      "value": 17
+     },
+     {
+      "label": "Supporting a successful sports team",
+      "value": 18
+     },
+     {
+      "label": "Achievement at work",
+      "value": 25
+     },
+     {
+      "label": "Financial security",
+      "value": 15
+     },
+     {
+      "label": "Other factors",
+      "value": 25
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 27,
+  "title": "What makes people most happy, by age",
+  "panels": [
+   {
+    "type": "pie",
+    "title": "What makes people under 30 most happy?",
+    "slices": [
+     {
+      "label": "Achievement at work",
+      "value": 31
+     },
+     {
+      "label": "Doing hobbies",
+      "value": 22
+     },
+     {
+      "label": "Having a good appearance",
+      "value": 18
+     },
+     {
+      "label": "Travelling",
+      "value": 15
+     },
+     {
+      "label": "Other factors",
+      "value": 14
+     }
+    ]
+   },
+   {
+    "type": "pie",
+    "title": "What makes people over 30 most happy?",
+    "slices": [
+     {
+      "label": "Achievement at work",
+      "value": 32
+     },
+     {
+      "label": "Doing hobbies",
+      "value": 24
+     },
+     {
+      "label": "Financial security",
+      "value": 20
+     },
+     {
+      "label": "Being with family",
+      "value": 14
+     },
+     {
+      "label": "Other factors",
+      "value": 10
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 28,
+  "title": "World traffic volume",
+  "sub": "Share of passenger-kilometres (pkm)",
+  "note": "Railways: 9% in 1990, 6% in 2020, 4% in 2050. In the original the pies grow with the total volume.",
+  "panels": [
+   {
+    "type": "pie",
+    "title": "1990",
+    "note": "23.3 trillion pkm",
+    "slices": [
+     {
+      "label": "Automobiles",
+      "value": 53
+     },
+     {
+      "label": "Buses",
+      "value": 29
+     },
+     {
+      "label": "Railways",
+      "value": 9
+     },
+     {
+      "label": "High-speed transport",
+      "value": 9
+     }
+    ]
+   },
+   {
+    "type": "pie",
+    "title": "2020",
+    "note": "53 trillion pkm",
+    "slices": [
+     {
+      "label": "Automobiles",
+      "value": 43
+     },
+     {
+      "label": "Buses",
+      "value": 26
+     },
+     {
+      "label": "Railways",
+      "value": 6
+     },
+     {
+      "label": "High-speed transport",
+      "value": 25
+     }
+    ]
+   },
+   {
+    "type": "pie",
+    "title": "2050",
+    "note": "103 trillion pkm",
+    "slices": [
+     {
+      "label": "Automobiles",
+      "value": 35
+     },
+     {
+      "label": "Buses",
+      "value": 20
+     },
+     {
+      "label": "Railways",
+      "value": 4
+     },
+     {
+      "label": "High-speed transport",
+      "value": 41
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 29,
+  "title": "Oscar winners by genre",
+  "panels": [
+   {
+    "type": "pie",
+    "title": "2003",
+    "slices": [
+     {
+      "label": "Thriller",
+      "value": 44
+     },
+     {
+      "label": "Documentary",
+      "value": 8
+     },
+     {
+      "label": "Romance",
+      "value": 6
+     },
+     {
+      "label": "Science Fiction",
+      "value": 7
+     },
+     {
+      "label": "Action",
+      "value": 18
+     },
+     {
+      "label": "Comedy",
+      "value": 5
+     },
+     {
+      "label": "Horror",
+      "value": 12
+     }
+    ]
+   },
+   {
+    "type": "pie",
+    "title": "2008",
+    "slices": [
+     {
+      "label": "Thriller",
+      "value": 33
+     },
+     {
+      "label": "Documentary",
+      "value": 12
+     },
+     {
+      "label": "Romance",
+      "value": 9
+     },
+     {
+      "label": "Science Fiction",
+      "value": 11
+     },
+     {
+      "label": "Action",
+      "value": 24
+     },
+     {
+      "label": "Comedy",
+      "value": 5
+     },
+     {
+      "label": "Horror",
+      "value": 6
+     }
+    ]
+   }
+  ],
+  "note": "The original pies print no figures: percentages are estimated from the slice sizes."
+ },
+ {
+  "num": 30,
+  "title": "Housing owned and rented in the UK",
+  "panels": [
+   {
+    "type": "pie",
+    "title": "1985",
+    "slices": [
+     {
+      "label": "Social housing",
+      "value": 2
+     },
+     {
+      "label": "Privately rented",
+      "value": 10
+     },
+     {
+      "label": "Council rented",
+      "value": 33
+     },
+     {
+      "label": "Privately owned",
+      "value": 55
+     }
+    ],
+    "note": "22 million homes"
+   },
+   {
+    "type": "pie",
+    "title": "2005",
+    "slices": [
+     {
+      "label": "Social housing",
+      "value": 6
+     },
+     {
+      "label": "Privately rented",
+      "value": 10
+     },
+     {
+      "label": "Council rented",
+      "value": 11
+     },
+     {
+      "label": "Privately owned",
+      "value": 73
+     }
+    ],
+    "note": "27 million homes"
+   }
+  ]
+ },
+ {
+  "num": 31,
+  "title": "Women in senior management",
+  "sub": "Percentage of senior management posts held by women",
+  "panels": [
+   {
+    "type": "table",
+    "head": [
+     "",
+     "Macrohard Ltd (%)",
+     "Barnes Ltd (%)",
+     "Eastman Ltd (%)"
+    ],
+    "rows": [
+     [
+      "1960",
+      "2",
+      "8",
+      "15"
+     ],
+     [
+      "1965",
+      "2",
+      "10",
+      "13"
+     ],
+     [
+      "1970",
+      "13",
+      "12",
+      "14"
+     ],
+     [
+      "1975",
+      "26",
+      "14",
+      "21"
+     ],
+     [
+      "1985",
+      "32",
+      "16",
+      "19"
+     ],
+     [
+      "2000",
+      "63",
+      "45",
+      "25"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "num": 32,
+  "title": "Global statistics: Shore Hotel",
+  "sub": "Staff 1975–2010",
+  "panels": [
+   {
+    "type": "table",
+    "head": [
+     "",
+     "With language qualification (%)",
+     "Speaking two or more languages (%)",
+     "Previous work experience (%)"
+    ],
+    "rows": [
+     [
+      "1975",
+      "5",
+      "10",
+      "75"
+     ],
+     [
+      "1980",
+      "10",
+      "12",
+      "70"
+     ],
+     [
+      "1985",
+      "12",
+      "14",
+      "78"
+     ],
+     [
+      "1990",
+      "17",
+      "23",
+      "55"
+     ],
+     [
+      "1995",
+      "21",
+      "48",
+      "65"
+     ],
+     [
+      "2000",
+      "22",
+      "50",
+      "50"
+     ],
+     [
+      "2005",
+      "21",
+      "65",
+      "45"
+     ],
+     [
+      "2010",
+      "20",
+      "79",
+      "67"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "num": 33,
+  "title": "Overseas students enrolling in language schools in Australia",
+  "panels": [
+   {
+    "type": "table",
+    "head": [
+     "Nationality",
+     "1996",
+     "1997",
+     "1998"
+    ],
+    "rows": [
+     [
+      "Asian",
+      "64 814",
+      "59 857",
+      "43 220"
+     ],
+     [
+      "European",
+      "6 695",
+      "8 012",
+      "4 378"
+     ],
+     [
+      "Central & South American",
+      "839",
+      "1 392",
+      "1 345"
+     ],
+     [
+      "African",
+      "—",
+      "126",
+      "499"
+     ],
+     {
+      "cells": [
+       "Total",
+       "72 534",
+       "69 387",
+       "49 442"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 34,
+  "title": "Mobile phone market share",
+  "panels": [
+   {
+    "type": "table",
+    "head": [
+     "Company",
+     "2005 (% market share)",
+     "2006 (% market share)"
+    ],
+    "rows": [
+     [
+      "Nokia",
+      "32.5",
+      "35"
+     ],
+     [
+      "Motorola",
+      "17.7",
+      "21.1"
+     ],
+     [
+      "Samsung",
+      "12.7",
+      "11.8"
+     ],
+     [
+      "Sony Ericsson",
+      "6.3",
+      "7.4"
+     ],
+     [
+      "L.G.",
+      "6.7",
+      "6.3"
+     ],
+     [
+      "BenQ Mobile",
+      "4.9",
+      "2.4"
+     ],
+     [
+      "Others",
+      "19.2",
+      "16.2"
+     ],
+     {
+      "cells": [
+       "Total",
+       "100.0",
+       "100.0"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 35,
+  "title": "Transport use in Shanghai",
+  "panels": [
+   {
+    "type": "table",
+    "head": [
+     "Mode of transport",
+     "1996",
+     "2020 (projection)"
+    ],
+    "rows": [
+     [
+      "Walking",
+      "7%",
+      "3%"
+     ],
+     [
+      "Bicycle",
+      "27%",
+      "3%"
+     ],
+     [
+      "Scooter",
+      "12%",
+      "7%"
+     ],
+     [
+      "Bus",
+      "39%",
+      "22%"
+     ],
+     [
+      "Train",
+      "–",
+      "13%"
+     ],
+     [
+      "Car",
+      "15%",
+      "52%"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "num": 36,
+  "title": "How internet users spend time online",
+  "panels": [
+   {
+    "type": "table",
+    "head": [
+     "Rank / Activity",
+     "Share of time 2007 (%)",
+     "Share of time 2009 (%)"
+    ],
+    "rows": [
+     [
+      "1. Social networking",
+      "14",
+      "24"
+     ],
+     [
+      "2. Watching videos",
+      "10",
+      "11"
+     ],
+     [
+      "3. E-mailing",
+      "16",
+      "9"
+     ],
+     [
+      "4. Instant messaging",
+      "11",
+      "6"
+     ],
+     [
+      "5. Downloading music",
+      "4",
+      "5"
+     ],
+     [
+      "6. Searching for information",
+      "4",
+      "4"
+     ],
+     [
+      "7. Online banking",
+      "3",
+      "3"
+     ],
+     [
+      "8. Accessing news",
+      "2",
+      "2"
+     ],
+     [
+      "Other",
+      "36",
+      "36"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "num": 37,
+  "title": "Student ratings of a university, 2000–2010",
+  "panels": [
+   {
+    "type": "table",
+    "head": [
+     "",
+     "2000",
+     "2005",
+     "2010"
+    ],
+    "rows": [
+     [
+      "Teaching quality",
+      "65",
+      "63",
+      "69"
+     ],
+     [
+      "Print resources",
+      "87",
+      "89",
+      "88"
+     ],
+     [
+      "Electronic resources",
+      "45",
+      "72",
+      "88"
+     ],
+     [
+      "Range of modules offered",
+      "32",
+      "30",
+      "27"
+     ],
+     [
+      "Buildings / teaching facilities",
+      "77",
+      "77",
+      "77"
+     ]
+    ]
+   }
+  ],
+  "sub": "Percentage of students giving good ratings for different aspects of a university"
+ },
+ {
+  "num": 38,
+  "title": "Consumer durables in Britain, 1972–1983",
+  "sub": "Percentage of households with",
+  "panels": [
+   {
+    "type": "table",
+    "w": 780,
+    "head": [
+     "Consumer durables",
+     "1972",
+     "1974",
+     "1976",
+     "1978",
+     "1979",
+     "1981",
+     "1982",
+     "1983"
+    ],
+    "rows": [
+     [
+      "Central heating",
+      "37",
+      "43",
+      "48",
+      "52",
+      "55",
+      "59",
+      "60",
+      "64"
+     ],
+     [
+      "Television",
+      "93",
+      "95",
+      "96",
+      "96",
+      "97",
+      "97",
+      "97",
+      "98"
+     ],
+     [
+      "Video",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "18"
+     ],
+     [
+      "Vacuum cleaner",
+      "87",
+      "89",
+      "92",
+      "92",
+      "93",
+      "94",
+      "95",
+      ""
+     ],
+     [
+      "Refrigerator",
+      "73",
+      "81",
+      "88",
+      "91",
+      "92",
+      "93",
+      "93",
+      "94"
+     ],
+     [
+      "Washing machine",
+      "66",
+      "68",
+      "71",
+      "75",
+      "74",
+      "78",
+      "79",
+      "80"
+     ],
+     [
+      "Dishwasher",
+      "",
+      "",
+      "",
+      "3",
+      "3",
+      "4",
+      "4",
+      "5"
+     ],
+     [
+      "Telephone",
+      "42",
+      "50",
+      "54",
+      "60",
+      "67",
+      "75",
+      "76",
+      "77"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "num": 39,
+  "title": "The top most visited paid-admission attractions in the UK, 1999 & 2000",
+  "note": "N/A = not applicable",
+  "panels": [
+   {
+    "type": "table",
+    "w": 860,
+    "head": [
+     "Attraction",
+     "Location",
+     "Visits 2000",
+     "Visits 1999",
+     "% Change"
+    ],
+    "rows": [
+     [
+      "Millennium Dome",
+      "London",
+      "6,516,874",
+      "Not open yet",
+      "N/A"
+     ],
+     [
+      "British Airways London Eye",
+      "London",
+      "3,300,000",
+      "Not open yet",
+      "N/A"
+     ],
+     [
+      "Alton Towers",
+      "Alton",
+      "2,450,000",
+      "2,650,000",
+      "-7.5"
+     ],
+     [
+      "Madam Tussaud's",
+      "London",
+      "2,388,000",
+      "2,640,000",
+      "-9.5"
+     ],
+     [
+      "Tower of London",
+      "London",
+      "2,303,167",
+      "2,428,603",
+      "-5.2"
+     ],
+     [
+      "Natural History Museum",
+      "London",
+      "1,577,044",
+      "1,696,725",
+      "-7.1"
+     ],
+     [
+      "Chessington World of Adventures",
+      "Chessington",
+      "1,500,000",
+      "1,550,000",
+      "-3.2"
+     ],
+     [
+      "Legoland Windsor",
+      "Windsor",
+      "1,490,000",
+      "1,620,000",
+      "-8.0"
+     ],
+     [
+      "Victoria & Albert Museum",
+      "London",
+      "1,344,113",
+      "1,251,396",
+      "7.4"
+     ],
+     [
+      "Science Museum",
+      "London",
+      "1,337,432",
+      "1,483,234",
+      "-9.8"
+     ],
+     [
+      "Flamingo Land Theme Park & Zoo",
+      "Kirby Misperton",
+      "1,301,000",
+      "1,197,000",
+      "8.7"
+     ],
+     [
+      "Canterbury Cathedral",
+      "Canterbury",
+      "1,263,140",
+      "1,318,065",
+      "-4.2"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "num": 40,
+  "title": "Essential communication skills at work, 1997 and 2006",
+  "sub": "Percentage of people asked",
+  "panels": [
+   {
+    "type": "table",
+    "w": 720,
+    "head": [
+     "Communication: External",
+     "1997",
+     "2006"
+    ],
+    "rows": [
+     [
+      "Knowledge of particular products or services",
+      "35",
+      "41"
+     ],
+     [
+      "Selling a product or service",
+      "24",
+      "21"
+     ],
+     [
+      "Advising or catering for customers or clients",
+      "36",
+      "39"
+     ],
+     [
+      "Dealing with people",
+      "60",
+      "65"
+     ],
+     {
+      "cells": [
+       "Communication: Internal (within company)",
+       "1997",
+       "2006"
+      ]
+     },
+     [
+      "Instructing or training people",
+      "25",
+      "30"
+     ],
+     [
+      "Persuading or influencing others",
+      "16",
+      "21"
+     ],
+     [
+      "Making speeches or presentations",
+      "7",
+      "11"
+     ],
+     [
+      "Analysing problems together with others",
+      "20",
+      "26"
+     ],
+     [
+      "Planning the activities of others",
+      "14",
+      "15"
+     ],
+     [
+      "Listening carefully to colleagues",
+      "38",
+      "47"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "num": 47,
+  "title": "Water use worldwide and water consumption in two countries",
+  "layout": "row",
+  "panels": [
+   {
+    "type": "line",
+    "title": "Global water use by sector",
+    "labels": "end",
+    "w": 560,
+    "h": 380,
+    "y": {
+     "max": 3000,
+     "step": 1000,
+     "label": "Km³"
+    },
+    "series": [
+     {
+      "name": "Agriculture",
+      "values": [
+       480.0,
+       580.0,
+       670.0,
+       760.0,
+       980.0,
+       1180.0,
+       1570.0,
+       1760.0,
+       2160.0,
+       2450.0,
+       2950.0
+      ]
+     },
+     {
+      "name": "Industrial use",
+      "values": [
+       50.0,
+       60.0,
+       70.0,
+       80.0,
+       90.0,
+       150.0,
+       250.0,
+       360.0,
+       550.0,
+       820.0,
+       1100.0
+      ]
+     },
+     {
+      "name": "Domestic use",
+      "values": [
+       20.0,
+       22.5,
+       25.0,
+       27.5,
+       30.0,
+       35.0,
+       40.0,
+       110.0,
+       180.0,
+       250.0,
+       320.0
+      ]
+     }
+    ],
+    "x": [
+     "1900",
+     "",
+     "1920",
+     "",
+     "1940",
+     "",
+     "1960",
+     "",
+     "1980",
+     "",
+     "2000"
+    ]
+   },
+   {
+    "type": "table",
+    "w": 700,
+    "head": [
+     "Country",
+     "Population",
+     "Irrigated land",
+     "Water consumption per person"
+    ],
+    "rows": [
+     [
+      "Brazil",
+      "176 million",
+      "26,500 km²",
+      "359 m³"
+     ],
+     [
+      "Democratic Republic of Congo",
+      "5.2 million",
+      "100 km²",
+      "8 m³"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "num": 48,
+  "title": "Fast food consumption and expenditure in Britain",
+  "layout": "row",
+  "panels": [
+   {
+    "type": "line",
+    "title": "Consumption of fast foods 1970–1990",
+    "labels": "end",
+    "w": 560,
+    "h": 400,
+    "y": {
+     "max": 500,
+     "step": 100,
+     "label": "grammes"
+    },
+    "series": [
+     {
+      "name": "Hamburger",
+      "values": [
+       77.0,
+       88.5,
+       100.0,
+       126.0,
+       152.0,
+       223.5,
+       295.0,
+       400.0,
+       500.0
+      ]
+     },
+     {
+      "name": "Fish and Chips",
+      "values": [
+       305.0,
+       290.0,
+       275.0,
+       246.5,
+       218.0,
+       207.0,
+       196.0,
+       205.5,
+       215.0
+      ]
+     },
+     {
+      "name": "Pizza",
+      "values": [
+       39.0,
+       42.5,
+       46.0,
+       62.0,
+       78.0,
+       101.5,
+       125.0,
+       198.0,
+       271.0
+      ]
+     }
+    ],
+    "x": [
+     "1970",
+     "",
+     "1975",
+     "",
+     "1980",
+     "",
+     "1985",
+     "",
+     "1990"
+    ]
+   },
+   {
+    "type": "bar",
+    "title": "Expenditure on fast foods by income groups",
+    "w": 600,
+    "h": 400,
+    "cats": [
+     "High income",
+     "Average income",
+     "Low income"
+    ],
+    "y": {
+     "max": 45,
+     "step": 5,
+     "label": "Pence per person per week"
+    },
+    "series": [
+     {
+      "name": "Hamburger (H)",
+      "values": [
+       43,
+       33,
+       14
+      ]
+     },
+     {
+      "name": "Fish and Chips (F&C)",
+      "values": [
+       17,
+       24,
+       17
+      ]
+     },
+     {
+      "name": "Pizza (P)",
+      "values": [
+       19,
+       11,
+       7
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 49,
+  "title": "Teleworking rates in the United Kingdom",
+  "layout": "row",
+  "panels": [
+   {
+    "type": "line",
+    "title": "Teleworking rates by sex in the United Kingdom, 1997–2005",
+    "labels": "end",
+    "w": 600,
+    "h": 400,
+    "x": [
+     "1997",
+     "1998",
+     "1999",
+     "2000",
+     "2001",
+     "2002",
+     "2003",
+     "2004",
+     "2005"
+    ],
+    "y": {
+     "max": 15,
+     "step": 5,
+     "label": "Per cent"
+    },
+    "series": [
+     {
+      "name": "Men",
+      "values": [
+       4.6,
+       5.1,
+       5.4,
+       6.5,
+       8.1,
+       9.2,
+       9.6,
+       10.4,
+       11.6
+      ]
+     },
+     {
+      "name": "Women",
+      "values": [
+       2.8,
+       3.3,
+       3.6,
+       3.8,
+       4.4,
+       5.3,
+       5.6,
+       6.0,
+       6.2
+      ]
+     }
+    ]
+   },
+   {
+    "type": "bar",
+    "stacked": true,
+    "title": "Teleworking rates by occupation and location of workplace, 2005",
+    "w": 600,
+    "h": 400,
+    "cats": [
+     "Managers and Senior Officials",
+     "Professional Occupations",
+     "Skilled Trades/ Occupations"
+    ],
+    "y": {
+     "max": 20,
+     "step": 2,
+     "fmt": "{}%"
+    },
+    "series": [
+     {
+      "name": "Teleworking mainly in own home",
+      "values": [
+       3,
+       2.5,
+       1
+      ]
+     },
+     {
+      "name": "Teleworking in different places using home as a base",
+      "values": [
+       7.5,
+       7.5,
+       17
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 50,
+  "title": "Changing trends in leisure in Europe",
+  "layout": "row",
+  "panels": [
+   {
+    "type": "line",
+    "title": "Entertainment Industry",
+    "labels": "end",
+    "w": 720,
+    "h": 420,
+    "y": {
+     "max": 8000,
+     "step": 1000,
+     "label": "Millions $"
+    },
+    "series": [
+     {
+      "name": "Internet Sales",
+      "values": [
+       350.0,
+       590.0,
+       850.0,
+       280.0,
+       1170.0,
+       760.0,
+       1650.0,
+       2540.0,
+       3420.0,
+       3900.0,
+       6900.0,
+       8000.0
+      ]
+     },
+     {
+      "name": "Album Sales",
+      "values": [
+       null,
+       2300.0,
+       2500.0,
+       2750.0,
+       2400.0,
+       2000.0,
+       1520.0,
+       1120.0,
+       760.0,
+       570.0,
+       330.0,
+       null
+      ]
+     }
+    ],
+    "x": [
+     "2013",
+     "2014",
+     "2015",
+     "2016",
+     "2017",
+     "2018",
+     "2019",
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024"
+    ]
+   },
+   {
+    "type": "bar",
+    "title": "Forecast for cinema attendances",
+    "w": 480,
+    "h": 420,
+    "cats": [
+     "2013",
+     "2014",
+     "2015",
+     "2016",
+     "2017",
+     "2018"
+    ],
+    "y": {
+     "max": 1200,
+     "step": 200,
+     "label": "Millions"
+    },
+    "series": [
+     {
+      "name": "Estimate 1",
+      "values": [
+       880,
+       910,
+       930,
+       950,
+       975,
+       1200
+      ]
+     },
+     {
+      "name": "Estimate 2",
+      "values": [
+       900,
+       1000,
+       1200,
+       900,
+       580,
+       360
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 51,
+  "title": "Average hospital bed use and in-patient care budgets",
+  "layout": "row",
+  "panels": [
+   {
+    "type": "line",
+    "title": "Average bed use for the years 1997–2006",
+    "labels": "end",
+    "markers": true,
+    "w": 580,
+    "h": 360,
+    "x": [
+     "1997",
+     "1998",
+     "1999",
+     "2000",
+     "2001",
+     "2002",
+     "2003",
+     "2004",
+     "2005",
+     "2006"
+    ],
+    "y": {
+     "max": 100,
+     "step": 10
+    },
+    "series": [
+     {
+      "name": "Chinese",
+      "values": [
+       71,
+       77,
+       81,
+       85,
+       87,
+       89,
+       89,
+       90,
+       92,
+       93
+      ]
+     },
+     {
+      "name": "Ukrainian",
+      "values": [
+       56,
+       60,
+       62,
+       66,
+       66,
+       71,
+       76,
+       75,
+       72,
+       71
+      ]
+     },
+     {
+      "name": "French",
+      "values": [
+       40,
+       44,
+       52,
+       57,
+       60,
+       64,
+       68,
+       65,
+       62,
+       46
+      ]
+     }
+    ]
+   },
+   {
+    "type": "pie",
+    "title": "Funds allocated to in-patient care 2002",
+    "w": 330,
+    "slices": [
+     {
+      "label": "Other costs",
+      "value": 65
+     },
+     {
+      "label": "In-patient",
+      "value": 35
+     }
+    ]
+   },
+   {
+    "type": "pie",
+    "title": "Funds allocated to in-patient care 2006",
+    "w": 330,
+    "slices": [
+     {
+      "label": "Other costs",
+      "value": 73
+     },
+     {
+      "label": "In-patient",
+      "value": 27
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 52,
+  "title": "Persons arrested in past five years, and reasons for most recent arrest, 1994",
+  "layout": "row",
+  "panels": [
+   {
+    "type": "pie",
+    "title": "Males",
+    "w": 330,
+    "slices": [
+     {
+      "label": "Arrested",
+      "value": 32
+     },
+     {
+      "label": "Not arrested",
+      "value": 68
+     }
+    ]
+   },
+   {
+    "type": "pie",
+    "title": "Females",
+    "w": 330,
+    "slices": [
+     {
+      "label": "Arrested",
+      "value": 9
+     },
+     {
+      "label": "Not arrested",
+      "value": 91
+     }
+    ]
+   },
+   {
+    "type": "bar",
+    "orient": "h",
+    "title": "Reasons for most recent arrest (%)",
+    "w": 560,
+    "cats": [
+     "No answer",
+     "Other reasons",
+     "Theft",
+     "Assault",
+     "Breach of order",
+     "Public drinking",
+     "Drink driving"
+    ],
+    "y": {
+     "max": 40,
+     "step": 5
+    },
+    "series": [
+     {
+      "name": "Females",
+      "values": [
+       6.5,
+       16,
+       12.5,
+       17.7,
+       12,
+       37,
+       14
+      ],
+      "color": "#e0a526"
+     },
+     {
+      "name": "Males",
+      "values": [
+       5,
+       17,
+       16,
+       16.5,
+       17,
+       32,
+       26
+      ],
+      "color": "#7a4fd0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 53,
+  "title": "Water use in different countries, 2000",
+  "layout": "row",
+  "panels": [
+   {
+    "type": "pie",
+    "title": "World water use, 2000",
+    "w": 420,
+    "slices": [
+     {
+      "label": "Domestic",
+      "value": 8,
+      "color": "#2b67d1"
+     },
+     {
+      "label": "Industry",
+      "value": 22,
+      "color": "#e2552f"
+     },
+     {
+      "label": "Agriculture",
+      "value": 70,
+      "color": "#1f9254"
+     }
+    ]
+   },
+   {
+    "type": "bar",
+    "stacked": true,
+    "values": true,
+    "title": "Water use, selected countries, 2000",
+    "w": 560,
+    "h": 420,
+    "cats": [
+     "China",
+     "India",
+     "New Zealand",
+     "Canada"
+    ],
+    "y": {
+     "max": 100,
+     "step": 50,
+     "fmt": "{}%"
+    },
+    "series": [
+     {
+      "name": "Agriculture",
+      "values": [
+       69,
+       92,
+       44,
+       8
+      ],
+      "color": "#1f9254"
+     },
+     {
+      "name": "Domestic",
+      "values": [
+       9,
+       5,
+       46,
+       12
+      ],
+      "color": "#2b67d1"
+     },
+     {
+      "name": "Industry",
+      "values": [
+       22,
+       3,
+       10,
+       80
+      ],
+      "color": "#e2552f"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 54,
+  "title": "UK workforce composition and average hourly earnings",
+  "layout": "row",
+  "panels": [
+   {
+    "type": "pie",
+    "title": "Total workforce composition 24.9 million",
+    "w": 480,
+    "slices": [
+     {
+      "label": "Men full-time",
+      "value": 45
+     },
+     {
+      "label": "Men part-time",
+      "value": 6
+     },
+     {
+      "label": "Women full-time",
+      "value": 28
+     },
+     {
+      "label": "Women part-time",
+      "value": 21
+     }
+    ]
+   },
+   {
+    "type": "bar",
+    "title": "Median hourly earnings, excluding overtime, April 2010",
+    "w": 520,
+    "h": 360,
+    "cats": [
+     "Full-time men",
+     "Full-time women",
+     "Part-time men",
+     "Part-time women"
+    ],
+    "y": {
+     "max": 14,
+     "step": 2,
+     "label": "£ per hour"
+    },
+    "series": [
+     {
+      "name": "April 2010",
+      "values": [
+       13,
+       11.6,
+       7.5,
+       8
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 55,
+  "title": "Visits to heritage sites in England",
+  "layout": "row",
+  "panels": [
+   {
+    "type": "bar",
+    "orient": "h",
+    "title": "Proportion of adults who visited a heritage site last year, 2009/2010 (England, percentages)",
+    "w": 620,
+    "cats": [
+     "Historic city or town",
+     "Historic park or garden",
+     "Historic building",
+     "Castle, fort or ruin",
+     "Historic place of worship",
+     "Industrial history site",
+     "Site of archaeological interest",
+     "Sports heritage site"
+    ],
+    "y": {
+     "max": 60,
+     "step": 10
+    },
+    "series": [
+     {
+      "name": "Adults",
+      "values": [
+       55,
+       43,
+       38,
+       37,
+       27,
+       20,
+       15,
+       5
+      ]
+     }
+    ]
+   },
+   {
+    "type": "pie",
+    "title": "Percentage of people likely to visit a historical site in the next 6 months",
+    "w": 440,
+    "slices": [
+     {
+      "label": "Yes",
+      "value": 55
+     },
+     {
+      "label": "No",
+      "value": 15
+     },
+     {
+      "label": "Don't know",
+      "value": 30
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "num": 56,
+  "title": "Age profiles of tourists on backpacking holidays and guided tours in New Zealand, 2005",
+  "layout": "row",
+  "panels": [
+   {
+    "type": "table",
+    "w": 520,
+    "head": [
+     "Age profile",
+     "Back packing",
+     "Guided tours"
+    ],
+    "rows": [
+     [
+      "18-30",
+      "62%",
+      "7%"
+     ],
+     [
+      "31-40",
+      "23%",
+      "22%"
+     ],
+     [
+      "41-50",
+      "10%",
+      "57%"
+     ],
+     [
+      "Other",
+      "5%",
+      "14%"
+     ]
+    ]
+   },
+   {
+    "type": "pie",
+    "title": "Satisfaction rating",
+    "w": 400,
+    "slices": [
+     {
+      "label": "Yes",
+      "value": 83
+     },
+     {
+      "label": "No",
+      "value": 10
+     },
+     {
+      "label": "Not sure",
+      "value": 7
+     }
+    ]
+   }
+  ]
+ }
+]
