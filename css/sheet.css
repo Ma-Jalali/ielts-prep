@@ -464,6 +464,7 @@ mark.xs-hl.has-note.is-hl { background: #ffd65c; }
 .xl-cover:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
 .xl-cover-tx { position: relative; display: grid; gap: 4px; } .xl-cover-tx small { font: 750 .72rem/1 var(--sans, system-ui); letter-spacing: .12em; text-transform: uppercase; opacity: .75; } .xl-cover-tx b { font: 650 1.2rem/1.25 var(--serif, 'Outfit', sans-serif); }
 .xl-frame.is-on .xl-cover { display: none; }
+.xl .xl-cover .xl-cover-tx b, .xl-cover .xl-cover-tx b { color: #fff; text-shadow: 0 2px 12px rgba(0, 0, 0, .35); }   /* the title on the cover: white */
 @media (max-width: 720px) { .xl-cover-btn { width: 62px; height: 62px; } .xl-cover-btn svg { width: 24px; height: 24px; } .xl-cover-tx b { font-size: 1rem; } }
 .xl-video-f { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
 .xl-video-f a { display: inline-flex; align-items: center; gap: 6px; font-size: .86rem; font-weight: 700; color: var(--xs-acc); text-decoration: none; } .xl-video-f a svg { width: 15px; height: 15px; }

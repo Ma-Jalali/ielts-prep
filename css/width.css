@@ -22,7 +22,7 @@
   html[data-course="ielts"] .xl-table tbody th { width: auto; }
 
   /* Learn videos: a comfortable size, not the whole width of the page (full screen is one click away) */
-  html[data-course="ielts"] .xl-video { max-width: 720px; }
+  html[data-course="ielts"] .xl-video { max-width: 720px; margin-left: auto; margin-right: auto; }   /* in the middle of the page */
 
   /* pages that had their own narrower limit */
   html[data-course="ielts"] :is(.sx-page) { max-width: min(var(--content), 1240px); }
