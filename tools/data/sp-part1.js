@@ -118,7 +118,7 @@ module.exports = [
       ['I’m ==not very photogenic==.', 'look good in photos'],
       ['My phone is ==full of photos I never look at==.', 'a common truth'],
       ['==These days==, everyone ==has a camera in their pocket==.', 'past vs now']],
-    answers: [['What do you usually take photos of?', 'Mostly food and landscapes. ==Whenever I try a new restaurant==, I ==take a photo of== the dish before I eat, which ==drives my friends crazy==.'],
+    answers: [['What do you usually take photos of?', 'Mostly small things that other people walk past: the light on a wet street, an old shop sign, a cat asleep in a doorway. ==I’m quite a quiet person==, so ==I tend to notice little details==, and taking photos ==makes me slow down== and look properly.'],
       ['Do you ever print your photos?', '==Hardly ever==. They just stay on my phone. ==Having said that==, my mum asked me to print some photos of Sydney for her, so ==I made a small album== and posted it to her in Korea.'],
       ['How has taking photos changed?', 'Enormously. ==When my parents were young==, they ==used to== take maybe one roll of film on holiday and wait a week to see the photos. ==These days==, people take hundreds of photos a day and ==hardly look at any of them==.']],
     tip: ['take, not ~~make~~', 'You **take** a photo (not ~~make a photo~~). You *take a photo **of*** something.'] },
@@ -204,7 +204,7 @@ module.exports = [
       ['==It’s a bit awkward== when…', 'awkward = uncomfortable']],
     answers: [['Are you good at remembering names?', '==I’m terrible with names==, ==to be honest==. I ==never forget a face==, but ten seconds after someone tells me their name, ==it’s gone==.'],
       ['What do you do if you forget someone’s name?', 'I try to ==avoid using it== for the rest of the conversation, which ==can be a bit awkward==. Sometimes I ask a friend later, or I check their name on social media.'],
-      ['Are names from other countries difficult to remember?', 'Some are. ==In my class== there are people from about ten countries, and at first I ==kept mixing up== the Thai names because they’re quite long. ==Now that I know them better==, it’s fine.']],
+      ['Are names from other countries difficult to remember?', 'Some are, at first. ==In my class== there are people from about ten countries, and in the first week I ==kept mixing up== the Thai names because they’re quite long. ==But honestly, that’s one of the things I love about studying here==: I get to talk to people from all over the world, and ==once I know someone’s story==, I never forget their name.']],
     tip: ['remember or remind?', '*I **remember** her name* (I have it in my memory). *Please **remind** me of her name* (help me remember).'] },
 
   { title: 'Losing things', sub: 'Reported in recent tests', illus: 'suitcase', lesson: ['ieb2w5d9', 'Part 2: describing an event or experience'],

@@ -59,6 +59,10 @@ window.DEC15_LESSON = {
           { label: 'Positive qualities', icon: 'star', blocks: [
             { type: 'table', head: ['Adjective', 'Noun', 'Example'], rows: [
               ['honest', 'honesty', 'She never tells lies, even small ones.'],
+              ['calm · composed', 'calmness', 'She ==stays calm under pressure==, even when everyone else is panicking.'],
+              ['organised', 'organisation', 'She plans her whole week every Sunday evening.'],
+              ['curious · keen to learn', 'curiosity', 'She’s always asking questions and reading about something new.'],
+              ['reserved · quiet', '—', 'She doesn’t say much at first, but ==she really listens==.'],
               ['reliable · dependable', 'reliability', 'If he says he’ll do something, he does it.'],
               ['generous', 'generosity', 'She’s always ready to share what she has.'],
               ['patient', 'patience', 'He explained it to me ten times and never got annoyed.'],
@@ -71,6 +75,7 @@ window.DEC15_LESSON = {
               ['confident · self-confident', 'confidence', 'She isn’t afraid of speaking in public.'],
               ['ambitious', 'ambition', 'He wants to start his own business by thirty.'],
               ['funny · has a great sense of humour', 'humour', 'She can make anyone laugh.']] },
+            { type: 'note', tone: 'tip', title: 'Quiet is not negative', text: '*reserved*, *quiet* and *introverted* describe a personality, not a fault: *She’s quite **reserved**, but once you get to know her, she’s really warm and funny.*' },
             { type: 'note', tone: 'info', title: 'Pronunciation', text: 'de**TER**mined · **COUR**age, cou**RA**geous · re**SOURCE**ful · con**SI**derate · am**BI**tious' }] },
           { label: 'Less positive', icon: 'warn', lead: 'Real people have faults: mentioning one makes your description believable. Soften it with *a bit*, *can be*, *tends to*.', blocks: [
             { type: 'table', head: ['Example', 'Meaning'], rows: [
