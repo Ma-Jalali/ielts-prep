@@ -1762,24 +1762,74 @@ function weekPanel(n, route) {
 }
 /* The top menu for a skill with sections (Listening: Learn · Practise · Test). A set can hold 25 exercises, so the
    menu lists the sets (Part 1, Part 2, Maps …) with their progress; the exercises themselves are on the set's page. */
+/* A skill with sections (Listening, Reading, Writing): a vertical-tab menu.
+   Left: Learn · Practise · Test (point at one, or focus it, to see what is inside; click it to open its page).
+   Middle: everything inside the section you point at: every lesson, every part or type of question, every test.
+   Right: two picture cards: what is up next, and the skill's own page. */
+let mgSec = {};   // the section shown for each skill while the menu is open (by skill number)
+const MG_ART = { listening: 'headset', reading: 'books', chart: 'survey', essay: 'laptop', discussion: 'chat', research: 'globe', critical: 'stamp' };
 function skillPanel(w, col, route) {
   const S = secOf(w), here = lesson.week === w.n && route !== 'home' && UNITS ? place(lesson.week, lesson.day) : null;
-  const all = groupStats(w, S.flatMap(x => x.groups)), grp = (partGroups().find(g => g.parts.includes(w)) || {}).title || UW;
-  const intro = `<div class="wb-intro" style="--wk:${col}">
-    <figure class="wb-pic"><span class="wb-pic-ic" style="--tc:${partColor(w)}">${partSvg(w)}</span></figure>
-    <div class="wb-intro-tx"><p class="wb-eyebrow">${esc(grp)}</p><h2>${esc(w.theme)}</h2><p class="wb-sum">${esc(w.summary || '')}</p>
-      <div class="wb-sk-prog"><span><i style="width:${all.ready ? Math.round(100 * all.done / all.ready) : 0}%"></i></span><small>${all.ready ? `<b>${all.done}</b> of ${all.ready} done` : 'Coming soon'}</small></div>
-      <a class="wb-sk-all" href="#/skill/${w.n}">Open ${esc(w.theme)} ${icon('arrow')}</a></div></div>`;
-  const setLink = (x, g) => { const st = groupStats(w, [g]), cur = here && here.g === g, href = `#/skill/${w.n}/${x.id}${x.groups.length > 1 ? '/' + g.id : ''}`;
-    return `<li><a class="wb-set${cur ? ' is-cur' : ''}${st.ready ? '' : ' is-soon'}" href="${href}"${cur ? ' aria-current="true"' : ''}><b>${esc(g.title)}</b><small>${st.ready ? `${st.done ? `${st.done}/` : ''}${st.ready} ${(g.test ? 'test' : g.slots ? 'lesson' : 'exercise') + (st.ready === 1 ? '' : 's')}` : 'Coming soon'}</small>${st.ready ? `<span class="wb-set-bar"><i style="width:${Math.round(100 * st.done / st.ready)}%"></i></span>` : ''}</a></li>`; };
-  const secs = S.map(x => { const rows = [...new Set(x.groups.map(g => g.by || ''))];
-    return `<section class="wb-sec"><a class="wb-sec-h" href="#/skill/${w.n}/${x.id}"><span class="wb-sec-ic">${icon(x.icon || 'book')}</span><b>${esc(x.title)}</b>${x.groups.length === 1 ? (() => { const g = x.groups[0], st = groupStats(w, [g]); return `<small class="wb-sec-n">${st.ready ? `${st.done ? `${st.done}/` : ''}${st.ready} ${(g.test ? 'test' : g.slots ? 'lesson' : 'exercise') + (st.ready === 1 ? '' : 's')}` : 'Coming soon'}</small>`; })() : ''}</a>
-      ${x.groups.length > 1 ? rows.map(by => `${by && rows.length > 1 ? `<p class="wb-by">${esc(by)}</p>` : ''}<ul class="wb-sets">${x.groups.filter(g => (g.by || '') === by).map(g => setLink(x, g)).join('')}</ul>`).join('') : ''}</section>`; }).join('');
+  const all = groupStats(w, S.flatMap(x => x.groups)), pct = all.ready ? Math.round(100 * all.done / all.ready) : 0;
+  const on = S.find(x => x.id === mgSec[w.n]) || (here && here.s) || S[0]; mgSec[w.n] = on.id;
+  const plural = (n, a) => `${n} ${a}${n === 1 ? '' : 's'}`;
+  const count = x => { const ready = groupStats(w, x.groups).ready, g = x.groups[0];
+    if (x.groups.length > 1) return `${plural(x.groups.length, x.groups.every(y => /^Part /.test(y.title)) ? 'part' : 'type')} · ${plural(ready, (g.noun || 'exercise').toLowerCase())}`;
+    return ready ? plural(ready, g.test ? 'test' : g.slots ? 'lesson' : (g.noun || 'exercise').toLowerCase()) : 'Coming soon'; };
+  const tabs = S.map(x => { const st = groupStats(w, x.groups), p = st.ready ? st.done / st.ready : 0, cur = here && here.s === x;
+    return `<li><a class="mg-tab${x === on ? ' is-on' : ''}" href="#/skill/${w.n}/${x.id}" data-mg-sec="${x.id}" aria-current="${x === on ? 'true' : 'false'}">
+      <span class="mg-tab-ic">${icon(x.icon || 'book')}</span><span class="mg-tab-tx"><b>${esc(x.title)}${cur ? '<em>You are here</em>' : ''}</b><small>${esc(count(x))}</small>${st.ready ? `<span class="mg-tab-bar"><i style="width:${Math.round(100 * p)}%"></i></span>` : ''}</span>
+      <svg class="mg-tab-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>`; }).join('');
+  const rail = `<nav class="mg-rail" aria-label="${esc(w.theme)}">
+    <a class="mg-skill" href="#/skill/${w.n}"><span class="mg-skill-ic" style="--tc:${partColor(w)}">${partSvg(w)}</span><span><b>${esc(w.theme)}</b><small>${all.ready ? `${all.done} of ${all.ready} done` : 'Coming soon'}</small></span></a>
+    ${all.ready ? `<span class="mg-prog" aria-hidden="true"><i style="width:${pct}%"></i></span>` : ''}
+    <ul class="mg-tabs">${tabs}</ul></nav>`;
+  /* one item in the middle: a coloured number (or a tick), the name, and a line under it */
+  const item = (href, n, name, sub, st) => `<li><a class="mg-item${st.done ? ' is-done' : ''}${st.cur ? ' is-cur' : ''}${href ? '' : ' is-soon'}"${href ? ` href="${href}"` : ''}${st.cur ? ' aria-current="true"' : ''} title="${esc(name)}">
+      <span class="mg-n">${st.done ? icon('check') : esc(String(n))}</span><span class="mg-item-tx"><b>${esc(name)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span>${st.some ? '<span class="mg-dot" title="In progress"></span>' : ''}</a></li>`;
+  const state = d => { if (!d || d.status !== 'ready') return {}; const [a, b] = dayProgress(d); return { done: b && a === b, some: a && a < b, cur: d.id === lesson.id && route !== 'home' }; };
+  const pane = x => {
+    const head = `<header class="mg-pane-h"><div><h3>${esc(x.title)}</h3>${x.blurb ? `<p>${esc(x.blurb)}</p>` : ''}</div><a class="mg-open" href="#/skill/${w.n}/${x.id}">Open ${esc(x.title)} ${icon('arrow')}</a></header>`;
+    let body = '';
+    if (x.groups.length > 1) {   // Practise: every part or type of question
+      const rows = [...new Set(x.groups.map(g => g.by || ''))];
+      body = rows.map(by => `${by && rows.length > 1 ? `<p class="mg-by">${esc(by)}</p>` : ''}<ul class="mg-grid is-types">${x.groups.filter(g => (g.by || '') === by).map(g => { const st = groupStats(w, [g]), i = x.groups.indexOf(g);
+        return `<li><a class="mg-type${st.ready ? '' : ' is-soon'}${here && here.g === g ? ' is-cur' : ''}" href="#/skill/${w.n}/${x.id}/${g.id}" style="${partTint(i)}"><span class="mg-type-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PI[g.id] || '<path d="M5 12h14"/>'}</svg></span>
+          <span class="mg-item-tx"><b>${esc(g.title)}</b><small>${esc([g.qs, st.ready ? `${st.done ? `${st.done} of ` : ''}${plural(st.ready, (g.noun || 'exercise').toLowerCase())}${st.done ? ' done' : ''}` : 'Coming soon'].filter(Boolean).join(' · '))}</small></span></a></li>`; }).join('')}</ul>`).join('');
+    } else {   // Learn and Test: every lesson or test; an open group lists the pages that exist
+      const g = x.groups[0], at = groupLessons(w, g);
+      const list = [...Array(g.size)].map((_, i) => ({ n: i + 1, d: at[i + 1] })).filter(o => g.open || g.test ? o.d && o.d.status === 'ready' : true);
+      const soon = g.test ? [...Array(g.size)].map((_, i) => i + 1).filter(n => !(at[n] && at[n].status === 'ready')) : [];
+      body = list.length ? `<ol class="mg-grid${g.test ? ' is-tests' : ''}">${list.map(({ n, d }) => { const ready = d && d.status === 'ready';
+          const name = g.test ? `Test ${n}` : ready ? d.title : g.slots?.[n - 1] || `${g.noun || 'Lesson'} ${n}`, sub = g.test ? (ready ? d.book || d.sub : '') : ready ? d.sub : 'Coming soon';
+          return item(ready ? '#/' + d.id : '', n, name, sub, state(d)); }).join('')}</ol>` : `<p class="mg-empty">Coming soon.</p>`;
+      if (soon.length && list.length) body += `<p class="mg-soon">${icon('clock')}${soon.length === 1 ? `Test ${soon[0]}` : `Tests ${soon[0]}–${soon[soon.length - 1]}`}: coming soon</p>`;
+    }
+    return `<section class="mg-pane" data-mg-pane="${x.id}"${x === on ? '' : ' hidden'}>${head}${body}</section>`; };
+  /* the picture cards */
   const d = here ? w.days.find(x => x.id === lesson.id) : w.days.find(x => x.status === 'ready' && !isDone(x)) || w.days.find(x => x.status === 'ready');
-  const pl = d && place(w.n, d.day);
-  const card = d ? `<a class="wb-here" href="#/${d.id}"><span class="wb-here-k">${here ? 'You are here' : ME() ? `Up next for ${esc(ME())}` : 'Up next'}</span><b>${esc(d.title)}</b><small>${esc(pl ? [pl.s.title, pl.g.slots || pl.g.test ? null : pl.g.title, pl.name].filter(Boolean).join(' · ') : '')}</small><span class="wb-here-go">${here ? 'Back to it' : 'Start'} ${icon('arrow')}</span></a>` : '';
-  return `<div class="wb-grid is-skill">${intro}<div class="wb-col wb-secs">${secs}</div><div class="wb-col wb-parts-col">${card}</div></div>`;
+  const pl = d && place(w.n, d.day), art = k => window.IELTSSheetArt ? window.IELTSSheetArt(k, 'mg-art') : '';
+  const next = d ? `<a class="mg-card is-next" href="#/${d.id}"><span class="mg-card-pic">${art('mountain')}</span><span class="mg-card-tx"><small>${here ? 'You are here' : ME() ? `Up next for ${esc(ME())}` : 'Up next'}</small><b>${esc(d.title)}</b><em>${esc(pl ? [pl.s.title, pl.g.slots || pl.g.test ? null : pl.g.title].filter(Boolean).join(' · ') : '')}</em><span class="mg-card-go">${here ? 'Back to it' : 'Start'} ${icon('arrow')}</span></span></a>` : '';
+  const home = `<a class="mg-card is-skill" href="#/skill/${w.n}"><span class="mg-card-pic">${art(w.illus || MG_ART[w.art] || 'books')}</span><span class="mg-card-tx"><small>${esc(w.tag || 'All of it')}</small><b>${esc(w.theme)}</b><em>${all.ready ? `${pct}% done` : 'Coming soon'}</em><span class="mg-card-go">Open ${icon('arrow')}</span></span></a>`;
+  return `<div class="wb-grid is-mega" data-mg-skill="${w.n}" style="--wk:${col};--tc:${partColor(w)}">${rail}<div class="mg-body">${S.map(pane).join('')}</div><aside class="mg-cards">${next}${home}</aside></div>`;
 }
+/* show a section's contents (pointing, focus or a first tap) */
+function mgShow(tab) {
+  const grid = tab.closest('.is-mega'); if (!grid || tab.classList.contains('is-on')) return; mgSec[+grid.dataset.mgSkill] = tab.dataset.mgSec;
+  grid.querySelectorAll('.mg-tab').forEach(t => { const yes = t === tab; t.classList.toggle('is-on', yes); t.setAttribute('aria-current', yes ? 'true' : 'false'); });
+  grid.querySelectorAll('.mg-pane').forEach(p => { const yes = p.dataset.mgPane === tab.dataset.mgSec; p.hidden = !yes; if (yes) { p.classList.remove('in'); void p.offsetWidth; p.classList.add('in'); } });
+}
+/* the mouse on its way from a tab to the contents may cross another tab: wait a moment before switching then (menu aim) */
+let mgT = 0, mgLast = null, mgPrev = null;
+document.addEventListener('pointermove', e => { mgPrev = mgLast; mgLast = { x: e.clientX, y: e.clientY }; }, { passive: true });
+document.addEventListener('pointerover', e => {
+  if (e.pointerType !== 'mouse') return; const tab = e.target.closest?.('.mg-tab'); if (!tab) return; clearTimeout(mgT);
+  const heading = mgPrev && mgLast && mgLast.x - mgPrev.x > 1 && Math.abs(mgLast.y - mgPrev.y) < (mgLast.x - mgPrev.x) * 2;   // moving right, towards the contents
+  mgT = setTimeout(() => { if (tab.matches(':hover')) mgShow(tab); }, heading ? 260 : 70);
+});
+document.addEventListener('focusin', e => { const tab = e.target.closest?.('.mg-tab'); if (tab) mgShow(tab); });
+document.addEventListener('click', e => { const tab = e.target.closest?.('.mg-tab'); if (!tab || tab.classList.contains('is-on') || e.pointerType === 'mouse') return; e.preventDefault(); e.stopPropagation(); mgShow(tab); }, true);   // a touch screen: the first tap shows, the second opens
+document.addEventListener('keydown', e => { const tab = e.target.closest?.('.mg-tab'); if (!tab || !['ArrowDown', 'ArrowUp'].includes(e.key)) return; const all = [...tab.closest('.mg-tabs').querySelectorAll('.mg-tab')], k = all.indexOf(tab); all[(k + (e.key === 'ArrowDown' ? 1 : -1) + all.length) % all.length].focus(); e.preventDefault(); });
 function dayParts(w, d, route) {
   const head = `<header class="wb-dhead"><img class="wb-dart" src="${esc(dayArt(w, d))}" data-fallback="${esc(artSrc(d.art || 'reading'))}" alt="" width="96" height="64" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;delete this.dataset.fallback}"><div><p class="wb-h">${DW} ${d.day}</p><h3>${esc(d.title)}</h3></div></header>`;
   if (d.status !== 'ready') return head + `<p class="wb-empty">This lesson is coming soon.</p>`;
