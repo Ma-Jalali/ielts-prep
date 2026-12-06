@@ -25,6 +25,11 @@ window.DEC15_LESSON = {
     "xl-model",
     "Model answer",
     "model"
+   ],
+   [
+    "xl-words",
+    "Useful language",
+    "star"
    ]
   ],
   "blocks": [
@@ -40,9 +45,29 @@ window.DEC15_LESSON = {
     "anchor": "xl-model",
     "kicker": "Model answer",
     "title": "Mobile phones and the internet",
-    "intro": "Read the task again, then the answer. Notice what each paragraph does.",
-    "text": "It is rare these days to find someone who does not communicate and interact with others through a cell phone or the internet as they are widespread throughout society. I believe that the benefits of this development outweigh the drawbacks.\n\nOne main negative consequence of this development is that people may have become disconnected in relation to conversing with each other face-to-face. People now tend to use their cell phones or the internet to communicate, but rather than actually speaking, they send a message. Some of the most popular applications are WhatsApp, Facebook Messenger, and Line, all of which encourage messaging. The result of this is that people may lack the benefits of engaging with others in conversation and the closeness this brings.\n\nDespite this, there are several important advantages as well. Firstly, the internet and cell phones mean that people can stay connected however far away they are from each other. For instance, these days, many people live in different countries or go travelling in different countries. Cell phones and the internet mean that parents can easily keep in touch with their children who are on holiday and people who immigrate to live abroad can easily communicate with their loved ones when needed. In addition to this, the internet means that people also interact with strangers and increase their knowledge of other cultures because through such things as Facebook, people connect to all sorts of people around the world, becoming friends and also discussing and exchanging knowledge.\n\nIn conclusion, although a disadvantage of the internet and cell phones is the lack of face-to-face conversation, they have improved the way we can stay in contact with loved ones and exchange ideas with new people. Overall then, this is a positive development for society.",
+    "intro": "Read the task again, then the answer. The **highlighted** words are useful language you can use in your own essays.",
+    "text": "It is rare these days to find someone who does not communicate and interact with others through a cell phone or the internet as they are ==widespread throughout society==. I believe that the benefits of this development ==outweigh the drawbacks==.\n\n==One main negative consequence of== this development is that people may have ==become disconnected== in relation to conversing with each other face-to-face. People now tend to use their cell phones or the internet to communicate, but rather than actually speaking, they send a message. Some of the most popular applications are WhatsApp, Facebook Messenger, and Line, all of which encourage messaging. The result of this is that people may lack the benefits of engaging with others in conversation and the closeness this brings.\n\nDespite this, there are several important advantages as well. Firstly, the internet and cell phones mean that people can ==stay connected== however far away they are from each other. For instance, these days, many people live in different countries or go travelling in different countries. Cell phones and the internet mean that parents can easily ==keep in touch with== their children who are on holiday and people who immigrate to live abroad can easily communicate with their loved ones when needed. In addition to this, the internet means that people also interact with strangers and increase their knowledge of other cultures because through such things as Facebook, people connect to all sorts of people around the world, becoming friends and also discussing and exchanging knowledge.\n\nIn conclusion, although a disadvantage of the internet and cell phones is the lack of face-to-face conversation, they have improved the way we can stay in contact with loved ones and ==exchange ideas with== new people. Overall then, this is a positive development for society.",
     "words": "293 words"
+   },
+   {
+    "type": "chips",
+    "anchor": "xl-words",
+    "kicker": "Useful language",
+    "title": "Words to reuse",
+    "intro": "The highlighted expressions from this answer, in order. Say each one in a sentence about a different topic.",
+    "groups": [
+     {
+      "items": [
+       "widespread throughout society",
+       "outweigh the drawbacks",
+       "One main negative consequence of",
+       "become disconnected",
+       "stay connected",
+       "keep in touch with",
+       "exchange ideas with"
+      ]
+     }
+    ]
    }
   ]
  },

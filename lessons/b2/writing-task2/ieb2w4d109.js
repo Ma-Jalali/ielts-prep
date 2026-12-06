@@ -1,4 +1,4 @@
-/* IELTS · Writing Task 2 · Model answers · Opinion essay 9 — Banning smoking in public places.
+/* IELTS · Writing Task 2 · Model answers · Opinion essay 9 — Employing older people.
    Built by tools/wt2-models.js from tools/data/wt2-models.json: change the data and run it again rather than editing
    this file. The id is the key of a student's "I have finished" tick: never rename it. */
 window.DEC15_LESSON = {
@@ -7,7 +7,7 @@ window.DEC15_LESSON = {
  "day": 109,
  "sheet": true,
  "illus": "books",
- "title": "Banning smoking in public places",
+ "title": "Employing older people",
  "duration": "About 10 minutes",
  "journey": "A model answer for an opinion essay. Read the task first, then the answer.",
  "learn": {
@@ -25,6 +25,11 @@ window.DEC15_LESSON = {
     "xl-model",
     "Model answer",
     "model"
+   ],
+   [
+    "xl-words",
+    "Useful language",
+    "star"
    ]
   ],
   "blocks": [
@@ -33,16 +38,34 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "title": "The task",
-    "text": "*Smoking not only harms the smoker, but also those who are nearby. Therefore, smoking should be banned in public places.*\n\n*To what extent do you agree or disagree?*"
+    "text": "*It has been claimed that workers over 50 are not responsive to rapidly changing ideas in the modern workplace and that for this reason younger workers are to be preferred.*\n\n*To what extent do you agree or disagree?*"
    },
    {
     "type": "model",
     "anchor": "xl-model",
     "kicker": "Model answer",
-    "title": "Banning smoking in public places",
-    "intro": "Read the task again, then the answer. Notice what each paragraph does.",
-    "text": "Medical studies have shown that smoking not only leads to health problems for the smoker, but also for people close by. As a result of this, many believe that smoking should not be allowed in public places. Although there are arguments on both sides, I strongly agree that a ban is the most appropriate course of action.\n\nOpponents of such a ban argue against it for several reasons. Firstly, they say that passive smokers make the choice to breathe in other people’s smoke by going to places where it is allowed. If they would prefer not to smoke passively, then they do not need to visit places where smoking is permitted. In addition, they believe a ban would possibly drive many bars and pubs out of business as smokers would not go there anymore. They also argue it is a matter of freedom of choice. Smoking is not against the law, so individuals should have the freedom to smoke where they wish.\n\nHowever, there are more convincing arguments in favour of a ban. First and foremost, it has been proven that tobacco consists of carcinogenic compounds which cause serious harm to a person’s health, not only the smoker. Anyone around them can develop cancers of the lungs, mouth and throat, and other sites in the body. It is simply not fair to impose this upon another person. It is also the case that people’s health is more important than businesses. In any case, pubs and restaurants could adapt to a ban by, for example, allowing smoking areas.\n\nIn conclusion, it is clear that it should be made illegal to smoke in public places. This would improve the health of thousands of people, and that is most definitely a positive development.",
-    "words": "290 words"
+    "title": "Employing older people",
+    "intro": "Read the task again, then the answer. The **highlighted** words are useful language you can use in your own essays.",
+    "text": "Some people believe that due to the rapid changes occurring in modern work places, it is better to employ younger than older people. I do not believe that this is the case.\n\nOne argument in support of younger employees is that older employees could be more ==set in their ways== and potentially against any change. ==To an extent this may be true==, but there are many flexible and intelligent workers over 50, while there are inflexible and narrow-minded younger ones. Attitude towards change is ==a result not of age but of personality type==.\n\nThat said, physical changes occurring with age could mean certain jobs are more suited to a younger person. For instance, psychologists seem to be in agreement that memory declines with age for people not remaining mentally active. In high-tech industries such as computer programming, where it is so important to be able to work with so much information, numbers and calculations, being younger ==may be an advantage==.\n\nHowever, older workers have ==a wide range of other positive attributes== that they can bring to their working environment. Generally, they have more work experience than those who are younger. In addition, as can be seen with the trend of many department stores in the UK to take on older people, they are seen to be more reliable and respectful. These are important in any kind of working environment.\n\nIn conclusion, therefore, there is not the evidence to support employing young people as opposed to those over 50. It would seem that a mix of the best qualities of old and young is preferential in order to ensure the most productive environment evolves.",
+    "words": "273 words"
+   },
+   {
+    "type": "chips",
+    "anchor": "xl-words",
+    "kicker": "Useful language",
+    "title": "Words to reuse",
+    "intro": "The highlighted expressions from this answer, in order. Say each one in a sentence about a different topic.",
+    "groups": [
+     {
+      "items": [
+       "set in their ways",
+       "To an extent this may be true",
+       "a result not of age but of personality type",
+       "may be an advantage",
+       "a wide range of other positive attributes"
+      ]
+     }
+    ]
    }
   ]
  },
@@ -53,7 +76,7 @@ window.DEC15_LESSON = {
    "minutes": 10,
    "tone": "clay",
    "art": "essay",
-   "title": "Banning smoking in public places",
+   "title": "Employing older people",
    "subtitle": "Model answer · Opinion essay",
    "outcome": "Study how a strong essay answers this task.",
    "activities": [
@@ -68,7 +91,7 @@ window.DEC15_LESSON = {
       {
        "type": "text",
        "title": "Model answer",
-       "text": "Banning smoking in public places"
+       "text": "Employing older people"
       }
      ]
     }

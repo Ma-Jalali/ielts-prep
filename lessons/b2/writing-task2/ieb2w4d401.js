@@ -25,6 +25,11 @@ window.DEC15_LESSON = {
     "xl-model",
     "Model answer",
     "model"
+   ],
+   [
+    "xl-words",
+    "Useful language",
+    "star"
    ]
   ],
   "blocks": [
@@ -40,9 +45,29 @@ window.DEC15_LESSON = {
     "anchor": "xl-model",
     "kicker": "Model answer",
     "title": "Traffic problems",
-    "intro": "Read the task again, then the answer. Notice what each paragraph does.",
-    "text": "Traffic congestion in many cities around the world is severe. One possible solution to this problem is to impose heavy taxes on car drivers and use this money to make public transport better. This essay will discuss the benefits and drawbacks of such a measure.\n\nOne of the first benefits of such a measure is that the heavy taxes would discourage car owners from using their cars because it would become very expensive to drive. This would mean that they would begin to make use of public transport instead, thus reducing traffic problems and pollution as well. Another benefit would be that much more use would be made of public transport if it was improved. It is often the case that public transport in cities is very poor. For example, we often see old buses and trains that people would rather not use. High taxes would generate enough money to make the necessary changes.\n\nNevertheless, there are drawbacks to such a solution. First and foremost, this would be a heavy burden on the car drivers. At present, taxes are already high for a lot of people, and so further taxes would only mean less money at the end of the month for most people who may have no choice but to drive every day. In addition, this type of tax would likely be set at a fixed amount. This would mean that it would hit those with less money harder, whilst the rich could likely afford it. It is therefore not a fair tax.\n\nTo conclude, this solution is worth considering to improve the current situation, but there are advantages and disadvantages of introducing such a policy.",
+    "intro": "Read the task again, then the answer. The **highlighted** words are useful language you can use in your own essays.",
+    "text": "Traffic congestion in many cities around the world is severe. One possible solution to this problem is to ==impose heavy taxes on== car drivers and use this money to make public transport better. This essay will discuss ==the benefits and drawbacks of such a measure==.\n\nOne of the first benefits of such a measure is that the heavy taxes would ==discourage car owners from== using their cars because it would become very expensive to drive. This would mean that they would begin to make use of public transport instead, thus reducing traffic problems and pollution as well. Another benefit would be that much more use would be made of public transport if it was improved. It is often the case that public transport in cities is very poor. For example, we often see old buses and trains that people would rather not use. High taxes would ==generate enough money to== make the necessary changes.\n\nNevertheless, ==there are drawbacks to such a solution==. First and foremost, this would be ==a heavy burden on== the car drivers. At present, taxes are already high for a lot of people, and so further taxes would only mean less money at the end of the month for most people who may have no choice but to drive every day. In addition, this type of tax would likely be set at a fixed amount. This would mean that it would hit those with less money harder, whilst the rich could likely afford it. It is therefore not a fair tax.\n\nTo conclude, this solution ==is worth considering== to improve the current situation, but there are advantages and disadvantages of introducing such a policy.",
     "words": "277 words"
+   },
+   {
+    "type": "chips",
+    "anchor": "xl-words",
+    "kicker": "Useful language",
+    "title": "Words to reuse",
+    "intro": "The highlighted expressions from this answer, in order. Say each one in a sentence about a different topic.",
+    "groups": [
+     {
+      "items": [
+       "impose heavy taxes on",
+       "the benefits and drawbacks of such a measure",
+       "discourage car owners from",
+       "generate enough money to",
+       "there are drawbacks to such a solution",
+       "a heavy burden on",
+       "is worth considering"
+      ]
+     }
+    ]
    }
   ]
  },

@@ -25,6 +25,11 @@ window.DEC15_LESSON = {
     "xl-model",
     "Model answer",
     "model"
+   ],
+   [
+    "xl-words",
+    "Useful language",
+    "star"
    ]
   ],
   "blocks": [
@@ -40,9 +45,29 @@ window.DEC15_LESSON = {
     "anchor": "xl-model",
     "kicker": "Model answer",
     "title": "Competing for jobs",
-    "intro": "Read the task again, then the answer. Notice what each paragraph does.",
-    "text": "It is common these days for older people who need employment to compete with people much younger for the same type of work. While this can create problems, there are steps that can be taken to reduce the impacts.\n\nThe main problem is that older people may find it more difficult to secure work, which arises because younger people are more likely to have up-to-date qualifications and experience. For example, information technology is integral to a variety of jobs these days and the skills needed for this are rapidly changing. Young people may well have recent knowledge through university or through using technology in their leisure time. If older people cannot secure work, this leads to other problems. As they are likely to have a family to support, they may not have an adequate income to provide for their children’s education or other such necessities.\n\nIt is the government that needs to take measures to ameliorate such problems. This needs to begin with ensuring that older people have all the skills needed to compete in the job market, which could be achieved by providing free training on the most important job requirements at local community colleges, for example. In addition to this, the government needs to encourage employers to change their employment practices by promoting the value of experience that older workers can bring to a job.\n\nTo conclude, the main issue with competition for work between these groups is that older people may start to find it more difficult to find work. However, despite this, through the right training and changes to recruitment practices, older people can compete on an equal footing to the younger generation in the jobs market.",
+    "intro": "Read the task again, then the answer. The **highlighted** words are useful language you can use in your own essays.",
+    "text": "It is common these days for older people who need employment to compete with people much younger for the same type of work. While this can create problems, ==there are steps that can be taken to== reduce the impacts.\n\n==The main problem is that== older people may find it more difficult to secure work, which arises because younger people are more likely to have ==up-to-date qualifications== and experience. For example, information technology ==is integral to== a variety of jobs these days and the skills needed for this are rapidly changing. Young people may well have recent knowledge through university or through using technology in their leisure time. If older people cannot secure work, this leads to other problems. As they are likely to have a family to support, they may not have ==an adequate income== to provide for their children’s education or other such necessities.\n\nIt is the government that needs to take measures to ==ameliorate such problems==. This needs to begin with ensuring that older people have all the skills needed to compete in the job market, which could be achieved by providing free training on the most important job requirements at local community colleges, for example. In addition to this, the government needs to encourage employers to change their employment practices by promoting the value of experience that older workers can bring to a job.\n\nTo conclude, the main issue with competition for work between these groups is that older people may start to find it more difficult to find work. However, despite this, through the right training and changes to recruitment practices, older people can ==compete on an equal footing== to the younger generation in the jobs market.",
     "words": "281 words"
+   },
+   {
+    "type": "chips",
+    "anchor": "xl-words",
+    "kicker": "Useful language",
+    "title": "Words to reuse",
+    "intro": "The highlighted expressions from this answer, in order. Say each one in a sentence about a different topic.",
+    "groups": [
+     {
+      "items": [
+       "there are steps that can be taken to",
+       "The main problem is that",
+       "up-to-date qualifications",
+       "is integral to",
+       "an adequate income",
+       "ameliorate such problems",
+       "compete on an equal footing"
+      ]
+     }
+    ]
    }
   ]
  },

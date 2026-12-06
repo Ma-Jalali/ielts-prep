@@ -1,4 +1,4 @@
-/* IELTS · Writing Task 2 · Model answers · Opinion essay 16 — Technological development.
+/* IELTS · Writing Task 2 · Model answers · Opinion essay 16 — Dying languages.
    Built by tools/wt2-models.js from tools/data/wt2-models.json: change the data and run it again rather than editing
    this file. The id is the key of a student's "I have finished" tick: never rename it. */
 window.DEC15_LESSON = {
@@ -7,7 +7,7 @@ window.DEC15_LESSON = {
  "day": 116,
  "sheet": true,
  "illus": "books",
- "title": "Technological development",
+ "title": "Dying languages",
  "duration": "About 10 minutes",
  "journey": "A model answer for an opinion essay. Read the task first, then the answer.",
  "learn": {
@@ -25,6 +25,11 @@ window.DEC15_LESSON = {
     "xl-model",
     "Model answer",
     "model"
+   ],
+   [
+    "xl-words",
+    "Useful language",
+    "star"
    ]
   ],
   "blocks": [
@@ -33,16 +38,36 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "title": "The task",
-    "text": "*Earlier technological developments brought more benefits and changed the lives of ordinary people more than recent developments ever will.*\n\n*To what extent do you agree or disagree?*"
+    "text": "*Languages are dying out all the time. The result of this is a world with fewer languages. This is a good thing for people everywhere.*\n\n*To what extent do you agree or disagree?*"
    },
    {
     "type": "model",
     "anchor": "xl-model",
     "kicker": "Model answer",
-    "title": "Technological development",
-    "intro": "Read the task again, then the answer. Notice what each paragraph does.",
-    "text": "Developments in technology over many years have dramatically changed the world that we live in, and some people think that earlier advances in technology have had a greater impact on and been more beneficial to the lives of ordinary people than more recent changes. However, I partially agree with this as the advantages and influences on people’s lives actually depends on the particular area of technology.\n\nThere is no doubt that some earlier advances in technology have been very influential, such as those related to technology around the home. Devices such as washing machines, fridges and freezers, central heating, microwaves and televisions were invented many years ago, and now nearly every household has all or some of these in their home, making life much easier. Though they have been improved over time, they still carry out much the same purpose as when they were first invented.\n\nAnother example is that of medicine. Despite the fact that there have been ground-breaking recent medical developments, such as that connected to research into genes and stem cells, the benefits to the average person are still many years away. The most influential impacts on health have been earlier technological developments of the past, which remain today. These are the ability to treat so many injuries and diseases and carry out organ transplants in hospitals. It is these that have benefits on so many lives and will for decades to come.\n\nHowever, if we look at some more recent developments, they have had a much greater influence than in the past. For instance, there is the phone, which was a significant development when invented helping many people. However, although invented many years ago, technological developments over the last few decades have enabled the phone to now be mobile and connected to the internet. This has had incredible impacts on the way people live their lives with people using phones for so many everyday activities and for connecting around the world.\n\nIn conclusion, I would argue that although some older technological developments are important, some new ones are too. The impacts on ordinary people’s lives therefore depends on the type of technology in question.",
-    "words": "358 words"
+    "title": "Dying languages",
+    "intro": "Read the task again, then the answer. The **highlighted** words are useful language you can use in your own essays.",
+    "text": "There are thousands of languages in the world today. Some of them are strong languages spoken by many millions of people, while others are spoken by smaller groups of people, sometimes numbering in the hundreds. As languages die, ==benefits accrue to== human society, but also drawbacks. It is certainly not advantageous for everybody everywhere.\n\n==From a practical point of view==, having fewer languages can lead to greater ease in communication. This is because when people share a language, then information and ideas can flow more easily, which ==is of utmost importance== in a globalised world. In addition, there is an economic advantage, or ==economies of scale==, since information can be presented in written form in greater bulk, meaning there is no need for translations, which can be costly. Thus, internationally, the flow of ideas and information is facilitated through the common language.\n\n==There is another side, though==. First of all, those who have lost a language have also lost a culture, a way of expressing themselves, and a way of understanding the world and their experience of the world. They will never be able to express themselves fully in their new language. Secondly, the quality of communication in the common language is limited. The reason for this is that people are writing and reading in an acquired language, not the mother tongue. Also, this acquired language may simply be unable to express some of the culturally-bound ideas of the non-native speaker.\n\nIn brief, then, language death is a tragedy. Those whose language dies ==lose part of their identity==, and a way to give expression to their deep thoughts and feelings. For the rest of the world, there is ==a loss of diversity==. Along with the language, a whole culture and way of expressing this culture die. Things of deep human value that could be expressed before are now silenced.",
+    "words": "309 words"
+   },
+   {
+    "type": "chips",
+    "anchor": "xl-words",
+    "kicker": "Useful language",
+    "title": "Words to reuse",
+    "intro": "The highlighted expressions from this answer, in order. Say each one in a sentence about a different topic.",
+    "groups": [
+     {
+      "items": [
+       "benefits accrue to",
+       "From a practical point of view",
+       "is of utmost importance",
+       "economies of scale",
+       "There is another side, though",
+       "lose part of their identity",
+       "a loss of diversity"
+      ]
+     }
+    ]
    }
   ]
  },
@@ -53,7 +78,7 @@ window.DEC15_LESSON = {
    "minutes": 10,
    "tone": "clay",
    "art": "essay",
-   "title": "Technological development",
+   "title": "Dying languages",
    "subtitle": "Model answer · Opinion essay",
    "outcome": "Study how a strong essay answers this task.",
    "activities": [
@@ -68,7 +93,7 @@ window.DEC15_LESSON = {
       {
        "type": "text",
        "title": "Model answer",
-       "text": "Technological development"
+       "text": "Dying languages"
       }
      ]
     }

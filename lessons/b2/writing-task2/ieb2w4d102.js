@@ -25,6 +25,11 @@ window.DEC15_LESSON = {
     "xl-model",
     "Model answer",
     "model"
+   ],
+   [
+    "xl-words",
+    "Useful language",
+    "star"
    ]
   ],
   "blocks": [
@@ -40,9 +45,29 @@ window.DEC15_LESSON = {
     "anchor": "xl-model",
     "kicker": "Model answer",
     "title": "Alternative medicine",
-    "intro": "Read the task again, then the answer. Notice what each paragraph does.",
-    "text": "Alternative medicine is not new. It is accepted that it pre-dates conventional medicine and it is still used by many people all over the world. I am unconvinced that it is dangerous, and feel that both alternative and conventional medicine can be useful.\n\nThere are several reasons why the conventional medical community is often dismissive of alternatives. Firstly, there has been little scientific research into such medicine, so there is a scarcity of evidence to support the claims of their supporters. Furthermore, people often try such treatment because of recommendations from friends, and therefore come to the therapist with a very positive attitude, which may be part of the reason for the cure. Moreover, these therapies are usually only useful for long-term, chronic conditions. Acute medical problems, such as accidental injury, often require more conventional methods.\n\nOn the other hand, there remain strong arguments for the use of alternatives. Despite the lack of scientific proof, there is a lot of anecdotal evidence to suggest that these therapies work. In addition, far from being dangerous, they often have few or no side effects, so the worst outcome would be no change. One of the strongest arguments for the effectiveness of alternative therapies in the West is that, whilst conventional medicine is available without charge, many people are prepared to pay considerable sums for alternatives. If they were totally unhelpful, it would be surprising if this continued.\n\nI strongly believe that conventional medicine and alternative therapies can and should coexist. They have different strengths, and can both be used effectively to target particular medical problems. The best situation would be for alternative therapies to be used to support and complement conventional medicine.",
+    "intro": "Read the task again, then the answer. The **highlighted** words are useful language you can use in your own essays.",
+    "text": "Alternative medicine is not new. It is accepted that it pre-dates conventional medicine and it is still used by many people all over the world. ==I am unconvinced that== it is dangerous, and feel that both alternative and conventional medicine can be useful.\n\nThere are several reasons why the conventional medical community ==is often dismissive of== alternatives. Firstly, there has been little scientific research into such medicine, so there is ==a scarcity of evidence== to support the claims of their supporters. Furthermore, people often try such treatment because of recommendations from friends, and therefore come to the therapist with a very positive attitude, which may be part of the reason for the cure. Moreover, these therapies are usually only useful for long-term, chronic conditions. Acute medical problems, such as accidental injury, often require more conventional methods.\n\nOn the other hand, there remain strong arguments for the use of alternatives. Despite the lack of scientific proof, there is a lot of ==anecdotal evidence== to suggest that these therapies work. In addition, far from being dangerous, they often have ==few or no side effects==, so the worst outcome would be no change. One of the strongest arguments for the effectiveness of alternative therapies in the West is that, whilst conventional medicine is available without charge, many people are prepared to pay considerable sums for alternatives. If they were totally unhelpful, it would be surprising if this continued.\n\n==I strongly believe that== conventional medicine and alternative therapies can and should coexist. They have different strengths, and can both be used effectively to target particular medical problems. The best situation would be for alternative therapies to be used to ==support and complement== conventional medicine.",
     "words": "280 words"
+   },
+   {
+    "type": "chips",
+    "anchor": "xl-words",
+    "kicker": "Useful language",
+    "title": "Words to reuse",
+    "intro": "The highlighted expressions from this answer, in order. Say each one in a sentence about a different topic.",
+    "groups": [
+     {
+      "items": [
+       "I am unconvinced that",
+       "is often dismissive of",
+       "a scarcity of evidence",
+       "anecdotal evidence",
+       "few or no side effects",
+       "I strongly believe that",
+       "support and complement"
+      ]
+     }
+    ]
    }
   ]
  },
