@@ -1,4 +1,4 @@
-/* IELTS · Writing Task 2 · Model answers · Advantages and disadvantages · Do the advantages outweigh the disadvantages? 6 — Oil and gas.
+/* IELTS · Writing Task 2 · Model answers · Advantages and disadvantages · Do the advantages outweigh the disadvantages? 6 — Locally grown produce.
    Built by tools/wt2-models.js from tools/data/wt2-models.json: change the data and run it again rather than editing
    this file. The id is the key of a student's "I have finished" tick: never rename it. */
 window.DEC15_LESSON = {
@@ -7,7 +7,7 @@ window.DEC15_LESSON = {
  "day": 456,
  "sheet": true,
  "illus": "books",
- "title": "Oil and gas",
+ "title": "Locally grown produce",
  "duration": "About 10 minutes",
  "journey": "A model answer for an advantages and disadvantages essay. Read the task first, then the answer.",
  "learn": {
@@ -33,16 +33,16 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "title": "The task",
-    "text": "*Demand for gas and oil is increasing and so finding new sources in remote and untouched areas is a necessity.*\n\n*Do the advantages of this outweigh the disadvantages?*"
+    "text": "*Today much of the food people eat gets transported from farms that are thousands of miles away. Some people believe it would be better for the environment and the economy if people only consumed food produced by local farmers.*\n\n*Would the advantages of this outweigh the disadvantages?*"
    },
    {
     "type": "model",
     "anchor": "xl-model",
     "kicker": "Model answer",
-    "title": "Oil and gas",
+    "title": "Locally grown produce",
     "intro": "Read the task again, then the answer. Notice what each paragraph does.",
-    "text": "As countries around the world continue to modernise and develop, there is more consumerism, industry, and transport and a corresponding need for more gas and oil. One option to meet this demand is to find it in otherwise untouched and remote places, such as the North Pole. However, I believe that doing this is not the right solution.\n\nThere are benefits to such a strategy. This is firstly the fact that people wish to improve their living standards, particularly in developing countries, and fuels such as oil and gas allow this as they enable the heating of homes, the running of cars and planes, and the production of goods. All of these result in higher living standards, and thus we need to keep finding new sources since we will eventually run out.\n\nHowever, despite this, there are major problems with exploiting untouched and remote locations. One issue is that we will end up potentially jeopardising what are beautiful landscapes. For instance, an area which countries would like to drill is the Antarctic, home to many glaciers and animals such as polar bears and penguins. Drilling here would harm the habitat, and in particular, any spillages would be disastrous to the environment.\n\nNot only this, due to health issues and global warming we should no longer be seeking to use such forms of energy. It is evident that the use of these fuels on a wide-scale has led to the pollution of many cities and the subsequent poor health of its citizens where car use is so high. Also, carbon dioxide is getting released into the atmosphere, and this may be endangering our very existence. Therefore, we should be aiming to utilise more eco-friendly options such as wind and sun for power and electricity for cars.\n\nTo conclude, although there is an advantage of finding new places to get oil and gas, which is that we can sustain and improve our living standards, the negative impacts outweigh this as we will damage those environments, as well as continue to harm our health and the planet.",
-    "words": "344 words"
+    "text": "These days food often travels many miles as farmers export their food around the world to satisfy consumer demand. Although some people think stopping this practice would benefit the economy and the environment, I believe that the negative impacts would not justify such a change.\n\nThe benefits of stopping the export of food are twofold. In relation to the environment, transporting food involves the use of thousands of lorries and many flights, which contributes to pollution given all the emissions this must produce everyday. This negatively affects people’s health and also may be leading to global warming. In addition to this, stopping the practice will mean that people then only buy local food, leading to a boost to local economies as farmers will become profitable as they sell more.\n\nHowever, there are downsides to this. A problem is that these days many countries, particularly developing countries, rely on exports of their produce. Countries often have acres and acres of plantations and crops that are only sold to foreign markets, and this provides an income to the farmers but it also provides work for thousands of local people around the world working on farms. Furthermore, people these days have become dependent on ingredients from other countries and without it people could no longer cook or eat many of their favourite recipes and many restaurants that depend on food exports may go out of business.\n\nOn balance, I therefore believe that the advantages do not outweigh the disadvantages. Despite the fact that it may improve the environment, the negative economic impacts on farmers who export and their employees and the further impacts on food choices and restaurants would be too detrimental.",
+    "words": "279 words"
    }
   ]
  },
@@ -53,7 +53,7 @@ window.DEC15_LESSON = {
    "minutes": 10,
    "tone": "clay",
    "art": "essay",
-   "title": "Oil and gas",
+   "title": "Locally grown produce",
    "subtitle": "Model answer · Advantages and disadvantages · Do the advantages outweigh the disadvantages?",
    "outcome": "Study how a strong essay answers this task.",
    "activities": [
@@ -68,7 +68,7 @@ window.DEC15_LESSON = {
       {
        "type": "text",
        "title": "Model answer",
-       "text": "Oil and gas"
+       "text": "Locally grown produce"
       }
      ]
     }

@@ -136,12 +136,12 @@ Eleven Learn lessons, `ieb2w4d1`–`ieb2w4d11`, in `lessons/b2/writing-task2/`, 
 
 | Group | Which tasks go here | Lesson numbers (id `ieb2w4d<number>`) |
 |---|---|---|
-| Opinion essays | One question that asks what you think: "To what extent do you agree or disagree?", "Do you agree or disagree?", "What is your opinion?", "Is this a positive or negative development?" | 101– |
-| Discussion essays | "Discuss both views and give your opinion." | 201– |
+| Opinion essays | One statement and one question that asks if you agree: "To what extent do you agree or disagree?", "Do you agree or disagree?", "How far do you agree?" | 101– |
+| Discussion essays | The task gives two views and asks for yours: "Discuss both views and give your opinion", and also two views followed by "What is your opinion?" or "What are your views?" | 201– |
 | Problem and solution essays | The problems and how to solve them | 301– |
-| Advantages and disadvantages essays | Two series, each under its own heading: **What are the advantages and disadvantages?** and **Do the advantages outweigh the disadvantages?** | 401– and 451– |
+| Advantages and disadvantages essays | Two series, each under its own heading: **What are the advantages and disadvantages?** and **Do the advantages outweigh the disadvantages?** (this series also takes the single question "Is this a positive or negative development?") | 401– and 451– |
 | Cause essays | Two series: **Causes and effects** and **Causes and solutions** | 501– and 551– |
-| Two-part questions | Two different questions that do not fit a group above (for example a cause, then "do the advantages outweigh the drawbacks?") | 601– |
+| Two-part questions | Two different questions that do not fit a group above (for example a cause, then a question that asks for the writer's view: "Do the advantages outweigh the drawbacks?" or "Does it have positive or negative effects?") | 601– |
 
 - **To add or change a model answer,** edit `tools/data/wt2-models.json` (kind, series where the kind has two, title, the task as lines, the paragraphs, the word count) and run `node tools/wt2-models.js`: it writes the pages, the list in `lessons/course.js` and `lessons/b2/writing-task2/wt2-models-data.js`. Add new answers at the end of their kind or series; never reorder them. To move an answer to another group, change its `kind` (do this before students start: its number changes).
 - **A group with two series** has `series` in `lessons/course.js`; the second series starts at number 51 of the group (`js/app.js` `seriesOf`, `css/skills.css` "ma-series"). A series with no answers yet says "More model answers will appear here soon."

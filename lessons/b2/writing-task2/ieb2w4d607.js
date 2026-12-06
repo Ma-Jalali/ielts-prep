@@ -1,4 +1,4 @@
-/* IELTS · Writing Task 2 · Model answers · Two-part question 7 — The influence of children's friends.
+/* IELTS · Writing Task 2 · Model answers · Two-part question 7 — Increasing company sales.
    Built by tools/wt2-models.js from tools/data/wt2-models.json: change the data and run it again rather than editing
    this file. The id is the key of a student's "I have finished" tick: never rename it. */
 window.DEC15_LESSON = {
@@ -7,7 +7,7 @@ window.DEC15_LESSON = {
  "day": 607,
  "sheet": true,
  "illus": "books",
- "title": "The influence of children's friends",
+ "title": "Increasing company sales",
  "duration": "About 10 minutes",
  "journey": "A model answer for a two-part question. Read the task first, then the answer.",
  "learn": {
@@ -33,15 +33,15 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "title": "The task",
-    "text": "*Children’s friends are an important part of their lives.*\n\n*What kinds of influence may children’s friends have on them?*\n\n*What is the best way for parents to make sure that their children’s friends are a good influence on them?*"
+    "text": "*Companies use a variety of methods to try and increase sales of their products.*\n\n*What different methods do companies use to increase sales?*\n\n*Which of these is most effective?*"
    },
    {
     "type": "model",
     "anchor": "xl-model",
     "kicker": "Model answer",
-    "title": "The influence of children's friends",
+    "title": "Increasing company sales",
     "intro": "Read the task again, then the answer. Notice what each paragraph does.",
-    "text": "An essential part of childhood is friendship and most children realise the need to have a friend or two to make life more fun, especially in school or their immediate community. However, the influence of friends can be both positive and negative, so parents should find ways to ensure their children’s friendships are not detrimental to them.\n\nOn the positive side, a child’s friends can motivate them to try activities they might not do on their own because of fear or embarrassment. Thus, some children dabble in sports or the arts because their friends are doing the same. Friends are also a source of help and encouragement when things are tough in school or the family. By lending their expertise or providing sympathy, friends are a blessing in difficult times.\n\nDespite this, on the negative side, some friends can steer a child in the wrong direction. Bullying is something many children copy from their friends until they become full-fledged bullies themselves. There are also many vices children pick up from the wrong crowd in school or their community, such as pornography, drinking, smoking, and even overindulging in video games.\n\nSince children should have a good set of friends, parents must do their part to ensure that happens. One way is for parents to know who these friends are, by inquiring about them and learning what they do together. Having these friends over for a meal also allows parents to observe and determine the influence such friends have on their children. Another important task for parents is to educate their children on moral values. There will come a time when parents will no longer be able to dictate who their children choose as friends. But if their children understand right and wrong and are aware of the telltale signs that they are being misled, they will know who to keep and who to drop from their inner circle.\n\nTo sum up, friendship is an important part of a child’s formative years as good friends can help a child become better in the different aspects of life. However, parents must be actively involved in monitoring and teaching their children about selecting their friends well to ensure their kids do not fall into the wrong crowd.",
+    "text": "For many profit-generating companies, one of their top goals is to sell more and more of their products. When successful, investors are satisfied, and the company can continue serving the public. But when unsuccessful, people lose work, and companies close down. Thus, to prevent unwanted outcomes, companies employ various strategies to improve their sales, some of which are more successful than others.\n\nOne of the more common methods to attract buyers is to use celebrity endorsers. Many companies regularly hire popular entertainers, athletes, influencers, or even well-respected politicians to promote their products. The idea here is that fans of these celebrities will trust the company and its products, convincing them to purchase them even more. Another technique to increase sales is to offer discounts. At strategic times of the year, companies may offer discounts from as low as 5% to as high as 70% off, enticing customers to purchase even more. A final method is for companies to offer raffle prizes to consumers. Because of the possibility of winning something of great value, customers may purchase more to increase their chances of winning.\n\nWhile some companies may attempt to do all of these, in my view, the most effective technique is to get a celebrity endorser. With today’s celebrity culture, customers often trust the people they admire, believing that said athletes or entertainers share the same values or have the same standards as them. Therefore, when a well-respected celebrity endorses a particular clothing brand, health drink, or even shampoo, consumers think that said product must be good since that well-known personality has given their stamp of approval. The other reason is that fans, especially the younger ones, want to emulate these celebrities. So if a teen sees their celebrity idol using a particular brand, chances are the teen will wish to do the same. Now, once the general public has associated the celebrity to the product and vice-versa, people will buy it, regardless of a discount or a raffle prize.\n\nIn summary, companies have a range of marketing techniques they can employ to improve their sales. However, if they want their marketing efforts to be truly successful, the best method is to hire a well-known and well-respected celebrity to gain the public’s trust.",
     "words": "373 words"
    }
   ]
@@ -53,7 +53,7 @@ window.DEC15_LESSON = {
    "minutes": 10,
    "tone": "clay",
    "art": "essay",
-   "title": "The influence of children's friends",
+   "title": "Increasing company sales",
    "subtitle": "Model answer · Two-part question",
    "outcome": "Study how a strong essay answers this task.",
    "activities": [
@@ -68,7 +68,7 @@ window.DEC15_LESSON = {
       {
        "type": "text",
        "title": "Model answer",
-       "text": "The influence of children's friends"
+       "text": "Increasing company sales"
       }
      ]
     }

@@ -1,4 +1,4 @@
-/* IELTS · Writing Task 2 · Model answers · Two-part question 4 — Protecting old buildings.
+/* IELTS · Writing Task 2 · Model answers · Two-part question 4 — Computer games.
    Built by tools/wt2-models.js from tools/data/wt2-models.json: change the data and run it again rather than editing
    this file. The id is the key of a student's "I have finished" tick: never rename it. */
 window.DEC15_LESSON = {
@@ -7,7 +7,7 @@ window.DEC15_LESSON = {
  "day": 604,
  "sheet": true,
  "illus": "books",
- "title": "Protecting old buildings",
+ "title": "Computer games",
  "duration": "About 10 minutes",
  "journey": "A model answer for a two-part question. Read the task first, then the answer.",
  "learn": {
@@ -33,16 +33,16 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "title": "The task",
-    "text": "*Many old buildings protected by law are part of a nation’s history. Some people think they should be knocked down and replaced by new ones.*\n\n*How important is it to maintain old buildings?*\n\n*Should history stand in the way of progress?*"
+    "text": "*Nowadays many people have access to computers on a wide basis and a large number of children play computer games.*\n\n*What are the positive and negative impacts of playing computer games and what can be done to minimise the bad effects?*"
    },
    {
     "type": "model",
     "anchor": "xl-model",
     "kicker": "Model answer",
-    "title": "Protecting old buildings",
+    "title": "Computer games",
     "intro": "Read the task again, then the answer. Notice what each paragraph does.",
-    "text": "Most nations around the world have at least some, or possibly many, old buildings such as temples, churches and houses in their cities, villages and surrounding areas which have historical significance. In my opinion, it is very important to maintain these, but this does not mean progress should stop.\n\nPreserving certain old buildings is important for several reasons. Firstly, these structures provide an insight into the history of our countries, showing us how people many centuries ago lived their lives. Without them, we could only learn by books, and it would undoubtedly be sad if this were the only way to see them. Many of these buildings are also very beautiful. Take for example the many religious buildings such as churches and temples that we see around the world. Not only this, but on a more practical level, many of these buildings provide important income to a country as many tourists visit them in great numbers.\n\nHowever, this certainly does not mean that modernization should be discouraged. I believe that old buildings can be protected in tandem with progress. For example, in many circumstances we see old historic buildings being renovated whilst maintaining their original character, and being used for modern purposes. Also, in no way does history hinder progress, and in fact it is the opposite. By studying and learning about our history, we understand more about the world we live in, and this helps us to build a better future.\n\nTo conclude, I believe that it is very important to protect and preserve old buildings as we can learn about our history as can others from other countries. Such knowledge can also help us to understand how to modernize our countries in the best way.",
-    "words": "287 words"
+    "text": "Access to computers has increased significantly over recent decades, and the number of children playing games on computers has increased too. This essay will consider the positive and negative impacts of this and discuss ways to avoid the potential negative effects.\n\nWith regards to the positive effects, playing computer games can develop children’s cognitive skills. Many popular games require abstract and high level thinking skills in order to win, skills that may not be taught at school. For example, children need to follow instructions, solve complex problems and use logic in many of the games that are currently popular. Such experience will be beneficial to a child’s progression into an adult.\n\nHowever, concerns have been raised about the prolific use of computer games by children, much of this related to the violence they contain. The problem is that in many of the games children are rewarded for being more violent, and this violence is repeated again and again. For instance, many games involve children helping their character to kill, kick, stab and shoot. This may lead to increased aggressive feelings, thoughts, and behaviours.\n\nIn order to minimize these negative impacts, parents need to take certain steps. Firstly, some video games are rated according to their content, so parents must check this and ensure their children are not allowed to have access to games that are unsuitable. Parents can also set limits on the length of time games are played. Finally, parents should also take an active interest in the games their children are playing so they can find out how they feel about what they are observing.\n\nTo sum up, there are benefits of computer games, but there are disadvantages too. However, if parents take adequate precautions, the severity of these negative impacts can be avoided.",
+    "words": "296 words"
    }
   ]
  },
@@ -53,7 +53,7 @@ window.DEC15_LESSON = {
    "minutes": 10,
    "tone": "clay",
    "art": "essay",
-   "title": "Protecting old buildings",
+   "title": "Computer games",
    "subtitle": "Model answer · Two-part question",
    "outcome": "Study how a strong essay answers this task.",
    "activities": [
@@ -68,7 +68,7 @@ window.DEC15_LESSON = {
       {
        "type": "text",
        "title": "Model answer",
-       "text": "Protecting old buildings"
+       "text": "Computer games"
       }
      ]
     }

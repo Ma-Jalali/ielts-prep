@@ -1,19 +1,19 @@
-/* IELTS · Writing Task 2 · Model answers · Opinion essay 21 — Life in the future.
+/* IELTS · Writing Task 2 · Model answers · Discussion essay 14 — Life in the future.
    Built by tools/wt2-models.js from tools/data/wt2-models.json: change the data and run it again rather than editing
    this file. The id is the key of a student's "I have finished" tick: never rename it. */
 window.DEC15_LESSON = {
- "id": "ieb2w4d121",
+ "id": "ieb2w4d214",
  "week": 4,
- "day": 121,
+ "day": 214,
  "sheet": true,
  "illus": "books",
  "title": "Life in the future",
  "duration": "About 10 minutes",
- "journey": "A model answer for an opinion essay. Read the task first, then the answer.",
+ "journey": "A model answer for a discussion essay. Read the task first, then the answer.",
  "learn": {
   "tags": [
    "Model answer",
-   "Opinion essay"
+   "Discussion essay"
   ],
   "jump": [
    [
@@ -49,12 +49,12 @@ window.DEC15_LESSON = {
  "sections": [
   {
    "id": "learn",
-   "number": "21",
+   "number": "14",
    "minutes": 10,
    "tone": "clay",
    "art": "essay",
    "title": "Life in the future",
-   "subtitle": "Model answer · Opinion essay",
+   "subtitle": "Model answer · Discussion essay",
    "outcome": "Study how a strong essay answers this task.",
    "activities": [
     {

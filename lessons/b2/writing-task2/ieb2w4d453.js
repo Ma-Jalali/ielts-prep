@@ -1,4 +1,4 @@
-/* IELTS · Writing Task 2 · Model answers · Advantages and disadvantages · Do the advantages outweigh the disadvantages? 3 — Mobile phones and the internet.
+/* IELTS · Writing Task 2 · Model answers · Advantages and disadvantages · Do the advantages outweigh the disadvantages? 3 — Tablets, computers and children.
    Built by tools/wt2-models.js from tools/data/wt2-models.json: change the data and run it again rather than editing
    this file. The id is the key of a student's "I have finished" tick: never rename it. */
 window.DEC15_LESSON = {
@@ -7,7 +7,7 @@ window.DEC15_LESSON = {
  "day": 453,
  "sheet": true,
  "illus": "books",
- "title": "Mobile phones and the internet",
+ "title": "Tablets, computers and children",
  "duration": "About 10 minutes",
  "journey": "A model answer for an advantages and disadvantages essay. Read the task first, then the answer.",
  "learn": {
@@ -33,16 +33,16 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "title": "The task",
-    "text": "*These days, cell (mobile) phones and the internet are very important to the ways in which people relate to one another socially.*\n\n*Do the advantages of this development outweigh the disadvantages?*"
+    "text": "*More and more parents are allowing their children to play on computers and tablets as they think that children should learn technology skills.*\n\n*Do the advantages of this development outweigh the disadvantages?*"
    },
    {
     "type": "model",
     "anchor": "xl-model",
     "kicker": "Model answer",
-    "title": "Mobile phones and the internet",
+    "title": "Tablets, computers and children",
     "intro": "Read the task again, then the answer. Notice what each paragraph does.",
-    "text": "It is rare these days to find someone who does not communicate and interact with others through a cell phone or the internet as they are widespread throughout society. I believe that the benefits of this development outweigh the drawbacks.\n\nOne main negative consequence of this development is that people may have become disconnected in relation to conversing with each other face-to-face. People now tend to use their cell phones or the internet to communicate, but rather than actually speaking, they send a message. Some of the most popular applications are WhatsApp, Facebook Messenger, and Line, all of which encourage messaging. The result of this is that people may lack the benefits of engaging with others in conversation and the closeness this brings.\n\nDespite this, there are several important advantages as well. Firstly, the internet and cell phones mean that people can stay connected however far away they are from each other. For instance, these days, many people live in different countries or go travelling in different countries. Cell phones and the internet mean that parents can easily keep in touch with their children who are on holiday and people who immigrate to live abroad can easily communicate with their loved ones when needed. In addition to this, the internet means that people also interact with strangers and increase their knowledge of other cultures because through such things as Facebook, people connect to all sorts of people around the world, becoming friends and also discussing and exchanging knowledge.\n\nIn conclusion, although a disadvantage of the internet and cell phones is the lack of face-to-face conversation, they have improved the way we can stay in contact with loved ones and exchange ideas with new people. Overall then, this is a positive development for society.",
-    "words": "293 words"
+    "text": "These days it is common to observe children spending significant amounts of time on electronic devices such as computers and tablets. In my opinion, the drawbacks of allowing children to do this outweigh any advantages.\n\nThe benefit of this development is that it will keep children occupied. There is no doubt that raising children and taking care of them can be stressful at times for parents so allowing them to play on a device means that the parents can have a break and not have to continuously entertain them. This could potentially mean improved family relationships.\n\nHowever, there are several disadvantages. Firstly, children's free time can be better utilised with other activities. Although they may learn some technological skills, they mostly just play games, and in any case computer skills are now taught in school. Of much more benefit is encouraging children to spend their free time interacting with other children, playing with normal toys, and playing other games outside, which will foster their creative, cognitive, and social skills.\n\nIn addition to this there is growing evidence that it can also have negative health impacts. Research reported in the media claims that it can possibly damage the eyes of a child when looking at screens for long periods. Studies also indicate children using these devices may have more difficulty sleeping, something which is crucial for mental development.\n\nIn conclusion, the drawbacks of allowing children to use computers and tablets outweigh the benefits. While it may give parents more time, it could damage their mental and physical development.",
+    "words": "257 words"
    }
   ]
  },
@@ -53,7 +53,7 @@ window.DEC15_LESSON = {
    "minutes": 10,
    "tone": "clay",
    "art": "essay",
-   "title": "Mobile phones and the internet",
+   "title": "Tablets, computers and children",
    "subtitle": "Model answer · Advantages and disadvantages · Do the advantages outweigh the disadvantages?",
    "outcome": "Study how a strong essay answers this task.",
    "activities": [
@@ -68,7 +68,7 @@ window.DEC15_LESSON = {
       {
        "type": "text",
        "title": "Model answer",
-       "text": "Mobile phones and the internet"
+       "text": "Tablets, computers and children"
       }
      ]
     }

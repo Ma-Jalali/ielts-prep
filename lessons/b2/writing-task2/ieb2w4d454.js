@@ -1,4 +1,4 @@
-/* IELTS · Writing Task 2 · Model answers · Advantages and disadvantages · Do the advantages outweigh the disadvantages? 4 — Working from home.
+/* IELTS · Writing Task 2 · Model answers · Advantages and disadvantages · Do the advantages outweigh the disadvantages? 4 — Mobile phones and the internet.
    Built by tools/wt2-models.js from tools/data/wt2-models.json: change the data and run it again rather than editing
    this file. The id is the key of a student's "I have finished" tick: never rename it. */
 window.DEC15_LESSON = {
@@ -7,7 +7,7 @@ window.DEC15_LESSON = {
  "day": 454,
  "sheet": true,
  "illus": "books",
- "title": "Working from home",
+ "title": "Mobile phones and the internet",
  "duration": "About 10 minutes",
  "journey": "A model answer for an advantages and disadvantages essay. Read the task first, then the answer.",
  "learn": {
@@ -33,16 +33,16 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "title": "The task",
-    "text": "*These days, many people have their own computer and telephone, so it is quite easy for them to do their job at home.*\n\n*Does working at home have more advantages or more disadvantages?*"
+    "text": "*These days, cell (mobile) phones and the internet are very important to the ways in which people relate to one another socially.*\n\n*Do the advantages of this development outweigh the disadvantages?*"
    },
    {
     "type": "model",
     "anchor": "xl-model",
     "kicker": "Model answer",
-    "title": "Working from home",
+    "title": "Mobile phones and the internet",
     "intro": "Read the task again, then the answer. Notice what each paragraph does.",
-    "text": "In the present age it is common for people to work from home because of advances in technology. On balance, I would argue that this has more negative impacts than positive.\n\nOne advantage of working from home is the freedom it provides. Home workers can organise their work around their home life as they can stop or start work as they please, and thus if, for example, they have children, they can easily arrange to take them and pick them up from school. They can also undertake any other tasks that they need to do during the day, such as doing the laundry or shopping, and then finish work later. Overall then, employees have more control over their lives.\n\nDespite these positive factors, however, there are a number of disadvantages. The first of these is the fact that those who work at home nearly all the time will not be mixing with colleagues. When people are at work, they are always surrounded by others, but at home, an employee is likely to be alone most of the time. This may lead to feelings of loneliness due to a lack of interaction.\n\nAnother drawback is the fact that one may have less influence in the company. It is often the case that important decisions arise on the spur of the moment as unexpected issues arise. If an employee is not there, others may have to step in. If this occurs on a regular basis, the employee’s contribution to the company may decline, meaning a higher probability of getting overlooked for things such as promotion.\n\nIn conclusion, although there are positives and negatives related to working from home, there are more negative impacts. Employees should therefore consider carefully whether working from home is the best choice.",
-    "words": "294 words"
+    "text": "It is rare these days to find someone who does not communicate and interact with others through a cell phone or the internet as they are widespread throughout society. I believe that the benefits of this development outweigh the drawbacks.\n\nOne main negative consequence of this development is that people may have become disconnected in relation to conversing with each other face-to-face. People now tend to use their cell phones or the internet to communicate, but rather than actually speaking, they send a message. Some of the most popular applications are WhatsApp, Facebook Messenger, and Line, all of which encourage messaging. The result of this is that people may lack the benefits of engaging with others in conversation and the closeness this brings.\n\nDespite this, there are several important advantages as well. Firstly, the internet and cell phones mean that people can stay connected however far away they are from each other. For instance, these days, many people live in different countries or go travelling in different countries. Cell phones and the internet mean that parents can easily keep in touch with their children who are on holiday and people who immigrate to live abroad can easily communicate with their loved ones when needed. In addition to this, the internet means that people also interact with strangers and increase their knowledge of other cultures because through such things as Facebook, people connect to all sorts of people around the world, becoming friends and also discussing and exchanging knowledge.\n\nIn conclusion, although a disadvantage of the internet and cell phones is the lack of face-to-face conversation, they have improved the way we can stay in contact with loved ones and exchange ideas with new people. Overall then, this is a positive development for society.",
+    "words": "293 words"
    }
   ]
  },
@@ -53,7 +53,7 @@ window.DEC15_LESSON = {
    "minutes": 10,
    "tone": "clay",
    "art": "essay",
-   "title": "Working from home",
+   "title": "Mobile phones and the internet",
    "subtitle": "Model answer · Advantages and disadvantages · Do the advantages outweigh the disadvantages?",
    "outcome": "Study how a strong essay answers this task.",
    "activities": [
@@ -68,7 +68,7 @@ window.DEC15_LESSON = {
       {
        "type": "text",
        "title": "Model answer",
-       "text": "Working from home"
+       "text": "Mobile phones and the internet"
       }
      ]
     }

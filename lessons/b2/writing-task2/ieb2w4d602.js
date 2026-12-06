@@ -1,4 +1,4 @@
-/* IELTS · Writing Task 2 · Model answers · Two-part question 2 — Rural to urban migration.
+/* IELTS · Writing Task 2 · Model answers · Two-part question 2 — Living alone.
    Built by tools/wt2-models.js from tools/data/wt2-models.json: change the data and run it again rather than editing
    this file. The id is the key of a student's "I have finished" tick: never rename it. */
 window.DEC15_LESSON = {
@@ -7,7 +7,7 @@ window.DEC15_LESSON = {
  "day": 602,
  "sheet": true,
  "illus": "books",
- "title": "Rural to urban migration",
+ "title": "Living alone",
  "duration": "About 10 minutes",
  "journey": "A model answer for a two-part question. Read the task first, then the answer.",
  "learn": {
@@ -33,16 +33,16 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "title": "The task",
-    "text": "*In many countries, young people are leaving their homes in rural areas to study or work in cities.*\n\n*What do you think are the reasons for this?*\n\n*Do the advantages of this development outweigh the disadvantages?*"
+    "text": "*In recent times, many people are making the decision to live alone.*\n\n*What are the causes of this?*\n\n*Does it have positive or negative effects on society?*"
    },
    {
     "type": "model",
     "anchor": "xl-model",
     "kicker": "Model answer",
-    "title": "Rural to urban migration",
+    "title": "Living alone",
     "intro": "Read the task again, then the answer. Notice what each paragraph does.",
-    "text": "In many countries around the world, the divide between rural and urban communities has been increasing in recent years. Young people seeking opportunities and change are making the move from their rural homes into the big cities with the promise of increased career prospects, greater financial freedom, and a new lifestyle, and these advantages often outweigh the drawbacks.\n\nOne reason for young people leaving is that the business and career opportunities offered in cities is appealing. Rural communities often have limited prospects for young people who dream of more than the relatively simple life of farming and small-town businesses. Regarding study, cities will sometimes have more educational opportunities, with schools and universities perhaps having better resources and advanced technology to learn from. Having grown up in a smaller, rural community for their entire lives, many young people view the move to big cities more as an opportunity to change their social life, rather than their financial future, with the city offering more opportunities for entertainment and to meet people from different walks of life.\n\nHowever, there can be disadvantages of such moves. Unfortunately, in many instances, the promised opportunities do not come to fruition as the markets are highly competitive, and jobs are still limited even in a large city. Sadly the change in values can also be difficult for them to adjust to, and often young people end up in further financial trouble and ultimately have to go back to their rural homes. In some cases, they are unable to create the life they dreamed of and sometimes live more difficult, more isolated lives in the big city while chasing their dreams.\n\nWhile there are potential pitfalls of migrating for these young people, overall the benefits that can be gained from taking the risk in terms of a better future outweigh these. Ultimately it is up to each person carefully to weigh up which is the best option for them before making any decision.",
-    "words": "325 words"
+    "text": "There has been a tendency in many countries over recent years for more people of all ages to choose to live alone. This essay will discuss the reasons for this and explain why this can have both advantages and disadvantages for society.\n\nOne reason for this trend is economic. People are generally more affluent than in the past, and this means that they can afford to make the choice to live alone, something not always possible in the past. In addition to this, there are also cultural factors. There used to be more pressure to marry young and think about having a family. Now though, people desire self-fulfilment, and will marry later or divorce if their marriage is not happy. Also, the developments in communication technology such as social media mean that people can live alone but still feel connected to others.\n\nI would argue that this development has positive and negative impacts on society. A positive impact is that those individuals who are young and single have helped to revitalise cities around the world, as they are more likely to live in central locations and socialise, spend money and participate in public life than those living with others. However, a drawback is that some people living alone who experience problems may not have an outlet to talk about them. This lack of social support could lead to more mental health problems in the general population, which would need to be dealt with by public health care services.\n\nTo conclude, economic and cultural factors, and changes in communication have resulted in more people living alone, and, although this has benefits to society, there are also negative impacts.",
+    "words": "277 words"
    }
   ]
  },
@@ -53,7 +53,7 @@ window.DEC15_LESSON = {
    "minutes": 10,
    "tone": "clay",
    "art": "essay",
-   "title": "Rural to urban migration",
+   "title": "Living alone",
    "subtitle": "Model answer · Two-part question",
    "outcome": "Study how a strong essay answers this task.",
    "activities": [
@@ -68,7 +68,7 @@ window.DEC15_LESSON = {
       {
        "type": "text",
        "title": "Model answer",
-       "text": "Rural to urban migration"
+       "text": "Living alone"
       }
      ]
     }

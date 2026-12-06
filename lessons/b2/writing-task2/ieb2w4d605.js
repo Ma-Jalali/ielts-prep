@@ -1,4 +1,4 @@
-/* IELTS · Writing Task 2 · Model answers · Two-part question 5 — Communication technology.
+/* IELTS · Writing Task 2 · Model answers · Two-part question 5 — Protecting old buildings.
    Built by tools/wt2-models.js from tools/data/wt2-models.json: change the data and run it again rather than editing
    this file. The id is the key of a student's "I have finished" tick: never rename it. */
 window.DEC15_LESSON = {
@@ -7,7 +7,7 @@ window.DEC15_LESSON = {
  "day": 605,
  "sheet": true,
  "illus": "books",
- "title": "Communication technology",
+ "title": "Protecting old buildings",
  "duration": "About 10 minutes",
  "journey": "A model answer for a two-part question. Read the task first, then the answer.",
  "learn": {
@@ -33,16 +33,16 @@ window.DEC15_LESSON = {
     "anchor": "xl-task",
     "kicker": "The task",
     "title": "The task",
-    "text": "*Nowadays the way many people interact with each other has changed because of technology.*\n\n*In what ways has technology affected the types of relationships people make?*\n\n*Is this a positive or negative development?*"
+    "text": "*Many old buildings protected by law are part of a nation’s history. Some people think they should be knocked down and replaced by new ones.*\n\n*How important is it to maintain old buildings?*\n\n*Should history stand in the way of progress?*"
    },
    {
     "type": "model",
     "anchor": "xl-model",
     "kicker": "Model answer",
-    "title": "Communication technology",
+    "title": "Protecting old buildings",
     "intro": "Read the task again, then the answer. Notice what each paragraph does.",
-    "text": "It is evident that technology has transformed the ways of communication and influenced relationships in a variety of ways. In my opinion, there are both positive and negative effects of this.\n\nThe principal way in which relationships have been affected is that they tend to be at a distance rather than face-to-face. The advent of the internet has made it easy for business owners to communicate across the world, with remote job opportunities one call away. Online educational programs are available for people residing in different countries, and it is no longer a dream to attend live classes from the comfortable environment of a home. Not only this, the social platforms like Facebook, Twitter, and YouTube have revolutionized relationships, be it making online friendships with people from other countries or staying in touch with loved ones. Based on this perspective, technology has influenced relationships in a positive way.\n\nHowever, despite these advances, the quality of interaction has significantly declined in several respects. If people are developing most of their relationships online, this means that they may also have less face-to-face contact. This kind of contact on a personal level is important for human beings to feel wanted and a part of society. This may be a particular problem for children's social development as they used to be seen playing out on the streets but are now too often indoors. Technology can also mean people are detached from what is going on around them even when they are out, as can be seen by the many people staring into their mobile phones as they travel or walk around.\n\nIn conclusion, technology has brought some positive development in the ways people interact with each other. However, there are also some negative impacts of technology on the types of relationships people make.",
-    "words": "299 words"
+    "text": "Most nations around the world have at least some, or possibly many, old buildings such as temples, churches and houses in their cities, villages and surrounding areas which have historical significance. In my opinion, it is very important to maintain these, but this does not mean progress should stop.\n\nPreserving certain old buildings is important for several reasons. Firstly, these structures provide an insight into the history of our countries, showing us how people many centuries ago lived their lives. Without them, we could only learn by books, and it would undoubtedly be sad if this were the only way to see them. Many of these buildings are also very beautiful. Take for example the many religious buildings such as churches and temples that we see around the world. Not only this, but on a more practical level, many of these buildings provide important income to a country as many tourists visit them in great numbers.\n\nHowever, this certainly does not mean that modernization should be discouraged. I believe that old buildings can be protected in tandem with progress. For example, in many circumstances we see old historic buildings being renovated whilst maintaining their original character, and being used for modern purposes. Also, in no way does history hinder progress, and in fact it is the opposite. By studying and learning about our history, we understand more about the world we live in, and this helps us to build a better future.\n\nTo conclude, I believe that it is very important to protect and preserve old buildings as we can learn about our history as can others from other countries. Such knowledge can also help us to understand how to modernize our countries in the best way.",
+    "words": "287 words"
    }
   ]
  },
@@ -53,7 +53,7 @@ window.DEC15_LESSON = {
    "minutes": 10,
    "tone": "clay",
    "art": "essay",
-   "title": "Communication technology",
+   "title": "Protecting old buildings",
    "subtitle": "Model answer · Two-part question",
    "outcome": "Study how a strong essay answers this task.",
    "activities": [
@@ -68,7 +68,7 @@ window.DEC15_LESSON = {
       {
        "type": "text",
        "title": "Model answer",
-       "text": "Communication technology"
+       "text": "Protecting old buildings"
       }
      ]
     }

@@ -681,7 +681,7 @@
   "words": 294
  },
  {
-  "kind": "cause",
+  "kind": "twopart",
   "num": 44,
   "title": "Living alone",
   "prompt": [
@@ -695,8 +695,7 @@
    "I would argue that this development has positive and negative impacts on society. A positive impact is that those individuals who are young and single have helped to revitalise cities around the world, as they are more likely to live in central locations and socialise, spend money and participate in public life than those living with others. However, a drawback is that some people living alone who experience problems may not have an outlet to talk about them. This lack of social support could lead to more mental health problems in the general population, which would need to be dealt with by public health care services.",
    "To conclude, economic and cultural factors, and changes in communication have resulted in more people living alone, and, although this has benefits to society, there are also negative impacts."
   ],
-  "words": 277,
-  "series": "effect"
+  "words": 277
  },
  {
   "kind": "twopart",
@@ -832,7 +831,8 @@
   "words": 296
  },
  {
-  "kind": "opinion",
+  "kind": "advdis",
+  "series": "outweigh",
   "num": 53,
   "title": "Age discrimination at work",
   "prompt": [
@@ -969,7 +969,7 @@
   "words": 278
  },
  {
-  "kind": "opinion",
+  "kind": "discussion",
   "num": 61,
   "title": "Fear of crime",
   "prompt": [
@@ -1037,7 +1037,7 @@
   "words": 373
  },
  {
-  "kind": "opinion",
+  "kind": "discussion",
   "num": 65,
   "title": "Life in the future",
   "prompt": [

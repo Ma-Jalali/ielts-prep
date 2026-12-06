@@ -1,19 +1,19 @@
-/* IELTS · Writing Task 2 · Model answers · Opinion essay 20 — Fear of crime.
+/* IELTS · Writing Task 2 · Model answers · Discussion essay 13 — Fear of crime.
    Built by tools/wt2-models.js from tools/data/wt2-models.json: change the data and run it again rather than editing
    this file. The id is the key of a student's "I have finished" tick: never rename it. */
 window.DEC15_LESSON = {
- "id": "ieb2w4d120",
+ "id": "ieb2w4d213",
  "week": 4,
- "day": 120,
+ "day": 213,
  "sheet": true,
  "illus": "books",
  "title": "Fear of crime",
  "duration": "About 10 minutes",
- "journey": "A model answer for an opinion essay. Read the task first, then the answer.",
+ "journey": "A model answer for a discussion essay. Read the task first, then the answer.",
  "learn": {
   "tags": [
    "Model answer",
-   "Opinion essay"
+   "Discussion essay"
   ],
   "jump": [
    [
@@ -49,12 +49,12 @@ window.DEC15_LESSON = {
  "sections": [
   {
    "id": "learn",
-   "number": "20",
+   "number": "13",
    "minutes": 10,
    "tone": "clay",
    "art": "essay",
    "title": "Fear of crime",
-   "subtitle": "Model answer · Opinion essay",
+   "subtitle": "Model answer · Discussion essay",
    "outcome": "Study how a strong essay answers this task.",
    "activities": [
     {
