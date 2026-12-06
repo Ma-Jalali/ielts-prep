@@ -442,3 +442,12 @@
 .ix-pcheck.is-done.is-full { background: #eef8f1; box-shadow: inset 0 0 0 1px #bfe3cb; }
 .ix-pscore { font: 600 .95rem var(--sans); color: var(--ix-ink); } .ix-pscore b { font-size: 1.15rem; font-weight: 800; }
 @media (max-width: 600px) { .ix-next { flex-direction: column; align-items: stretch; } .ix-next-btn, .ix-pcheck-btn { justify-content: space-between; } .ix-pcheck.is-done { justify-content: space-between; } }
+
+/* Speaking practice inside a Learn page (js/sheet.js, the 'speak' block): the same card as ieSpeaking, plus a label on
+   each Part 3 question that says what it asks you to do, and a way to start the answer. */
+.sp-learn { margin: 4px 0 2px; }
+.iq-sp-qs.sp-tagged { gap: 12px; }
+.iq-sp-qs .sp-tag { display: inline-block; margin-left: 6px; padding: 1px 9px; border-radius: 999px; font-size: .74rem; font-weight: 700; letter-spacing: .02em; vertical-align: 2px;
+  color: var(--xs-acc, #7a4fd0); background: color-mix(in srgb, var(--xs-acc, #7a4fd0) 12%, #fff); }
+.iq-sp-qs .sp-hint { display: block; margin-top: 3px; color: #5b6478; font-size: .88rem; }
+.iq-sp-qs .sp-hint::before { content: 'Try: '; font-weight: 700; color: #3a4360; }
