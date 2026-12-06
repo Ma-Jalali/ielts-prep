@@ -61,6 +61,7 @@ window.DEC15_LESSON = {
           { icon: 'warn', t: 'Long silences', d: 'Use a phrase to think: *That’s an interesting question…* (see below).' },
           { icon: 'warn', t: 'Showing off', d: 'Big words in the wrong place sound unnatural. Natural and correct wins.' },
           { icon: 'tip', t: 'What works', d: 'Speak in **chunks** (*to be honest*, *these days*), smile, and treat the examiner as a curious person who wants to know about you.' }] },
+      { type: 'note', tone: 'info', title: 'Quiet by nature? Good news.', text: 'You do not need to be talkative or outgoing to do well. The examiner marks **clear, organised and honest** answers, not personality. Calm speakers often do very well: take a breath, give your answer, a reason and an example, and use a thinking phrase from the table below whenever you need a moment.' },
 
       { type: 'table', anchor: 'sp1-day', kicker: 'On test day', title: 'Phrases that keep the conversation going', intro: 'These are **not** marked down. They are what fluent speakers say. Learn three or four you like.', wide: true,
         head: ['Say', 'When you need it'],

@@ -9,7 +9,7 @@ window.DEC15_LESSON = {
  "illus": "target",
  "title": "A goal you want to achieve",
  "duration": "About 25 minutes",
- "journey": "Part 2 and 3 practice: describe a goal you would like to achieve in the future, then a discussion about goals and ambitions.",
+ "journey": "Part 2 and 3 practice: describe a goal you would like to achieve in the future, then a discussion about goals and studying abroad.",
  "finish": {
   "title": "Next set",
   "text": "A city you would like to live in"
@@ -87,19 +87,19 @@ window.DEC15_LESSON = {
     "rows": [
      [
       "**goal**",
-      "become a registered nurse in Australia"
+      "study abroad: a master’s degree"
      ],
      [
       "**how**",
-      "IELTS 6.5/7 → Bachelor of Nursing → placements"
+      "IELTS 7 → shortlist universities (spreadsheet!) → apply, scholarship"
      ],
      [
       "**how long**",
-      "3 years study + 1 yr; by 30"
+      "1–2 years; save money; IELTS first"
      ],
      [
       "**why**",
-      "mum is nurse; help people; family security"
+      "love learning; people from other countries; new way of thinking"
      ]
     ]
    },
@@ -114,20 +114,20 @@ window.DEC15_LESSON = {
     ],
     "rows": [
      [
-      "==My main goal at the moment is to== become a nurse.",
+      "==My main goal at the moment is to== study abroad.",
       "state the goal"
      ],
      [
-      "==The first step is to== get the right IELTS score.",
+      "==The first step is to== get the IELTS score I need.",
       "plans in steps"
+     ],
+     [
+      "==I’ve made a shortlist of== universities.",
+      "a short list of the best choices"
      ],
      [
       "==Once I’ve been accepted==, I’ll…",
       "once + present perfect"
-     ],
-     [
-      "==It’ll take me roughly== three years.",
-      "how long"
      ],
      [
       "==It would mean a lot to me== to…",
@@ -141,12 +141,12 @@ window.DEC15_LESSON = {
     "fold": true,
     "label": "Model answer · Part 2",
     "show": "Show the model answer",
-    "words": "261 words · about 2 minutes",
-    "text": "**Card:** Describe a goal you would like to achieve in the future. You should say: what the goal is, how you plan to achieve it, how long it will take, and explain why this goal is important to you.\n\n==My main goal at the moment is to== become a registered nurse here in Australia. ==It’s something I’ve wanted to do== since I was a teenager.\n\n==I already have a plan, at least on paper==. ==The first step is to== get the English score I need for university, ==which is why I’m studying for IELTS==. ==I’m aiming for== at least a 7 in each section, ==so I’ve still got some work to do, especially in writing==. ==Once I’ve been accepted==, ==I’m planning to== do a Bachelor of Nursing at a university in Sydney. ==It takes three years==, and it includes ==placements in real hospitals==, ==which I’m really looking forward to==. ==After that==, I’ll need to ==register with the national nursing board== before I can start working.\n\n==So overall, it’ll take me roughly four years==. ==If everything goes to plan==, ==I’ll be working as a nurse by the time I’m thirty==. ==It’s a long road==, and ==it’ll be expensive==, so ==I’ll have to keep working part-time== the whole way through.\n\n==This goal is important to me for a couple of reasons==. ==First of all==, my mum has been a nurse in Manila for thirty years, and ==I’ve always admired the way she cares for people==. ==Secondly==, ==I want a job that actually makes a difference==, not just one that pays the bills. ==And to be honest==, ==it would mean a lot to me== to give my family some security, ==since nurses are in high demand== all over the world. ==I know it won’t be easy==, ==but I’m determined to make it happen==.",
+    "words": "277 words · about 2 minutes",
+    "text": "**Card:** Describe a goal you would like to achieve in the future. You should say: what the goal is, how you plan to achieve it, how long it will take, and explain why this goal is important to you.\n\n==My main goal at the moment is to== study abroad and do a master’s degree. ==I haven’t decided exactly where yet==: I’m looking at universities in a few different countries, ==including Australia==.\n\n==I’m quite an organised person==, so ==I already have a plan, at least on paper==. ==The first step is to== get the IELTS score I need, ==which is why I’m preparing for it now==. ==I’m aiming for== a 7 overall, and ==I study a little every day== rather than a lot at the weekend, ==because that works better for me==. ==At the same time==, ==I’ve made a shortlist of== universities, and ==I keep all the details in a spreadsheet==: the entry requirements, the deadlines, the costs and the scholarships. ==My friends laugh at me==, but ==it really helps me stay calm==.\n\n==Once I’ve got my score==, I’ll apply to three or four places and ==try for a scholarship==. ==If everything goes to plan==, ==it should take me about a year and a half== before I start, ==because I also need to save some money first==.\n\n==This goal is important to me for a few reasons==. ==First of all==, ==I genuinely love learning==: ==I’m the kind of person who== reads about a topic for hours just because it’s interesting. ==Secondly==, ==I really enjoy talking to people from other countries==. In my English class here in Sydney there are students from Japan, Brazil and Colombia, and ==every conversation teaches me something new== about life outside Korea. ==And finally==, I think studying in another language ==would change the way I think==. ==I’m not a very loud person==, ==but I’m determined==, and ==I know I can make it happen==.",
     "notes": [
-     "Future forms by certainty: *I’m planning to… I’ll need to… If everything goes to plan…*",
-     "*by the time I’m thirty*: future time phrases.",
-     "Determination at the end: *I’m determined to make it happen*."
+     "Future forms by certainty: *I’ll apply… If everything goes to plan… it should take…*",
+     "Personality with examples: *I’m quite an organised person… I keep all the details in a spreadsheet*.",
+     "A quiet, honest ending is still strong: *I’m not a very loud person, but I’m determined.*"
     ]
    },
    {
@@ -157,7 +157,7 @@ window.DEC15_LESSON = {
     "intro": "Each question is labelled with what it asks you to do, with a way to start. Answer in **4–6 sentences**: opinion, reason, example.",
     "id": "ieb2w5d227-sp2",
     "part": 3,
-    "topic": "Goals and ambitions",
+    "topic": "Goals and studying abroad",
     "questions": [
      {
       "q": "Why is it important to set goals?",
@@ -165,14 +165,14 @@ window.DEC15_LESSON = {
       "hint": "I think goals give people…"
      },
      {
-      "q": "Do young people today have different goals from their parents’ generation?",
-      "tag": "Comparing",
-      "hint": "In my parents’ day… whereas now…"
+      "q": "What are the advantages of studying in another country?",
+      "tag": "Advantages",
+      "hint": "The main advantage is that… / On top of that…"
      },
      {
-      "q": "Why do many people give up on their goals?",
-      "tag": "Causes",
-      "hint": "Often because… / unrealistic"
+      "q": "What problems do students face when they study abroad?",
+      "tag": "Problems",
+      "hint": "One of the biggest problems is… / loneliness, cost"
      },
      {
       "q": "How can people stay motivated to achieve long-term goals?",
@@ -180,9 +180,9 @@ window.DEC15_LESSON = {
       "hint": "One way is to… / small steps"
      },
      {
-      "q": "Is it better to have one big goal or many small goals?",
-      "tag": "Evaluating",
-      "hint": "Both… but if I had to choose…"
+      "q": "Will more young people study abroad in the future?",
+      "tag": "Predicting",
+      "hint": "I imagine… / It’s likely that… online courses"
      }
     ]
    },
@@ -190,9 +190,9 @@ window.DEC15_LESSON = {
     "type": "model",
     "anchor": "sp-p3model",
     "fold": true,
-    "label": "Sample answers · Part 3 · Goals and ambitions",
+    "label": "Sample answers · Part 3 · Goals and studying abroad",
     "show": "Show two sample answers",
-    "text": "**Examiner:** Do young people today have different goals from their parents’ generation?\n**Student:** ==I think they do==. ==In my parents’ day== in the Philippines, ==the main goal was security==: a stable job, a house and a family. ==Whereas nowadays==, many young people care more about ==experiences and personal fulfilment==, like travelling or doing a job they love. ==Having said that==, ==with housing so expensive==, a lot of young people would be happy just to own a home.\n\n**Examiner:** How can people stay motivated to achieve long-term goals?\n**Student:** ==One of the best ways is to== break a big goal into small steps. ==For example==, instead of thinking “I need a 7 in IELTS”, ==you could aim to== learn ten new words a day. ==It also helps to== tell other people about your goal, ==because then you feel more responsible==.",
+    "text": "**Examiner:** What are the advantages of studying in another country?\n**Student:** ==The main advantage is that== you learn far more than your subject. You live in another language, ==you meet people from all over the world==, and ==you learn to look after yourself==. ==On top of that==, ==it looks good to employers==, because it shows you can adapt to new situations.\n\n**Examiner:** How can people stay motivated to achieve long-term goals?\n**Student:** ==One of the best ways is to== break a big goal into small steps. ==For example==, instead of thinking “I need a 7 in IELTS”, ==you could aim to== learn ten new words a day. ==It also helps to== keep track of your progress, ==because seeing how far you’ve come== makes you want to keep going.",
     "notes": [
      "Each answer gives an opinion, a reason, and an example or a short conclusion.",
      "Notice the linking phrases: *On the one hand*, *As a result*, *Having said that*.",
