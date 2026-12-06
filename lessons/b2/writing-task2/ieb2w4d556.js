@@ -25,6 +25,11 @@ window.DEC15_LESSON = {
     "xl-model",
     "Model answer",
     "model"
+   ],
+   [
+    "xl-words",
+    "Useful language",
+    "star"
    ]
   ],
   "blocks": [
@@ -40,9 +45,28 @@ window.DEC15_LESSON = {
     "anchor": "xl-model",
     "kicker": "Model answer",
     "title": "Museums and historical places",
-    "intro": "Read the task again, then the answer. Notice what each paragraph does.",
-    "text": "Although most places have sites of historical interest and a variety of museums to visit, it is predominantly tourists who come to see them, not local people. This essay will examine the reasons for this before suggesting some possible methods of attracting local people.\n\nThe main factor is the different motivations of tourists and local people. For a tourist, the aim when visiting another country, city or region, is to learn about that new place and possibly to understand its culture and history. Visiting historical sites and museums is an excellent way to do this. On the other hand, local people have often lived in the area for much of their lives, and have either learned this at school or understand it through personal experience. In addition, tourists are on holiday and have set aside time and money for these activities. However, local people may be too busy working and prefer to prioritise their spending on such things as school, shopping and socialising.\n\nDespite this, attendance of local people could be encouraged in a variety of ways. First and foremost, the perception of museums and historical sites could be changed by holding events at these places. For example, they could hold cultural festivals or galas for the community to celebrate a unique aspect of that particular place. Another possibility is to have special promotions, such as a reduced price or free tickets provided in local newspapers and magazines. Related to this, concession cards could also be provided to local people so they are encouraged to come more regularly.\n\nIn conclusion, tourists have different motivating factors to local people, which accounts for the reasons that they are more likely to visit museums and historical sites. That said, it is possible to encourage attendance by local people through cultural events and promotions.",
+    "intro": "Read the task again, then the answer. The **highlighted** words are useful language you can use in your own essays.",
+    "text": "Although most places have sites of historical interest and a variety of museums to visit, ==it is predominantly tourists who== come to see them, not local people. This essay will examine the reasons for this before suggesting some possible methods of attracting local people.\n\n==The main factor is== the different motivations of tourists and local people. For a tourist, the aim when visiting another country, city or region, is to learn about that new place and possibly to understand its culture and history. Visiting historical sites and museums is an excellent way to do this. On the other hand, local people have often lived in the area for much of their lives, and have either learned this at school or understand it through personal experience. In addition, tourists are on holiday and ==have set aside time and money for== these activities. However, local people may be too busy working and prefer to ==prioritise their spending on== such things as school, shopping and socialising.\n\nDespite this, attendance of local people could be encouraged in a variety of ways. ==First and foremost==, the perception of museums and historical sites could be changed by holding events at these places. For example, they could hold cultural festivals or galas for the community to celebrate a unique aspect of that particular place. ==Another possibility is to== have special promotions, such as a reduced price or free tickets provided in local newspapers and magazines. Related to this, concession cards could also be provided to local people so they are encouraged to come more regularly.\n\nIn conclusion, tourists have different motivating factors to local people, which accounts for the reasons that they are more likely to visit museums and historical sites. That said, it is possible to encourage attendance by local people through cultural events and promotions.",
     "words": "300 words"
+   },
+   {
+    "type": "chips",
+    "anchor": "xl-words",
+    "kicker": "Useful language",
+    "title": "Words to reuse",
+    "intro": "The highlighted expressions from this answer, in order. Say each one in a sentence about a different topic.",
+    "groups": [
+     {
+      "items": [
+       "it is predominantly tourists who",
+       "The main factor is",
+       "have set aside time and money for",
+       "prioritise their spending on",
+       "First and foremost",
+       "Another possibility is to"
+      ]
+     }
+    ]
    }
   ]
  },

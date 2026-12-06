@@ -25,6 +25,11 @@ window.DEC15_LESSON = {
     "xl-model",
     "Model answer",
     "model"
+   ],
+   [
+    "xl-words",
+    "Useful language",
+    "star"
    ]
   ],
   "blocks": [
@@ -40,9 +45,29 @@ window.DEC15_LESSON = {
     "anchor": "xl-model",
     "kicker": "Model answer",
     "title": "Locally grown produce",
-    "intro": "Read the task again, then the answer. Notice what each paragraph does.",
-    "text": "These days food often travels many miles as farmers export their food around the world to satisfy consumer demand. Although some people think stopping this practice would benefit the economy and the environment, I believe that the negative impacts would not justify such a change.\n\nThe benefits of stopping the export of food are twofold. In relation to the environment, transporting food involves the use of thousands of lorries and many flights, which contributes to pollution given all the emissions this must produce everyday. This negatively affects people’s health and also may be leading to global warming. In addition to this, stopping the practice will mean that people then only buy local food, leading to a boost to local economies as farmers will become profitable as they sell more.\n\nHowever, there are downsides to this. A problem is that these days many countries, particularly developing countries, rely on exports of their produce. Countries often have acres and acres of plantations and crops that are only sold to foreign markets, and this provides an income to the farmers but it also provides work for thousands of local people around the world working on farms. Furthermore, people these days have become dependent on ingredients from other countries and without it people could no longer cook or eat many of their favourite recipes and many restaurants that depend on food exports may go out of business.\n\nOn balance, I therefore believe that the advantages do not outweigh the disadvantages. Despite the fact that it may improve the environment, the negative economic impacts on farmers who export and their employees and the further impacts on food choices and restaurants would be too detrimental.",
+    "intro": "Read the task again, then the answer. The **highlighted** words are useful language you can use in your own essays.",
+    "text": "These days food often travels many miles as farmers export their food around the world to ==satisfy consumer demand==. Although some people think stopping this practice would benefit the economy and the environment, I believe that the negative impacts ==would not justify such a change==.\n\nThe benefits of stopping the export of food ==are twofold==. ==In relation to== the environment, transporting food involves the use of thousands of lorries and many flights, which contributes to pollution given all the emissions this must produce everyday. This negatively affects people’s health and also may be leading to global warming. In addition to this, stopping the practice will mean that people then only buy local food, leading to ==a boost to local economies== as farmers will become profitable as they sell more.\n\nHowever, ==there are downsides to this==. A problem is that these days many countries, particularly developing countries, rely on exports of their produce. Countries often have acres and acres of plantations and crops that are only sold to foreign markets, and this provides an income to the farmers but it also provides work for thousands of local people around the world working on farms. Furthermore, people these days ==have become dependent on== ingredients from other countries and without it people could no longer cook or eat many of their favourite recipes and many restaurants that depend on food exports may go out of business.\n\nOn balance, I therefore believe that the advantages do not outweigh the disadvantages. Despite the fact that it may improve the environment, the negative economic impacts on farmers who export and their employees and the further impacts on food choices and restaurants would be too detrimental.",
     "words": "279 words"
+   },
+   {
+    "type": "chips",
+    "anchor": "xl-words",
+    "kicker": "Useful language",
+    "title": "Words to reuse",
+    "intro": "The highlighted expressions from this answer, in order. Say each one in a sentence about a different topic.",
+    "groups": [
+     {
+      "items": [
+       "satisfy consumer demand",
+       "would not justify such a change",
+       "are twofold",
+       "In relation to",
+       "a boost to local economies",
+       "there are downsides to this",
+       "have become dependent on"
+      ]
+     }
+    ]
    }
   ]
  },

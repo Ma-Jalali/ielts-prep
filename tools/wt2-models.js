@@ -17,7 +17,9 @@
    51 (advdis outweigh 451…): an answer's place in its kind and series gives its number, so add new answers at the end
    of their kind (or series) and never reorder them (the day id is the key of a student's "I have finished" tick).
    prompt is the task as on the exam paper, one string per line. words is counted from the answer. num is only a note
-   of where the answer comes from (its place in the source). Useful language can be marked ==like this==. */
+   of where the answer comes from (its place in the source). Useful expressions and collocations are marked ==like this==
+   (highlighted on the page, and listed again on the answer's own page as "Words to reuse"): keep to about six or seven an
+   answer, only ones a student can reuse in an essay on another topic. */
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const KINDS = {
@@ -43,9 +45,11 @@ data.forEach(m => {
     { type: 'text', anchor: 'xl-task', kicker: 'The task', title: 'The task', text: m.prompt.map(p => `*${p}*`).join('\n\n') },
     { type: 'model', anchor: 'xl-model', kicker: 'Model answer', title: m.title, intro: marked ? 'Read the task again, then the answer. The **highlighted** words are useful language you can use in your own essays.' : 'Read the task again, then the answer. Notice what each paragraph does.', text: m.paras.join('\n\n'), words: `${counted} words` }
   ];
+  const marks = []; m.paras.join(' ').replace(/==(.+?)==/g, (_, x) => { const t = x.trim().replace(/[,.;:]$/, ''); if (t && !marks.some(y => y.toLowerCase() === t.toLowerCase())) marks.push(t); });
+  if (marks.length) blocks.push({ type: 'chips', anchor: 'xl-words', kicker: 'Useful language', title: 'Words to reuse', intro: 'The highlighted expressions from this answer, in order. Say each one in a sentence about a different topic.', groups: [{ items: marks }] });
   const L = { id, week: 4, day, sheet: true, illus: 'books', title: m.title, duration: 'About 10 minutes',
     journey: `A model answer for ${k.name}. Read the task first, then the answer.`,
-    learn: { tags: ['Model answer', k.tag], jump: [['xl-task', 'The task', 'eye'], ['xl-model', 'Model answer', 'model']], blocks },
+    learn: { tags: ['Model answer', k.tag], jump: [['xl-task', 'The task', 'eye'], ['xl-model', 'Model answer', 'model'], ...(marks.length ? [['xl-words', 'Useful language', 'star']] : [])], blocks },
     sections: [{ id: 'learn', number: String(n).padStart(2, '0'), minutes: 10, tone: 'clay', art: 'essay', title: m.title, subtitle: `Model answer · ${tag}`,
       outcome: 'Study how a strong essay answers this task.',
       activities: [{ id: 'read', short: 'Read', minutes: 10, grouping: 'Alone', title: 'Read the model answer', goal: 'Study the task and the model answer.', blocks: [{ type: 'text', title: 'Model answer', text: m.title }] }] }],

@@ -25,6 +25,11 @@ window.DEC15_LESSON = {
     "xl-model",
     "Model answer",
     "model"
+   ],
+   [
+    "xl-words",
+    "Useful language",
+    "star"
    ]
   ],
   "blocks": [
@@ -40,9 +45,27 @@ window.DEC15_LESSON = {
     "anchor": "xl-model",
     "kicker": "Model answer",
     "title": "Employing older people",
-    "intro": "Read the task again, then the answer. Notice what each paragraph does.",
-    "text": "Some people believe that due to the rapid changes occurring in modern work places, it is better to employ younger than older people. I do not believe that this is the case.\n\nOne argument in support of younger employees is that older employees could be more set in their ways and potentially against any change. To an extent this may be true, but there are many flexible and intelligent workers over 50, while there are inflexible and narrow-minded younger ones. Attitude towards change is a result not of age but of personality type.\n\nThat said, physical changes occurring with age could mean certain jobs are more suited to a younger person. For instance, psychologists seem to be in agreement that memory declines with age for people not remaining mentally active. In high-tech industries such as computer programming, where it is so important to be able to work with so much information, numbers and calculations, being younger may be an advantage.\n\nHowever, older workers have a wide range of other positive attributes that they can bring to their working environment. Generally, they have more work experience than those who are younger. In addition, as can be seen with the trend of many department stores in the UK to take on older people, they are seen to be more reliable and respectful. These are important in any kind of working environment.\n\nIn conclusion, therefore, there is not the evidence to support employing young people as opposed to those over 50. It would seem that a mix of the best qualities of old and young is preferential in order to ensure the most productive environment evolves.",
+    "intro": "Read the task again, then the answer. The **highlighted** words are useful language you can use in your own essays.",
+    "text": "Some people believe that due to the rapid changes occurring in modern work places, it is better to employ younger than older people. I do not believe that this is the case.\n\nOne argument in support of younger employees is that older employees could be more ==set in their ways== and potentially against any change. ==To an extent this may be true==, but there are many flexible and intelligent workers over 50, while there are inflexible and narrow-minded younger ones. Attitude towards change is ==a result not of age but of personality type==.\n\nThat said, physical changes occurring with age could mean certain jobs are more suited to a younger person. For instance, psychologists seem to be in agreement that memory declines with age for people not remaining mentally active. In high-tech industries such as computer programming, where it is so important to be able to work with so much information, numbers and calculations, being younger ==may be an advantage==.\n\nHowever, older workers have ==a wide range of other positive attributes== that they can bring to their working environment. Generally, they have more work experience than those who are younger. In addition, as can be seen with the trend of many department stores in the UK to take on older people, they are seen to be more reliable and respectful. These are important in any kind of working environment.\n\nIn conclusion, therefore, there is not the evidence to support employing young people as opposed to those over 50. It would seem that a mix of the best qualities of old and young is preferential in order to ensure the most productive environment evolves.",
     "words": "273 words"
+   },
+   {
+    "type": "chips",
+    "anchor": "xl-words",
+    "kicker": "Useful language",
+    "title": "Words to reuse",
+    "intro": "The highlighted expressions from this answer, in order. Say each one in a sentence about a different topic.",
+    "groups": [
+     {
+      "items": [
+       "set in their ways",
+       "To an extent this may be true",
+       "a result not of age but of personality type",
+       "may be an advantage",
+       "a wide range of other positive attributes"
+      ]
+     }
+    ]
    }
   ]
  },

@@ -25,6 +25,11 @@ window.DEC15_LESSON = {
     "xl-model",
     "Model answer",
     "model"
+   ],
+   [
+    "xl-words",
+    "Useful language",
+    "star"
    ]
   ],
   "blocks": [
@@ -40,9 +45,29 @@ window.DEC15_LESSON = {
     "anchor": "xl-model",
     "kicker": "Model answer",
     "title": "Dying languages",
-    "intro": "Read the task again, then the answer. Notice what each paragraph does.",
-    "text": "There are thousands of languages in the world today. Some of them are strong languages spoken by many millions of people, while others are spoken by smaller groups of people, sometimes numbering in the hundreds. As languages die, benefits accrue to human society, but also drawbacks. It is certainly not advantageous for everybody everywhere.\n\nFrom a practical point of view, having fewer languages can lead to greater ease in communication. This is because when people share a language, then information and ideas can flow more easily, which is of utmost importance in a globalised world. In addition, there is an economic advantage, or economies of scale, since information can be presented in written form in greater bulk, meaning there is no need for translations, which can be costly. Thus, internationally, the flow of ideas and information is facilitated through the common language.\n\nThere is another side, though. First of all, those who have lost a language have also lost a culture, a way of expressing themselves, and a way of understanding the world and their experience of the world. They will never be able to express themselves fully in their new language. Secondly, the quality of communication in the common language is limited. The reason for this is that people are writing and reading in an acquired language, not the mother tongue. Also, this acquired language may simply be unable to express some of the culturally-bound ideas of the non-native speaker.\n\nIn brief, then, language death is a tragedy. Those whose language dies lose part of their identity, and a way to give expression to their deep thoughts and feelings. For the rest of the world, there is a loss of diversity. Along with the language, a whole culture and way of expressing this culture die. Things of deep human value that could be expressed before are now silenced.",
+    "intro": "Read the task again, then the answer. The **highlighted** words are useful language you can use in your own essays.",
+    "text": "There are thousands of languages in the world today. Some of them are strong languages spoken by many millions of people, while others are spoken by smaller groups of people, sometimes numbering in the hundreds. As languages die, ==benefits accrue to== human society, but also drawbacks. It is certainly not advantageous for everybody everywhere.\n\n==From a practical point of view==, having fewer languages can lead to greater ease in communication. This is because when people share a language, then information and ideas can flow more easily, which ==is of utmost importance== in a globalised world. In addition, there is an economic advantage, or ==economies of scale==, since information can be presented in written form in greater bulk, meaning there is no need for translations, which can be costly. Thus, internationally, the flow of ideas and information is facilitated through the common language.\n\n==There is another side, though==. First of all, those who have lost a language have also lost a culture, a way of expressing themselves, and a way of understanding the world and their experience of the world. They will never be able to express themselves fully in their new language. Secondly, the quality of communication in the common language is limited. The reason for this is that people are writing and reading in an acquired language, not the mother tongue. Also, this acquired language may simply be unable to express some of the culturally-bound ideas of the non-native speaker.\n\nIn brief, then, language death is a tragedy. Those whose language dies ==lose part of their identity==, and a way to give expression to their deep thoughts and feelings. For the rest of the world, there is ==a loss of diversity==. Along with the language, a whole culture and way of expressing this culture die. Things of deep human value that could be expressed before are now silenced.",
     "words": "309 words"
+   },
+   {
+    "type": "chips",
+    "anchor": "xl-words",
+    "kicker": "Useful language",
+    "title": "Words to reuse",
+    "intro": "The highlighted expressions from this answer, in order. Say each one in a sentence about a different topic.",
+    "groups": [
+     {
+      "items": [
+       "benefits accrue to",
+       "From a practical point of view",
+       "is of utmost importance",
+       "economies of scale",
+       "There is another side, though",
+       "lose part of their identity",
+       "a loss of diversity"
+      ]
+     }
+    ]
    }
   ]
  },

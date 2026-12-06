@@ -25,6 +25,11 @@ window.DEC15_LESSON = {
     "xl-model",
     "Model answer",
     "model"
+   ],
+   [
+    "xl-words",
+    "Useful language",
+    "star"
    ]
   ],
   "blocks": [
@@ -40,9 +45,29 @@ window.DEC15_LESSON = {
     "anchor": "xl-model",
     "kicker": "Model answer",
     "title": "Airline tax",
-    "intro": "Read the task again, then the answer. Notice what each paragraph does.",
-    "text": "Over recent years there has been an enormous increase in the amount of air traffic around the world resulting in various problems, and a major cause of this has been the growth of low-cost airlines. Although some people believe that taxes should be increased for air travel, I disagree.\n\nThose that support taxing airlines believe that this will result in a reduction in this type of travel and thus solve the problems of pollution, noise and construction. This is because a tax would make the cost of travelling more expensive, which will, they claim, lead to a decrease in demand. Proponents of this solution believe that taxes are fair because everyone has to pay them and it is a workable solution that will have the additional bonus of providing an income for the government.\n\nHowever, there are a number of reasons why this is not the right course of action. Firstly, a tax is not fair because it will adversely affect people on lower incomes. Such a tax would have to be a fixed amount paid equally whether you are rich or poor, which means that those on lower incomes would find it more difficult to travel, but it would likely have little effect on the lives of those with a higher income. In addition, such a tax would not work. For example, we have seen taxes increase in most countries on cars, but this has had little effect, with car use continuing to grow.\n\nTo sum up, it is evident that introducing heavy taxes on air travel is not fair or workable. If we continue to explore alternatives, we can continue to enjoy the benefits that air travel offers.",
+    "intro": "Read the task again, then the answer. The **highlighted** words are useful language you can use in your own essays.",
+    "text": "Over recent years there has been ==an enormous increase in== the amount of air traffic around the world resulting in various problems, and ==a major cause of== this has been the growth of low-cost airlines. Although some people believe that taxes should be increased for air travel, I disagree.\n\n==Those that support== taxing airlines believe that this will result in a reduction in this type of travel and thus solve the problems of pollution, noise and construction. This is because a tax would make the cost of travelling more expensive, which will, they claim, ==lead to a decrease in demand==. Proponents of this solution believe that taxes are fair because everyone has to pay them and it is ==a workable solution== that will have the additional bonus of providing an income for the government.\n\nHowever, there are a number of reasons why this is not ==the right course of action==. Firstly, a tax is not fair because it will ==adversely affect== people on lower incomes. Such a tax would have to be a fixed amount paid equally whether you are rich or poor, which means that those on lower incomes would find it more difficult to travel, but it would likely have little effect on the lives of those with a higher income. In addition, such a tax would not work. For example, we have seen taxes increase in most countries on cars, but this has had little effect, with car use continuing to grow.\n\nTo sum up, it is evident that introducing heavy taxes on air travel is not fair or workable. If we continue to explore alternatives, we can continue to enjoy the benefits that air travel offers.",
     "words": "280 words"
+   },
+   {
+    "type": "chips",
+    "anchor": "xl-words",
+    "kicker": "Useful language",
+    "title": "Words to reuse",
+    "intro": "The highlighted expressions from this answer, in order. Say each one in a sentence about a different topic.",
+    "groups": [
+     {
+      "items": [
+       "an enormous increase in",
+       "a major cause of",
+       "Those that support",
+       "lead to a decrease in demand",
+       "a workable solution",
+       "the right course of action",
+       "adversely affect"
+      ]
+     }
+    ]
    }
   ]
  },

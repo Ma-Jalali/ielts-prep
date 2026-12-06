@@ -482,7 +482,6 @@ a.sk-row:hover .sk-n:not(.is-done) { background: var(--accent); color: #fff; }
 .ma-fig { margin: 0; position: sticky; top: calc(var(--fold-top, 80px) + 14px); display: grid; gap: 6px; justify-items: center; }
 .ma-fig figcaption { font-size: .76rem; color: var(--muted, #5a6382); }
 .ma-two.is-one { grid-template-columns: minmax(0, 1fr); }   /* an essay: no chart beside it */
-.ma-two.is-one .ma-paper { max-width: 78ch; }
 /* a group with two series (Advantages and disadvantages, Cause essays): each series under its own heading */
 .ma-series + .ma-series { margin-top: 26px; padding-top: 22px; border-top: 1px dashed var(--line, #d9dce6); }
 .ma-series { display: grid; gap: 10px; }

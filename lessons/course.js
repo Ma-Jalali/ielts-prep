@@ -438,7 +438,7 @@ window.DEC15_COURSE = {
         /* Model answers, one group for each kind of essay. The pages are built by tools/wt2-models.js from
            tools/data/wt2-models.json. A group with "series" shows its answers under two headings: the second series
            starts at number 51 of the group. Never change a base or a "from" once students have started. */
-        { id: 'practise', title: 'Model answers', icon: 'model', blurb: 'Model answers for each kind of essay: choose a kind of essay, then a model answer. Read the task first, then see how the answer is built.', groups: [
+        { id: 'practise', title: 'Model answers', icon: 'model', blurb: 'Model answers for each kind of essay: choose a kind of essay, then a model answer. Read the task first, then the answer: a few useful expressions are highlighted in each.', groups: [
           { id: 'opinion', title: 'Opinion essays', sub: 'Agree or disagree?', base: 100, size: 99, open: true, noun: 'Model answer', inline: 'lessons/b2/writing-task2/wt2-models-data.js', learn: 'ieb2w4d6' },
           { id: 'discussion', title: 'Discussion essays', sub: 'Two views and your own opinion', base: 200, size: 99, open: true, noun: 'Model answer', inline: 'lessons/b2/writing-task2/wt2-models-data.js', learn: 'ieb2w4d7' },
           { id: 'problem', title: 'Problem and solution essays', sub: 'Problems and how to solve them', base: 300, size: 99, open: true, noun: 'Model answer', inline: 'lessons/b2/writing-task2/wt2-models-data.js', learn: 'ieb2w4d8' },

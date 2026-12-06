@@ -25,6 +25,11 @@ window.DEC15_LESSON = {
     "xl-model",
     "Model answer",
     "model"
+   ],
+   [
+    "xl-words",
+    "Useful language",
+    "star"
    ]
   ],
   "blocks": [
@@ -40,9 +45,29 @@ window.DEC15_LESSON = {
     "anchor": "xl-model",
     "kicker": "Model answer",
     "title": "Working from home",
-    "intro": "Read the task again, then the answer. Notice what each paragraph does.",
-    "text": "In the present age it is common for people to work from home because of advances in technology. On balance, I would argue that this has more negative impacts than positive.\n\nOne advantage of working from home is the freedom it provides. Home workers can organise their work around their home life as they can stop or start work as they please, and thus if, for example, they have children, they can easily arrange to take them and pick them up from school. They can also undertake any other tasks that they need to do during the day, such as doing the laundry or shopping, and then finish work later. Overall then, employees have more control over their lives.\n\nDespite these positive factors, however, there are a number of disadvantages. The first of these is the fact that those who work at home nearly all the time will not be mixing with colleagues. When people are at work, they are always surrounded by others, but at home, an employee is likely to be alone most of the time. This may lead to feelings of loneliness due to a lack of interaction.\n\nAnother drawback is the fact that one may have less influence in the company. It is often the case that important decisions arise on the spur of the moment as unexpected issues arise. If an employee is not there, others may have to step in. If this occurs on a regular basis, the employee’s contribution to the company may decline, meaning a higher probability of getting overlooked for things such as promotion.\n\nIn conclusion, although there are positives and negatives related to working from home, there are more negative impacts. Employees should therefore consider carefully whether working from home is the best choice.",
+    "intro": "Read the task again, then the answer. The **highlighted** words are useful language you can use in your own essays.",
+    "text": "In the present age it is common for people to work from home because of advances in technology. ==On balance==, I would argue that this has more negative impacts than positive.\n\n==One advantage of working from home is== the freedom it provides. Home workers can organise their work around their home life as they can stop or start work as they please, and thus if, for example, they have children, they can easily arrange to take them and pick them up from school. They can also undertake any other tasks that they need to do during the day, such as doing the laundry or shopping, and then finish work later. Overall then, employees ==have more control over their lives==.\n\n==Despite these positive factors==, however, there are a number of disadvantages. The first of these is the fact that those who work at home nearly all the time will not be mixing with colleagues. When people are at work, they are always surrounded by others, but at home, an employee is likely to be alone most of the time. This may lead to feelings of loneliness due to ==a lack of interaction==.\n\nAnother drawback is the fact that one may have less influence in the company. It is often the case that important decisions arise ==on the spur of the moment== as unexpected issues arise. If an employee is not there, others may have to step in. If this occurs on a regular basis, the employee’s contribution to the company may decline, meaning a higher probability of ==getting overlooked for== things such as promotion.\n\nIn conclusion, although there are positives and negatives related to working from home, there are more negative impacts. Employees should therefore consider carefully whether working from home is the best choice.",
     "words": "294 words"
+   },
+   {
+    "type": "chips",
+    "anchor": "xl-words",
+    "kicker": "Useful language",
+    "title": "Words to reuse",
+    "intro": "The highlighted expressions from this answer, in order. Say each one in a sentence about a different topic.",
+    "groups": [
+     {
+      "items": [
+       "On balance",
+       "One advantage of working from home is",
+       "have more control over their lives",
+       "Despite these positive factors",
+       "a lack of interaction",
+       "on the spur of the moment",
+       "getting overlooked for"
+      ]
+     }
+    ]
    }
   ]
  },

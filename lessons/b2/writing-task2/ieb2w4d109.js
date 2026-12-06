@@ -25,6 +25,11 @@ window.DEC15_LESSON = {
     "xl-model",
     "Model answer",
     "model"
+   ],
+   [
+    "xl-words",
+    "Useful language",
+    "star"
    ]
   ],
   "blocks": [
@@ -40,9 +45,29 @@ window.DEC15_LESSON = {
     "anchor": "xl-model",
     "kicker": "Model answer",
     "title": "Banning smoking in public places",
-    "intro": "Read the task again, then the answer. Notice what each paragraph does.",
-    "text": "Medical studies have shown that smoking not only leads to health problems for the smoker, but also for people close by. As a result of this, many believe that smoking should not be allowed in public places. Although there are arguments on both sides, I strongly agree that a ban is the most appropriate course of action.\n\nOpponents of such a ban argue against it for several reasons. Firstly, they say that passive smokers make the choice to breathe in other people’s smoke by going to places where it is allowed. If they would prefer not to smoke passively, then they do not need to visit places where smoking is permitted. In addition, they believe a ban would possibly drive many bars and pubs out of business as smokers would not go there anymore. They also argue it is a matter of freedom of choice. Smoking is not against the law, so individuals should have the freedom to smoke where they wish.\n\nHowever, there are more convincing arguments in favour of a ban. First and foremost, it has been proven that tobacco consists of carcinogenic compounds which cause serious harm to a person’s health, not only the smoker. Anyone around them can develop cancers of the lungs, mouth and throat, and other sites in the body. It is simply not fair to impose this upon another person. It is also the case that people’s health is more important than businesses. In any case, pubs and restaurants could adapt to a ban by, for example, allowing smoking areas.\n\nIn conclusion, it is clear that it should be made illegal to smoke in public places. This would improve the health of thousands of people, and that is most definitely a positive development.",
+    "intro": "Read the task again, then the answer. The **highlighted** words are useful language you can use in your own essays.",
+    "text": "Medical studies have shown that smoking not only ==leads to health problems== for the smoker, but also for people close by. As a result of this, many believe that smoking should not be allowed in public places. Although there are arguments on both sides, I strongly agree that a ban is ==the most appropriate course of action==.\n\n==Opponents of such a ban== argue against it for several reasons. Firstly, they say that passive smokers make the choice to breathe in other people’s smoke by going to places where it is allowed. If they would prefer not to smoke passively, then they do not need to visit places where smoking is permitted. In addition, they believe a ban would possibly drive many bars and pubs ==out of business== as smokers would not go there anymore. They also argue it is ==a matter of freedom of choice==. Smoking is not against the law, so individuals should have the freedom to smoke where they wish.\n\nHowever, ==there are more convincing arguments in favour of== a ban. First and foremost, it has been proven that tobacco consists of carcinogenic compounds which cause serious harm to a person’s health, not only the smoker. Anyone around them can develop cancers of the lungs, mouth and throat, and other sites in the body. ==It is simply not fair to== impose this upon another person. It is also the case that people’s health is more important than businesses. In any case, pubs and restaurants could adapt to a ban by, for example, allowing smoking areas.\n\nIn conclusion, it is clear that it should be made illegal to smoke in public places. This would improve the health of thousands of people, and that is most definitely a positive development.",
     "words": "290 words"
+   },
+   {
+    "type": "chips",
+    "anchor": "xl-words",
+    "kicker": "Useful language",
+    "title": "Words to reuse",
+    "intro": "The highlighted expressions from this answer, in order. Say each one in a sentence about a different topic.",
+    "groups": [
+     {
+      "items": [
+       "leads to health problems",
+       "the most appropriate course of action",
+       "Opponents of such a ban",
+       "out of business",
+       "a matter of freedom of choice",
+       "there are more convincing arguments in favour of",
+       "It is simply not fair to"
+      ]
+     }
+    ]
    }
   ]
  },

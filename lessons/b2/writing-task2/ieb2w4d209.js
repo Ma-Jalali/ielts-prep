@@ -25,6 +25,11 @@ window.DEC15_LESSON = {
     "xl-model",
     "Model answer",
     "model"
+   ],
+   [
+    "xl-words",
+    "Useful language",
+    "star"
    ]
   ],
   "blocks": [
@@ -40,9 +45,29 @@ window.DEC15_LESSON = {
     "anchor": "xl-model",
     "kicker": "Model answer",
     "title": "Formal and informal education",
-    "intro": "Read the task again, then the answer. Notice what each paragraph does.",
-    "text": "While some people are of the opinion that the optimum time for children to begin their formal education is as soon as possible, others disagree and believe that it should not commence until they are aged 7. Personally, I believe that later is better.\n\nThose who argue for beginning earlier base this on several reasons. Firstly, they believe that the earlier a child starts to learn, the better their intelligence will be. This is because they will have a head-start over those starting later who will fall behind. Another reason is that children will learn to be competitive, independent, and motivated as they aim to get the best scores and to complete their homework on their own. These are strong arguments in a world which these days rewards the highest achievers with the best jobs.\n\nDespite these arguments, I believe starting at age 7 is the right choice. This is due to the fact that over-burdening them with academic study and trying to beat others simply leads to stress. This is not a good situation for the very young, who should be encouraged to enjoy their lives not compete with their peers. Also focusing on play-based programmes at home or elsewhere develops cognitive abilities most effectively. For example, in countries such as Sweden and Finland children start formal education later and they have shown better schooling results than many other countries. Thus, there is clear evidence of its benefits.\n\nIn conclusion, I think that children should start school later because they can learn more through play-based activities than formal education. Formal education at an early age simply leads to stress and does not help children achieve higher grades long-term.",
+    "intro": "Read the task again, then the answer. The **highlighted** words are useful language you can use in your own essays.",
+    "text": "While some people are of the opinion that ==the optimum time for== children to begin their formal education is as soon as possible, others disagree and believe that it should not commence until they are aged 7. Personally, I believe that later is better.\n\nThose who argue for beginning earlier ==base this on several reasons==. Firstly, they believe that the earlier a child starts to learn, the better their intelligence will be. This is because they will ==have a head-start over== those starting later who will fall behind. Another reason is that children will learn to be competitive, independent, and motivated as they aim to get the best scores and to complete their homework on their own. These are strong arguments in a world which these days rewards ==the highest achievers== with the best jobs.\n\nDespite these arguments, I believe starting at age 7 is the right choice. This is due to the fact that ==over-burdening them with== academic study and trying to beat others simply leads to stress. This is not a good situation for the very young, who should be encouraged to enjoy their lives not compete with their peers. Also focusing on play-based programmes at home or elsewhere ==develops cognitive abilities== most effectively. For example, in countries such as Sweden and Finland children start formal education later and they have shown better schooling results than many other countries. Thus, ==there is clear evidence of its benefits==.\n\nIn conclusion, I think that children should start school later because they can learn more through play-based activities than formal education. Formal education at an early age simply leads to stress and does not help children achieve higher grades long-term.",
     "words": "279 words"
+   },
+   {
+    "type": "chips",
+    "anchor": "xl-words",
+    "kicker": "Useful language",
+    "title": "Words to reuse",
+    "intro": "The highlighted expressions from this answer, in order. Say each one in a sentence about a different topic.",
+    "groups": [
+     {
+      "items": [
+       "the optimum time for",
+       "base this on several reasons",
+       "have a head-start over",
+       "the highest achievers",
+       "over-burdening them with",
+       "develops cognitive abilities",
+       "there is clear evidence of its benefits"
+      ]
+     }
+    ]
    }
   ]
  },
