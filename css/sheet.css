@@ -1028,3 +1028,6 @@ details:not(.is-long) > .fold-end { display: none; }
 details.is-flash > summary { animation: foldFlash 1.4s ease-out; }
 @keyframes foldFlash { 0%, 35% { background: color-mix(in srgb, var(--xs-acc, #e2552f) 22%, #fff); } }
 @media (prefers-reduced-motion: reduce) { details.is-flash > summary, .xl-fold-in, .xl-ex-in { animation: none; } }
+
+/* Writing Task 1 · Model answers (tools/wt1-models.js): the chart from the teacher's booklet, on white, not too wide */
+.xl-img.is-chart img { width: auto; max-width: min(100%, 760px); padding: 14px; background: #fff; }

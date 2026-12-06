@@ -342,8 +342,16 @@ window.DEC15_COURSE = {
       sections: [
         { id: 'learn', title: 'Learn', icon: 'book', blurb: 'Lessons: how Task 1 works, then one lesson for each kind of chart or diagram, each with a video, training and model answers.', groups: [
           { id: 'learn', title: 'Lessons', base: 0, size: 9, map: true, slots: ['Introduction to Task 1', 'Line graphs', 'Bar charts', 'Pie charts', 'Tables', 'Two different charts', 'Process diagrams', 'Maps', 'Overview'] }] },
-        { id: 'practise', title: 'Practise', icon: 'target', blurb: 'Writing tasks to practise, with tips and model answers.', groups: [
-          { id: 'tasks', title: 'Tasks', base: 100, size: 99, open: true, noun: 'Task' }] }
+        /* Model answers: the teacher's samples ("Classified & Standard Samples - Task 1 (AC)"), one kind of chart each.
+           The pages are built by tools/wt1-models.js from tools/data/wt1-models.json. */
+        { id: 'practise', title: 'Model answers', icon: 'model', blurb: 'Model answers for each kind of chart, with the useful language highlighted: choose a kind of chart, then a model answer.', groups: [
+          { id: 'line', title: 'Line graphs', sub: 'Changes over time', base: 100, size: 99, open: true, noun: 'Model answer', learn: 'ieb2w3d2' },
+          { id: 'bar', title: 'Bar charts', sub: 'Comparing amounts', base: 200, size: 99, open: true, noun: 'Model answer', learn: 'ieb2w3d3' },
+          { id: 'pie', title: 'Pie charts', sub: 'Proportions and percentages', base: 300, size: 99, open: true, noun: 'Model answer', learn: 'ieb2w3d4' },
+          { id: 'table', title: 'Tables', sub: 'Choosing the key numbers', base: 400, size: 99, open: true, noun: 'Model answer', learn: 'ieb2w3d5' },
+          { id: 'mixed', title: 'Two different charts', sub: 'Linking two charts', base: 500, size: 99, open: true, noun: 'Model answer', learn: 'ieb2w3d6' },
+          { id: 'process', title: 'Process diagrams', sub: 'Stages in order', base: 600, size: 99, open: true, noun: 'Model answer', learn: 'ieb2w3d7' },
+          { id: 'maps', title: 'Maps', sub: 'How a place has changed', base: 700, size: 99, open: true, noun: 'Model answer', learn: 'ieb2w3d8' }] }
       ],
       days: [
         { id: 'ieb2w3d1', day: 1, status: 'ready', title: 'Introduction to Task 1', sub: 'The task, the marking and the four-paragraph plan', art: 'chart', parts: ['Lesson 1'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task1/ieb2w3d1.js'] },
@@ -355,14 +363,24 @@ window.DEC15_COURSE = {
         { id: 'ieb2w3d7', day: 7, status: 'ready', title: 'Process diagrams', sub: 'Stages, sequencing words and the passive', art: 'chart', parts: ['Lesson 7'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task1/ieb2w3d7.js'] },
         { id: 'ieb2w3d8', day: 8, status: 'ready', title: 'Maps', sub: 'How a place has changed', art: 'chart', parts: ['Lesson 8'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task1/ieb2w3d8.js'] },
         { id: 'ieb2w3d9', day: 9, status: 'ready', title: 'Overview', sub: 'Writing the overview paragraph: the key to band 7', art: 'chart', parts: ['Lesson 9'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task1/ieb2w3d9.js'] },
+        /* wt1-models:start (built by tools/wt1-models.js: do not edit by hand) */
+        /* wt1-models:end */
       ] },
     { n: 4, theme: 'Writing Task 2', color: '#c2185b', group: 'skills', art: 'essay', short: 'Writing Task 2', tag: '250+ words · about 40 minutes', tone: 'clay', folder: 'lessons/b2/writing-task2', summary: '', 
       /* pages are built in Studio and published online (table ielts_pages): an open group lists only the pages that exist */
       sections: [
         { id: 'learn', title: 'Learn', icon: 'book', blurb: 'Lessons: how Task 2 works and how to write it well.', groups: [
           { id: 'learn', title: 'Lessons', base: 0, size: 99, open: true, noun: 'Lesson' }] },
-        { id: 'practise', title: 'Practise', icon: 'target', blurb: 'Writing tasks to practise, with tips and model answers.', groups: [
-          { id: 'tasks', title: 'Tasks', base: 100, size: 99, open: true, noun: 'Task' }] }
+        /* Model answers: the teacher's samples ("Classified & Standard Samples - Task 1 (AC)"), one kind of chart each.
+           The pages are built by tools/wt1-models.js from tools/data/wt1-models.json. */
+        { id: 'practise', title: 'Model answers', icon: 'model', blurb: 'Model answers for each kind of chart, with the useful language highlighted: choose a kind of chart, then a model answer.', groups: [
+          { id: 'line', title: 'Line graphs', sub: 'Changes over time', base: 100, size: 99, open: true, noun: 'Model answer', learn: 'ieb2w3d2' },
+          { id: 'bar', title: 'Bar charts', sub: 'Comparing amounts', base: 200, size: 99, open: true, noun: 'Model answer', learn: 'ieb2w3d3' },
+          { id: 'pie', title: 'Pie charts', sub: 'Proportions and percentages', base: 300, size: 99, open: true, noun: 'Model answer', learn: 'ieb2w3d4' },
+          { id: 'table', title: 'Tables', sub: 'Choosing the key numbers', base: 400, size: 99, open: true, noun: 'Model answer', learn: 'ieb2w3d5' },
+          { id: 'mixed', title: 'Two different charts', sub: 'Linking two charts', base: 500, size: 99, open: true, noun: 'Model answer', learn: 'ieb2w3d6' },
+          { id: 'process', title: 'Process diagrams', sub: 'Stages in order', base: 600, size: 99, open: true, noun: 'Model answer', learn: 'ieb2w3d7' },
+          { id: 'maps', title: 'Maps', sub: 'How a place has changed', base: 700, size: 99, open: true, noun: 'Model answer', learn: 'ieb2w3d8' }] }
       ],
       days: [] },
     { n: 5, theme: 'Speaking', color: '#7a4fd0', group: 'skills', art: 'discussion', short: 'Speaking', tag: 'Parts 1, 2 and 3', tone: 'plum', folder: 'lessons/b2/speaking', summary: '', days: [] },

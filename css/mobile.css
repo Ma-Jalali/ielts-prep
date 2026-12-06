@@ -120,6 +120,8 @@ body.side-open .m-mini, body.m-view-open .m-mini { display: none; }
   .sk-tab small { display: none; }
   .sk-tab.is-on { background: #fff; color: color-mix(in srgb, var(--accent) 85%, #18213f); box-shadow: 0 1px 3px rgba(24, 33, 63, .16), 0 1px 1px rgba(24, 33, 63, .06) !important; }
   .sk-tab:not(.is-on) { color: #5a6382; }
+  .sk-tabs .sk-tab.is-on { background: none; box-shadow: none !important; }   /* the white pill is .sk-ink, which slides */
+  .sk-ink { border-radius: 11px; background: #fff; box-shadow: 0 1px 3px rgba(24, 33, 63, .16), 0 1px 1px rgba(24, 33, 63, .06); }
   .sec-page .sec-blurb { display: none; }
 
   /* Part 1–4: four tiles in one row, each icon in a ring that fills with the student's progress; sticky under the control */

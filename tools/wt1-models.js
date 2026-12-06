@@ -1,0 +1,54 @@
+/* Writing Task 1 · Model answers: builds one page for each model answer from tools/data/wt1-models.json.
+
+   node tools/wt1-models.js
+
+   For each answer it writes lessons/b2/writing-task1/ieb2w3dNNN.js (a Learn-style page: the task and its chart, the model
+   answer with the useful language highlighted, and that language again as a list), and it rewrites the list of these pages
+   in lessons/course.js, between the lines "wt1-models:start" and "wt1-models:end".
+
+   Data, one object per answer, in the order they should appear:
+     { "kind": "line", "num": 3, "title": "Fish and meat consumption", "prompt": "The graph below shows …",
+       "paras": ["The graph ==illustrates changes in== …", "…"], "words": 174, "img": "s03.png", "alt": "…" }
+   kind is one of the groups of the Model answers section (line, bar, pie, table, mixed, process, maps). Each kind has its
+   own hundred of day numbers (line 101…, bar 201…): an answer's place in its kind gives its number, so add new answers at
+   the end of their kind and never reorder them (the day id is the key of a student's "I have finished" tick).
+   Underlined phrases of the teacher's booklet are marked ==like this== (highlighted on the page).
+   The charts are in assets/lessons/wt1/models/ (cropped from the teacher's scanned booklet). */
+const fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..');
+const KINDS = {
+  line: { base: 100, name: 'line graph', tag: 'Line graph', illus: 'survey' },
+  bar: { base: 200, name: 'bar chart', tag: 'Bar chart', illus: 'laptop' },
+  pie: { base: 300, name: 'pie chart', tag: 'Pie chart', illus: 'science' },
+  table: { base: 400, name: 'table', tag: 'Table', illus: 'books' },
+  mixed: { base: 500, name: 'task with two different charts', tag: 'Two different charts', illus: 'grad' },
+  process: { base: 600, name: 'process diagram', tag: 'Process diagram', illus: 'science' },
+  maps: { base: 700, name: 'map', tag: 'Maps', illus: 'map' }
+};
+const data = JSON.parse(fs.readFileSync(path.join(__dirname, 'data/wt1-models.json'), 'utf8'));
+const seen = {}, days = [];
+data.forEach(m => {
+  const k = KINDS[m.kind]; if (!k) throw new Error(`Unknown kind "${m.kind}" (sample ${m.num})`);
+  seen[m.kind] = (seen[m.kind] || 0) + 1;
+  const n = seen[m.kind], day = k.base + n, id = `ieb2w3d${day}`;
+  const marks = []; m.paras.join(' ').replace(/==(.+?)==/g, (_, x) => { const t = x.trim().replace(/[,.;:]$/, ''); if (t && !marks.some(y => y.toLowerCase() === t.toLowerCase())) marks.push(t); });
+  const blocks = [
+    { type: 'image', anchor: 'xl-task', kicker: 'The task', intro: `*${m.prompt}*`, src: `assets/lessons/wt1/models/${m.img}`, alt: m.alt || `The ${k.name} for this task: ${m.title}.`, size: 'chart' },
+    { type: 'model', anchor: 'xl-model', kicker: 'Model answer', title: m.title, intro: marks.length ? 'Read it with the chart beside you. The **highlighted** words are useful language you can use in your own answers.' : 'Read it with the chart beside you.', text: m.paras.join('\n\n'), words: m.words ? `${m.words} words` : '' }
+  ];
+  if (marks.length) blocks.push({ type: 'chips', anchor: 'xl-words', kicker: 'Useful language', title: 'Words to reuse', intro: 'The highlighted words from this answer, in order. Say each one in a sentence about a different chart.', groups: [{ items: marks }] });
+  const L = { id, week: 3, day, sheet: true, illus: k.illus, title: m.title, duration: 'About 10 minutes',
+    journey: `A model answer for a ${k.name}. Look at the task and the chart first, then read the answer and notice the highlighted language.`,
+    learn: { tags: ['Model answer', k.tag], blocks } };
+  const head = `/* IELTS · Writing Task 1 (Academic) · Model answers · ${k.tag} ${n} — ${m.title}.
+   Built by tools/wt1-models.js from tools/data/wt1-models.json (sample ${m.num} of the teacher's booklet "Classified & Standard
+   Samples - Task 1 (AC)"): change the data and run it again rather than editing this file. The id is the key of a student's
+   "I have finished" tick: never rename it. */\n`;
+  fs.writeFileSync(path.join(ROOT, `lessons/b2/writing-task1/${id}.js`), head + 'window.DEC15_LESSON = ' + JSON.stringify(L, null, 1) + ';\n');
+  days.push(`        { id: '${id}', day: ${day}, status: 'ready', title: ${JSON.stringify(m.title)}, sub: '${k.tag}', art: 'chart', parts: ['Model answer ${n}'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task1/${id}.js'] },`);
+});
+const cf = path.join(ROOT, 'lessons/course.js'), src = fs.readFileSync(cf, 'utf8');
+const re = /(\/\* wt1-models:start[^\n]*\n)[\s\S]*?(\s*\/\* wt1-models:end)/;
+if (!re.test(src)) throw new Error('lessons/course.js: the wt1-models:start / wt1-models:end lines are missing');
+fs.writeFileSync(cf, src.replace(re, (_, a, b) => a + days.join('\n') + b));
+console.log(`${days.length} model answers: ${Object.entries(seen).map(([k, v]) => `${k} ${v}`).join(', ')}`);
