@@ -627,5 +627,128 @@
   ],
   "words": 178,
   "img": "s56.svg"
+ },
+ {
+  "kind": "process",
+  "num": 79,
+  "title": "Production of photographs using digital equipment",
+  "prompt": "The diagram below shows how photographs can be produced using digital photographic equipment.",
+  "paras": [
+   "In order to produce photographs from a digital camera, three pieces of equipment are needed: the camera, computer and a printer.",
+   "==In the first part of the process==, the image is recorded by the digital camera using a smart card. The image is ==then== downloaded onto a computer. Here the image can be shown on the screen and edited. The picture may be cut so that less interesting parts are removed, and the quality of the picture can be improved. ==In addition==, the sizing of the picture can be changed so that it is larger or smaller.",
+   "==When== the editing has been completed, the picture can be transmitted in three different ways. It could be sent to other people electronically in an e-mail, or it could be stored on the computer itself or on a CD.",
+   "==Alternatively==, the image can be sent to a printer for printing on photographic paper. The image may be printed either in colour or in black and white in order to produce the finished photograph on paper.",
+   "==Overall==, the diagram shows that this process is carried out in three main stages, using the camera, the computer and the printer."
+  ],
+  "words": 195,
+  "img": "s79.svg"
+ },
+ {
+  "kind": "process",
+  "num": 80,
+  "title": "Dry method of coffee production",
+  "prompt": "The process below shows how coffee is sometimes produced.",
+  "paras": [
+   "These stages show the method by which coffee can be produced. This is the dry method. ==First== the beans are sorted by hand and ==then== cleaned using a sieve, ==next== they are laid out on concrete or bricks to be dried in the sun. ==While== they are drying, they are raked and turned to get an even drying process. This process can take up to four weeks. ==After this==, they are stored in a silo before being sent to the mill. Once they are transported to the mill, they are hulled by a machine so that the outer layers are removed. ==Then== they are graded for quality, as not all the beans will be the same. Once they have been graded, they are bagged and sent to companies which sell the coffee commercially. It is ==at this stage==, when they have been sent to the commercial companies, that the beans are roasted and packaged for sale to the general public."
+  ],
+  "words": 160,
+  "img": "s80.svg"
+ },
+ {
+  "kind": "process",
+  "num": 83,
+  "title": "Sugar production from sugar beets",
+  "prompt": "The diagram below shows how sugar is produced from sugar beets.",
+  "paras": [
+   "The diagram shows the process of extracting sugar from beets. ==First==, the sugar beets arrive at the plant and are unloaded from the trucks. They are dirty because they have come straight from the farm, so they are shaken in order to remove the dirt and then washed in a machine called a beet washer.",
+   "==Next==, the beets are cut up into small pieces, which are called cossettes. ==After this==, sugar is drawn from the beets using hot water, which makes a kind of sugar 'juice'. As this juice may still be dirty, milk of lime is added in order to clean it. The mixture is ==then== filtered so that the milk of lime can be removed. ==Following this==, the sugar juice is heated several times, which evaporates the water. This results in a purer sugar solution.",
+   "==Finally==, the sugar is boiled and spun in a centrifuge to create crystals."
+  ],
+  "words": 150,
+  "img": "s83.svg"
+ },
+ {
+  "kind": "process",
+  "num": 84,
+  "title": "Recycling of aluminum cans",
+  "prompt": "The diagram shows the recycling process of aluminum cans.",
+  "paras": [
+   "The flowchart shows how aluminum cans are recycled. ==First==, the cans need to be taken to special collection centres instead of being thrown away with the normal refuse. The cans are collected from here and taken to a factory where they are ==first== sorted and ==then== cleaned. ==Next==, the cans are shredded and crushed in a special machine until they form one solid block. The metal is ==then== heated to a high enough temperature to allow the aluminum to melt. It is ==then== rolled out flat to a thickness of between 2.5 mm and 6 mm, depending on what it is going to be used for. The aluminum is now ready to be recycled into new packaging, such as drink containers. ==Finally==, the new cans are delivered to a soft drinks factory where they are filled. The cans can now be sold to the public and reused. In the UK, 74 percent of aluminum cans that are sold are recycled."
+  ],
+  "words": 160,
+  "img": "s84.svg"
+ },
+ {
+  "kind": "process",
+  "num": 85,
+  "title": "Making a daily newspaper",
+  "prompt": "The diagram below shows how a daily newspaper is made.",
+  "paras": [
+   "To create a daily newspaper the necessary material is taken from two sources, timber and recycled paper, ==and then== passed through a series of machines. Trees are cut down to provide timber. In the first machine, the bark is removed and ==then== the timber is chopped up into small pieces. These chippings are put into a mechanical refiner, and ==subsequently== a Hydrapulper where they are mixed with water and made into a pulp. ==At the next stage==, the pulp is put into a blend chest where it is mixed with pulp from recycled paper. The mixture is ==then== refined, cleaned and screened, before going into a large piece of machinery where it is made into rolls of paper. ==Once== the newspaper has been printed, it is distributed. After the reader has finished with the paper, it is recycled. The recycling ==process first involves== the paper being put into a Hydrapulper to turn it into a pulp.",
+   "A de-inking cell ==then== extracts the ink. ==After that==, the solution is put into the blend chest, and the whole process is repeated."
+  ],
+  "words": 178,
+  "img": "s85.svg"
+ },
+ {
+  "kind": "process",
+  "num": 86,
+  "title": "Recycling waste paper",
+  "prompt": "The diagram below shows how waste paper is recycled to make better quality paper.",
+  "paras": [
+   "==In order to== make better quality paper from waste paper, the following process takes place:",
+   "==First of all==, the paper is collected. ==After== this it is very important that paper clips, plastic and staples are removed. The waste paper is ==then== sorted into specific categories such as newspapers, computer paper and magazines. ==Next==, the ink must be removed. This is done by soaking the paper and ==then== breaking it up in large washers and adding chemicals. Depending on the end paper product, other materials are added such as bleach or dyes as well as other chemicals. The materials are ==then== passed through a heavy roller which squeezes out all the water ==before== the pulp is pressed and flattened into thin sheets. ==After that== these sheets are dried in furnaces and the final paper product is polished and treated before being cut into sheets or rolls. ==Finally==, the product is packaged for distribution."
+  ],
+  "words": 150,
+  "img": "s86.svg"
+ },
+ {
+  "kind": "process",
+  "num": 87,
+  "title": "Production of a lead pencil",
+  "prompt": "The diagram below shows the production of a lead pencil.",
+  "paras": [
+   "The picture shows how pencils are produced from logs and leads. ==On the whole==, the process is ==not only== efficient, because all parts of the tree are used ==but also== eco-friendly. ==First==, the seeds are cultivated in nurseries before being planted four months later. ==After three years== the plantation is thinned facilitating the growth and improving the quality of the wood. Once the trees are fourteen years old, they are now ready to be used for the manufacturing of pencils and so are cut down to make logs. The wood obtained is cut into thin pieces, treated to become dry, and ==then== left sixty days before being used for the production of pencils. ==At this stage==, a groove is cut into the slat and a special glue is injected. ==After that==, a black lead is put into the slat followed by the placement of an empty slat on top to form a sandwich which is heated and hard-pressed. By this action the two slats are converted into one piece which is ==then== cut to produce individual pencils which in turn are ==finally== painted, sharpened and stamped before reaching the consumers."
+  ],
+  "words": 190,
+  "img": "s87.svg"
+ },
+ {
+  "kind": "process",
+  "num": 88,
+  "title": "Pencil making",
+  "prompt": "The following diagram shows how pencils are manufactured.",
+  "paras": [
+   "Pencils are made from graphite and wood. ==During the manufacturing process==, ground graphite is ==first== mixed with clay and water to make dough. Once the dough has reached the required consistency, it is passed through a forming press and emerges as a long, thin rod. This rod is ==then== cut into pencil-length pieces called leads, and these are allowed to dry. ==After== drying, the leads are placed in an oven and heated to 800 degrees Celsius.",
+   "==Meanwhile==, the pencil case is prepared, wood is sawn into wide slats, and a number of grooves are cut lengthwise into each one. ==Next==, a layer of glue is applied, and a pencil lead is placed in each groove. Another slat is ==then== placed on top, making a sandwich. ==Finally==, the slats are separated into individual pencils, and these are sent through a shaping machine to create a smooth finish. The pencils are ==then== ready for use."
+  ],
+  "words": 154,
+  "img": "s88.svg"
+ },
+ {
+  "kind": "process",
+  "num": 89,
+  "title": "Sewage treatment unit",
+  "prompt": "The diagram below shows how sewage passes through a sewage treatment unit.",
+  "paras": [
+   "The sewage passes through a number of treatment procedures ==after== it enters the sewage treatment plant. ==Firstly==, sewage from Cronulla and Kurnell passes through screens which separate large objects or debris from the water. These screenings are ==then== transferred to tanks where the water is removed, and are taken by truck to a landfill site.",
+   "Sewage that has passed through the first screen enters the grit tanks where grits, or fine particles, are removed. The grit is ==then== taken to be dewatered and ==subsequently== trucked to a landfill site. ==Meanwhile==, the sewage still in treatment flows from the grit tanks to sedimentation tanks in which chemicals are added to assist the separation of sludge from waste water. The sludge is ==then== transferred to a sludge digester.",
+   "From the sedimentation tanks the waste water continues through fine screens which filter out any remaining solids. The solids are sent back to the screenings dewatering unit and also trucked to a landfill site. The treated waste water is released at Potter's Point. This completes the process of sewage treatment at Cronulla."
+  ],
+  "words": 178,
+  "img": "s89.svg"
+ },
+ {
+  "kind": "process",
+  "num": 90,
+  "title": "Energy production from coal",
+  "prompt": "The diagram below shows how energy is produced from coal.",
+  "paras": [
+   "The diagram shows various stages in the production of clean energy from coal.",
+   "==First of all==, the coal is mined in deep pits underground and ==then== carried to the surface. ==After that== it is carried along a conveyor belt to a power plant, where it is burned in a large furnace to which oxygen is added. From this, raw syngas is produced. ==At the next stage== of the process, harmful substances like carbon dioxide, mercury, and sulphur are removed. ==Following that==, the purified gas is used to drive a gas turbine. The turbine in turn powers a generator, producing electricity. The gas turbine ==also== produces hot exhaust gases. These are ==then== piped to a heat recovery steam generator, which converts the heat into steam. The steam is ==subsequently== used to power a steam turbine, which again is used to generate electricity.",
+   "The energy is clean because harmful products are removed and the coal is not transported to another site to produce electricity."
+  ],
+  "words": 161,
+  "img": "s90.svg"
  }
 ]
