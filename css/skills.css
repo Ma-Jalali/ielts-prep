@@ -453,3 +453,42 @@ a.sk-row:hover .sk-n:not(.is-done) { background: var(--accent); color: #fff; }
 @keyframes skInBack { from { opacity: 0; transform: translateX(-28px); } }
 @keyframes skFade { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .sk-ink.is-go, .sk-tab, .sk-tab-ic, .sk-part { transition: none; } .sk-body { animation: none !important; } .sk-body .sk-panel { animation: none !important; } }
+
+/* ───────── Model answers that open in place (Writing Task 1) ─────────
+   Each answer is a toggle in the list: its row looks like the other lists' rows; open, it shows the task, the answer
+   (highlighted useful language) and its chart beside it, a little larger than on a lesson page (tap to enlarge). */
+.ma-list { display: grid; gap: 10px; margin-top: 4px; --xs-acc: var(--pc, #b0512a); --xs-line: #e6e8ef; }
+.ma { border: 1px solid var(--line, #e6e8ef); border-radius: 16px; background: #fff; transition: box-shadow .2s, border-color .2s; }
+.ma[open] { border-color: color-mix(in srgb, var(--xs-acc) 45%, #e6e8ef); box-shadow: 0 18px 40px -30px rgba(24, 33, 63, .55); }
+.ma > summary { list-style: none; display: flex; align-items: center; gap: 14px; padding: 14px 16px; cursor: pointer; border-radius: 16px; }
+.ma > summary::-webkit-details-marker { display: none; }
+.ma > summary:hover { background: color-mix(in srgb, var(--xs-acc) 5%, #fff); }
+.ma > summary:focus-visible { outline: 2px solid var(--xs-acc); outline-offset: 2px; }
+.ma-tx { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.ma-tx small { font-size: .74rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--xs-acc); }
+.ma-tx b { font-size: 1.02rem; color: var(--ink, #18213f); }
+.ma-chev { width: 20px; height: 20px; flex: none; color: var(--muted, #5a6382); transition: transform .3s cubic-bezier(.25, .8, .25, 1); }
+.ma[open] .ma-chev { transform: rotate(180deg); }
+.ma-body { padding: 0 18px 18px; }
+.ma-load { color: var(--muted, #5a6382); margin: 0; }
+.ma-task { margin: 0 0 14px; padding: 12px 16px; border-radius: 12px; background: color-mix(in srgb, var(--xs-acc) 7%, #fff); font-style: italic; line-height: 1.6; color: #22283f; }
+.ma-k { display: block; font-style: normal; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--xs-acc); margin-bottom: 2px; }
+.ma-two { display: grid; grid-template-columns: minmax(0, 1fr) clamp(280px, 42%, 480px); gap: 20px; align-items: start; }
+.ma-paper { padding: 20px 22px; border-radius: 6px 16px 16px 6px; background: #fffdf7; border: 1px solid #efe3c3; border-left: 4px solid var(--xs-acc); font-family: Georgia, 'Times New Roman', serif; }
+.ma-paper p { margin: 0 0 12px; font-size: 1.02rem; line-height: 1.75; color: #22283f; }
+.ma-paper mark { background: linear-gradient(180deg, transparent 52%, color-mix(in srgb, var(--xs-acc) 26%, #fff3b0) 52%); color: inherit; padding: 0 .12em; border-radius: 3px; }
+.ma-paper .ma-words { margin: 14px 0 0; text-align: right; font: 600 .8rem/1 Outfit, system-ui, sans-serif; color: var(--muted, #5a6382); }
+.ma-fig { margin: 0; position: sticky; top: calc(var(--fold-top, 80px) + 14px); display: grid; gap: 6px; justify-items: center; }
+.ma-fig figcaption { font-size: .76rem; color: var(--muted, #5a6382); }
+.ma-foot { display: flex; justify-content: flex-end; margin-top: 14px; }
+.ma-done { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 1.5px solid var(--line, #d9dce6); background: #fff; font: 600 .92rem Outfit, system-ui, sans-serif; color: var(--ink, #18213f); cursor: pointer; }
+.ma-done svg { width: 16px; height: 16px; opacity: .35; }
+.ma-done:hover { border-color: #1f9254; }
+.ma-done.is-on { background: #1f9254; border-color: #1f9254; color: #fff; } .ma-done.is-on svg { opacity: 1; }
+.ma > .fold-end { margin: 0 18px 16px; }
+@media (max-width: 760px) {
+  .ma-two { grid-template-columns: 1fr; gap: 12px; }
+  .ma-fig { position: static; order: -1; }
+  .ma-body { padding: 0 12px 14px; }
+  .ma > summary { padding: 12px; gap: 10px; }
+}

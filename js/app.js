@@ -1081,6 +1081,32 @@ function learnList(g, at, w) {
     return `<li class="${done ? 'is-done' : ''}${now ? ' is-now' : ''}${ready ? '' : ' is-soon'}" style="--dc:${w?.color || '#2b67d1'}">${ready ? `<a href="#/${d.id}">${inner}</a>` : `<div>${inner}</div>`}</li>`; }).join('');
   return `<ol class="ll-list${two ? ' is-two' : ''}" style="--rows:${Math.ceil(n / 2)}">${rows}</ol>`;
 }
+/* Model answers that open in place: load the group's data file once, then fill every open-able answer on the page */
+function maNeed(src) {
+  if (window.WT1_MODELS) { setTimeout(maFill, 0); return; }
+  if (document.querySelector(`script[data-ma-src]`)) return;
+  const sc = document.createElement('script'); sc.src = ROOT + src + '?v=' + (cfg.version || ''); sc.dataset.maSrc = '1'; sc.onload = maFill; document.head.appendChild(sc);
+}
+function maFill() {
+  const M = window.WT1_MODELS || {}, fmt = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>').replace(/==(.+?)==/g, '<mark>$1</mark>');
+  document.querySelectorAll('details.ma[data-ma]').forEach(el => { const m = M[el.dataset.ma], body = el.querySelector('.ma-body'); if (!m || body.dataset.ok) return; body.dataset.ok = '1';
+    const done = el.classList.contains('is-done');
+    body.innerHTML = `<p class="ma-task"><span class="ma-k">The task</span>${fmt(m.prompt)}</p>
+      <div class="ma-two"><div class="ma-paper">${m.paras.map(p => `<p>${fmt(p)}</p>`).join('')}${m.words ? `<p class="ma-words">${m.words} words</p>` : ''}</div>
+        <figure class="ma-fig"><button type="button" class="xl-zoom" data-xl-zoom="${esc(ROOT + m.img)}" data-xl-alt="${esc(m.alt)}" aria-label="See the ${esc(m.word)} larger"><img src="${esc(ROOT + m.img)}" alt="${esc(m.alt)}" loading="lazy"><span class="xl-zoom-ic" aria-hidden="true">${icon('search')}</span></button><figcaption>Tap the ${esc(m.word)} to enlarge it</figcaption></figure></div>
+      <div class="ma-foot"><button type="button" class="ma-done${done ? ' is-on' : ''}" data-ma-done="${esc(el.dataset.ma)}" aria-pressed="${done}">${icon('check')}<span>${done ? 'Read' : 'I’ve read it'}</span></button></div>`; });
+}
+/* "I've read it": the same tick as the answer's own page (its one activity, "read"), kept on this device */
+document.addEventListener('click', e => { const b = e.target.closest?.('[data-ma-done]'); if (!b) return;
+  const id = b.dataset.maDone, on = b.getAttribute('aria-pressed') !== 'true', k = 'dec15-' + id + '-v2';
+  try { const st = JSON.parse(localStorage.getItem(k) || 'null') || { values: {}, done: {}, revealed: {}, checked: {}, rows: {}, active: {} };
+    st.done = st.done || {}; if (on) st.done.read = true; else delete st.done.read; st.updatedAt = Date.now(); localStorage.setItem(k, JSON.stringify(st));
+    const all = summaries(); all[id] = { done: on ? 1 : 0, total: 1, updatedAt: st.updatedAt }; localStorage.setItem('dec15-summary', JSON.stringify(all)); } catch (er) { /* storage blocked */ }
+  b.setAttribute('aria-pressed', on); b.classList.toggle('is-on', on); b.querySelector('span').textContent = on ? 'Read' : 'I’ve read it';
+  const d = b.closest('details.ma'); d.classList.toggle('is-done', on); const n = d.querySelector('summary .sk-n'); n.classList.toggle('is-done', on);
+  n.innerHTML = on ? icon('check') : String(+(d.querySelector('summary small').textContent.match(/\d+/) || [''])[0]);
+  const st = d.querySelector('summary .sk-st'); if (on && !st) d.querySelector('summary .ma-chev').insertAdjacentHTML('beforebegin', `<span class="sk-st is-done">${icon('check')}Read</span>`); else if (!on && st) st.remove();
+  const c = document.querySelector('.sk-panel .set-count'); if (c) { const all = document.querySelectorAll('details.ma').length, dn = document.querySelectorAll('details.ma.is-done').length; c.innerHTML = `<b>${dn}</b> of ${all} done`; } });
 function sectionPage(w, secId, grpId) {
   const S = secOf(w), remember = CLS.id + '-sec-' + w.n;
   const sec = S.find(x => x.id === secId) || S.find(x => x.id === lsGet(remember, '')) || S[0]; lsSet(remember, sec.id);
@@ -1151,11 +1177,18 @@ function sectionPage(w, secId, grpId) {
       return `<li data-cats="${mixed ? keysOf(x).join(' ') : ''}">${ready ? `<a class="sk-row${done ? ' is-done' : ''}" href="#/${d.id}" aria-label="${noun} ${n}: ${esc(d.title)}${done ? ', done' : ''}">${inner}</a>` : `<div class="sk-row is-soon">${inner}</div>`}</li>`; }).join('')}</ol>`;
     const grid = `<ol class="ex-grid">${items.map(x => { const { n, d, ready, a, b, done } = x, ks = mixed ? keysOf(x) : []; const inner = `<span class="ex-n">${done ? icon('check') : n}</span><span class="ex-t">${esc(ready ? d.title : 'Coming soon')}</span>${ready && a && !done ? `<span class="ex-bar"><i style="width:${Math.round(100 * a / b)}%"></i></span>` : ''}`;
       return `<li data-cats="${ks.join(' ')}">${ready ? `<a class="ex-tile${done ? ' is-done' : a ? ' is-on' : ''}" href="#/${d.id}" aria-label="Exercise ${n}: ${esc(d.title)}${done ? ', done' : ''}">${inner}</a>` : `<div class="ex-tile is-soon" aria-label="Exercise ${n}: coming soon">${inner}</div>`}</li>`; }).join('')}</ol>`;
+    /* Model answers (a group with "inline": its data file): each answer opens in place, as a toggle, instead of on its
+       own page: the task, the answer with its useful language highlighted, and the chart beside it (tap it to see it
+       large). "I've read it" ticks it off, as the page's own tick would. */
+    const inl = g.inline ? `<div class="ma-list" style="${partTint(Math.max(0, gi))}">${items.filter(x => x.ready).map(({ n, d, done }) => `<details class="xl-fold ma${done ? ' is-done' : ''}" data-ma="${esc(d.id)}">
+        <summary><span class="sk-n${done ? ' is-done' : ''}">${done ? icon('check') : n}</span><span class="ma-tx"><small>${esc(noun)} ${n}</small><b>${esc(d.title)}</b></span>${done ? `<span class="sk-st is-done">${icon('check')}Read</span>` : ''}<svg class="ma-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="ma-body"><p class="ma-load">Loading…</p></div></details>`).join('')}</div>` : '';
+    if (g.inline) maNeed(g.inline);
     const vbtn = (v, label, path) => `<button type="button" class="sk-vbtn${view === v ? ' is-on' : ''}" data-ex-view="${v}" aria-pressed="${view === v}" title="${label}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">${path}</svg><span>${label}</span></button>`;
     body += `<section class="set-panel sk-panel" style="${partStyle(w)};${partTint(Math.max(0, gi))}"><header><div><h2>${esc(g.title)}${g.qs ? ` <small>${esc(g.qs)}</small>` : ''}</h2>${g.sub ? `<p>${esc(g.sub)}</p>` : ''}</div>
       <div class="sk-panel-tools">${g.learn && course.weeks.some(x => x.days.some(d => d.id === g.learn && d.status === 'ready')) ? `<a class="sk-learn" href="#/${g.learn}">${icon('book')}<span>The lesson</span></a>` : ''}<span class="set-count">${st.ready ? `<b>${st.done}</b> of ${st.ready} done` : g.open ? 'Coming soon' : `${g.size} exercises · coming soon`}</span>
-        <div class="sk-view" role="group" aria-label="Show exercises as">${vbtn('list', 'List', '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>')}${vbtn('grid', 'Grid', '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>')}</div></div></header>
-      ${filters}${g.open && !items.length ? `<p class="sk-empty">${icon('sprout')}<span>The ${esc(noun.toLowerCase())}s for ${esc(w.theme)} will appear here soon.</span></p>` : view === 'grid' ? grid : list}
+        ${g.inline ? '' : `<div class="sk-view" role="group" aria-label="Show exercises as">${vbtn('list', 'List', '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>')}${vbtn('grid', 'Grid', '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>')}</div>`}</div></header>
+      ${filters}${g.open && !items.length ? `<p class="sk-empty">${icon('sprout')}<span>The ${esc(noun.toLowerCase())}s for ${esc(w.theme)} will appear here soon.</span></p>` : g.inline ? inl : view === 'grid' ? grid : list}
       ${g.open && builder?.on() ? `<button type="button" class="sk-new" data-pb-new="${w.n}:${g.base}:${esc(noun)}">${icon('plus')}New ${esc(noun.toLowerCase())}</button>` : ''}</section>`;
   }
   return `<section class="week sec-page" aria-label="${esc(w.theme)}">${head}${tabs}<div class="sk-body">${body}</div></section>`;

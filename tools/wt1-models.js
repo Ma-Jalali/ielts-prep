@@ -4,7 +4,9 @@
 
    For each answer it writes lessons/b2/writing-task1/ieb2w3dNNN.js (a Learn-style page: the task and its chart, the model
    answer with the useful language highlighted, and that language again as a list), and it rewrites the list of these pages
-   in lessons/course.js, between the lines "wt1-models:start" and "wt1-models:end".
+   in lessons/course.js, between the lines "wt1-models:start" and "wt1-models:end". It also writes all the answers into
+   lessons/b2/writing-task1/wt1-models-data.js: the Model answers list opens each one in place from there (the task, the
+   answer and its chart), so students don't change page; the pages stay for links and search.
 
    Data, one object per answer, in the order they should appear:
      { "kind": "line", "num": 3, "title": "Fish and meat consumption", "prompt": "The graph below shows …",
@@ -33,7 +35,7 @@ const KINDS = {
 };
 const data = JSON.parse(fs.readFileSync(path.join(__dirname, 'data/wt1-models.json'), 'utf8'));
 const FORMS = JSON.parse(fs.readFileSync(path.join(__dirname, 'data/wt1-reuse-forms.json'), 'utf8'));
-const seen = {}, days = [];
+const seen = {}, days = [], inline = {};
 data.forEach(m => {
   const k = KINDS[m.kind]; if (!k) throw new Error(`Unknown kind "${m.kind}" (sample ${m.num})`);
   seen[m.kind] = (seen[m.kind] || 0) + 1;
@@ -58,8 +60,11 @@ data.forEach(m => {
    Samples - Task 1 (AC)"): change the data and run it again rather than editing this file. The id is the key of a student's
    "I have finished" tick: never rename it. */\n`;
   fs.writeFileSync(path.join(ROOT, `lessons/b2/writing-task1/${id}.js`), head + 'window.DEC15_LESSON = ' + JSON.stringify(L, null, 1) + ';\n');
+  inline[id] = { n, title: m.title, prompt: m.prompt, paras: m.paras, words: m.words || 0, img: `assets/lessons/wt1/models/${m.img}`, alt: m.alt || `The ${k.name}: ${m.title}.`, word: k.word || 'chart' };
   days.push(`        { id: '${id}', day: ${day}, status: 'ready', title: ${JSON.stringify(m.title)}, sub: '${k.tag}', art: 'chart', parts: ['Model answer ${n}'], stages: ['learn'], tones: ['clay'], scripts: ['lessons/b2/writing-task1/${id}.js'] },`);
 });
+// every answer in one small file: the Model answers list opens them in place (js/app.js, groups with "inline")
+fs.writeFileSync(path.join(ROOT, 'lessons/b2/writing-task1/wt1-models-data.js'), `/* Writing Task 1 · Model answers, all of them, for the list that opens each answer in place. Built by tools/wt1-models.js: do not edit. */\nwindow.WT1_MODELS = ${JSON.stringify(inline)};\n`);
 const cf = path.join(ROOT, 'lessons/course.js'), src = fs.readFileSync(cf, 'utf8');
 const re = /(\/\* wt1-models:start[^\n]*\n)[\s\S]*?(\s*\/\* wt1-models:end)/;
 if (!re.test(src)) throw new Error('lessons/course.js: the wt1-models:start / wt1-models:end lines are missing');
