@@ -46,7 +46,9 @@ const unitShort = n => UNITS ? (course.weeks.find(w => w.n === n)?.short || unit
 /* A part can be organised in sections (course.js → sections: Learn · Practise · Test). Each group of a section owns a block
    of lesson numbers (base + 1 … base + 99), so a lesson's number says where it belongs: 207 = Practise · Part 2 · Exercise 7. */
 const secOf = w => (w?.sections?.length ? w.sections : null);
-function place(wn, day) { const w = course.weeks.find(x => x.n === wn); for (const sec of secOf(w) || []) for (const g of sec.groups) if (day > g.base && day < g.base + 100) { const n = day - g.base; return { w, s: sec, g, n, name: g.slots?.[n - 1] || (g.test ? `Practice test ${n}` : `${g.noun || 'Exercise'} ${n}`) }; } return null; }
+/* a group with two series (course.js, "series"): the series a number belongs to, counted inside the group */
+const seriesOf = (g, n) => g.series ? [...g.series].reverse().find(x => n >= x.from) : null;
+function place(wn, day) { const w = course.weeks.find(x => x.n === wn); for (const sec of secOf(w) || []) for (const g of sec.groups) if (day > g.base && day < g.base + 100) { const n = day - g.base - (seriesOf(g, day - g.base)?.from - 1 || 0); return { w, s: sec, g, n, name: g.slots?.[n - 1] || (g.test ? `Practice test ${n}` : `${g.noun || 'Exercise'} ${n}`) }; } return null; }
 const placeWhere = (pl, sep) => [unitName(pl.w.n), pl.g.slots || pl.g.test ? null : pl.g.title, pl.name].filter(Boolean).join(sep);
 const dayWhere = (w, d, sep = ', ') => { const pl = UNITS && place(w, d); return pl ? placeWhere(pl, sep === ', ' ? ' · ' : sep) : `${unitName(w)}${sep}${DW} ${d}`; };
 const whereLong = (sep = ' · ') => labHere ? `${LABT} · ${labHere.st.short} ${labHere.n}` : !lesson.week ? lesson.where || lesson.title : dayWhere(lesson.week, lesson.day, sep);
@@ -1083,17 +1085,17 @@ function learnList(g, at, w) {
 }
 /* Model answers that open in place: load the group's data file once, then fill every open-able answer on the page */
 function maNeed(src) {
-  if (window.WT1_MODELS) { setTimeout(maFill, 0); return; }
-  if (document.querySelector(`script[data-ma-src]`)) return;
-  const sc = document.createElement('script'); sc.src = ROOT + src + '?v=' + (cfg.version || ''); sc.dataset.maSrc = '1'; sc.onload = maFill; document.head.appendChild(sc);
+  const had = [...document.querySelectorAll('script[data-ma-src]')].find(x => x.dataset.maSrc === src);
+  if (had) { if (had.dataset.ok) setTimeout(maFill, 0); return; }
+  const sc = document.createElement('script'); sc.src = ROOT + src + '?v=' + (cfg.version || ''); sc.dataset.maSrc = src; sc.onload = () => { sc.dataset.ok = '1'; maFill(); }; document.head.appendChild(sc);
 }
 function maFill() {
-  const M = window.WT1_MODELS || {}, fmt = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>').replace(/==(.+?)==/g, '<mark>$1</mark>');
+  const M = { ...window.WT1_MODELS, ...window.WT2_MODELS }, fmt = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>').replace(/==(.+?)==/g, '<mark>$1</mark>');
   document.querySelectorAll('details.ma[data-ma]').forEach(el => { const m = M[el.dataset.ma], body = el.querySelector('.ma-body'); if (!m || body.dataset.ok) return; body.dataset.ok = '1';
     const done = el.classList.contains('is-done');
-    body.innerHTML = `<p class="ma-task"><span class="ma-k">The task</span>${fmt(m.prompt)}</p>
-      <div class="ma-two"><div class="ma-paper">${m.paras.map(p => `<p>${fmt(p)}</p>`).join('')}${m.words ? `<p class="ma-words">${m.words} words</p>` : ''}</div>
-        <figure class="ma-fig"><button type="button" class="xl-zoom" data-xl-zoom="${esc(ROOT + m.img)}" data-xl-alt="${esc(m.alt)}" aria-label="See the ${esc(m.word)} larger"><img src="${esc(ROOT + m.img)}" alt="${esc(m.alt)}" loading="lazy"><span class="xl-zoom-ic" aria-hidden="true">${icon('search')}</span></button><figcaption>Tap the ${esc(m.word)} to enlarge it</figcaption></figure></div>
+    body.innerHTML = `<p class="ma-task"><span class="ma-k">The task</span>${fmt(m.prompt).replace(/\n/g, '<br>')}</p>
+      <div class="ma-two${m.img ? '' : ' is-one'}"><div class="ma-paper">${m.paras.map(p => `<p>${fmt(p)}</p>`).join('')}${m.words ? `<p class="ma-words">${m.words} words</p>` : ''}</div>
+        ${m.img ? `<figure class="ma-fig"><button type="button" class="xl-zoom" data-xl-zoom="${esc(ROOT + m.img)}" data-xl-alt="${esc(m.alt)}" aria-label="See the ${esc(m.word)} larger"><img src="${esc(ROOT + m.img)}" alt="${esc(m.alt)}" loading="lazy"><span class="xl-zoom-ic" aria-hidden="true">${icon('search')}</span></button><figcaption>Tap the ${esc(m.word)} to enlarge it</figcaption></figure>` : ''}</div>
       <div class="ma-foot"><button type="button" class="ma-done${done ? ' is-on' : ''}" data-ma-done="${esc(el.dataset.ma)}" aria-pressed="${done}">${icon('check')}<span>${done ? 'Read' : 'I’ve read it'}</span></button></div>`; });
 }
 /* "I've read it": the same tick as the answer's own page (its one activity, "read"), kept on this device */
@@ -1180,9 +1182,13 @@ function sectionPage(w, secId, grpId) {
     /* Model answers (a group with "inline": its data file): each answer opens in place, as a toggle, instead of on its
        own page: the task, the answer with its useful language highlighted, and the chart beside it (tap it to see it
        large). "I've read it" ticks it off, as the page's own tick would. */
-    const inl = g.inline ? `<div class="ma-list" style="${partTint(Math.max(0, gi))}">${items.filter(x => x.ready).map(({ n, d, done }) => `<details class="xl-fold ma${done ? ' is-done' : ''}" data-ma="${esc(d.id)}">
-        <summary><span class="sk-n${done ? ' is-done' : ''}">${done ? icon('check') : n}</span><span class="ma-tx"><small>${esc(noun)} ${n}</small><b>${esc(d.title)}</b></span>${done ? `<span class="sk-st is-done">${icon('check')}Read</span>` : ''}<svg class="ma-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-        <div class="ma-body"><p class="ma-load">Loading…</p></div></details>`).join('')}</div>` : '';
+    const maFold = ({ d, done }, k) => `<details class="xl-fold ma${done ? ' is-done' : ''}" data-ma="${esc(d.id)}">
+        <summary><span class="sk-n${done ? ' is-done' : ''}">${done ? icon('check') : k}</span><span class="ma-tx"><small>${esc(noun)} ${k}</small><b>${esc(d.title)}</b></span>${done ? `<span class="sk-st is-done">${icon('check')}Read</span>` : ''}<svg class="ma-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="ma-body"><p class="ma-load">Loading…</p></div></details>`;
+    const maReady = items.filter(x => x.ready), maBy = sr => maReady.filter(x => seriesOf(g, x.n) === sr);
+    const inl = !g.inline ? '' : `<div class="ma-list" style="${partTint(Math.max(0, gi))}">${g.series ? g.series.map(sr => { const xs = maBy(sr);
+        return `<section class="ma-series"><header><h3>${esc(sr.title)}</h3>${sr.sub ? `<p>${esc(sr.sub)}</p>` : ''}</header>${xs.length ? xs.map(x => maFold(x, x.n - sr.from + 1)).join('') : `<p class="ma-none">More model answers will appear here soon.</p>`}</section>`; }).join('')
+      : maReady.map(x => maFold(x, x.n)).join('')}</div>`;
     if (g.inline) maNeed(g.inline);
     const vbtn = (v, label, path) => `<button type="button" class="sk-vbtn${view === v ? ' is-on' : ''}" data-ex-view="${v}" aria-pressed="${view === v}" title="${label}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">${path}</svg><span>${label}</span></button>`;
     body += `<section class="set-panel sk-panel" style="${partStyle(w)};${partTint(Math.max(0, gi))}"><header><div><h2>${esc(g.title)}${g.qs ? ` <small>${esc(g.qs)}</small>` : ''}</h2>${g.sub ? `<p>${esc(g.sub)}</p>` : ''}</div>
