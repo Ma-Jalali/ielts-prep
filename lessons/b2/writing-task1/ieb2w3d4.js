@@ -27,33 +27,33 @@ window.DEC15_LESSON = {
             { type: 'table', head: ['Percentage', 'Fraction'], rows: [
               ['75%', 'three quarters'], ['66%', 'two thirds'], ['50%', 'half'], ['33%', 'a third, one in three'], ['25%', 'a quarter, one in four'], ['20%', 'a fifth, one in five'], ['10%', 'a tenth, one in ten']] }] },
           { label: 'Just over, nearly', icon: 'target', lead: 'Most figures are not an exact fraction. Say how close they are.', blocks: [
-            { type: 'table', head: ['Meaning', 'Words', 'Example'], rows: [
-              ['A little more', 'just over, slightly more than', '27% is ==just over a quarter==.'],
-              ['A little less', 'just under, nearly, almost, slightly less than', '32% is ==almost a third==.'],
-              ['Close, either way', 'about, around, roughly, approximately', '36% is ==roughly a third==.']] },
+            { type: 'table', head: ['Example', 'Words', 'Meaning'], rows: [
+              ['27% is ==just over a quarter==.', 'just over, slightly more than', 'A little more'],
+              ['32% is ==almost a third==.', 'just under, nearly, almost, slightly less than', 'A little less'],
+              ['36% is ==roughly a third==.', 'about, around, roughly, approximately', 'Close, either way']] },
             { type: 'note', tone: 'warn', title: 'Not twice', text: 'Do not write *about* with an exact figure: ~~about 32%~~. Either *32%* or *almost a third*.' }] },
           { label: 'Other ways', icon: 'repeat', lead: 'More words for a share.', blocks: [
-            { type: 'table', head: ['Expression', 'Example'], rows: [
-              ['the largest / biggest share of', 'Housing took ==the largest share of== the budget.'],
-              ['a significant / small proportion of', 'Transport made up ==a significant proportion of== British spending.'],
-              ['the vast majority of (over 80%)', '==The vast majority of== the money went on housing.'],
-              ['a tiny fraction of', 'Clothing was ==a tiny fraction of== the total.']] }] }] },
+            { type: 'table', head: ['Example', 'Expression'], rows: [
+              ['Housing took ==the largest share of== the budget.', 'the largest / biggest share of'],
+              ['Transport made up ==a significant proportion of== British spending.', 'a significant / small proportion of'],
+              ['==The vast majority of== the money went on housing.', 'the vast majority of (over 80%)'],
+              ['Clothing was ==a tiny fraction of== the total.', 'a tiny fraction of']] }] }] },
 
       { type: 'table', anchor: 'xl-rank', kicker: 'Training · Structures', title: 'Put the slices in order', intro: 'Ranking language lets you mention several slices in one smooth sentence.', wide: true,
-        head: ['Structure', 'Example'],
+        head: ['Example', 'Structure'],
         rows: [
-          ['the largest / biggest … was', '==The largest== expense in Hong Kong ==was== housing (32%).'],
-          ['followed by', 'Housing was the largest expense, ==followed by== other goods and services (28%) and food (27%).'],
-          ['the second / third largest', 'Food was ==the second largest== expense in Britain.'],
-          ['came second / came third', 'Food ==came second== in Britain, at 22%.'],
-          ['the smallest … was', '==The smallest== category in both places ==was== clothing.']] },
+          ['==The largest== expense in Hong Kong ==was== housing (32%).', 'the largest / biggest … was'],
+          ['Housing was the largest expense, ==followed by== other goods and services (28%) and food (27%).', 'followed by'],
+          ['Food was ==the second largest== expense in Britain.', 'the second / third largest'],
+          ['Food ==came second== in Britain, at 22%.', 'came second / came third'],
+          ['==The smallest== category in both places ==was== clothing.', 'the smallest … was']] },
       { type: 'table', title: 'Linking words for two pies', intro: 'From Lesson 3, with the household spending data.', wide: true,
-        head: ['Link', 'Example'],
+        head: ['Example', 'Link'],
         rows: [
-          ['while / whereas', 'Housing took 32% of spending in Hong Kong, ==while== in Britain it took just 18%.'],
-          ['In contrast, / By comparison,', '==In contrast==, the largest expense in Britain was other goods and services.'],
-          ['compared with / as opposed to', 'Transport accounted for 17% in Britain, ==as opposed to== 9% in Hong Kong.'],
-          ['In both … / Both … and …', '==In both countries==, the smallest share went on clothing.']] },
+          ['Housing took 32% of spending in Hong Kong, ==while== in Britain it took just 18%.', 'while / whereas'],
+          ['==In contrast==, the largest expense in Britain was other goods and services.', 'In contrast, / By comparison,'],
+          ['Transport accounted for 17% in Britain, ==as opposed to== 9% in Hong Kong.', 'compared with / as opposed to'],
+          ['==In both countries==, the smallest share went on clothing.', 'In both … / Both … and …']] },
 
       { type: 'exercises', anchor: 'xl-ex', kicker: 'Practice', title: 'Three exercises', intro: 'All three use the household spending charts above.',
         items: [

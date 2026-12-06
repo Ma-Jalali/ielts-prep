@@ -32,47 +32,47 @@ window.DEC15_LESSON = {
       { type: 'tabs', anchor: 'xl-compare', kicker: 'Training · Structures', title: 'The language of comparison', intro: 'All the examples use the chart above. Tap a tab.',
         items: [
           { label: 'More and most', icon: 'star', lead: 'Comparatives and superlatives. Use *fewer* with things you can count, *less* with things you cannot.', blocks: [
-            { type: 'table', head: ['Structure', 'Example'], rows: [
-              ['a higher / lower proportion … than', 'India has a far ==higher proportion== of workers in agriculture ==than== Japan.'],
-              ['the highest / lowest proportion of', 'Japan has ==the highest proportion of== workers in services.'],
-              ['as many … as', 'Brazil has ==as many== workers in agriculture ==as== in industry.'],
-              ['twice / three times as high as', 'The proportion of farm workers in India is almost ==nine times as high as== in Japan (61% and 7%).'],
-              ['far / much + comparative', 'Services are ==far more important== in Japan than in India.']] }] },
+            { type: 'table', head: ['Example', 'Structure'], rows: [
+              ['India has a far ==higher proportion== of workers in agriculture ==than== Japan.', 'a higher / lower proportion … than'],
+              ['Japan has ==the highest proportion of== workers in services.', 'the highest / lowest proportion of'],
+              ['Brazil has ==as many== workers in agriculture ==as== in industry.', 'as many … as'],
+              ['The proportion of farm workers in India is almost ==nine times as high as== in Japan (61% and 7%).', 'twice / three times as high as'],
+              ['Services are ==far more important== in Japan than in India.', 'far / much + comparative']] }] },
           { label: 'Linking contrast', icon: 'signpost', lead: 'Two facts in one sentence, or one fact in each sentence.', blocks: [
-            { type: 'table', head: ['Structure', 'Example'], rows: [
-              ['clause, while / whereas + clause', 'Services employ 61% of workers in Japan, ==whereas== the figure for India is only 27%.'],
-              ['Sentence. By comparison, / In contrast, + sentence', 'Industry employs 32% of the Japanese workforce. ==By comparison==, the figure for India is just 12%.'],
-              ['Compared with + noun, …', '==Compared with== Japan (7%), India has a far larger share of its workers in agriculture (61%).'],
-              ['In comparison with + noun, …', '==In comparison with== Brazil, Japan has a much smaller proportion of farm workers.'],
-              ['…, as opposed to + figure / noun', 'Agriculture employs 61% of Indian workers, ==as opposed to== just 7% in Japan.']] },
+            { type: 'table', head: ['Example', 'Structure'], rows: [
+              ['Services employ 61% of workers in Japan, ==whereas== the figure for India is only 27%.', 'clause, while / whereas + clause'],
+              ['Industry employs 32% of the Japanese workforce. ==By comparison==, the figure for India is just 12%.', 'Sentence. By comparison, / In contrast, + sentence'],
+              ['==Compared with== Japan (7%), India has a far larger share of its workers in agriculture (61%).', 'Compared with + noun, …'],
+              ['==In comparison with== Brazil, Japan has a much smaller proportion of farm workers.', 'In comparison with + noun, …'],
+              ['Agriculture employs 61% of Indian workers, ==as opposed to== just 7% in Japan.', '…, as opposed to + figure / noun']] },
             { type: 'note', tone: 'warn', title: 'A noun, not a sentence', text: '*Compared with*, *in comparison with* and *as opposed to* are followed by a **noun or a figure**, never by a full sentence. *While* and *whereas* are followed by a full sentence.' }] }] },
 
       { type: 'table', anchor: 'xl-verbs', kicker: 'Training · Words', title: 'Four verbs for a part of a whole', intro: 'Use these instead of repeating *is*. They mean *is this part of the total*.', wide: true,
-        head: ['Verb', 'Example'],
+        head: ['Example', 'Verb'],
         rows: [
-          ['account for', 'Agriculture ==accounts for== 61% of the Indian workforce.'],
-          ['make up', 'Services ==make up== half of the Brazilian workforce.'],
-          ['constitute', 'Industrial workers ==constitute== almost a third of the workforce in Japan.'],
-          ['represent', 'Farm workers ==represent== only 7% of the Japanese workforce.']],
+          ['Agriculture ==accounts for== 61% of the Indian workforce.', 'account for'],
+          ['Services ==make up== half of the Brazilian workforce.', 'make up'],
+          ['Industrial workers ==constitute== almost a third of the workforce in Japan.', 'constitute'],
+          ['Farm workers ==represent== only 7% of the Japanese workforce.', 'represent']],
         foot: 'Follow them with a **percentage**, a **fraction** (*a quarter*, *half*) or *a large / small proportion*, never with a plain number like 200.' },
 
       { type: 'table', anchor: 'xl-figures', kicker: 'Training · Grammar', title: 'Four ways to add a figure', intro: 'Your numbers should **support** your sentence, not interrupt it. These four ways keep the sentence smooth.', wide: true,
-        head: ['Way', 'Example'],
+        head: ['Example', 'Way'],
         rows: [
-          [', with + figure', 'Agriculture employs the largest share of Indian workers, ==with 61%==.'],
-          ['(figure)', 'Agriculture employs the largest share of Indian workers ==(61%)==.'],
-          [', which represents + figure', 'Most Indians work in agriculture, ==which represents 61%== of the workforce.'],
-          ['… respectively', 'Services employ the most people in Japan and Brazil, ==with 61% and 50% respectively==.']],
+          ['Agriculture employs the largest share of Indian workers, ==with 61%==.', ', with + figure'],
+          ['Agriculture employs the largest share of Indian workers ==(61%)==.', '(figure)'],
+          ['Most Indians work in agriculture, ==which represents 61%== of the workforce.', ', which represents + figure'],
+          ['Services employ the most people in Japan and Brazil, ==with 61% and 50% respectively==.', '… respectively']],
         foot: '*Respectively* means *in the same order*: the first figure goes with the first country, the second with the second.' },
 
       { type: 'table', anchor: 'xl-words', kicker: 'Training · Words', title: 'Number, amount, percentage, rate', intro: 'Students mix these up more than any other words in Task 1.', wide: true,
-        head: ['Word', 'Use it with', 'Example'],
+        head: ['Example', 'Word', 'Use it with'],
         rows: [
-          ['number', 'things you can count', 'the ==number of== students, the ==number of== cars'],
-          ['amount', 'things you cannot count', 'the ==amount of== money, the ==amount of== water'],
-          ['percentage, proportion', 'a part of a total (*the … of*)', 'the ==percentage of== workers in industry'],
-          ['percent', 'only after a number', '25 ==percent== (= 25%), never *the percent of*'],
-          ['rate', 'birth, death, unemployment, interest, crime, participation', 'the unemployment ==rate==, the birth ==rate==']] },
+          ['the ==number of== students, the ==number of== cars', 'number', 'things you can count'],
+          ['the ==amount of== money, the ==amount of== water', 'amount', 'things you cannot count'],
+          ['the ==percentage of== workers in industry', 'percentage, proportion', 'a part of a total (*the … of*)'],
+          ['25 ==percent== (= 25%), never *the percent of*', 'percent', 'only after a number'],
+          ['the unemployment ==rate==, the birth ==rate==', 'rate', 'birth, death, unemployment, interest, crime, participation']] },
       { type: 'note', tone: 'tip', title: 'Avoid repeating yourself', text: 'Learn pairs that mean the same: *the highest proportion* = *the largest percentage*; *an equal number* = *the same number*; *the lowest proportion* = *the smallest percentage*. Use *the majority of* **only** when the figure is over 50%.' },
 
       { type: 'exercises', anchor: 'xl-ex', kicker: 'Practice', title: 'Five exercises', intro: 'All five use the workforce chart above. The answers are folded at the bottom of each exercise.',

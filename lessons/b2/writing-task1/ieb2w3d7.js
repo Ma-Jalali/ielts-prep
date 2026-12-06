@@ -35,26 +35,26 @@ window.DEC15_LESSON = {
       { type: 'tabs', anchor: 'xl-grammar', kicker: 'Training · Grammar', title: 'Join two stages in one sentence', intro: 'Short passive sentences one after another sound like a list. These three structures join them. Tap a tab.',
         items: [
           { label: 'Once / After', icon: 'clock', lead: 'The first stage is finished, then the next one starts.', blocks: [
-            { type: 'table', head: ['Structure', 'Example'], rows: [
-              ['Once / After + present perfect passive, …', '==Once the negatives have been produced==, they are placed in an enlarger.'],
-              ['After + being + past participle, …', '==After being developed==, the film is washed.'],
-              ['When + present passive, …', '==When the prints are dry==, the photographs are ready.']] },
+            { type: 'table', head: ['Example', 'Structure'], rows: [
+              ['==Once the negatives have been produced==, they are placed in an enlarger.', 'Once / After + present perfect passive, …'],
+              ['==After being developed==, the film is washed.', 'After + being + past participle, …'],
+              ['==When the prints are dry==, the photographs are ready.', 'When + present passive, …']] },
             { type: 'note', tone: 'warn', title: 'Not *Once being produced*', text: 'Write *Once **they have been** produced* or *After **being** produced*. *Once being produced* is wrong.' }] },
           { label: 'Where', icon: 'map', lead: 'Name a place or a machine, then say what happens there.', blocks: [
-            { type: 'table', head: ['Structure', 'Example'], rows: [
-              ['…, where + passive clause', 'The film is taken to a darkroom, ==where it is developed and washed==.'],
-              ['…, in which + passive clause', 'The negatives are placed in an enlarger, ==in which the images are viewed and edited==.']] }] },
+            { type: 'table', head: ['Example', 'Structure'], rows: [
+              ['The film is taken to a darkroom, ==where it is developed and washed==.', '…, where + passive clause'],
+              ['The negatives are placed in an enlarger, ==in which the images are viewed and edited==.', '…, in which + passive clause']] }] },
           { label: 'Purpose', icon: 'target', lead: 'Say why a stage happens.', blocks: [
-            { type: 'table', head: ['Structure', 'Example'], rows: [
-              ['… to + verb', 'The film is developed ==to produce== negatives.'],
-              ['…, which + produces / creates …', 'The film is developed, ==which produces== negatives.']] }] }] },
+            { type: 'table', head: ['Example', 'Structure'], rows: [
+              ['The film is developed ==to produce== negatives.', '… to + verb'],
+              ['The film is developed, ==which produces== negatives.', '…, which + produces / creates …']] }] }] },
       { type: 'table', title: 'Four useful verbs for a description', wide: true,
-        head: ['Verb', 'Example'],
+        head: ['Example', 'Verb'],
         rows: [
-          ['involve', 'The process ==involves== four pieces of equipment.'],
-          ['consist of', 'The process ==consists of== five main stages.'],
-          ['include', 'The equipment ==includes== a camera and an enlarger.'],
-          ['be made up of', 'The process ==is made up of== five stages.']],
+          ['The process ==involves== four pieces of equipment.', 'involve'],
+          ['The process ==consists of== five main stages.', 'consist of'],
+          ['The equipment ==includes== a camera and an enlarger.', 'include'],
+          ['The process ==is made up of== five stages.', 'be made up of']],
         foot: '*Consist of* is never passive: ~~is consisted of~~. Use *is made up of* or *is composed of* if you need a passive.' },
 
       { type: 'image', anchor: 'xl-diagram', src: 'assets/lessons/wt1/l7-darkroom.svg', alt: 'Flow chart: producing black-and-white photographs with a camera, a development tank, an enlarger and a chemical bath in a darkroom.', caption: '*The diagram shows the process of producing black-and-white photographs.*' },
