@@ -1768,19 +1768,18 @@ function weekPanel(n, route) {
    Middle: everything inside the section you point at: every lesson, every part or type of question, every test.
    Right: one picture for the section you point at. */
 let mgSec = {};   // the section shown for each skill while the menu is open (by skill number)
-const MG_PIC = { learn: 'grad', practise: 'survey', test: 'watch' };
+const MG_PIC = {   // the picture for each skill (its art) and tab: all different
+  listening: { learn: 'conference', practise: 'headset', test: 'radio' }, reading: { learn: 'grad', practise: 'books', test: 'watch' },
+  chart: { learn: 'laptop', practise: 'survey', test: 'science' }, essay: { learn: 'chat', practise: 'stamp', test: 'arts' }, discussion: { learn: 'people', practise: 'chat', test: 'conference' } };
 const MG_ART = { listening: 'headset', reading: 'books', chart: 'survey', essay: 'laptop', discussion: 'chat', research: 'globe', critical: 'stamp' };
 function skillPanel(w, col, route) {
   const S = secOf(w), here = lesson.week === w.n && route !== 'home' && UNITS ? place(lesson.week, lesson.day) : null;
   const all = groupStats(w, S.flatMap(x => x.groups)), pct = all.ready ? Math.round(100 * all.done / all.ready) : 0;
   const on = S.find(x => x.id === mgSec[w.n]) || (here && here.s) || S[0]; mgSec[w.n] = on.id;
   const plural = (n, a) => `${n} ${a}${n === 1 ? '' : 's'}`;
-  const count = x => { const ready = groupStats(w, x.groups).ready, g = x.groups[0];
-    if (x.groups.length > 1) return `${plural(x.groups.length, x.groups.every(y => /^Part /.test(y.title)) ? 'part' : 'type')} · ${plural(ready, (g.noun || 'exercise').toLowerCase())}`;
-    return ready ? plural(ready, g.test ? 'test' : g.slots ? 'lesson' : (g.noun || 'exercise').toLowerCase()) : 'Coming soon'; };
-  const tabs = S.map(x => { const st = groupStats(w, x.groups), p = st.ready ? st.done / st.ready : 0, cur = here && here.s === x;
+  const tabs = S.map(x => { const st = groupStats(w, x.groups), p = st.ready ? st.done / st.ready : 0;
     return `<li><a class="mg-tab${x === on ? ' is-on' : ''}" href="#/skill/${w.n}/${x.id}" data-mg-sec="${x.id}" aria-current="${x === on ? 'true' : 'false'}">
-      <span class="mg-tab-ic">${icon(x.icon || 'book')}</span><span class="mg-tab-tx"><b>${esc(x.title)}${cur ? '<em>You are here</em>' : ''}</b><small>${esc(count(x))}</small>${st.ready ? `<span class="mg-tab-bar"><i style="width:${Math.round(100 * p)}%"></i></span>` : ''}</span>
+      <span class="mg-tab-ic">${icon(x.icon || 'book')}</span><span class="mg-tab-tx"><b>${esc(x.title)}</b>${st.ready ? `<span class="mg-tab-bar"><i style="width:${Math.round(100 * p)}%"></i></span>` : ''}</span>
       <svg class="mg-tab-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>`; }).join('');
   const rail = `<nav class="mg-rail" aria-label="${esc(w.theme)}">
     <a class="mg-skill" href="#/skill/${w.n}"><span class="mg-skill-ic" style="--tc:${partColor(w)}">${partSvg(w)}</span><span><b>${esc(w.theme)}</b><small>${all.ready ? `${all.done} of ${all.ready} done` : 'Coming soon'}</small></span></a>
@@ -1797,7 +1796,7 @@ function skillPanel(w, col, route) {
       const rows = [...new Set(x.groups.map(g => g.by || ''))];
       body = rows.map(by => `${by && rows.length > 1 ? `<p class="mg-by">${esc(by)}</p>` : ''}<ul class="mg-grid is-types">${x.groups.filter(g => (g.by || '') === by).map(g => { const st = groupStats(w, [g]), i = x.groups.indexOf(g);
         return `<li><a class="mg-type${st.ready ? '' : ' is-soon'}${here && here.g === g ? ' is-cur' : ''}" href="#/skill/${w.n}/${x.id}/${g.id}" style="${partTint(i)}"><span class="mg-type-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PI[g.id] || '<path d="M5 12h14"/>'}</svg></span>
-          <span class="mg-item-tx"><b>${esc(g.title)}</b><small>${esc([g.qs, st.ready ? `${st.done ? `${st.done} of ` : ''}${plural(st.ready, (g.noun || 'exercise').toLowerCase())}${st.done ? ' done' : ''}` : 'Coming soon'].filter(Boolean).join(' · '))}</small></span></a></li>`; }).join('')}</ul>`).join('');
+          <span class="mg-item-tx"><b>${esc(g.title)}</b>${st.ready ? '' : '<small>Coming soon</small>'}</span></a></li>`; }).join('')}</ul>`).join('');
     } else {   // Learn and Test: every lesson or test; an open group lists the pages that exist
       const g = x.groups[0], at = groupLessons(w, g);
       const list = [...Array(g.size)].map((_, i) => ({ n: i + 1, d: at[i + 1] })).filter(o => g.open || g.test ? o.d && o.d.status === 'ready' : true);
@@ -1810,7 +1809,7 @@ function skillPanel(w, col, route) {
     return `<section class="mg-pane" data-mg-pane="${x.id}"${x === on ? '' : ' hidden'}>${head}${body}</section>`; };
   /* one picture on the right, a different one for Learn, Practise and Test; it changes with the tab */
   const art = k => window.IELTSSheetArt ? window.IELTSSheetArt(k, 'mg-art') : '';
-  const pics = S.map(x => `<figure class="mg-pic" data-mg-pic="${x.id}"${x === on ? '' : ' hidden'}>${art(MG_PIC[x.id] || MG_ART[w.art] || 'books')}</figure>`).join('');
+  const pics = S.map(x => `<figure class="mg-pic" data-mg-pic="${x.id}"${x === on ? '' : ' hidden'}>${art((MG_PIC[w.art] || {})[x.id] || MG_ART[w.art] || 'books')}</figure>`).join('');
   return `<div class="wb-grid is-mega" data-mg-skill="${w.n}" style="--wk:${col};--tc:${partColor(w)}">${rail}<div class="mg-body">${S.map(pane).join('')}</div><aside class="mg-cards" aria-hidden="true">${pics}</aside></div>`;
 }
 /* show a section's contents (pointing, focus or a first tap) */

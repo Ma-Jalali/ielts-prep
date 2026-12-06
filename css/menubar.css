@@ -296,7 +296,7 @@ body[data-page="stage"] .weekbar::after, body[data-page="extra"] .weekbar::after
 .mg-open:hover { background: var(--tc); color: #fff; }
 .mg-open .icon { width: 14px; height: 14px; }
 .mg-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 2px 14px; }
-.mg-grid.is-types { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 12px; }
+.mg-grid.is-types { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 2px 14px; }
 .mg-by { margin: 12px 0 6px; font: 800 .62rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); } .mg-by:first-child { margin-top: 0; }
 .mg-item, .mg-type { position: relative; display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 11px; color: var(--ink); text-decoration: none; transition: background .12s; }
 .mg-item:is(a[href]):hover, .mg-type:hover { background: color-mix(in srgb, var(--tc) 8%, #fff); }
@@ -311,11 +311,10 @@ body[data-page="stage"] .weekbar::after, body[data-page="extra"] .weekbar::after
 .mg-item-tx small { font: 500 .72rem/1.3 var(--sans); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mg-item.is-soon { cursor: default; } .mg-item.is-soon b { color: var(--muted); } .mg-item.is-soon .mg-n { background: #18213f0a; color: var(--muted); }
 .mg-dot { flex: none; margin-left: auto; width: 7px; height: 7px; border-radius: 50%; background: var(--px-ochre, #e9a23b); }
-.mg-type { padding: 9px 10px; border: 1px solid var(--line); background: #fff; }
-.mg-type:hover { border-color: color-mix(in srgb, var(--accent, var(--tc)) 45%, transparent); }
-.mg-type.is-cur { border-color: var(--tc); }
-.mg-type-ic { flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-bg, #f4f6fb); color: var(--accent, var(--tc)); }
-.mg-type-ic svg { width: 18px; height: 18px; }
+/* Practise: the same rows as Learn, with the type's icon where Learn has its number */
+.mg-type.is-cur { background: color-mix(in srgb, var(--tc) 8%, #fff); }
+.mg-type-ic { flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: var(--accent-bg, #f4f6fb); color: var(--accent, var(--tc)); }
+.mg-type-ic svg { width: 15px; height: 15px; }
 .mg-type .mg-item-tx b { white-space: normal; }
 .mg-type.is-soon b { color: var(--muted); }
 .mg-empty, .mg-soon { margin: 10px 0 0; display: flex; align-items: center; gap: 6px; font: 600 .78rem/1.3 var(--sans); color: var(--muted); }
