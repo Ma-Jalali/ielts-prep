@@ -16,7 +16,8 @@ const qa = list => list.map(([q, a]) => `**Examiner:** ${q}\n**Student:** ${a}`)
 const revise = ([id, t]) => `Revise the method in [${t}](#/${id}).`;
 const sections = (n, title, sub, minutes, outcome, acts) => [{ id: 'learn', number: String(n).padStart(2, '0'), minutes, tone: 'plum', art: 'discussion', title, subtitle: sub, outcome,
   activities: acts.map(([id, short, m, t, g]) => ({ id, short, minutes: m, grouping: 'Alone', title: t, goal: g, blocks: [{ type: 'text', title: short, text: t }] })) }];
-const write = (id, head, L) => fs.writeFileSync(path.join(ROOT, FOLDER, `${id}.js`), head + 'window.DEC15_LESSON = ' + JSON.stringify(L, null, 1) + ';\n');
+const models = {};   // the same pages, compact, for the list that opens each one in place (sp-practice-data.js)
+const write = (id, head, L) => { models[id] = { learn: { blocks: L.learn.blocks }, acts: L.sections.flatMap(x => x.activities.map(a => a.id)) }; fs.writeFileSync(path.join(ROOT, FOLDER, `${id}.js`), head + 'window.DEC15_LESSON = ' + JSON.stringify(L, null, 1) + ';\n'); };
 
 /* Part 1 topics */
 check(P1.length <= 99, 'Part 1: at most 99 topics');
@@ -78,6 +79,7 @@ P23.forEach((s, i) => {
   days.push(`        { id: '${id}', day: ${day}, status: 'ready', title: ${JSON.stringify(s.title)}, sub: '', art: 'discussion', parts: ['Set ${n}'], stages: ['learn'], tones: ['plum'], scripts: ['${FOLDER}/${id}.js'] },`);
 });
 
+fs.writeFileSync(path.join(ROOT, FOLDER, 'sp-practice-data.js'), `/* Speaking · Practise topics and sets, all of them, for the list that opens each one in place (js/app.js maFill). Built by ${path.basename(__filename)}: do not edit. */\nwindow.SP_MODELS = Object.assign(window.SP_MODELS || {}, ${JSON.stringify(models)});\n`);
 const cf = path.join(ROOT, 'lessons/course.js'), src = fs.readFileSync(cf, 'utf8');
 const re = /(\/\* sp-practice:start[^\n]*\n)[\s\S]*?[ \t]*(\/\* sp-practice:end)/;
 check(re.test(src), 'lessons/course.js: the sp-practice:start / sp-practice:end lines are missing');

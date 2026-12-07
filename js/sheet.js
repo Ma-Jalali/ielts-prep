@@ -63,7 +63,7 @@
     /* the video streams from Google Drive through the 'ielts-audio' relay (?kind=video: byte ranges, so it plays and seeks on iPhones too) */
     const cfg = window.DEC15_CONFIG || {}, relay = id => cfg.supabaseUrl ? `${cfg.supabaseUrl.replace(/\/$/, '')}/functions/v1/ielts-audio?kind=video&id=${id}` : `https://drive.usercontent.google.com/download?id=${id}&export=download`;
     let vn = 0, tn = 0;
-    const JUMP = (L.learn.jump || []).map(j => j[0]), num = b => { const i = b.anchor ? JUMP.indexOf(b.anchor) : -1; return i < 0 ? '' : `<i class="xl-kn">${String(i + 1).padStart(2, '0')}</i>`; };
+    const JUMP = ctx.bare ? [] : (L.learn.jump || []).map(j => j[0]), num = b => { const i = b.anchor ? JUMP.indexOf(b.anchor) : -1; return i < 0 ? '' : `<i class="xl-kn">${String(i + 1).padStart(2, '0')}</i>`; };
     const head = (b, k, top) => b.title || b.intro ? (top ? `<header class="xl-h"><span class="xl-k">${num(b)}${esc(b.kicker || k)}</span>${b.title ? `<h2>${esc(b.title)}</h2>` : ''}${b.intro ? `<p>${fmt(b.intro)}</p>` : ''}</header>`
       : `<header class="xl-sh">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}${b.intro ? `<p>${fmt(b.intro)}</p>` : ''}</header>`) : '';
     const inner = (b, top, path) => (R[b.type] || (() => ED ? `<p class="pb-unknown">Unknown element: ${esc(b.type)}</p>` : ''))(b, top, path);
@@ -148,6 +148,8 @@
     const walk = bs => (bs || []).flatMap(b => [b, ...walk(b.blocks), ...(b.items || []).flatMap(t => walk(t && t.blocks))]);
     const all = walk(blocks), nVid = all.filter(b => b.type === 'videos').reduce((n, b) => n + (b.items || []).length, 0), nEx = all.filter(b => b.type === 'exercises').reduce((n, b) => n + (b.items || []).length, 0);
     const jump = (L.learn.jump || []).length ? `<nav class="xl-jump" aria-label="On this page" data-xl-nav><span class="xl-jump-k">On this page</span><div class="xl-jump-in">${L.learn.jump.map(([href, label, ic], i) => `<a href="#${esc(href)}" data-xl-jump><i>${i + 1}</i><span>${esc(label)}</span></a>`).join('')}</div><span class="xl-jump-bar" aria-hidden="true"><b></b></span></nav>` : '';
+    /* bare: only the blocks, for a page that opens in place inside a list (a Speaking topic or test; js/app.js maFill) */
+    if (ctx.bare) return `<article class="xs xl is-bare" style="--xs-soft:${ctx.soft || '#e6f3f1'}${ctx.acc ? `;--xs-acc:${ctx.acc}` : ''}">${many(blocks, true, 'blocks')}</article>`;
     return `<article class="xs xl" style="--xs-soft:${ctx.soft || '#e6f3f1'}${ctx.acc ? `;--xs-acc:${ctx.acc}` : ''}">
       ${trailNav(ctx)}
       <header class="xs-hero"><div class="xs-hero-tx"><span class="xs-eyebrow">${esc(ctx.eyebrow || 'Learn')}</span><h1>${esc(L.title)}</h1>${L.journey ? `<p>${esc(L.journey)}</p>` : ''}

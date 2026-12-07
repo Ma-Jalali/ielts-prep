@@ -13,7 +13,7 @@ const check = (ok, msg) => { if (!ok) throw new Error(msg); };
 const hl = s => (s.match(/==(.+?)==/g) || []).length;
 const plain = s => s.replace(/==|\*\*|\*/g, '');
 const qa = list => list.map(([q, a]) => `**Examiner:** ${q}\n**Student:** ${a}`).join('\n\n');
-const days = [], report = [];
+const days = [], report = [], models = {};   // models: the same pages, compact, for the list that opens each test in place (sp-tests-data.js)
 check(TESTS.length <= 99, 'at most 99 tests');
 
 TESTS.forEach((t, i) => {
@@ -55,15 +55,17 @@ TESTS.forEach((t, i) => {
       activities: [['part1', 'Part 1', 5, 'Answer the Part 1 questions', 'Short answers about you.'], ['part2', 'Part 2', 4, 'Prepare and talk', 'One minute of notes, two minutes of talk.'], ['part3', 'Part 3', 5, 'Discuss', 'Answer the Part 3 questions.'], ['check', 'Check', 10, 'Compare and check', 'Listen back and compare with the samples.']]
         .map(([aid, s, m, tt, g]) => ({ id: aid, short: s, minutes: m, grouping: 'Alone', title: tt, goal: g, blocks: [{ type: 'text', title: s, text: tt }] })) }],
     extras: [], glossary: [] };
+  models[id] = { learn: { blocks }, acts: L.sections.flatMap(x => x.activities.map(a => a.id)) };
   fs.writeFileSync(path.join(ROOT, FOLDER, `${id}.js`), `/* IELTS · Speaking · Test ${n} — ${name}.
    Built by tools/sp-tests.js from tools/data/sp-tests-${t.book}.js: change the data and run it again rather than editing this
    file. The id is the key of students' recordings and their "I have finished" tick: never rename it. */
 window.DEC15_LESSON = ${JSON.stringify(L, null, 1)};\n`);
   const sub = `${p1.topic} · ${p3.topics[0]}`;
-  days.push(`        { id: '${id}', day: ${day}, status: 'ready', title: ${JSON.stringify(name)}, book: ${JSON.stringify(name)}, sub: ${JSON.stringify(sub)}, art: 'discussion', parts: ['Test ${n}'], stages: ['learn'], tones: ['plum'], scripts: ['${FOLDER}/${id}.js'] },`);
+  days.push(`        { id: '${id}', day: ${day}, status: 'ready', title: ${JSON.stringify(name)}, book: ${JSON.stringify(name)}, sub: ${JSON.stringify(sub)}, art: 'discussion', parts: ['Test ${t.test}'], stages: ['learn'], tones: ['plum'], scripts: ['${FOLDER}/${id}.js'] },`);
   report.push(`${String(n).padStart(2)} ${name.padEnd(28)} talk ${words}w ${hl(p2.talk)}hl · P1 ${p1.qa.map(x => hl(x[1])).join('')} · P3 ${p3.qa.map(x => hl(x[1])).join('')}`);
 });
 
+fs.writeFileSync(path.join(ROOT, FOLDER, 'sp-tests-data.js'), `/* Speaking · Test pages, all of them, for the list that opens each one in place (js/app.js maFill). Built by ${path.basename(__filename)}: do not edit. */\nwindow.SP_MODELS = Object.assign(window.SP_MODELS || {}, ${JSON.stringify(models)});\n`);
 const cf = path.join(ROOT, 'lessons/course.js'), src = fs.readFileSync(cf, 'utf8');
 const re = /(\/\* sp-tests:start[^\n]*\n)[\s\S]*?[ \t]*(\/\* sp-tests:end)/;
 check(re.test(src), 'lessons/course.js: the sp-tests:start / sp-tests:end lines are missing');
