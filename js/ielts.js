@@ -314,7 +314,7 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
         <span class="iq-timer" data-ie-timer="${talk}" data-key="${esc(b.id)}-talk">${icon('clock')}<b>Talk</b><span>${Math.floor(talk / 60)}:${String(talk % 60).padStart(2, '0')}</span><button type="button" class="iq-timer-go" data-ie-timer-go>Start</button></span></div>`
       : `${b.topic ? `<h4 class="iq-sp-topic">${fmt(b.topic)}</h4>` : ''}<ol class="iq-sp-qs">${(b.questions || []).map(q => `<li>${fmt(q)}</li>`).join('')}</ol>`;
     return `<section class="block iq-speaking is-p${part}"><header><span class="iq-sp-tag">Speaking Part ${part}</span><span class="iq-sp-time">${['', '4–5 minutes · questions about you and familiar topics', '3–4 minutes · 1 minute to prepare, then talk for 1–2 minutes', '4–5 minutes · a discussion of more abstract ideas'][part]}</span></header>
-      ${card}<div class="iq-rec" data-ie-rec="${esc(b.id)}"><button type="button" class="iq-rec-btn" data-ie-rec-go aria-label="Record your answer"><i></i></button><div class="iq-rec-tx"><b>Record your answer</b><small>Listen back and compare. The recording stays on this device.</small></div><span class="iq-rec-t">0:00</span><div class="iq-rec-out"></div></div></section>`; };
+      ${card}<div class="iq-rec" data-ie-rec="${esc(b.id)}"><button type="button" class="iq-rec-btn" data-ie-rec-go aria-label="Record your answer"><i></i></button><div class="iq-rec-tx"><b>Record your answer</b><small>Listen back and compare. Nothing is uploaded: it is gone when you leave the page.</small></div><span class="iq-rec-t">0:00</span><div class="iq-rec-out"></div></div></section>`; };
 
   /* ───────── scoring, notebook labels ───────── */
   function counts(b) {
@@ -368,6 +368,7 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
     if (d.iePlay !== undefined) { onceplay(t.closest('[data-ie-once]')); return true; }
     if (d.ieTimerGo !== undefined) { timer(t.closest('[data-ie-timer]')); return true; }
     if (d.ieRecGo !== undefined) { record(t.closest('[data-ie-rec]')); return true; }
+    if (d.ieRecDel !== undefined) { deleteTake(t); return true; }
     return false;
   }
   /* typing does not re-render the page: keep the test's progress (header ring and tab bars) up to date by hand */
@@ -397,20 +398,32 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
     tm.on = true; btn.textContent = 'Pause'; el.classList.add('is-run');
     tm.h = setInterval(() => { tm.left--; const live = document.querySelector(`[data-ie-timer][data-key="${CSS.escape(key)}"]`); if (live && live !== el) { el = live; } paint();
       if (tm.left <= 0) { clearInterval(tm.h); tm.on = false; el.querySelector('[data-ie-timer-go]').textContent = 'Again'; toast(`Time’s up${ME() ? ', ' + ME() : ''}.`); } }, 1000); paint(); }
-  /* the speaking recorder: MediaRecorder, kept in memory on this device */
-  const recs = new Map();
+  /* the speaking recorder: MediaRecorder. Takes live only in this page's memory: nothing is uploaded (no Supabase) or
+     saved as a file, and they disappear when the page is closed or reloaded. The bin button deletes a take at once. */
+  const recs = new Map(), takes = new Map();   // takes: box id → [{ n, url }], kept here so a re-drawn page shows them again
+  const BIN = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
+  function paintTakes(box) { const list = takes.get(box.dataset.ieRec) || [], out = box.querySelector('.iq-rec-out');
+    out.innerHTML = list.map(x => `<div class="iq-take" data-n="${x.n}"><b>Take ${x.n}</b><audio controls src="${x.url}"></audio><button type="button" class="iq-take-del" data-ie-rec-del aria-label="Delete take ${x.n}" title="Delete">${BIN}</button></div>`).join('');
+    if (!box.classList.contains('is-rec')) box.querySelector('.iq-rec-tx b').textContent = list.length ? 'Record again' : 'Record your answer'; }
+  /* the page is sometimes drawn again (progress, sign-in…): put each box's takes back */
+  let pend = 0; new MutationObserver(() => { if (pend || !takes.size) return; pend = requestAnimationFrame(() => { pend = 0;
+    document.querySelectorAll('[data-ie-rec]').forEach(box => { const n = (takes.get(box.dataset.ieRec) || []).length;
+      if (n && box.querySelectorAll('.iq-take').length !== n) paintTakes(box); }); }); }).observe(document.documentElement, { childList: true, subtree: true });
   async function record(box) { if (!box) return; const id = box.dataset.ieRec, r = recs.get(id);
     if (r?.rec?.state === 'recording') { r.rec.stop(); return; }
     if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { toast('Recording is not available in this browser.'); return; }
     let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { toast('Allow the microphone to record your answer.'); return; }
-    const rec = new MediaRecorder(stream), chunks = [], t0 = Date.now(), tEl = box.querySelector('.iq-rec-t');
-    const tick = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); tEl.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }, 250);
+    const rec = new MediaRecorder(stream), chunks = [], t0 = Date.now(), live = () => document.querySelector(`[data-ie-rec="${CSS.escape(id)}"]`) || box;
+    const tick = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000), b = live(); b.classList.add('is-rec'); b.querySelector('.iq-rec-tx b').textContent = 'Recording… tap to stop';
+      b.querySelector('.iq-rec-t').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }, 250);
     rec.ondataavailable = e => chunks.push(e.data);
-    rec.onstop = () => { clearInterval(tick); stream.getTracks().forEach(x => x.stop()); box.classList.remove('is-rec');
-      const url = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType || 'audio/webm' })), n = box.querySelectorAll('.iq-take').length + 1;
-      box.querySelector('.iq-rec-out').insertAdjacentHTML('beforeend', `<div class="iq-take"><b>Take ${n}</b><audio controls src="${url}"></audio><a class="btn-quiet" href="${url}" download="speaking-${id}-take${n}.webm">Save</a></div>`);
-      box.querySelector('.iq-rec-tx b').textContent = 'Record again'; };
+    rec.onstop = () => { clearInterval(tick); stream.getTracks().forEach(x => x.stop()); const b = live(); b.classList.remove('is-rec');
+      const list = takes.get(id) || [], n = (list[list.length - 1]?.n || 0) + 1;
+      list.push({ n, url: URL.createObjectURL(new Blob(chunks, { type: rec.mimeType || 'audio/webm' })) }); takes.set(id, list); paintTakes(b); };
     recs.set(id, { rec }); rec.start(); box.classList.add('is-rec'); box.querySelector('.iq-rec-tx b').textContent = 'Recording… tap to stop'; }
+  function deleteTake(t) { const take = t.closest('.iq-take'), box = t.closest('[data-ie-rec]'); if (!take || !box) return;
+    const id = box.dataset.ieRec, n = Number(take.dataset.n), list = (takes.get(id) || []).filter(x => { if (x.n !== n) return true; URL.revokeObjectURL(x.url); return false; });
+    take.querySelector('audio').pause(); if (list.length) takes.set(id, list); else takes.delete(id); paintTakes(box); toast('Recording deleted.'); }
 
   function notebookItems(b) { const out = [];
     if (!answerable(b)) { if (b.type === 'ieWriting' && String(val(b.id)).trim()) out.push({ t: 'qa', label: `Writing Task ${b.task || 1}`, value: val(b.id) }); return out; }
