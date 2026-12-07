@@ -79,7 +79,7 @@ P23.forEach((s, i) => {
 });
 
 const cf = path.join(ROOT, 'lessons/course.js'), src = fs.readFileSync(cf, 'utf8');
-const re = /(\/\* sp-practice:start[^\n]*\n)[\s\S]*?(\s*\/\* sp-practice:end)/;
+const re = /(\/\* sp-practice:start[^\n]*\n)[\s\S]*?[ \t]*(\/\* sp-practice:end)/;
 check(re.test(src), 'lessons/course.js: the sp-practice:start / sp-practice:end lines are missing');
-fs.writeFileSync(cf, src.replace(re, (_, a, b) => a + days.join('\n') + b));
+fs.writeFileSync(cf, src.replace(re, (_, a, b) => a + days.join('\n') + '\n        ' + b));
 console.log(`Wrote ${P1.length} Part 1 pages and ${P23.length} Part 2 & 3 pages, and listed them in lessons/course.js.`);
