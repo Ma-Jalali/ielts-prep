@@ -48,7 +48,9 @@ const unitShort = n => UNITS ? (course.weeks.find(w => w.n === n)?.short || unit
 const secOf = w => (w?.sections?.length ? w.sections : null);
 /* a group with two series (course.js, "series"): the series a number belongs to, counted inside the group */
 const seriesOf = (g, n) => g.series ? [...g.series].reverse().find(x => n >= x.from) : null;
-function place(wn, day) { const w = course.weeks.find(x => x.n === wn); for (const sec of secOf(w) || []) for (const g of sec.groups) if (day > g.base && day < g.base + 100) { const n = day - g.base - (seriesOf(g, day - g.base)?.from - 1 || 0); return { w, s: sec, g, n, name: g.slots?.[n - 1] || (g.test ? `Practice test ${n}` : `${g.noun || 'Exercise'} ${n}`) }; } return null; }
+/* a group holds the days base+1 … base+99, or base+1 … base+span when it says so (Speaking tests: one group of four per book) */
+const inGroup = (g, day) => day > g.base && day <= g.base + (g.span || 99);
+function place(wn, day) { const w = course.weeks.find(x => x.n === wn); for (const sec of secOf(w) || []) for (const g of sec.groups) if (inGroup(g, day)) { const n = day - g.base - (seriesOf(g, day - g.base)?.from - 1 || 0); return { w, s: sec, g, n, name: g.slots?.[n - 1] || (g.test ? `Practice test ${n}` : `${g.noun || 'Exercise'} ${n}`) }; } return null; }
 const placeWhere = (pl, sep) => [unitName(pl.w.n), pl.g.slots || pl.g.test ? null : pl.g.title, pl.name].filter(Boolean).join(sep);
 const dayWhere = (w, d, sep = ', ') => { const pl = UNITS && place(w, d); return pl ? placeWhere(pl, sep === ', ' ? ' · ' : sep) : `${unitName(w)}${sep}${DW} ${d}`; };
 const whereLong = (sep = ' · ') => labHere ? `${LABT} · ${labHere.st.short} ${labHere.n}` : !lesson.week ? lesson.where || lesson.title : dayWhere(lesson.week, lesson.day, sep);
@@ -1046,10 +1048,10 @@ function skillGrid() {
 const lsGet = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } };
 const isDone = d => { const [a, b] = dayProgress(d); return !!b && a === b; };
-function groupLessons(w, g) { const at = {}; w.days.forEach(d => { if (d.day > g.base && d.day < g.base + 100) at[d.day - g.base] = d; }); return at; }
+function groupLessons(w, g) { const at = {}; w.days.forEach(d => { if (inGroup(g, d.day)) at[d.day - g.base] = d; }); return at; }
 function groupStats(w, groups) { let ready = 0, done = 0, total = 0; groups.forEach(g => { const at = groupLessons(w, g); total += g.size; Object.values(at).forEach(d => { if (d.status === 'ready') { ready++; if (isDone(d)) done++; } }); }); return { ready, done, total }; }
 /* the icons of the parts (Listening) and of the types of question (Reading) */
-const PI = { part23: '<rect x="3" y="4" width="12" height="15" rx="1.5"/><path d="M6 8h6M6 11h6M6 14h4"/><path d="M15 9h6v7l-3-2h-3"/>', part1: '<path d="M4 6h10v7H8l-4 3z"/><path d="M14 9h6v7l-3-2h-6v-2"/>', part2: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>', part3: '<circle cx="7" cy="8" r="2.5"/><circle cx="17" cy="8" r="2.5"/><circle cx="12" cy="6" r="2.5"/><path d="M3 18c0-3 2-5 4-5s4 2 4 5M13 18c0-3 2-5 4-5s4 2 4 5M8 15c1-3 2-4 4-4s3 1 4 4"/>', part4: '<rect x="3" y="4" width="18" height="11" rx="1.5"/><path d="M7 19l3-4M17 19l-3-4M7 9h6M7 12h9"/>',
+const PI = { cam: '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7h6M9 10.5h4"/>', part23: '<rect x="3" y="4" width="12" height="15" rx="1.5"/><path d="M6 8h6M6 11h6M6 14h4"/><path d="M15 9h6v7l-3-2h-3"/>', part1: '<path d="M4 6h10v7H8l-4 3z"/><path d="M14 9h6v7l-3-2h-6v-2"/>', part2: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>', part3: '<circle cx="7" cy="8" r="2.5"/><circle cx="17" cy="8" r="2.5"/><circle cx="12" cy="6" r="2.5"/><path d="M3 18c0-3 2-5 4-5s4 2 4 5M13 18c0-3 2-5 4-5s4 2 4 5M8 15c1-3 2-4 4-4s3 1 4 4"/>', part4: '<rect x="3" y="4" width="18" height="11" rx="1.5"/><path d="M7 19l3-4M17 19l-3-4M7 9h6M7 12h9"/>',
       /* Reading: one icon per type of question */
       short: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>', notes: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
       tfng: '<path d="M3.5 12l3 3 5-6"/><path d="M15 9l5 5M20 9l-5 5"/>', sent: '<path d="M4 6h16M4 12h16M4 18h8"/><path d="M15 18h5" stroke-dasharray="1.5 2.5"/>',
@@ -1089,10 +1091,16 @@ function maNeed(src) {
   if (had) { if (had.dataset.ok) setTimeout(maFill, 0); return; }
   const sc = document.createElement('script'); sc.src = ROOT + src + '?v=' + (cfg.version || ''); sc.dataset.maSrc = src; sc.onload = () => { sc.dataset.ok = '1'; maFill(); }; document.head.appendChild(sc);
 }
+const maOpen = new Set();   // answers open now: they stay open when the page is drawn again
+document.addEventListener('toggle', e => { const d = e.target; if (d.matches?.('details.ma[data-ma]')) d.open ? maOpen.add(d.dataset.ma) : maOpen.delete(d.dataset.ma); }, true);
 function maFill() {
-  const M = { ...window.WT1_MODELS, ...window.WT2_MODELS }, fmt = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>').replace(/==(.+?)==/g, '<mark>$1</mark>');
+  const M = { ...window.WT1_MODELS, ...window.WT2_MODELS, ...window.SP_MODELS }, fmt = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>').replace(/==(.+?)==/g, '<mark>$1</mark>');
   document.querySelectorAll('details.ma[data-ma]').forEach(el => { const m = M[el.dataset.ma], body = el.querySelector('.ma-body'); if (!m || body.dataset.ok) return; body.dataset.ok = '1';
-    const done = el.classList.contains('is-done');
+    const done = el.classList.contains('is-done'), [ask, word] = (el.dataset.did || 'I’ve read it|Read').split('|');
+    const foot = `<div class="ma-foot"><button type="button" class="ma-done${done ? ' is-on' : ''}" data-ma-done="${esc(el.dataset.ma)}" aria-pressed="${done}">${icon('check')}<span>${esc(done ? word : ask)}</span></button></div>`;
+    if (m.learn) {   // a Speaking topic or test: its page's blocks (questions, recorder, sample answers) without the page around them
+      const w = course.weeks.find(x => x.days.some(d => d.id === el.dataset.ma)), acc = w ? partColor(w) : '#7a4fd0';
+      body.innerHTML = window.IELTSSheet.page({ id: el.dataset.ma, title: '', learn: m.learn }, { esc, icon, val: () => undefined, done: () => false, bare: true, acc, soft: `color-mix(in srgb, ${acc} 10%, #fff)` }) + foot; return; }
     body.innerHTML = `<p class="ma-task"><span class="ma-k">The task</span>${fmt(m.prompt).replace(/\n/g, '<br>')}</p>
       <div class="ma-two${m.img ? '' : ' is-one'}"><div class="ma-paper">${m.paras.map(p => `<p>${fmt(p)}</p>`).join('')}${m.words ? `<p class="ma-words">${m.words} words</p>` : ''}</div>
         ${m.img ? `<figure class="ma-fig"><button type="button" class="xl-zoom" data-xl-zoom="${esc(ROOT + m.img)}" data-xl-alt="${esc(m.alt)}" aria-label="See the ${esc(m.word)} larger"><img src="${esc(ROOT + m.img)}" alt="${esc(m.alt)}" loading="lazy"><span class="xl-zoom-ic" aria-hidden="true">${icon('search')}</span></button><figcaption>Tap the ${esc(m.word)} to enlarge it</figcaption></figure>` : ''}</div>
@@ -1102,12 +1110,13 @@ function maFill() {
 document.addEventListener('click', e => { const b = e.target.closest?.('[data-ma-done]'); if (!b) return;
   const id = b.dataset.maDone, on = b.getAttribute('aria-pressed') !== 'true', k = 'dec15-' + id + '-v2';
   try { const st = JSON.parse(localStorage.getItem(k) || 'null') || { values: {}, done: {}, revealed: {}, checked: {}, rows: {}, active: {} };
-    st.done = st.done || {}; if (on) st.done.read = true; else delete st.done.read; st.updatedAt = Date.now(); localStorage.setItem(k, JSON.stringify(st));
-    const all = summaries(); all[id] = { done: on ? 1 : 0, total: 1, updatedAt: st.updatedAt }; localStorage.setItem('dec15-summary', JSON.stringify(all)); } catch (er) { /* storage blocked */ }
-  b.setAttribute('aria-pressed', on); b.classList.toggle('is-on', on); b.querySelector('span').textContent = on ? 'Read' : 'I’ve read it';
-  const d = b.closest('details.ma'); d.classList.toggle('is-done', on); const n = d.querySelector('summary .sk-n'); n.classList.toggle('is-done', on);
+    const acts = window.SP_MODELS?.[id]?.acts || ['read'];   // a Speaking page ticks all its own activities, so its page agrees
+    st.done = st.done || {}; acts.forEach(x => { if (on) st.done[x] = true; else delete st.done[x]; }); st.updatedAt = Date.now(); localStorage.setItem(k, JSON.stringify(st));
+    const all = summaries(); all[id] = { done: on ? acts.length : 0, total: acts.length, updatedAt: st.updatedAt }; localStorage.setItem('dec15-summary', JSON.stringify(all)); } catch (er) { /* storage blocked */ }
+  const d = b.closest('details.ma'), [ask, word] = (d.dataset.did || 'I’ve read it|Read').split('|');
+  b.setAttribute('aria-pressed', on); b.classList.toggle('is-on', on); b.querySelector('span').textContent = on ? word : ask; d.classList.toggle('is-done', on); const n = d.querySelector('summary .sk-n'); n.classList.toggle('is-done', on);
   n.innerHTML = on ? icon('check') : String(+(d.querySelector('summary small').textContent.match(/\d+/) || [''])[0]);
-  const st = d.querySelector('summary .sk-st'); if (on && !st) d.querySelector('summary .ma-chev').insertAdjacentHTML('beforebegin', `<span class="sk-st is-done">${icon('check')}Read</span>`); else if (!on && st) st.remove();
+  const st = d.querySelector('summary .sk-st'); if (on && !st) d.querySelector('summary .ma-chev').insertAdjacentHTML('beforebegin', `<span class="sk-st is-done">${icon('check')}${esc(word)}</span>`); else if (!on && st) st.remove();
   const c = document.querySelector('.sk-panel .set-count'); if (c) { const all = document.querySelectorAll('details.ma').length, dn = document.querySelectorAll('details.ma.is-done').length; c.innerHTML = `<b>${dn}</b> of ${all} done`; } });
 function sectionPage(w, secId, grpId) {
   const S = secOf(w), remember = CLS.id + '-sec-' + w.n;
@@ -1143,12 +1152,12 @@ function sectionPage(w, secId, grpId) {
     body += `${ready.length ? `<ol class="ll-list tl-list">${rows}</ol>` : ''}${range ? `<p class="tl-soon" style="--dc:${w?.color || '#2b67d1'}"><span aria-hidden="true">${icon('clock')}</span>${esc(range)}: coming soon</p>` : ''}`;
   } else {   // Practise: choose a part (one card each), then its exercises as a list (or a grid, the student's choice)
     const g = sec.groups.find(x => x.id === grpId) || sec.groups.find(x => x.id === lsGet(remember + '-grp', '')) || sec.groups[0]; lsSet(remember + '-grp', g.id);
-    const pic = x => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PI[x.id] || '<path d="M5 12h14"/>'}</svg>`;
+    const pic = x => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PI[x.icon || x.id] || '<path d="M5 12h14"/>'}</svg>`;
     const gi = sec.groups.indexOf(g);
     /* Phones, many types (Reading): one button in the chosen type's colour ("Choose your question type" + the type you chose);
        it opens the list of all the types. The same colours, icons and faint numbers as the cards on a computer. */
     if (sec.groups.length > 4) body += `<div class="sk-pk" style="${partTint(Math.max(0, gi))}"><button type="button" class="sk-pk-btn" data-sk-pick aria-expanded="false" aria-controls="sk-pk-list">
-        <span class="sk-pk-ic">${pic(g)}</span><span class="sk-pk-tx"><small>Choose your question type</small><b>${esc(g.title)}</b></span><span class="sk-pk-n" aria-hidden="true">${gi + 1}</span>
+        <span class="sk-pk-ic">${pic(g)}</span><span class="sk-pk-tx"><small>${esc(sec.pick || 'Choose your question type')}</small><b>${esc(g.title)}</b></span><span class="sk-pk-n" aria-hidden="true">${gi + 1}</span>
         <svg class="sk-pk-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <ol class="sk-pk-list" id="sk-pk-list" hidden>${sec.groups.map((x, xi) => `<li style="${partTint(xi)}"><a class="sk-pk-row${x.id === g.id ? ' is-on' : ''}" href="#/skill/${w.n}/${sec.id}/${x.id}"${x.id === g.id ? ' aria-current="page"' : ''}><span class="sk-pk-ic">${pic(x)}</span><b>${esc(x.title)}</b><span class="sk-pk-rn" aria-hidden="true">${xi + 1}</span></a></li>`).join('')}</ol></div>`;
     body += `<ol class="sk-parts${sec.groups.length > 4 ? ' is-many' : ''}" style="${partStyle(w)}">${sec.groups.map((x, xi) => { const st = groupStats(w, [x]), on = x.id === g.id;
@@ -1166,7 +1175,7 @@ function sectionPage(w, secId, grpId) {
     // same types, the group's name already says it. One neutral colour, no dots. Filter keys are the chip names themselves
     // (so True / False / Not Given and Yes / No / Not Given stay apart), or broad categories when there are too many names.
     const slug = t => t.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
-    const chipsOf = x => x.ready ? qparts(x.d.sub) : [], sig = x => chipsOf(x).map(q => q.t).join('|');
+    const chipsOf = x => x.ready && g.label !== 'sub' ? qparts(x.d.sub) : [], sig = x => chipsOf(x).map(q => q.t).join('|');
     const readyItems = items.filter(x => x.ready), mixed = new Set(readyItems.map(sig)).size > 1;
     const names = {}; readyItems.forEach(x => [...new Set(chipsOf(x).map(q => q.t))].forEach(t => { names[t] = (names[t] || 0) + 1; }));
     const byName = Object.keys(names).length <= 6;
@@ -1182,8 +1191,9 @@ function sectionPage(w, secId, grpId) {
     /* Model answers (a group with "inline": its data file): each answer opens in place, as a toggle, instead of on its
        own page: the task, the answer with its useful language highlighted, and the chart beside it (tap it to see it
        large). "I've read it" ticks it off, as the page's own tick would. */
-    const maFold = ({ d, done }, k) => `<details class="xl-fold ma${done ? ' is-done' : ''}" data-ma="${esc(d.id)}">
-        <summary><span class="sk-n${done ? ' is-done' : ''}">${done ? icon('check') : k}</span><span class="ma-tx"><small>${esc(noun)} ${k}</small><b>${esc(d.title)}</b></span>${done ? `<span class="sk-st is-done">${icon('check')}Read</span>` : ''}<svg class="ma-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    const [didAsk, didWord] = g.did || ['I’ve read it', 'Read'];
+    const maFold = ({ d, done }, k) => `<details class="xl-fold ma${done ? ' is-done' : ''}" data-ma="${esc(d.id)}" data-did="${esc(didAsk)}|${esc(didWord)}"${maOpen.has(d.id) ? ' open' : ''}>
+        <summary><span class="sk-n${done ? ' is-done' : ''}">${done ? icon('check') : k}</span><span class="ma-tx"><small>${esc(noun)} ${k}</small><b>${esc(g.label === 'sub' ? d.sub || d.title : d.title)}</b></span>${done ? `<span class="sk-st is-done">${icon('check')}${esc(didWord)}</span>` : ''}<svg class="ma-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
         <div class="ma-body"><p class="ma-load">Loading…</p></div></details>`;
     const maReady = items.filter(x => x.ready), maBy = sr => maReady.filter(x => seriesOf(g, x.n) === sr);
     const inl = !g.inline ? '' : `<div class="ma-list" style="${partTint(Math.max(0, gi))}">${g.series ? g.series.map(sr => { const xs = maBy(sr);

@@ -506,3 +506,11 @@ a.sk-row:hover .sk-n:not(.is-done) { background: var(--accent); color: #fff; }
   .ma-body { padding: 0 12px 14px; }
   .ma > summary { padding: 12px; gap: 10px; }
 }
+
+/* A Speaking topic or test opened in place (js/sheet.js bare): no page around it, so less padding, above all on phones */
+.ma-body .xl.is-bare { padding: 0; background: none; }
+@media (max-width: 600px) {
+  .ma-body .xl.is-bare .xl-band { padding: 16px 12px 18px; border-radius: 14px; }
+  .ma-body .xl.is-bare .iq-speaking { padding: 14px 12px; border-radius: 14px; }
+  .ma-body .xl.is-bare .iq-rec { grid-template-columns: auto 1fr; } .ma-body .xl.is-bare .iq-rec-t { grid-column: 2; }
+}
