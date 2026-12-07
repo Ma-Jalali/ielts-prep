@@ -1196,7 +1196,7 @@ function sectionPage(w, secId, grpId) {
         <summary><span class="sk-n${done ? ' is-done' : ''}">${done ? icon('check') : k}</span><span class="ma-tx"><small>${esc(noun)} ${k}</small><b>${esc(g.label === 'sub' ? d.sub || d.title : d.title)}</b></span>${done ? `<span class="sk-st is-done">${icon('check')}${esc(didWord)}</span>` : ''}<svg class="ma-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
         <div class="ma-body"><p class="ma-load">Loading…</p></div></details>`;
     const maReady = items.filter(x => x.ready), maBy = sr => maReady.filter(x => seriesOf(g, x.n) === sr);
-    const inl = !g.inline ? '' : `<div class="ma-list" style="${partTint(Math.max(0, gi))}">${g.series ? g.series.map(sr => { const xs = maBy(sr);
+    const inl = !g.inline ? '' : `<div class="ma-list${g.cols === 2 && maReady.length > 6 ? ' is-cols' : ''}" style="${partTint(Math.max(0, gi))}">${g.series ? g.series.map(sr => { const xs = maBy(sr);
         return `<section class="ma-series"><header><h3>${esc(sr.title)}</h3>${sr.sub ? `<p>${esc(sr.sub)}</p>` : ''}</header>${xs.length ? xs.map(x => maFold(x, x.n - sr.from + 1)).join('') : `<p class="ma-none">More model answers will appear here soon.</p>`}</section>`; }).join('')
       : maReady.map(x => maFold(x, x.n)).join('')}</div>`;
     if (g.inline) maNeed(g.inline);

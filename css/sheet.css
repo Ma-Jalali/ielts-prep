@@ -734,7 +734,8 @@ mark.xs-hl.has-note.is-hl { background: #ffd65c; }
 .sk-new svg { width: 16px; height: 16px; } .sk-new:hover { background: color-mix(in srgb, var(--accent, #2b776e) 8%, #fff); }
 
 /* ───────── Reading: marks, passages, True / False / Not Given, question vs passage, scales ───────── */
-.xs mark { background: linear-gradient(180deg, transparent 52%, color-mix(in srgb, var(--xs-acc) 26%, #fff3b0) 52%); color: inherit; padding: 0 .12em; border-radius: 3px; }
+.xs mark { background: linear-gradient(180deg, transparent 52%, color-mix(in srgb, #c2562f 26%, #fff3b0) 52%);   /* the same warm gold as the Writing model answers, on every page */
+  color: inherit; padding: 0 .12em; border-radius: 3px; }
 .xs s { text-decoration-thickness: 2px; text-decoration-color: #d0485c; color: #8a93ad; }
 
 /* the passage: a page of paper with lettered paragraphs; long passages scroll inside their own box */
