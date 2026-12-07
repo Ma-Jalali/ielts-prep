@@ -514,3 +514,10 @@ a.sk-row:hover .sk-n:not(.is-done) { background: var(--accent); color: #fff; }
   .ma-body .xl.is-bare .iq-speaking { padding: 14px 12px; border-radius: 14px; }
   .ma-body .xl.is-bare .iq-rec { grid-template-columns: auto 1fr; } .ma-body .xl.is-bare .iq-rec-t { grid-column: 2; }
 }
+
+/* Speaking Practise: the topics in two columns on a computer; the one that is open takes the whole width */
+@media (min-width: 760px) {
+  .ma-list.is-cols { grid-template-columns: 1fr 1fr; align-items: start; }
+  .ma-list.is-cols > details.ma { min-width: 0; }
+  .ma-list.is-cols > details.ma[open] { grid-column: 1 / -1; }
+}
