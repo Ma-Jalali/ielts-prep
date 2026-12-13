@@ -44,6 +44,11 @@
                  each exercise is a fold: the recording(s) and the questions inside it, laid out like the practice
                  exercises (js/sheet.js page(), embedded), with its answers folded at the bottom
      Any block may have kicker, title, intro. A video's "I watched this video" is saved as <lesson id>-v<n>. */
+  /* "Start again" (js/restart.js does the work): clears the student's answers, highlights, notes and ticks so the exercise
+     can be done again from a clean page. data-restart="page" is the whole page; "ex:<id>" is one exercise inside a Learn page. */
+  const RS_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>';
+  const restartBtn = (scope, label, cls = 'xs-restart') => `<button type="button" class="${cls}" data-restart="${scope}">${RS_IC}<span>${label}</span></button>`;
+  const againRow = (scope, what) => `<div class="xs-again"><span class="xs-again-ic" aria-hidden="true">${RS_IC}</span><span class="xs-again-tx"><b>Want another go?</b><small>Clear your answers and highlights and do ${what} again on a clean page.</small></span>${restartBtn(scope, 'Start again', 'btn-quiet xs-again-go')}</div>`;
   /* the icons of Learn pages (also used by js/pagebuilder.js through window.IELTSSheetIcon) */
   const SV = { zoom: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4M11 8.5v5M8.5 11h5"/>', play: '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/>', ok: '<path d="M20 6 9 17l-5-5"/>', no: '<path d="M6 6l12 12M18 6 6 18"/>',
       chat: '<path d="M4 5h16v11H9l-5 4z"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', people: '<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2.5 19c.8-3.4 3-5 5.5-5s4.7 1.6 5.5 5M11 19c.8-3.4 2.6-5 5-5s4.4 1.6 5.2 5"/>', lecture: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/>',
@@ -157,7 +162,7 @@
         ${window.IELTSSheetArt ? window.IELTSSheetArt(L.illus) : ''}</header>
       ${ED ? ctx.builder.barHTML() : ''}${jump}
       ${many(blocks, true, 'blocks')}
-      <section class="xs-end"><footer class="xs-foot"><label class="xs-done"><input type="checkbox" data-sheet-done${doneAll ? ' checked' : ''}><span>I have finished this lesson</span></label>
+      <section class="xs-end"><footer class="xs-foot"><span class="xs-foot-l"><label class="xs-done"><input type="checkbox" data-sheet-done${doneAll ? ' checked' : ''}><span>I have finished this lesson</span></label>${nEx && !ED ? restartBtn('page', nEx > 1 ? 'Start all the exercises again' : 'Start the exercise again') : ''}</span>
         <span class="xs-nav">${ctx.back ? `<a class="btn-quiet" href="${esc(ctx.back.href)}">${icon('left')}All lessons</a>` : ''}${ctx.next ? `<a class="btn" href="${esc(ctx.next.href)}">${esc(ctx.next.label)} ${icon('arrow')}</a>` : ''}</span></footer></section></article>`;
   }
   /* Learn pages: tabs (click and arrow keys), one fold open at a time in a group, "show the answer", the short dialogues,
@@ -271,7 +276,7 @@
       <header class="xs-hero"><div class="xs-hero-tx"><span class="xs-eyebrow">${esc(ctx.eyebrow || '')}</span><h1>${esc(L.title)}</h1>${L.journey ? `<p>${esc(L.journey)}</p>` : ''}
         <ul class="xs-facts">${facts}</ul></div>${window.IELTSSheetArt ? window.IELTSSheetArt(L.illus) : ''}</header>
       ${ctx.inner([ex], act)}
-      <footer class="xs-foot is-exam"><label class="xs-done"><input type="checkbox" data-sheet-done${doneAll ? ' checked' : ''}><span>I have finished this test</span></label>
+      <footer class="xs-foot is-exam"><span class="xs-foot-l"><label class="xs-done"><input type="checkbox" data-sheet-done${doneAll ? ' checked' : ''}><span>I have finished this test</span></label>${restartBtn('page', 'Start the test again')}</span>
         <span class="xs-nav">${ctx.back ? `<a class="btn-quiet" href="${esc(ctx.back.href)}">${icon('left')}All tests</a>` : ''}${ctx.next ? `<a class="btn" href="${esc(ctx.next.href)}">${esc(ctx.next.label)} ${icon('arrow')}</a>` : ''}</span></footer>
     </article>`;
   }
@@ -458,7 +463,7 @@
     /* ── the page ── */
     const sec = (L.sections || [])[0] || {}, doneAll = acts.length && acts.every(a => ctx.done(a.id));
     /* inside a Learn page: only the recording(s), the questions and the answers (see learnPage, 'exercises') */
-    if (ctx.embed) return `<div class="xl-exbody">${READ ? `<div class="xs-read is-embed"><div class="xs-read-p">${passageHTML}</div><div class="xs-read-q">${body}</div></div>` : passageHTML + body}<details class="xs-fold is-key xl-key"${ctx.open ? ' open' : ''}><summary><span class="xs-fold-ic">${icon('check')}</span><span class="xs-fold-tx"><b>Answers</b><small>Open them when you have finished</small></span><i class="xs-chev" aria-hidden="true"></i></summary><p class="xs-key-note">Spelling counts; capital letters do not. Other right answers are shown underneath.</p>${keyHTML}</details></div>`;
+    if (ctx.embed) return `<div class="xl-exbody">${READ ? `<div class="xs-read is-embed"><div class="xs-read-p">${passageHTML}</div><div class="xs-read-q">${body}</div></div>` : passageHTML + body}<details class="xs-fold is-key xl-key"${ctx.open ? ' open' : ''}><summary><span class="xs-fold-ic">${icon('check')}</span><span class="xs-fold-tx"><b>Answers</b><small>Open them when you have finished</small></span><i class="xs-chev" aria-hidden="true"></i></summary><p class="xs-key-note">Spelling counts; capital letters do not. Other right answers are shown underneath.</p>${keyHTML}${againRow(`ex:${esc(L.id)}`, 'this exercise')}</details></div>`;
     return `<article class="xs" style="--xs-soft:${ctx.soft || '#e6f3f1'}${ctx.acc ? `;--xs-acc:${ctx.acc}` : ''}" data-total="${total}">
 
       ${trailNav(ctx)}
@@ -467,14 +472,14 @@
         ${window.IELTSSheetArt ? window.IELTSSheetArt(L.illus) : ''}</header>
       <div class="xs-bar" data-xs-nav aria-label="Your progress in this exercise"><b class="xs-bar-t">${esc(L.title)}</b>
         <nav class="xs-bar-in" aria-label="Parts of this exercise">${READ ? '<a href="#xs-passage" data-xs-jump class="is-passage"><i>P</i><span>Passage</span></a>' : ''}${parts.map((p, k) => partRange(p) ? `<a href="#xs-p${k + 1}" data-xs-jump><i>${k + 1}</i><span>${partRange(p).replace('Questions ', 'Q ').replace('Question ', 'Q ')}</span></a>` : '').join('')}${scriptHTML ? `<a href="#xs-script" data-xs-jump><i>${parts.length + 1}</i><span>Script</span></a>` : ''}</nav>
-        <span class="xs-strip-n xs-bar-n"><b>0</b> / ${total}<small> answered</small></span><button type="button" class="xs-bar-go" data-xs-answers>Answers</button><span class="xs-strip-bar xs-bar-line" aria-hidden="true"><i></i></span></div>
+        <span class="xs-strip-n xs-bar-n"><b>0</b> / ${total}<small> answered</small></span><button type="button" class="xs-bar-re" data-restart="page" title="Start again: clear my answers and highlights" aria-label="Start again: clear my answers and highlights">${RS_IC}</button><button type="button" class="xs-bar-go" data-xs-answers>Answers</button><span class="xs-strip-bar xs-bar-line" aria-hidden="true"><i></i></span></div>
       ${READ ? `${readTips()}<div class="xs-read"><div class="xs-read-p" id="xs-passage">${passageHTML}</div><div class="xs-read-q">${body}</div></div>` : `${passageHTML ? passageHTML : prep()}
       ${body}`}
       <section class="xs-end" aria-label="Answers">
         <details id="xs-key" class="xs-fold is-key"${ctx.open ? ' open' : ''}><summary><span class="xs-fold-ic">${icon('check')}</span><span class="xs-fold-tx"><b>Check your answers</b><small>Open the answer key when you have finished</small></span><i class="xs-chev" aria-hidden="true"></i></summary>
-          ${(() => { const m = window.IELTS_GATE?.member, L = m && m.lang && m.lang !== 'en' && window.IELTSCharacter?.lang(m.lang); return L ? `<p class="xs-l1"><bdi lang="${L.code}" dir="${L.rtl ? 'rtl' : 'ltr'}">${esc(L.done)}</bdi> <span>Time to check your answers.</span></p>` : ''; })()}<p class="xs-key-note">Compare each answer with yours. Spelling counts; capital letters do not. Where more than one answer is right, the others are shown underneath.</p>${keyHTML}</details>
+          ${(() => { const m = window.IELTS_GATE?.member, L = m && m.lang && m.lang !== 'en' && window.IELTSCharacter?.lang(m.lang); return L ? `<p class="xs-l1"><bdi lang="${L.code}" dir="${L.rtl ? 'rtl' : 'ltr'}">${esc(L.done)}</bdi> <span>Time to check your answers.</span></p>` : ''; })()}<p class="xs-key-note">Compare each answer with yours. Spelling counts; capital letters do not. Where more than one answer is right, the others are shown underneath.</p>${keyHTML}${againRow('page', 'the exercise')}</details>
         ${scriptHTML}
-        <footer class="xs-foot"><label class="xs-done"><input type="checkbox" data-sheet-done${doneAll ? ' checked' : ''}><span>I have finished this exercise</span></label>
+        <footer class="xs-foot"><span class="xs-foot-l"><label class="xs-done"><input type="checkbox" data-sheet-done${doneAll ? ' checked' : ''}><span>I have finished this exercise</span></label>${restartBtn('page', 'Start again')}</span>
           <span class="xs-nav">${ctx.back ? `<a class="btn-quiet" href="${esc(ctx.back.href)}">${icon('left')}All exercises</a>` : ''}${ctx.next ? `<a class="btn" href="${esc(ctx.next.href)}">${esc(ctx.next.label)} ${icon('arrow')}</a>` : ''}</span></footer>
       </section></article>`;
   }
