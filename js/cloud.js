@@ -13,14 +13,23 @@ window.createDEC15Cloud = function ({ cfg, lessonId, getState, applyState, onCha
   function set(s, err) { status = s; if (err !== undefined) lastError = err; onChange({ status, user, profile, error: lastError, recovery }); }
 
   /* Merge two saved states. The newer copy wins where both have a value;
-     anything that exists only in the older copy is kept, so no answer is dropped. */
+     anything that exists only in the older copy is kept, so no answer is dropped —
+     except answers the student cleared on purpose with "Start again" (js/restart.js). That writes
+     cleared: { <question id or key prefix>: time }; an older copy saved before that time loses its answers there,
+     so a phone that still holds the old answers cannot bring them back. */
+  const hit = (k, p) => k === p || k.startsWith(p + '-');
   function merge(a, b) {
     if (!a) return b; if (!b) return a;
     const [newer, older] = (a.updatedAt || 0) >= (b.updatedAt || 0) ? [a, b] : [b, a];
+    const cleared = { ...(older.cleared || {}) };
+    for (const [p, t] of Object.entries(newer.cleared || {})) cleared[p] = Math.max(cleared[p] || 0, t || 0);
+    const gone = Object.keys(cleared).filter(p => cleared[p] > (older.updatedAt || 0));
+    const keep = obj => { if (!gone.length || !obj) return obj || {}; const o = {}; for (const k in obj) if (!gone.some(p => hit(k, p))) o[k] = obj[k]; return o; };
     const out = { ...older, ...newer };
     for (const k of ['values', 'done', 'revealed', 'checked', 'rows', 'marks', 'markDocuments', 'active']) {
-      out[k] = { ...(older[k] || {}), ...(newer[k] || {}) };
+      out[k] = { ...(['values', 'revealed', 'checked'].includes(k) ? keep(older[k]) : older[k] || {}), ...(newer[k] || {}) };
     }
+    if (Object.keys(cleared).length) out.cleared = cleared;
     out.updatedAt = Math.max(a.updatedAt || 0, b.updatedAt || 0);
     return out;
   }

@@ -180,6 +180,8 @@ if (DL) { const el = document.getElementById('side-downloads'); if (el) el.hidde
 if (PR) { const el = document.getElementById('side-print'); if (el) el.hidden = false; }   // shown by CSS only for teacher accounts (body.is-teacher)
 if (PICK) { const el = document.getElementById('side-pick'); if (el) el.hidden = false; }
 const ielts = window.createIELTSKit ? window.createIELTSKit({ getState: () => state, save, rerender: () => rerender(), esc, strip, icon, toast, findBlock, confetti: el => play?.confetti(el), inner: (bl, a) => inner(bl, a) }) : null;   // js/ielts.js: IELTS question types and test screens
+/* "Start again" on an exercise or a test: clears the answers, highlights and marks, with Undo (js/restart.js) */
+const restart = window.createIELTSRestart ? window.createIELTSRestart({ getState: () => state, save, rerender: () => rerender(), lesson, toast, kit: ielts, locked: () => locked(), lockedMsg: LOCKED_MSG, me: () => ME() }) : null;
 const kit = window.createDEC10Kit ? window.createDEC10Kit({ getState: () => state, save, rerender: () => rerender(), esc, strip, icon, toast, findBlock, confetti: el => play?.confetti(el) }) : null;
 /* feedback forms, stance scale, quiz board and "Share with classmates" (js/forms.js) */
 /* Chats: the WhatsApp-style page for the class (js/chats.js) */

@@ -101,6 +101,15 @@
   document.addEventListener('mouseover', e => { const m = e.target.closest?.('.xs mark.xs-hl.has-note, .xs .xs-hl-note-ic'); if (m) { clearTimeout(hideT); if (!bar && !pop) openCard(m); } });
   document.addEventListener('mouseout', e => { const m = e.target.closest?.('.xs mark.xs-hl.has-note, .xs .xs-hl-note-ic'); if (m && card && !card.contains(e.relatedTarget)) hideT = setTimeout(closeCard, 250); });
   document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.xs-hl-note-ic')) { e.preventDefault(); openCard(e.target); } if (e.key === 'Escape') closeCard(); });
+  /* "Start again" (js/restart.js): count, clear and give back a page's highlights. `pick` chooses the blocks (their data-hl
+     key); without it, every block of this page. clear() returns what was there, so Undo can put it back exactly. */
+  const pickAll = () => true;
+  window.IELTSHighlights = {
+    count(pick = pickAll) { const d = load(); let marks = 0, notes = 0; for (const k in d) if (pick(k)) for (const h of d[k] || []) { marks++; if (h.n) notes++; } return { marks, notes }; },
+    clear(pick = pickAll) { const before = load(), next = {}; for (const k in before) if (!pick(k)) next[k] = before[k];
+      hide(); closeCard(); data = next; Object.keys(next).length ? store(next) : (() => { try { localStorage.removeItem(key()); } catch (e) { /* private mode */ } })(); document.querySelectorAll('.xs [data-hl]').forEach(paint); return before; },
+    restore(before) { hide(); closeCard(); data = before || {}; store(data); document.querySelectorAll('.xs [data-hl]').forEach(paint); }
+  };
   /* the page is redrawn by app.js: paint again whenever an exercise sheet appears */
   const mo = new MutationObserver(muts => { if (muts.some(m => [...m.addedNodes].some(n => n.nodeType === 1 && (n.matches?.('.xs') || n.querySelector?.('.xs'))))) { hide(); paintAll(); } });
   const start = () => { const main = document.getElementById('main') || document.body; mo.observe(main, { childList: true, subtree: true }); paintAll(); };

@@ -162,7 +162,7 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
   const paras = t => String(t || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
   B.ieTest = (b, a) => { const p = b.passage || {}, au = b.audio, aus = (b.audios || []).filter(x => x && x.src);   // audios: several recordings (e.g. the two halves of a Part)
     const left = aus.length ? aus.map((x, i) => B.ieAudio({ ...x, title: x.title || `Recording ${i + 1}` })).join('') : au && au.src ? B.ieAudio({ ...au, title: au.title || b.title || 'Recording' })
-      : `<article class="iq-passage"><span class="iq-passage-k">${esc(p.label || 'Reading passage')}</span>${p.title ? `<h3>${esc(p.title)}</h3>` : ''}${p.subtitle ? `<p class="iq-passage-sub">${esc(p.subtitle)}</p>` : ''}
+      : `<article class="iq-passage"${b.id ? ` data-hl="${esc(b.id)}-passage"` : ''}><span class="iq-passage-k">${esc(p.label || 'Reading passage')}</span>${p.title ? `<h3>${esc(p.title)}</h3>` : ''}${p.subtitle ? `<p class="iq-passage-sub">${esc(p.subtitle)}</p>` : ''}
         ${paras(p.text).map(x => { if (x.startsWith('## ')) return `<h4 class="iq-ph">${fmt(x.slice(3))}</h4>`; if (x.startsWith('* ')) return `<p class="iq-foot">${fmt(x)}</p>`; const m = x.match(p.strict ? /^([A-Z]) {2,3}(.+)$/s : /^([A-Z])\s{1,3}(.+)$/s); return m ? `<p class="has-letter"><b class="iq-plet">${m[1]}</b>${fmt(m[2])}</p>` : `<p>${fmt(x)}</p>`; }).join('')}</article>`;
     return `<section class="block iq-test" id="iqt-${esc(b.id || '')}"><header class="iq-test-bar"><b>${esc(b.title || 'Test')}</b>${b.minutes ? `<span class="iq-timer" data-ie-timer="${Number(b.minutes) * 60}" data-key="${esc(b.id || '')}">${icon('clock')}<span>${b.minutes}:00</span><button type="button" class="iq-timer-go" data-ie-timer-go>Start</button></span>` : ''}</header>
       <div class="iq-split${aus.length || (au && au.src) ? ' is-audio' : ''}"><div class="iq-pane is-left" tabindex="0" role="region" aria-label="${esc(au?.src ? 'Recording' : 'Passage')}">${left}</div><div class="iq-pane is-right" tabindex="0" role="region" aria-label="Questions">${inner(b.blocks, a)}</div></div></section>`; };
@@ -286,9 +286,10 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
     const sum = marked ? `<div class="ix-result"><span class="ix-band"><small>Band</small><b>${band.toFixed(1)}</b></span>
         <div class="ix-result-tx"><h4>${right} out of ${total} correct</h4><p>${isL ? 'Listening' : 'Academic Reading'} band score from the usual conversion table. The right answers are marked in every ${isL ? 'part' : 'passage'} and listed below.</p>
           <div class="ix-parts">${parts.map(p => { const qs = qBlocks(p), r = qs.reduce((s, x) => s + counts(x)[0], 0), n = qs.reduce((s, x) => s + counts(x)[1], 0); return `<span><small>${esc(p.label)}</small><b>${r}<i>/${n}</i></b></span>`; }).join('')}</div>
-          <button type="button" class="btn-quiet" data-ie-unmark-all="${esc(b.id)}">Clear the marks and try again</button></div></div>`
+          <span class="ix-again"><button type="button" class="btn-quiet" data-ie-unmark-all="${esc(b.id)}">Keep my answers, clear the marks</button><button type="button" class="btn" data-restart="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>Start the whole test again</button></span>
+          <small class="ix-again-note">Start again clears your answers, highlights and score, so the test is fresh.</small></div></div>`
       : `<div class="ix-result is-todo"><span class="ix-band is-todo">${icon('check')}</span><div class="ix-result-tx"><h4>Finished?</h4><p>${done < total ? `You have answered ${done} of ${total} questions. ` : 'You have answered every question. '}Mark the whole test at once to see your score and your ${isL ? 'Listening' : 'Academic Reading'} band.</p>
-          <button type="button" class="btn" data-ie-check-all="${esc(b.id)}">${icon('check')}Check all answers</button></div></div>`;
+          <span class="ix-again"><button type="button" class="btn" data-ie-check-all="${esc(b.id)}">${icon('check')}Check all answers</button>${done ? `<button type="button" class="btn-quiet" data-restart="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>Start again</button>` : ''}</span></div></div>`;
     const grid = parts.map(p => { const rows = qBlocks(p).flatMap(rowsOf);
       return `<section class="ix-kcard"><header><b>${esc(p.label)}</b><small>Questions ${tabRange(p)}</small></header><ol class="ix-klist">${rows.map(r => `<li class="${marked ? (r.good ? 'is-ok' : 'is-no') : ''}"><span class="ix-kn">${r.n}</span><span class="ix-ka">${esc(r.ans)}${r.multi ? '<em>in either order</em>' : ''}</span>${marked ? `<span class="ix-kg">${r.good ? icon('check') : `<s>${esc(r.given || '—')}</s>`}</span>` : ''}</li>`).join('')}</ol></section>`; }).join('');
     const key = `<div class="ix-key${shown ? ' is-shown' : ''}"><div class="ix-kgrid" style="--kc:${parts.length === 4 ? 2 : parts.length}">${grid}</div>${shown ? '' : `<div class="ix-cover"><span class="ix-cover-ic">${icon('lock')}</span><b>The answer key is hidden</b><small>Do the test first. Then open the key to check each answer.</small><button type="button" class="btn" data-ie-show-key="${esc(b.id)}">Show the answers</button></div>`}</div>`;
@@ -296,6 +297,10 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
         ${t.scripts.map((s, i) => `<details class="ix-script"${i ? '' : ''}><summary><span class="ix-tab-n">${i + 1}</span><b>${esc(s.title || `Part ${i + 1}`)}</b><small>${esc(parts[i]?.topic || '')}</small><i class="lg-fold-chev" aria-hidden="true"></i></summary><div class="ix-script-body">${scriptHTML(s.text)}</div></details>`).join('')}</div>` : '';
     return `${sum}<h4 class="ix-h">${icon('key')}Answer key</h4>${key}${scripts}`; }
   const examBlocks = id => { const b = findBlock(id); return b ? (b.tabs || []).filter(t => !t.key).flatMap(qBlocks) : []; };
+  /* "Start again" (js/restart.js): the test goes back to its first part, with both timers stopped and full */
+  function resetExam(id) { clockStop(id); clocks.delete(id);
+    for (const [k, tm] of timers) if (k === id + '-timer' || k.startsWith(id + '-')) { clearInterval(tm.h); timers.delete(k); }
+    examTab.set(id, 0); try { localStorage.removeItem('ie-exam-tab:' + id); } catch (e) { /* private mode */ } }
 
   /* ───────── ieWriting: a Writing task, as in the test ───────── */
   B.ieWriting = b => { const k = b.id, v = String(val(k)), n = words(v).length, min = Number(b.minWords) || (Number(b.task) === 1 ? 150 : 250), min_ = Number(b.minutes) || (Number(b.task) === 1 ? 20 : 40);
@@ -443,5 +448,5 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
   /* a Google Drive recording that cannot stream into the page's player: use Drive's own player instead */
   document.addEventListener('error', e => { const au = e.target; if (!(au instanceof HTMLMediaElement) || !au.dataset.ieDrive) return;
     const f = document.createElement('iframe'); f.className = 'iq-frame is-audio'; f.src = au.dataset.ieDrive; f.title = au.title || 'Recording'; f.allow = 'autoplay'; au.replaceWith(f); }, true);
-  return { B, register, onClick, onInput, notebookItems };
+  return { B, register, onClick, onInput, notebookItems, resetExam };
 };
