@@ -25,11 +25,17 @@ window.IELTSBalloon = function (accent, who, id) {
       <path d="M-8 26l2.400 9M8 26l-2.400 9" stroke="#8a6f4e" stroke-width=".9"/><rect x="-6" y="34" width="12" height="9" rx="1.800" fill="#a7774a"/><path d="M-6 37.500h12M-2 34v9M2 34v9" stroke="#8a5f3a" stroke-width=".7"/>
       <g transform="translate(6 39)">${ribbon}</g>`;
 };
-/* The frame around her portrait: a different one for each day of the week, so the page never looks quite the same
-   two days running. Sunday a sun, Monday a laurel in flower, Tuesday stars and a moon, Wednesday cherry blossom,
-   Thursday daisies and butterflies, Friday bunting, Saturday a rainbow between two clouds. */
-window.IELTSWreath = function (day) {
-  day = ((day ?? new Date().getDay()) % 7 + 7) % 7;
+/* The frame around the portrait on the home page. Plain by default; it answers what is happening:
+   - late at night (22:00–05:00): a moon and stars, and the character yawns behind a hand (css/atelier.css);
+   - a lesson or activity finished today: a reward for the rest of the day. Flowers of a different kind each day
+     (cherry blossom, daisies with butterflies, a laurel in flower); for boys a green laurel, bunting or a rainbow;
+   - otherwise the weather where the student is: sun, clouds, rain or snow (Open-Meteo, asked for the main city of the
+     device's time zone only: no location permission, nothing about the student is sent);
+   - otherwise nothing.
+   To look at one: IELTSFrame.preview('blossom') in the console (none, moon, blossom, daisy, laurel, leaves, bunting,
+   rainbow, sun, cloud, rain, snow); IELTSFrame.preview() goes back to the real one. */
+window.IELTSWreath = function (kind) {
+  if (!kind || kind === 'none') return '<svg class="pic-wreath pic-none" viewBox="-74 -74 148 148" aria-hidden="true" focusable="false"></svg>';
   const R = 58, f = v => v.toFixed(1), pt = (t, r = R) => [r * Math.cos(t * Math.PI / 180), r * Math.sin(t * Math.PI / 180)];
   const at = (t, s, r = R, rot = '') => { const [x, y] = pt(t, r); return `<g transform="translate(${f(x)} ${f(y)})${rot !== '' ? ` rotate(${rot})` : ''}">${s}</g>`; };
   const pop = (i, s, base = 100, step = 45) => `<g class="rm-bloom" style="animation-delay:${base + i * step}ms">${s}</g>`;
@@ -39,41 +45,75 @@ window.IELTSWreath = function (day) {
   const bow = `<g transform="translate(0 ${R + 1})"><path d="M0 0c-5-6-12-6-13-1s6 5 13 1zM0 0c5-6 12-6 13-1s-6 5-13 1z" fill="#e3a843"/><path d="M-1 1-6 11l4-2 2 3 1-11zM1 1l5 10-4-2-2 3-1-11z" fill="#c98a24"/><circle r="2.600" fill="#f6c453"/></g>`;
   const leaf = 'M0 0c3.200-4.400 9.400-4.600 13.500 0-4.100 4.600-10.300 4.400-13.500 0z';
   const butterfly = (t, r, col, d) => at(t, `<g class="rm-flutter" style="animation-delay:${d}s"><g class="rm-wing"><path d="M0 0c-6-7-11-3-8.500 1.500 1.500 3.500 6 2.500 8.500-1.500z" fill="${col}"/><path d="M0 0c6-7 11-3 8.500 1.500-1.500 3.500-6 2.500-8.500-1.500z" fill="${col}"/></g><path d="M0-2.500v6" stroke="#18213f" stroke-width="1" stroke-linecap="round"/></g>`, r);
-  let out = '', cls = 'rm-wreath';
-  if (day === 0) {   // Sunday: a sun
-    cls = 'rm-wreath rm-wheel';
-    out = Array.from({ length: 24 }, (_, i) => pop(i, at(i * 15 - 90, `<path d="M0-2.800Q${i % 2 ? 7 : 10} -1.400 ${i % 2 ? 11 : 17} 0Q${i % 2 ? 7 : 10} 1.400 0 2.800z" fill="${i % 2 ? '#f9d77e' : '#f2b441'}"/>`, R + 1, i * 15 - 90), 60, 28)).join('')
-      + `<circle r="${R - 2}" fill="none" stroke="#f6c453" stroke-width="1.200" stroke-dasharray="1 5" stroke-linecap="round"/>`;
-  } else if (day === 1) {   // Monday: a laurel in flower
+  const cloud = (k = 1, col = '#fff') => `<path d="M-13 5a5.500 5.500 0 0 1 3-9.600 8 8 0 0 1 15-2 6 6 0 0 1 8 6.600 4.600 4.600 0 0 1-1 5z" fill="${col}" stroke="#d5deee" stroke-width=".8" transform="scale(${k})"/>`;
+  const laurel = () => { let o = `<path d="${arc(100, 262)}${arc(80, -82, R, 0)}" fill="none" stroke="#7a9a6a" stroke-width="1.400" stroke-linecap="round"/>`;
     [1, -1].forEach(dir => { for (let i = 0; i < 12; i++) { const t = 90 + dir * (12 + i * 13.4), [x, y] = pt(t), tan = t + dir * 90, k = 1 - i * .028;
-      out += pop(i, `<path d="${leaf}" fill="${i % 2 ? '#8fbf8a' : '#6fa877'}" transform="translate(${f(x)} ${f(y)}) rotate(${(tan - dir * 30).toFixed(0)}) scale(${k.toFixed(2)})"/><path d="${leaf}" fill="${i % 2 ? '#a9d3a1' : '#86b98b'}" transform="translate(${f(x)} ${f(y)}) rotate(${(tan + dir * 34).toFixed(0)}) scale(${(k * .82).toFixed(2)})"/>`); } });
-    out = `<path d="${arc(100, 262)}${arc(80, -82, R, 0)}" fill="none" stroke="#7a9a6a" stroke-width="1.400" stroke-linecap="round"/>` + out
-      + [118, 62, 146, 34, 174, 6, 202, -22, 230, -50, 255, -75].map((t, i) => pop(i, at(t, petals(['#f28bab', '#fffaf0', '#f6c453', '#c9a5ee'][i % 4], 2.5, 3.7, 5, i * 17) + '<circle r="2.100" fill="#ffe9a6"/>'), 700, 70)).join('') + bow;
-  } else if (day === 2) {   // Tuesday: stars and a moon
+      o += pop(i, `<path d="${leaf}" fill="${i % 2 ? '#8fbf8a' : '#6fa877'}" transform="translate(${f(x)} ${f(y)}) rotate(${(tan - dir * 30).toFixed(0)}) scale(${k.toFixed(2)})"/><path d="${leaf}" fill="${i % 2 ? '#a9d3a1' : '#86b98b'}" transform="translate(${f(x)} ${f(y)}) rotate(${(tan + dir * 34).toFixed(0)}) scale(${(k * .82).toFixed(2)})"/>`); } });
+    return o; };
+  const clouds = dark => [[-150, 1.25, 0], [-92, 1, -2], [-34, 1.2, -4]].map(([t, k, d], i) => pop(i, `<g class="rm-cloudlet" style="animation-delay:${d}s">${at(t, cloud(k, dark ? '#e9eef7' : '#fff'), R + 3)}</g>`, 100, 140)).join('');
+  const falling = (n, mk) => Array.from({ length: n }, (_, i) => { const [x, y] = pt(-160 + i * (140 / (n - 1)), R + 6); return `<g transform="translate(${f(x)} ${f(y + 9)})"><g class="rm-rainfall" style="animation-delay:-${(i * .37).toFixed(2)}s">${mk(i)}</g></g>`; }).join('');
+  let out = '', cls = 'rm-wreath';
+  if (kind === 'sun') {   // a clear day
+    cls = 'rm-wreath rm-wheel';
+    out = `<circle r="${R + 1}" fill="none" stroke="#f6c453" stroke-width="1.600"/>`
+      + Array.from({ length: 20 }, (_, i) => pop(i, at(i * 18 - 90, `<path d="M0 0h${i % 2 ? 4.5 : 9}" stroke="${i % 2 ? '#f9d77e' : '#f2b441'}" stroke-width="${i % 2 ? 2.4 : 3}" stroke-linecap="round"/>`, R + 5, i * 18 - 90), 60, 30)).join('');
+  } else if (kind === 'cloud') { out = clouds(false);
+  } else if (kind === 'rain') { out = falling(9, () => '<path d="M0 0l-1.800 5" stroke="#6fa3e0" stroke-width="1.700" stroke-linecap="round"/>') + clouds(true);
+  } else if (kind === 'snow') { out = falling(9, i => `<circle r="${1.3 + (i % 3) * .4}" fill="#fff" stroke="#c9d8ee" stroke-width=".6"/>`) + clouds(false);
+  } else if (kind === 'laurel') {   // a laurel in flower
+    out = laurel() + [118, 62, 146, 34, 174, 6, 202, -22, 230, -50, 255, -75].map((t, i) => pop(i, at(t, petals(['#f28bab', '#fffaf0', '#f6c453', '#c9a5ee'][i % 4], 2.5, 3.7, 5, i * 17) + '<circle r="2.100" fill="#ffe9a6"/>'), 700, 70)).join('') + bow;
+  } else if (kind === 'leaves') {   // a green laurel, with gold berries
+    out = laurel() + [130, 50, 170, 10, 210, -30, 250, -70].map((t, i) => pop(i, at(t, '<circle r="2.300" fill="#e3a843"/><circle cx="-.6" cy="-.7" r=".7" fill="#fff" opacity=".7"/>'), 700, 70)).join('') + bow;
+  } else if (kind === 'moon') {   // late at night
     out = `<circle r="${R}" fill="none" stroke="#8ea2e8" stroke-width="1" stroke-dasharray="1.500 6" stroke-linecap="round" opacity=".8"/>`
       + Array.from({ length: 16 }, (_, i) => pop(i, at(i * 22.5 - 60, `<g class="rm-twinkle" style="animation-delay:-${(i * .43).toFixed(2)}s">${star([1.25, .7, 1, .55][i % 4], ['#f0b84e', '#8ea2e8', '#f6c453', '#c9a5ee'][i % 4])}</g>`, R + (i % 2 ? 4 : -2)), 80, 50)).join('')
-      + at(-128, '<path d="M4-9a10 10 0 1 0 6 16 8 8 0 0 1-6-16z" fill="#f6c453" stroke="#fffdf6" stroke-width="1"/>', R + 3);
-  } else if (day === 3) {   // Wednesday: cherry blossom
+      + at(-128, '<path d="M4-9a10 10 0 1 0 6 16 8 8 0 0 1-6-16z" fill="#f6c453" stroke="#fffdf6" stroke-width="1"/>', R + 3)
+      + at(-52, '<g class="rm-zzz"><text font-family="Fraunces, Georgia, serif" font-style="italic" font-size="11" fill="#7a8fe8">z</text><text x="6" y="-7" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="8" fill="#7a8fe8">z</text></g>', R + 6);
+  } else if (kind === 'blossom') {   // cherry blossom
     out = `<path d="${arc(128, 300)}" fill="none" stroke="#9a6b55" stroke-width="2" stroke-linecap="round"/><path d="${arc(60, -40, R, 0)}" fill="none" stroke="#9a6b55" stroke-width="1.600" stroke-linecap="round"/>`
       + [136, 158, 182, 206, 228, 250, 272, 292, 52, 28, 4, -20, -36].map((t, i) => pop(i, at(t, i % 4 === 3 ? '<circle r="2.600" fill="#f7a9c0"/><path d="M-2.600.8c1.800 1.600 3.400 1.600 5.200 0" stroke="#8fbf8a" stroke-width="1.300" fill="none" stroke-linecap="round"/>' : petals(i % 2 ? '#fbd0dc' : '#f7b3c8', 3, 4.3, 5, i * 23) + '<circle r="1.900" fill="#f28bab"/><circle r=".8" fill="#ffe9a6"/>', R + (i % 3 - 1) * 3), 120, 70)).join('')
       + [[100, 0], [84, -1.4], [112, -2.6]].map(([t, d]) => at(t, `<path class="rm-petal" style="animation-delay:${d}s" d="M0-3c2.400 1 2.600 3.600 0 5.400-2.600-1.800-2.400-4.400 0-5.400z" fill="#f7b3c8"/>`, R + 2)).join('');
-  } else if (day === 4) {   // Thursday: daisies and butterflies
+  } else if (kind === 'daisy') {   // daisies and butterflies
     out = `<circle r="${R}" fill="none" stroke="#8fbf8a" stroke-width="1.400"/>`
       + Array.from({ length: 12 }, (_, i) => pop(i, at(i * 30 - 75, `<path d="${leaf}" fill="#8fbf8a" transform="rotate(${i * 30 + 60}) scale(.7)"/>` + petals('#fffdf8', 1.9, 4.2, 9, i * 11) + '<circle r="2.300" fill="#f6c453"/>'), 100, 60)).join('')
       + butterfly(-140, R + 9, '#f28bab', 0) + butterfly(24, R + 10, '#8ea2e8', -1.3);
-  } else if (day === 5) {   // Friday: bunting
-    const cols = ['#e5484d', '#f6c453', '#2f9d8b', '#7a8fe8', '#f28bab'];
+  } else if (kind === 'bunting') {
+    const cols = ['#e5484d', '#f6c453', '#2f9d8b', '#7a8fe8', '#f2994a'];
     out = `<circle r="${R - 1}" fill="none" stroke="#8a6f4e" stroke-width="1"/>`
       + Array.from({ length: 20 }, (_, i) => pop(i, at(i * 18 - 90, `<path class="rm-pennant" style="animation-delay:-${(i * .31).toFixed(2)}s" d="M-4.600 0h9.200L0 10z" fill="${cols[i % 5]}" stroke="#fffdf6" stroke-width=".5"/>`, R - 1, i * 18), 60, 35)).join('')
       + Array.from({ length: 10 }, (_, i) => at(i * 36 - 72, `<circle class="rm-twinkle" style="animation-delay:-${(i * .5).toFixed(1)}s" r="${1.2 + (i % 3) * .4}" fill="${cols[(i + 2) % 5]}"/>`, R + 12 + (i % 2) * 3)).join('');
-  } else {   // Saturday: a rainbow between two clouds
-    const cloud = '<path d="M-13 5a5.500 5.500 0 0 1 3-9.600 8 8 0 0 1 15-2 6 6 0 0 1 8 6.600 4.600 4.600 0 0 1-1 5z" fill="#fff" stroke="#dfe6f3" stroke-width=".8"/>';
+  } else if (kind === 'rainbow') {
     out = ['#e5484d', '#f6a43f', '#f6c453', '#3fa98c', '#7a8fe8'].map((col, i) => `<path class="rm-arc" style="animation-delay:${200 + i * 110}ms" d="${arc(196, 344, R + 6 - i * 2.4)}" fill="none" stroke="${col}" stroke-width="2.500" stroke-linecap="round" pathLength="1"/>`).join('')
-      + `<g class="rm-cloudlet">${at(196, cloud, R + 1)}</g><g class="rm-cloudlet" style="animation-delay:-2s">${at(344, cloud, R + 1)}</g>`
-      + [[150, 1], [120, .6], [90, .9], [60, .6], [30, 1]].map(([t, k], i) => at(t, `<g class="rm-twinkle" style="animation-delay:-${i * .5}s">${star(k * .9, ['#f6c453', '#7a8fe8', '#f28bab'][i % 3])}</g>`, R + 2)).join('');
-  }
-  return `<svg class="pic-wreath pic-day-${day}" viewBox="-74 -74 148 148" aria-hidden="true" focusable="false"><g class="${cls}">${out}</g></svg>`;
+      + `<g class="rm-cloudlet">${at(196, cloud(), R + 1)}</g><g class="rm-cloudlet" style="animation-delay:-2s">${at(344, cloud(), R + 1)}</g>`
+      + [[150, 1], [120, .6], [90, .9], [60, .6], [30, 1]].map(([t, k], i) => at(t, `<g class="rm-twinkle" style="animation-delay:-${i * .5}s">${star(k * .9, ['#f6c453', '#7a8fe8', '#3fa98c'][i % 3])}</g>`, R + 2)).join('');
+  } else return window.IELTSWreath('none');
+  return `<svg class="pic-wreath pic-${kind}" viewBox="-74 -74 148 148" aria-hidden="true" focusable="false"><g class="${cls}">${out}</g></svg>`;
 };
+window.IELTSFrame = (() => {
+  const WIN = 'ielts-win', WX = 'ielts-weather', today = () => new Date().toLocaleDateString('en-CA');
+  const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked */ } };
+  let forced = null, gender = 'unspecified';
+  const REWARD = { female: ['blossom', 'daisy', 'laurel'], male: ['leaves', 'bunting', 'rainbow'] };
+  function sky() { const w = get(WX); if (!w || Date.now() - w.t > 3 * 3600e3) return 'none'; const c = w.code;
+    return c <= 1 ? (new Date().getHours() >= 7 && new Date().getHours() < 19 ? 'sun' : 'none') : c <= 3 || c === 45 || c === 48 ? 'cloud' : (c >= 71 && c <= 77) || c === 85 || c === 86 ? 'snow' : 'rain'; }
+  function pick(g = gender) { gender = g || 'unspecified'; if (forced) return forced; const h = new Date().getHours();
+    if (h >= 22 || h < 5) return 'moon';
+    if (get(WIN)?.d === today()) { const list = REWARD[gender] || ['blossom', 'leaves', 'daisy', 'bunting', 'laurel', 'rainbow']; return list[Math.floor(Date.now() / 864e5) % list.length]; }
+    return sky(); }
+  const html = g => window.IELTSWreath(pick(g));
+  function refresh() { document.querySelectorAll('svg.pic-wreath').forEach(el => { const k = pick(); if (!el.classList.contains('pic-' + k)) el.outerHTML = window.IELTSWreath(k); }); }
+  /* the weather, at most every 45 minutes: the main city of the device's time zone, by name */
+  async function weather() { const w = get(WX); if (w && Date.now() - w.t < 45 * 60e3) return;
+    try { const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '', city = tz.split('/').pop().replace(/_/g, ' '); if (!city || !tz.includes('/')) return;
+      let at = w && w.tz === tz && w.lat != null ? w : null;
+      if (!at) { const g = await (await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&name=' + encodeURIComponent(city))).json(), r = g.results && g.results[0]; if (!r) return; at = { lat: r.latitude, lon: r.longitude }; }
+      const d = await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${at.lat}&longitude=${at.lon}&current=weather_code`)).json(), code = d.current && d.current.weather_code;
+      if (typeof code !== 'number') return; set(WX, { t: Date.now(), tz, lat: at.lat, lon: at.lon, code }); refresh();
+    } catch (e) { /* offline, or the weather service is unreachable: no weather frame */ } }
+  if (typeof document !== 'undefined' && document.addEventListener) { setTimeout(weather, 2500); setInterval(() => { weather(); refresh(); }, 10 * 60e3);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { weather(); refresh(); } }); }
+  return { pick, html, refresh, win() { set(WIN, { d: today() }); refresh(); }, preview(k) { forced = k || null; refresh(); return pick(); } };
+})();
 
 /* The hour of the day, for the sky: dawn, day, dusk or night. */
 window.IELTSSkyPhase = h => { h = h ?? new Date().getHours(); return h >= 5 && h < 8 ? 'dawn' : h >= 8 && h < 17 ? 'day' : h >= 17 && h < 20 ? 'dusk' : 'night'; };

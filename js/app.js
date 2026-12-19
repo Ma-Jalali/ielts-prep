@@ -1268,7 +1268,7 @@ function homePhone() {
   const pic = window.IELTSCharacter ? window.IELTSCharacter.portrait(gender, 58, window.IELTS_GATE?.member?.avatar) : '';
   const art = next && window.IELTSSheetArt ? window.IELTSSheetArt(({ listening: 'headset', reading: 'books' })[w?.art] || 'headset', 'hm-art') : '';
   return `<section class="hm" aria-label="Your start">
-    <header class="hm-hi"><button type="button" class="hm-pic" data-my-look aria-label="Design your character">${pic}${window.IELTSWreath ? window.IELTSWreath() : ''}<i class="pic-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></i></button><div class="hm-hi-tx">${L1HI() ? `<em class="hm-l1">${L1HI()}</em>` : ''}<span>${GREET()}${me ? ',' : ''}</span><b>${esc(me || 'Welcome')}</b></div>
+    <header class="hm-hi"><button type="button" class="hm-pic" data-my-look aria-label="Design your character">${pic}${window.IELTSFrame ? window.IELTSFrame.html(window.IELTS_GATE?.member?.gender) : ''}<i class="pic-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></i></button><div class="hm-hi-tx">${L1HI() ? `<em class="hm-l1">${L1HI()}</em>` : ''}<span>${GREET()}${me ? ',' : ''}</span><b>${esc(me || 'Welcome')}</b></div>
       <span class="hm-ring" style="--p:${pct}" aria-label="${pct}% of the ready lessons done"><b>${pct}<small>%</small></b></span></header>
     ${next ? `<a class="hm-next" href="#/${next.id}" style="${w ? partStyle(w) : ''}"><span class="hm-next-tx"><span class="hm-next-k">${done.length ? 'Continue' : 'Start here'}</span>
       <b>${esc(next.title)}</b><small>${esc(pl ? [w?.theme, pl.g.slots || pl.g.test ? null : pl.g.title, pl.name].filter(Boolean).join(' · ') : '')}</small>
@@ -1279,7 +1279,7 @@ function homePhone() {
 function courseHome() {
   const n = nextUp(), done = coreActivities.filter(a => state.done[a.id]).length, pct = Math.round(100 * done / coreActivities.length);
   const myPic = UNITS && window.IELTSCharacter && window.IELTS_GATE?.member ? window.IELTSCharacter.portrait(window.IELTS_GATE.member.gender, 104, window.IELTS_GATE.member.avatar) : '';   // the student's own character, beside the title
-  return `${homePhone()}<header class="home-head${myPic ? ' has-pic' : ''}">${myPic ? `<button type="button" class="home-pic" data-my-look aria-label="Design your character" title="Design your character">${myPic}${window.IELTSWreath ? window.IELTSWreath() : ''}<i class="pic-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></i></button>` : ''}<div class="home-head-tx">
+  return `${homePhone()}<header class="home-head${myPic ? ' has-pic' : ''}">${myPic ? `<button type="button" class="home-pic" data-my-look aria-label="Design your character" title="Design your character">${myPic}${window.IELTSFrame ? window.IELTSFrame.html(window.IELTS_GATE?.member?.gender) : ''}<i class="pic-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></i></button>` : ''}<div class="home-head-tx">
       <span class="eyebrow">${esc(course.code)} · ${esc(course.topic)}</span>
       <h1>${ME() ? `${esc(ME())}’s course map` : 'Your course map'}</h1>
       ${course.intro === '' ? '' : `<p>${ME() ? `${L1HI() ? `<b class="home-l1">${L1HI()}</b> ` : ''}<b class="home-hi">${GREET()}, ${esc(ME())}.</b> ` : ''}${esc(course.intro || 'Pick up where you left off, or open any lesson below.')}</p>`}
@@ -2631,9 +2631,9 @@ document.addEventListener('change', e => {
   if (forms && forms.onChange(t)) return;
   if (guide && guide.onChange(t, () => rerender())) return;
   if (t.matches?.('[data-ws-lesson]')) { if (t.value && t.value !== lesson.id) location.hash = '#/' + t.value + '/notebook'; return; }
-  if (t.matches?.('[data-sheet-done]')) { lesson.sections.forEach(x => x.activities.forEach(a => { state.done[a.id] = t.checked; })); save(); rerender(); if (t.checked && !milestone(document.querySelector('[data-sheet-done]'))) { const w = lesson.learn ? 'Lesson' : 'Exercise'; toast(ME() ? `${w} finished. Well done, ${ME()}!` : `${w} finished. Nice work.`); } return; }
+  if (t.matches?.('[data-sheet-done]')) { lesson.sections.forEach(x => x.activities.forEach(a => { state.done[a.id] = t.checked; })); save(); if (t.checked) window.IELTSFrame?.win(); rerender(); if (t.checked && !milestone(document.querySelector('[data-sheet-done]'))) { const w = lesson.learn ? 'Lesson' : 'Exercise'; toast(ME() ? `${w} finished. Well done, ${ME()}!` : `${w} finished. Nice work.`); } return; }
   if (t.dataset.done) {
-    state.done[t.dataset.done] = t.checked; save(); rerender(); clearTimeout(klass?._ct); if (klass) klass._ct = setTimeout(() => klass.loadCounts(), 4000);
+    state.done[t.dataset.done] = t.checked; save(); if (t.checked) window.IELTSFrame?.win(); rerender(); clearTimeout(klass?._ct); if (klass) klass._ct = setTimeout(() => klass.loadCounts(), 4000);
     if (t.checked) {
       const s = lesson.sections.find(x => x.activities.some(a => a.id === t.dataset.done));
       const all = s && s.activities.every(a => state.done[a.id]);

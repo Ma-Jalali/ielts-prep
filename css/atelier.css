@@ -77,9 +77,9 @@
 @media (prefers-reduced-motion: reduce) { .rm *, .rm .cm-stop, .campus-svg [class^="rm-"], .campus-svg [class^="rm-"] * { animation: none !important; transition: none !important; } .rm-smoke { opacity: .5; } }
 @media (max-width: 760px) { .rm { min-width: 760px; } }
 
-/* ───────── her portrait: a different frame for each day of the week ───────── */
+/* ───────── the portrait: a frame that answers the hour, the weather and her work (js/roadmap.js) ───────── */
 button:is(.home-pic, .hm-pic) > svg.pic-wreath { position: absolute; inset: -21%; width: 142%; height: 142%; pointer-events: none; overflow: visible; animation: none !important; border-radius: 0; }
-.rm-wreath { animation: rmWreath 9s ease-in-out infinite; transform-origin: center; }
+.rm-wreath { animation: rmWreath 9s ease-in-out infinite; transform-origin: 0 0; }   /* the frame is drawn around 0,0 */
 @keyframes rmWreath { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
 .home-head.has-pic { gap: 34px; }
 .home-pic { box-shadow: 0 0 0 4px #fffdf8, 0 0 0 5px rgba(227, 168, 67, .55), 0 18px 34px -18px rgba(24, 33, 63, .6); margin: 16px 6px 16px 18px; }
@@ -120,3 +120,19 @@ html[data-course="ielts"] .xl-jump { background-color: rgba(255, 255, 255, .97);
 @keyframes rmHop { 0%, 100% { transform: translate(-3px, 0) scale(2.1, 1.64); } 10% { transform: translate(-3px, 0) scale(2.18, 1.5); } 38% { transform: translate(-3px, -11px) scale(1.75, 2.12) rotate(-6deg); } 55% { transform: translate(-3px, -12px) scale(1.82, 2) rotate(4deg); } 82% { transform: translate(-3px, 0) scale(2.18, 1.56); } 91% { transform: translate(-3px, -2px) scale(1.86, 1.96); } }
 .rm .ch-pet-walk :is(circle, ellipse):not([fill^="#f6"]):not([fill="#18213f"]) { stroke: #8a93ab; stroke-width: .35; }
 @keyframes rmEars { 0%, 100% { transform: rotate(0); } 40% { transform: rotate(-12deg) scaleY(1.12); } 84% { transform: rotate(9deg) scaleY(.9); } }
+
+/* weather frames */
+.rm-rainfall { animation: rmRainfall 1.5s linear infinite; }
+@keyframes rmRainfall { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(-5px, 20px); opacity: 0; } }
+.pic-snow .rm-rainfall { animation-duration: 3.6s; }
+/* late at night: she smiles, then yawns behind her hand */
+.ch-yawn { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.rm-zzz { animation: rmZzz 3.6s ease-in-out infinite; }
+@keyframes rmZzz { 0% { transform: translate(0, 4px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(5px, -8px); opacity: 0; } }
+button:has(> .pic-moon) .ch-yawn { animation: chYawn 9s ease-in-out infinite; }
+button:has(> .pic-moon):not(:hover) .ch-portrait .ch-hand { animation: chYawnHand 9s ease-in-out infinite; transform-origin: 10px 48px; }
+button:has(> .pic-moon) .ch-portrait .ch-eyes { animation: chYawnEyes 9s ease-in-out infinite; }
+@keyframes chYawn { 0%, 52%, 90%, 100% { opacity: 0; transform: scale(.3); } 60%, 82% { opacity: 1; transform: scale(1); } 71% { opacity: 1; transform: scale(1.08, 1.2); } }
+@keyframes chYawnHand { 0%, 50%, 94%, 100% { transform: translateY(26px); } 62%, 84% { transform: translate(18.5px, -8px) rotate(24deg); } 73% { transform: translate(18.5px, -9px) rotate(20deg); } }
+@keyframes chYawnEyes { 0%, 20%, 24%, 54%, 90%, 100% { transform: scaleY(1); } 22% { transform: scaleY(.1); } 60%, 84% { transform: scaleY(.12); } }
+@media (prefers-reduced-motion: reduce) { .ch-yawn { display: none; } }

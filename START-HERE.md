@@ -75,7 +75,13 @@ The first name you give a student on the Students page (`first_name` in `ielts_m
 - **Her pet hops** beside her character on the road.
 - The painting moves only while it is on screen, and stays still for people who ask their device for less motion.
 
-**The frame around her portrait** (`IELTSWreath` in `js/roadmap.js`): a different one each day of the week. Sunday a sun, Monday a laurel in flower, Tuesday stars and a moon, Wednesday cherry blossom, Thursday daisies and butterflies, Friday bunting, Saturday a rainbow.
+**The frame around the portrait** on the home page (`IELTSWreath` and `IELTSFrame` in `js/roadmap.js`). It is plain by default and answers what is happening, in this order:
+1. **Late at night (22:00–05:00):** a moon and stars, and the character smiles, then yawns behind a hand.
+2. **A lesson or activity finished today:** a reward for the rest of that day, a different one each day. Girls get cherry blossom, daisies with butterflies, or a laurel in flower. Boys get a green laurel, bunting or a rainbow. A student with no gender set gets all six in turn.
+3. **The weather where the student is:** sun, clouds, rain or snow. It asks the free Open-Meteo service for the weather in the main city of the device's time zone (for example "Tehran" for Asia/Tehran), at most every 45 minutes. It does not ask for the device's location and sends nothing about the student. If the service cannot be reached, there is no weather frame.
+4. **Otherwise nothing.**
+
+To look at one, open the browser console and run `IELTSFrame.preview('blossom')` (or `none`, `moon`, `leaves`, `bunting`, `rainbow`, `daisy`, `laurel`, `sun`, `cloud`, `rain`, `snow`); `IELTSFrame.preview()` goes back to the real one.
 
 **Study-time messages** (`js/studytime.js`): when a student has studied for 30 minutes, 1, 2, 3 and 4 hours in a day, a card with their character appears at the top right for about 9 seconds (it stays while the pointer is on it), for example "Isla, half an hour already. You've got this." Only time on screen counts: the student clicked, typed or scrolled in the last 2 minutes, or a recording is playing. The count starts again every day, and the teacher is not counted. Each milestone has 12 messages, shown in a shuffled order with no repeats until all 12 have been seen. The 3- and 4-hour messages also suggest a break. Edit the messages at the top of `js/studytime.js`. To see a card, open the browser console and run `IELTSStudyTime.preview(60)` (or 30, 120, 180, 240).
 
