@@ -231,7 +231,7 @@
       <g class="ch-head">${H === 'ponytail' || H === 'braid' ? `<g class="ch-sway">${back}</g>` : back}</g><path d="M12 66c0-12 9-19 20-19s20 7 20 19z" fill="${c.top}"/>${neck}
       <rect x="28.5" y="40" width="7" height="8" rx="3" fill="${c.skin2}"/><g class="ch-head">${ears}<circle cx="32" cy="31" r="12.5" fill="${c.skin}"/>
       ${eyes}<path class="ch-brows" d="M25.6 ${browY}q2-1 4 0M34.4 ${browY}q2-1 4 0" stroke="${H === 'bald' || H === 'hijab' ? '#5a3a2a' : hc}" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".8"/>
-      <circle cx="24.6" cy="35" r="2" fill="#f3a3a3" opacity=".5"/><circle cx="39.4" cy="35" r="2" fill="#f3a3a3" opacity=".5"/>${face}${beard}${mouth}${front}${specs}${rings}${hat}</g></g>${notes}${hand}${buddy}</g></svg>`;
+      <circle cx="24.6" cy="35" r="2" fill="#f3a3a3" opacity=".5"/><circle cx="39.4" cy="35" r="2" fill="#f3a3a3" opacity=".5"/>${face}${beard}${mouth}<g class="ch-yawn"><ellipse cx="32" cy="37" rx="5.2" ry="3.8" fill="${c.skin}"/><ellipse cx="32" cy="37.6" rx="2.9" ry="3.7" fill="#5a2330"/><ellipse cx="32" cy="39.5" rx="1.8" ry="1.3" fill="#e9788a"/></g>${front}${specs}${rings}${hat}</g></g>${notes}${hand}${buddy}</g></svg>`;
   }
 
   /* ── first languages: a hello and a "well done" in each, for small surprises ── */
