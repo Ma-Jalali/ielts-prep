@@ -116,6 +116,8 @@ window.IELTSFrame = (() => {
 })();
 
 /* The hour of the day, for the sky: dawn, day, dusk or night. */
+/* The season outside, by the month (northern hemisphere), for the sign-in page. */
+window.IELTSSeasonNow = () => ['winter', 'winter', 'spring', 'spring', 'spring', 'summer', 'summer', 'summer', 'autumn', 'autumn', 'autumn', 'winter'][new Date().getMonth()];
 window.IELTSSkyPhase = h => { h = h ?? new Date().getHours(); return h >= 5 && h < 8 ? 'dawn' : h >= 8 && h < 17 ? 'day' : h >= 17 && h < 20 ? 'dusk' : 'night'; };
 
 window.IELTSRoadmap = function (stops, opt = {}) {
@@ -231,7 +233,8 @@ window.IELTSRoadmap = function (stops, opt = {}) {
   const fieldRows = (d, col, id) => `<path d="${d}" fill="${c(col)}"/><path d="${d}" fill="url(#rm${U}-${id})"/>`;
 
   /* ═══ the still backdrop ═══ */
-  const back = `<svg class="rm-back" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  const VB = opt.view ? opt.view.join(' ') : `0 0 ${W} ${H}`, PAR = opt.view ? 'xMidYMid slice' : null;   // opt.view: show only a part of the painting, filling its box (the sign-in page)
+  const back = `<svg class="rm-back" viewBox="${VB}" preserveAspectRatio="${PAR || 'none'}" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="rm${U}-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${SKY[0]}"/><stop offset=".55" stop-color="${SKY[1]}"/><stop offset="1" stop-color="${SKY[2]}"/></linearGradient>
       <radialGradient id="rm${U}-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${night ? '#dfe6ff' : phase === 'day' ? '#fff0b8' : '#ffd08a'}" stop-opacity="${night ? .5 : .95}"/><stop offset=".45" stop-color="${night ? '#aab8f0' : '#ffe1a6'}" stop-opacity=".32"/><stop offset="1" stop-color="#ffe1a6" stop-opacity="0"/></radialGradient>
@@ -299,7 +302,7 @@ window.IELTSRoadmap = function (stops, opt = {}) {
   </svg>`;
 
   /* ═══ everything that moves, and the road ═══ */
-  const front = `<svg class="course-map-svg cm-rich rm-front rm-${phase} rm-${season}" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(opt.aria || `Road map: ${stops.map(w => w.label).join('; ')}`)}">
+  const front = `<svg class="course-map-svg cm-rich rm-front rm-${phase} rm-${season}" viewBox="${VB}"${PAR ? ` preserveAspectRatio="${PAR}"` : ''} role="group" aria-label="${esc(opt.aria || `Road map: ${stops.map(w => w.label).join('; ')}`)}">
     <defs>
       <linearGradient id="cm${U}-past" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix(accent, '#ffffff', .12)}"/><stop offset="1" stop-color="${mix(accent, INK, .38)}"/></linearGradient>
       <linearGradient id="cm${U}-now" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8cf6c"/><stop offset="1" stop-color="#dc972b"/></linearGradient>
@@ -309,7 +312,7 @@ window.IELTSRoadmap = function (stops, opt = {}) {
     ${cloud(118, 52, 1, 0, 46)}${cloud(486, 34, .78, -9, 58)}${cloud(866, 30, .66, -18, 52)}${cloud(30, 104, .5, -5, 64)}
     ${birds}
     <!-- the balloon, with her name on the ribbon -->
-    <g class="rm-voyage"><g class="rm-balloon">${T(350, 46, .95, window.IELTSBalloon(accent, opt.name, 'rm' + U + '-rib'))}</g></g>
+    <g class="rm-voyage"><g class="rm-balloon">${T(opt.balloon ? opt.balloon[0] : 350, opt.balloon ? opt.balloon[1] : 46, opt.balloon ? opt.balloon[2] || .95 : .95, window.IELTSBalloon(accent, opt.name, 'rm' + U + '-rib'))}</g></g>
     <!-- windmill sails -->
     <g class="rm-sails" style="transform-origin:${WM[0]}px ${wy}px">${[0, 90, 180, 270].map(a => `<g transform="rotate(${a} ${WM[0]} ${wy})"><path d="M${WM[0]} ${wy}v-30" stroke="${trunk}" stroke-width="1.500"/><path d="M${WM[0] + 1.2} ${wy - 7}h8v-22h-8z" fill="${c('#fffaf0')}" stroke="${c('#c9b89a')}" stroke-width=".7"/><path d="M${WM[0] + 1.2} ${wy - 14}h8M${WM[0] + 1.2} ${wy - 21}h8M${WM[0] + 5.2} ${wy - 7}v-22" stroke="${c('#c9b89a')}" stroke-width=".6"/></g>`).join('')}</g><circle cx="${WM[0]}" cy="${wy}" r="2.600" fill="${trunk}"/>
     <!-- smoke from the chimney -->
@@ -362,7 +365,7 @@ window.IELTSRoadmap = function (stops, opt = {}) {
     <g class="rm-falling">${falling}</g>
   </svg>`;
 
-  return `<div class="rm rm-${phase} rm-${season}" data-rm>${back}${front}</div>`;
+  return `<div class="rm rm-${phase} rm-${season}${opt.view ? ' rm-fill' : ''}" data-rm>${back}${front}</div>`;
 };
 
 /* Still when out of sight: the painting only moves while it is on screen. */
