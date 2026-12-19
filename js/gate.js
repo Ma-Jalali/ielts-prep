@@ -14,13 +14,16 @@
     async signOut() { cache.set(null); try { await G.client.auth.signOut(); } catch (e) { /* offline */ } location.replace(location.pathname); } };
 
   const loadScript = src => new Promise((ok, bad) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = bad; document.head.appendChild(s); });
-  const art = () => window.IELTSSheetArt ? window.IELTSSheetArt('grad', 'gate-art') : '';
+  /* the picture beside the form: the end of the painted road (js/roadmap.js), in the season outside and the light of the hour,
+     with the balloon carrying the name of whoever last signed in on this device */
+  const art = () => window.IELTSRoadmap ? `<div class="gate-paint" aria-hidden="true">${window.IELTSRoadmap([{ n: '', label: '', st: 'next' }], { single: 'end', bare: true, season: window.IELTSSeasonNow(), accent: '#d6283c', name: cache.get()?.first_name || '', view: [650, 0, 350, 380], balloon: [742, 108, .95] })}</div>`
+    : window.IELTSSheetArt ? window.IELTSSheetArt('grad', 'gate-art') : '';
   const greet = () => { const h = new Date().getHours(); return h < 5 ? 'Working late' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; };
 
   function page(msg = '', kind = '') {
     let el = document.getElementById('gate'); if (!el) { el = document.createElement('div'); el.id = 'gate'; document.body.appendChild(el); }
     el.innerHTML = `<div class="gate-card">
-      <div class="gate-side"><div class="gate-brand"><span class="gate-logo" aria-hidden="true">IELTS</span><b>IELTS Preparation</b><small>Academic · Band 6.5–7</small></div>${art()}
+      <div class="gate-side${window.IELTSRoadmap ? ' has-paint' : ''}"><div class="gate-brand"><span class="gate-logo" aria-hidden="true">IELTS</span><b>IELTS Preparation</b><small>Academic · Band 6.5–7</small></div>${art()}
         <p>Your lessons, practice tests and notes, in one place.</p></div>
       <form class="gate-form" novalidate>
         <span class="gate-k">${greet()}</span><h1>Welcome back${cache.get()?.first_name ? ', ' + esc(cache.get().first_name) : ''}</h1><p class="gate-sub">Sign in with the email and password your teacher gave you.</p>
