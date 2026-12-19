@@ -8,11 +8,14 @@ window.IELTSCampus = function ({ parts, esc, meta }) {
   const PL = [600, 452];
   const POS = { listening: [150, 432], reading: [356, 300], chart: [560, 238], essay: [822, 252], discussion: [1050, 420], research: [370, 560], critical: [850, 566] };
   const ink = '#18213f';
+  /* the sky of the hour (js/roadmap.js): dawn, day, dusk, or night with a moon, stars and the lamps lit */
+  const PHASE = window.IELTSSkyPhase ? window.IELTSSkyPhase() : 'day', NIGHT = PHASE === 'night';
+  const SKY = { dawn: ['#c3cff2', '#f5d0d8', '#fde5c8'], day: ['#dfe9fb', '#f3f1fb', '#fdf1ea'], dusk: ['#7672b3', '#f0a28d', '#fbd8a1'], night: ['#0d1336', '#1c285c', '#3d4a86'] }[PHASE];
   const T = (x, y, s, k = 1) => `<g transform="translate(${x} ${y})${k !== 1 ? ` scale(${k})` : ''}">${s}</g>`;
   const tree = (x, y, k = 1, c = ['#7fbf86', '#5aa267', '#9ad3a0']) => T(x, y, `<ellipse cy="2" rx="13" ry="3.4" fill="${ink}" opacity=".1"/><rect x="-2" y="-14" width="4" height="16" rx="1.5" fill="#8a6a4a"/><circle cy="-24" r="13" fill="${c[1]}"/><circle cx="-6" cy="-28" r="9" fill="${c[0]}"/><circle cx="6" cy="-21" r="8" fill="${c[0]}"/><circle cx="-3" cy="-32" r="4.5" fill="${c[2]}"/>`, k);
   const pine = (x, y, k = 1) => T(x, y, `<ellipse cy="2" rx="9" ry="2.6" fill="${ink}" opacity=".1"/><rect x="-1.6" y="-6" width="3.2" height="8" fill="#7c5f42"/><path d="M0-40 12-16H6l9 12H-15l9-12h-6z" fill="#4f9563"/><path d="M0-40-12-16h6l-9 12H0z" fill="#fff" opacity=".12"/>`, k);
   const bush = (x, y, k = 1) => T(x, y, `<ellipse cy="3" rx="15" ry="2.6" fill="${ink}" opacity=".08"/><circle cx="-7" r="7" fill="#8cc792"/><circle cx="3" cy="-3" r="8.5" fill="#74b67d"/><circle cx="11" cy="1" r="5.5" fill="#8cc792"/><circle cx="1" cy="-7" r="2.6" fill="#b5e0b8"/>`, k);
-  const cloud = (x, y, k = 1) => T(x, y, `<path d="M-34 6a12 12 0 0 1 12-14 18 18 0 0 1 33-5 13 13 0 0 1 21 9 9 9 0 0 1 2 10z" fill="#fff"/><path d="M-32 6h66" stroke="#e7ecf6" stroke-width="2.5" stroke-linecap="round"/>`, k);
+  const cloud = (x, y, k = 1) => `<g class="rm-cloud" style="animation-duration:${Math.round(40 + x % 23)}s;animation-delay:-${Math.round(x % 17)}s">${T(x, y, `<path d="M-34 6a12 12 0 0 1 12-14 18 18 0 0 1 33-5 13 13 0 0 1 21 9 9 9 0 0 1 2 10z" fill="${NIGHT ? '#39457f' : '#fff'}"/><path d="M-32 6h66" stroke="${NIGHT ? '#2c376d' : '#e7ecf6'}" stroke-width="2.5" stroke-linecap="round"/><path d="M-22-6a13 13 0 0 1 12-9" stroke="#fff" stroke-opacity="${NIGHT ? .2 : .9}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`, k)}</g>`;
   const lamp = (x, y) => T(x, y, `<rect x="-1" y="-26" width="2" height="26" fill="#3b4566"/><circle cy="-28" r="4" fill="#ffd57a"/><circle cy="-28" r="9" fill="#ffd57a" opacity=".18"/>`);
   const shade = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${ink}" opacity=".07"/>`;   // the side away from the sun
   const win = (x, y, w = 14, h = 16, c = '#cfdcf2') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${c}"/><rect x="${x}" y="${y}" width="${w}" height="${h * .45}" rx="2" fill="#fff" opacity=".45"/><path d="M${x + w / 2} ${y}v${h}M${x} ${y + h / 2}h${w}" stroke="#fff" stroke-width="1.2" opacity=".8"/>`;
@@ -78,7 +81,7 @@ window.IELTSCampus = function ({ parts, esc, meta }) {
   /* a label over each landmark: a solid pill in the part's colour (white icon tile, name, progress) with a pointer to the building,
      large and high-contrast so every part is easy to find */
   const label = (w, x, y) => { const t = w.short || w.theme, sub = meta(w), wd = Math.max(t.length * 9.6, sub.length * 6.9) + 70;
-    return `<g class="cp-label" transform="translate(${x} ${y})"><path d="M-9 23 0 34 9 23z" fill="${w.color}"/><rect x="${-wd / 2}" y="-25" width="${wd}" height="50" rx="25" fill="${w.color}" filter="url(#cp-sh)"/>
+    return `<g class="cp-label" transform="translate(${x} ${y})"><rect x="${-wd / 2 + 3}" y="-20" width="${wd - 6}" height="50" rx="25" fill="${ink}" opacity=".13"/><path d="M-9 23 0 34 9 23z" fill="${w.color}"/><rect x="${-wd / 2}" y="-25" width="${wd}" height="50" rx="25" fill="${w.color}"/>
       <rect x="${-wd / 2 + 7}" y="-18" width="36" height="36" rx="11" fill="#fff"/>${icon(w, -wd / 2 + 13, -12, 24)}
       <text x="${-wd / 2 + 53}" y="-1" font-family="Outfit, Manrope, sans-serif" font-size="17" font-weight="700" fill="#fff">${esc(t)}</text>
       <text x="${-wd / 2 + 53}" y="15" font-family="Manrope, sans-serif" font-size="11" font-weight="800" letter-spacing=".7" fill="#fff" fill-opacity=".85">${esc(sub.toUpperCase())}</text></g>`; };
@@ -90,9 +93,9 @@ window.IELTSCampus = function ({ parts, esc, meta }) {
     return `<a class="cp-place" href="#/skill/${w.n}" aria-label="${esc(w.theme)}: ${esc(meta(w))}"><g transform="translate(${x} ${y})"><g class="cp-lift">${L[art](w.color)}</g></g></a>`; }).join('');
   const labels = Object.entries(POS).map(([art, [x, y]]) => { const w = by(art); if (!w) return '';
     return `<a class="cp-place cp-tag" href="#/skill/${w.n}" tabindex="-1" aria-hidden="true"><g transform="translate(${x} ${y})"><g class="cp-lift">${label(w, 0, TOPS[art] - 26)}</g></g></a>`; }).join('');
-  return `<svg class="campus-svg" viewBox="0 -64 1200 684" role="group" aria-label="Course map: ${esc(parts.map(w => w.theme).join(', '))}. Start with any part.">
+  return `<svg class="campus-svg" data-rm viewBox="0 -64 1200 684" role="group" aria-label="Course map: ${esc(parts.map(w => w.theme).join(', '))}. Start with any part.">
     <defs>
-      <linearGradient id="cp-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe9fb"/><stop offset=".6" stop-color="#f3f1fb"/><stop offset="1" stop-color="#fdf1ea"/></linearGradient>
+      <linearGradient id="cp-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${SKY[0]}"/><stop offset=".6" stop-color="${SKY[1]}"/><stop offset="1" stop-color="${SKY[2]}"/></linearGradient>
       <linearGradient id="cp-hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3d2"/><stop offset="1" stop-color="#bcd9c3"/></linearGradient>
       <linearGradient id="cp-hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcefd9"/><stop offset="1" stop-color="#cbe6c8"/></linearGradient>
       <linearGradient id="cp-water" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9fd0ea"/><stop offset="1" stop-color="#b9dff2"/></linearGradient>
@@ -100,7 +103,7 @@ window.IELTSCampus = function ({ parts, esc, meta }) {
       <filter id="cp-sh" x="-20%" y="-40%" width="140%" height="190%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="${ink}" flood-opacity=".16"/></filter>
     </defs>
     <rect y="-64" width="1200" height="684" fill="url(#cp-sky)"/>
-    <circle cx="1010" cy="96" r="110" fill="url(#cp-sun)"/><circle cx="1010" cy="96" r="34" fill="#ffd88a"/><circle cx="1000" cy="86" r="10" fill="#fff" opacity=".35"/>
+    ${NIGHT ? '' : `<circle cx="1010" cy="96" r="110" fill="url(#cp-sun)"/><g class="rm-rays" style="transform-origin:1010px 96px">${Array.from({ length: 12 }, (_, i) => `<path d="M1010 46v-${i % 2 ? 10 : 18}" stroke="${PHASE === 'day' ? '#f6cd74' : '#ffb876'}" stroke-width="3" stroke-linecap="round" opacity=".4" transform="rotate(${i * 30} 1010 96)"/>`).join('')}</g><circle cx="1010" cy="96" r="34" fill="${PHASE === 'day' ? '#ffd88a' : '#ffbf78'}"/><circle cx="1000" cy="86" r="10" fill="#fff" opacity=".35"/>`}
     ${cloud(170, 86, 1.1)}${cloud(470, 54, .8)}${cloud(760, 104, 1)}${cloud(1120, 196, .7)}
     <path d="M0 250 70 200 130 232 210 170 300 226 380 186 470 232 560 176 660 228 740 182 830 230 930 172 1020 222 1110 186 1200 220V620H0z" fill="#e4e8f5"/>
     <g fill="#d4dbee">${[[40, 70, 30], [120, 92, 26], [250, 110, 22], [1080, 100, 34], [1150, 120, 24]].map(([x, h, w]) => `<rect x="${x}" y="${250 - h}" width="${w}" height="${h}"/>`).join('')}</g>
@@ -116,6 +119,19 @@ window.IELTSCampus = function ({ parts, esc, meta }) {
         <g transform="translate(3 -60)"><path d="M0-11H70l10 11-10 11H0z" fill="${ink}"/><text x="38" y="4" text-anchor="middle" font-family="Outfit, Manrope, sans-serif" font-size="11" font-weight="700" letter-spacing=".5" fill="#fff">START</text></g>
         <g transform="translate(-3 -34)"><path d="M0-11H-86l-10 11 10 11H0z" fill="#d6283c"/><text x="-46" y="4" text-anchor="middle" font-family="Outfit, Manrope, sans-serif" font-size="11" font-weight="700" letter-spacing=".5" fill="#fff">ANYWHERE</text></g></g></g>
     ${order}
+
+    <!-- the light of the hour over the town, then what moves in it -->
+    ${PHASE === 'day' ? '' : `<rect y="-64" width="1200" height="684" fill="${{ dawn: '#ff9c8a', dusk: '#ee6f3f', night: '#131a47' }[PHASE]}" opacity="${{ dawn: .1, dusk: .17, night: .5 }[PHASE]}" pointer-events="none"/>`}
+    ${NIGHT ? `<g pointer-events="none">${Array.from({ length: 40 }, (_, i) => { const x = (i * 97 + 31) % 1200, y = -54 + (i * 53) % 190; return i % 3 ? `<circle cx="${x}" cy="${y}" r="${1 + (i % 3) * .4}" fill="#fff" opacity="${.5 + (i % 5) * .1}"/>` : `<path class="rm-star" style="animation-delay:-${(i * .37).toFixed(2)}s" d="M${x} ${y - 5}l1.300 3.700 3.700 1.300-3.700 1.300-1.300 3.700-1.300-3.700-3.700-1.300 3.700-1.300z" fill="#fff6d6"/>`; }).join('')}
+      <circle cx="1010" cy="96" r="96" fill="#dfe6ff" opacity=".12"/><circle cx="1010" cy="96" r="32" fill="#f4f1dc"/><circle cx="1000" cy="86" r="5" fill="#d9d5bb" opacity=".6"/><circle cx="1020" cy="106" r="3.400" fill="#d9d5bb" opacity=".6"/><circle cx="1022" cy="84" r="2.200" fill="#d9d5bb" opacity=".5"/>
+      ${[[PL[0] - 70, PL[1] - 32], [PL[0] + 70, PL[1] - 32]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="26" fill="#ffd57a" opacity=".22"/><circle cx="${x}" cy="${y}" r="5" fill="#ffe6a6"/>`).join('')}
+      ${Object.entries(POS).filter(([a]) => by(a)).map(([, [x, y]]) => `<ellipse cx="${x}" cy="${y - 34}" rx="74" ry="46" fill="#ffd778" opacity=".1"/>`).join('')}</g>` : ''}
+    ${NIGHT || PHASE === 'dusk' ? `<g pointer-events="none">${Array.from({ length: 14 }, (_, i) => `<g class="rm-fly" style="animation-duration:${6 + i % 5}s;animation-delay:-${i * 1.1}s"><circle cx="${70 + (i * 83) % 1060}" cy="${380 + (i * 37) % 220}" r="2.400" fill="#ffe680"/><circle cx="${70 + (i * 83) % 1060}" cy="${380 + (i * 37) % 220}" r="7" fill="#ffe680" opacity=".2"/></g>`).join('')}</g>` : ''}
+    ${NIGHT ? '' : `<g pointer-events="none">${[[330, 60, 1], [352, 74, .7], [372, 56, .55], [866, 10, .8], [888, 22, .6]].map(([x, y, k], i) => `<g class="rm-bird" style="animation-delay:-${i * .4}s"><g transform="translate(${x} ${y}) scale(${k * 1.3})"><path d="M-7 0q3.500-4.400 7 0q3.500-4.400 7 0" stroke="#6b7a95" stroke-width="1.500" fill="none" stroke-linecap="round"/></g></g>`).join('')}</g>`}
+    <g pointer-events="none"><g class="rm-shimmer"><path d="M1076 430h34M1120 470h44M1090 506h28M1140 540h36" stroke="#fff" stroke-width="2.600" stroke-linecap="round" opacity=".8"/></g>
+      <g class="rm-boat"><g transform="translate(1128 500) scale(1.5)"><path d="M-10 0h20l-4 5h-12z" fill="#8a5f3a"/><path d="M0-1v-16" stroke="#6b5438" stroke-width="1.200"/><path d="M1-16l9 14H1z" fill="#fffdf5"/><path d="M-1-13l-7 11h7z" fill="#d6283c"/><path d="M-12 7h24" stroke="#fff" stroke-opacity=".6" stroke-linecap="round"/></g></g>
+      <g class="rm-fountain" transform="translate(${PL[0]} ${PL[1]})">${[[-9, 0], [0, -.5], [9, -1]].map(([dx, d]) => `<circle class="rm-drop" style="animation-delay:${d}s" cx="${dx}" cy="-22" r="2" fill="#bfe1f2"/>`).join('')}</g>
+      ${window.IELTSBalloon ? `<g class="rm-voyage"><g class="rm-balloon"><g transform="translate(250 6) scale(1.35)">${window.IELTSBalloon('#d6283c', window.IELTS_GATE?.firstName || '', 'cp-rib')}</g></g></g>` : ''}</g>
     ${labels}
   </svg>`;
 };

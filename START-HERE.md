@@ -67,6 +67,16 @@ The first name you give a student on the Students page (`first_name` in `ielts_m
 - **My workspace:** "Isla's workspace", "Plan your day, Isla", "Done — nice work, Isla."
 - **Chats:** "Isla's words". **Class wall:** "What's on your mind, Isla?"
 
+**The painted road map** (`js/roadmap.js`, styles in `css/atelier.css`): the map on each skill's Learn page is a small painting.
+- **A season for each skill:** Listening is spring in blossom, Reading is summer, Writing Task 1 is autumn, Writing Task 2 is winter with snow, Speaking is lavender fields, Vocabulary is a tulip garden and Grammar is harvest gold. Change which skill gets which in `SCENE` near the top of the file.
+- **The sky of the hour:** dawn (5–8), day (8–17), dusk (17–20) and night (a moon, stars, fireflies, lit windows), by the clock on her device. The home page's town follows the same clock.
+- **Her name** flies on the ribbon behind the balloon ("for Isla"), on the road map and over the town on the home page. It is each student's own first name; with no first name the ribbon says "your road to Band 7".
+- **The road she has walked is in flower:** flowers line the road up to the lesson that is up next, and each finished lesson's stop gets a small flower.
+- **Her pet hops** beside her character on the road.
+- The painting moves only while it is on screen, and stays still for people who ask their device for less motion.
+
+**The frame around her portrait** (`IELTSWreath` in `js/roadmap.js`): a different one each day of the week. Sunday a sun, Monday a laurel in flower, Tuesday stars and a moon, Wednesday cherry blossom, Thursday daisies and butterflies, Friday bunting, Saturday a rainbow.
+
 **Study-time messages** (`js/studytime.js`): when a student has studied for 30 minutes, 1, 2, 3 and 4 hours in a day, a card with their character appears at the top right for about 9 seconds (it stays while the pointer is on it), for example "Isla, half an hour already. You've got this." Only time on screen counts: the student clicked, typed or scrolled in the last 2 minutes, or a recording is playing. The count starts again every day, and the teacher is not counted. Each milestone has 12 messages, shown in a shuffled order with no repeats until all 12 have been seen. The 3- and 4-hour messages also suggest a break. Edit the messages at the top of `js/studytime.js`. To see a card, open the browser console and run `IELTSStudyTime.preview(60)` (or 30, 120, 180, 240).
 
 The name is kept out of error messages on purpose. A teacher signed in sees their own name in the same places.
