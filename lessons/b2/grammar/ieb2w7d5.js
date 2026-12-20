@@ -1,7 +1,8 @@
 /* IELTS · Grammar · Learn · Lesson 5 — Verb patterns.
    A Learn lesson on one page (js/sheet.js, learnPage), built from the teacher's grammar notes ("VERB PATTERNS", the gerund
    after prepositions, "to" as a preposition, and "see / hear / watch + do or doing"). Order: to + verb → base form → -ing
-   → verbs that take both, with a short exercise after each pair of steps. Persian notes left out; some examples rewritten
+   → verbs that take both, with a short exercise after each pair of steps. Tools: tabs with word chips and column cards,
+   a reveal, a fold for "to" as a preposition, two comparison tables, fix-the-mistake cards. Persian notes left out; some examples rewritten
    (e.g. "For reaching my goals, nothing can stop me" is not good English and is not used).
    Ids (lesson, activities, exercises) are the keys of students' saved work: never rename them. */
 window.DEC15_LESSON = {
@@ -22,34 +23,32 @@ window.DEC15_LESSON = {
 
       { type: 'tabs', anchor: 'xl-to', kicker: 'Step 1 · to + verb', title: 'to + verb: the most common pattern', intro: 'Most verbs that take another verb use *to*. Tap a tab.',
         items: [
-          { label: 'Verb + to', icon: 'signpost', blocks: [
-            { type: 'table', head: ['Example', 'Common verbs'], rows: [
-              ['I ==want to study== medicine.', 'want, need, hope, plan, decide, agree, refuse, promise, learn, manage, afford, seem, tend'],
-              ['I ==needed to save== money last month.', ''],
-              ['I am ==trying to learn== English.', '']] }] },
-          { label: 'Verb + person + to', icon: 'people', blocks: [
-            { type: 'table', head: ['Example', 'Common verbs'], rows: [
-              ['I ==want you to help== me.', 'want, ask, tell, allow, encourage, advise, expect, persuade, force'],
-              ['Parents should ==encourage their children to read==.', '']] }] },
+          { label: 'Verb + to', icon: 'signpost', lead: '*I ==want to study== medicine.* / *I ==decided to stay==.*', blocks: [
+            { type: 'chips', groups: [{ label: 'Common verbs', items: ['want', 'need', 'hope', 'plan', 'decide', 'agree', 'refuse', 'promise', 'learn', 'manage', 'afford', 'seem'] }] }] },
+          { label: 'Verb + person + to', icon: 'people', lead: '*I ==want you to help== me.* / *Mum ==told me to wait==.*', blocks: [
+            { type: 'chips', groups: [{ label: 'Common verbs', items: ['want', 'ask', 'tell', 'allow', 'encourage', 'advise', 'expect', 'persuade'] }] }] },
           { label: 'Purpose', icon: 'target', lead: '*to* + verb also says **why**.', blocks: [
-            { type: 'table', head: ['Example', 'Why?'], rows: [
-              ['I’m studying English ==to go== to university in Australia.', 'my reason'],
-              ['I bought a sandwich ==to eat== on the train.', 'what for'],
-              ['He gave me some money ==to buy== her a present.', 'what for']] }] },
-          { label: 'It is + adjective', icon: 'star', blocks: [
-            { type: 'table', head: ['Example', 'Pattern'], rows: [
-              ['It is ==hard== (for me) ==to wake up== early.', 'It is + adjective + (for sb) + to + verb'],
-              ['It is ==important== (for everyone) ==to exercise== every day.', 'Very useful in Writing Task 2.']] }] }] },
-      { type: 'table', anchor: 'xl-base', kicker: 'Step 2 · Base form', title: 'The base form (no to) after these words', wide: true,
-        head: ['Example', 'Word', 'Meaning'],
-        rows: [
-          ['He never ==lets me give== my opinion.', 'let sb + verb', 'allow'],
-          ['My boss ==made me stay== late.', 'make sb + verb', 'force, cause'],
-          ['There ==used to be== a park near our home.', 'used to + verb', 'in the past, not now'],
-          ['I ==would rather live== in Perth than in Sydney.', 'would rather + verb', 'prefer'],
-          ['You ==had better leave== now, or you’ll miss the bus.', 'had better + verb', 'strong advice'],
-          ['You ==can / should / must go==.', 'modal verbs', '']],
-        foot: '*had better* is used for a person: *You**’d better** study.* For a general idea, use *It is better **to** + verb*: *It is better **to** study a little every day.*' },
+            { type: 'cards', cols: 2, items: [
+              { icon: 'target', t: 'Why are you studying English?', d: 'I’m studying English ==to go== to university.' },
+              { icon: 'target', t: 'Why did you buy a sandwich?', d: 'I bought it ==to eat== on the train.' }] }] },
+          { label: 'It is + adjective', icon: 'star', lead: 'It is + adjective + (for someone) + to + verb. Very useful in Writing Task 2.', blocks: [
+            { type: 'cards', cols: 2, items: [
+              { icon: 'star', t: 'It is hard …', d: 'It is ==hard== (for me) ==to wake up== early.' },
+              { icon: 'star', t: 'It is important …', d: 'It is ==important== ==to exercise== every day.' }] }] }] },
+      { type: 'cards', anchor: 'xl-base', kicker: 'Step 2 · Base form', title: 'The base form (no to) after these words', cols: 3,
+        items: [
+          { icon: 'ok', t: 'let sb + verb (allow)', d: 'Dad ==lets me drive== his car.' },
+          { icon: 'warn', t: 'make sb + verb (force)', d: 'My boss ==made me stay== late.' },
+          { icon: 'clock', t: 'used to + verb (past)', d: 'I ==used to play== football.' },
+          { icon: 'star', t: 'would rather (prefer)', d: 'I’==d rather stay== home.' },
+          { icon: 'tip', t: 'had better (advice)', d: 'You’==d better hurry==.' },
+          { icon: 'abc', t: 'can, should, must …', d: 'You ==should rest==.' }] },
+      { type: 'note', tone: 'tip', title: 'had better or it is better to?', text: '*had better* is for a person: *You**’d better** study.* For a general idea: *It is better **to** study a little every day.*' },
+      { type: 'reveal', title: 'Try it', intro: 'to + verb or the base form? Tap.',
+        items: [
+          { q: 'My teacher made me ___ (write) it again.', a: '**write**: *make* + person + base form' },
+          { q: 'I hope ___ (see) you soon.', a: '**to see**: *hope* + to + verb' },
+          { q: 'Can you help me ___ (carry) this?', a: '**carry** or **to carry**: both are correct after *help*.' }] },
 
       { type: 'exercises', anchor: 'xl-ex1', kicker: 'Exercise 1', title: 'to + verb or the base form?', intro: 'Steps 1 and 2.',
         items: [
@@ -64,49 +63,52 @@ window.DEC15_LESSON = {
                 { q: 'I went to the library ___ some books.', options: ['for borrow', 'to borrow', 'for borrowing'], answer: 'B', why: 'purpose: to + verb' },
                 { q: 'I would rather ___ at home tonight.', options: ['to stay', 'stay', 'staying'], answer: 'B', why: '*would rather* + base form' }] }] }] },
 
-      { type: 'tabs', anchor: 'xl-ing', kicker: 'Step 3 · -ing', title: 'Three places for -ing', intro: 'An *-ing* verb used like a noun is called a **gerund**.',
+      { type: 'tabs', anchor: 'xl-ing', kicker: 'Step 3 · -ing', title: 'Three places for -ing', intro: 'An *-ing* verb used like a noun is called a **gerund**. Tap a tab.',
         items: [
-          { label: 'As the subject', icon: 'star', lead: 'An action as the subject of the sentence. It takes a **singular** verb (Lesson 1).', blocks: [
-            { type: 'table', head: ['Example'], rows: [
-              ['==Living== in another country ==is== a great experience.'],
-              ['==Travelling== to many countries ==has helped== her learn languages.'],
-              ['==Eating== vegetables ==is== good for you.']] }] },
-          { label: 'After a preposition', icon: 'abc', lead: 'After *in, on, of, for, by, with, without, before, after, despite …*, use a noun or *-ing*.', blocks: [
-            { type: 'table', head: ['Example'], rows: [
-              ['==By doing== sport, you feel fresh and healthy.'],
-              ['She left ==without saying== goodbye.'],
-              ['==Despite feeling== tired, John went to bed late.'],
-              ['I’m interested ==in learning== Japanese.']] },
-            { type: 'note', tone: 'warn', title: 'Watch out: sometimes to is a preposition', text: 'In these phrases *to* is a preposition, so it takes a noun or *-ing*: *look forward **to meeting***, *be used **to living***, *the key **to learning***, *a solution **to reducing***, *contribute **to improving***, *be committed / dedicated **to helping***, *in addition **to working***, *an obstacle **to** …*' }] },
-          { label: 'After some verbs', icon: 'repeat', lead: 'These verbs are always followed by *-ing*.', blocks: [
-            { type: 'chips', groups: [{ items: ['enjoy', 'avoid', 'finish', 'suggest', 'recommend', 'consider', 'mind', 'dislike', 'can’t stand', 'feel like', 'keep', 'practise', 'spend (time) …', 'be worth', 'look forward to', 'be used to'] }] },
-            { type: 'table', head: ['Example'], rows: [
-              ['I ==enjoy walking== by the harbour.'],
-              ['She ==suggested taking== the train.'],
-              ['I ==spent== two hours ==doing== my homework.'],
-              ['The museum ==is worth visiting==.']] }] }] },
+          { label: 'As the subject', icon: 'star', lead: 'An action as the subject. It takes a **singular** verb (Lesson 1).', blocks: [
+            { type: 'cards', cols: 3, items: [
+              { icon: 'star', t: 'Swimming', d: '==Swimming== ==is== good exercise.' },
+              { icon: 'star', t: 'Eating', d: '==Eating== vegetables ==is== healthy.' },
+              { icon: 'star', t: 'Living', d: '==Living== abroad ==is== exciting.' }] }] },
+          { label: 'After a preposition', icon: 'abc', lead: 'After *in, on, of, for, by, with, without, before, after …*, use a noun or *-ing*.', blocks: [
+            { type: 'cards', cols: 2, items: [
+              { icon: 'abc', t: 'by', d: 'You save money ==by cooking== at home.' },
+              { icon: 'abc', t: 'without', d: 'She left ==without saying== goodbye.' },
+              { icon: 'abc', t: 'in', d: 'I’m interested ==in learning== Japanese.' },
+              { icon: 'abc', t: 'before', d: 'Wash your hands ==before eating==.' }] },
+            { type: 'folds', items: [
+              { title: 'Watch out: sometimes to is a preposition', icon: 'warn', sub: 'then it takes -ing', blocks: [
+                { type: 'text', text: '*I look forward **to ==seeing==** you.* / *I’m used **to ==getting up==** early.*' },
+                { type: 'chips', groups: [{ items: ['look forward to', 'be used to', 'get used to', 'the key to', 'a solution to', 'contribute to', 'be committed to', 'in addition to'] }] }] }] }] },
+          { label: 'After some verbs', icon: 'repeat', lead: 'These verbs are always followed by *-ing*: *I ==enjoy walking==.* / *She ==suggested taking== the train.*', blocks: [
+            { type: 'chips', groups: [{ items: ['enjoy', 'avoid', 'finish', 'suggest', 'recommend', 'consider', 'mind', 'dislike', 'can’t stand', 'feel like', 'keep', 'practise', 'spend (time) …', 'be worth'] }] }] }] },
 
       { type: 'tabs', anchor: 'xl-both', kicker: 'Step 4 · Both', title: 'Verbs that take both', intro: 'Some verbs take *to* or *-ing*. Sometimes the meaning stays the same; sometimes it changes.',
         items: [
           { label: 'Same meaning', icon: 'ok', blocks: [
-            { type: 'table', head: ['Example', 'Verbs'], rows: [
-              ['I like ==going== to the cinema. / I like ==to go== to the cinema.', 'like, love, hate, prefer'],
-              ['I began ==learning== English at 19. / I began ==to learn== …', 'begin, start, continue']] }] },
+            { type: 'cards', cols: 2, items: [
+              { icon: 'ok', t: 'like, love, hate, prefer', d: 'I like ==swimming==. = I like ==to swim==.' },
+              { icon: 'ok', t: 'begin, start, continue', d: 'It started ==raining==. = It started ==to rain==.' }] }] },
           { label: 'Different meaning', icon: 'warn', blocks: [
             { type: 'table', head: ['with -ing', 'with to + verb'], rows: [
-              ['I **stopped** ==smoking==. (I don’t smoke now.)', 'I **stopped** ==to smoke==. (I stopped walking because I wanted a cigarette.)'],
-              ['I **remember** ==meeting== her. (I met her, and I have this memory.)', '**Remember** ==to lock== the door. (Don’t forget to do it.)'],
-              ['I’ll never **forget** ==seeing== the Opera House. (a memory)', 'I **forgot** ==to call== you. (I didn’t do it.)'],
-              ['I **regret** ==telling== him. (I told him; I’m sorry I did.)', 'We **regret** ==to inform== you … (formal: bad news)'],
-              ['**Try** ==drinking== warm milk. (an experiment)', 'I **tried** ==to open== the window. (an effort; it was hard)']] }] },
+              ['I **stopped** ==smoking==. (I don’t smoke now.)', 'I **stopped** ==to buy== a coffee. (I stopped walking so I could buy one.)'],
+              ['I **remember** ==meeting== her. (a memory)', '**Remember** ==to lock== the door. (Don’t forget.)'],
+              ['I’ll never **forget** ==seeing== the sea. (a memory)', 'I **forgot** ==to call== you. (I didn’t do it.)'],
+              ['**Try** ==drinking== warm milk. (an experiment)', 'I **tried** ==to open== the jar. (it was hard)']] }] },
           { label: 'see, hear, watch', icon: 'eye', lead: 'Two patterns after *see, hear, watch* + person.', blocks: [
-            { type: 'table', head: ['+ -ing: one moment', '+ base form: the whole action'], rows: [
+            { type: 'table', head: ['+ -ing: part of the action', '+ base form: the whole action'], rows: [
               ['I saw my friend ==crossing== the road.', 'I saw my friend ==cross== the road.'],
-              ['I heard them ==shouting==.', 'I heard them ==shout==.']] }] },
+              ['I heard them ==shouting==.', 'I heard them ==shout== my name.']] }] },
           { label: 'need', icon: 'tip', blocks: [
-            { type: 'table', head: ['Example', 'Meaning'], rows: [
-              ['I ==need to paint== my room.', 'active: I will do it'],
-              ['This room ==needs painting==. / This room ==needs to be painted==.', 'passive: it needs someone to do it']] }] }] },
+            { type: 'cards', cols: 2, items: [
+              { icon: 'people', t: 'I will do it', d: 'I ==need to paint== my room.' },
+              { icon: 'book', t: 'Someone must do it', d: 'My room ==needs painting==.' }] }] }] },
+      { type: 'examples', title: 'Fix the mistake', intro: 'Think, then tap.', hide: true, qLabel: 'Wrong', aLabel: 'Right',
+        items: [
+          { q: 'I suggest ~~to take~~ the bus.', a: 'I suggest **taking** the bus.', why: '*suggest* + *-ing*' },
+          { q: 'I’m looking forward to ~~hear~~ from you.', a: 'I’m looking forward to **hearing** from you.', why: '*to* is a preposition here.' },
+          { q: 'My parents let me ~~to go~~.', a: 'My parents let me **go**.', why: '*let* + person + base form' },
+          { q: 'I went there ~~for buy~~ food.', a: 'I went there **to buy** food.', why: 'purpose: *to* + verb' }] },
 
       { type: 'exercises', anchor: 'xl-ex2', kicker: 'Exercise 2', title: '-ing or to + verb?', intro: 'Steps 3 and 4.',
         items: [

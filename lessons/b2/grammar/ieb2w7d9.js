@@ -5,7 +5,8 @@
    here the order is: adjective → adjective clause → who / which / that → no extra pronoun → whose, where, when, why →
    defining and non-defining → prepositions and "most of which" → reduction, with an exercise after each pair of steps.
    Corrected from the notes: commas added before "one of which / most of whom" (they are non-defining), and a few sentences
-   made more natural.
+   made more natural. Laid out with columns, tabs, worked examples, lists, a short dialogue, chips, steps, tap-to-check
+   questions and three tables.
    Ids (lesson, activities, exercises) are the keys of students' saved work: never rename them. */
 window.DEC15_LESSON = {
   id: 'ieb2w7d9', week: 7, day: 9, sheet: true, illus: 'family',
@@ -17,29 +18,22 @@ window.DEC15_LESSON = {
     tags: ['Grammar', 'Clauses', 'Relative clauses'],
     jump: [['xl-what', 'What is it?', 'info'], ['xl-who', 'who, which, that', 'people'], ['xl-ex1', 'Exercise 1', 'pen'], ['xl-whose', 'whose, where, when', 'map'], ['xl-ex2', 'Exercise 2', 'pen'], ['xl-def', 'Commas or not?', 'eye'], ['xl-ex3', 'Exercise 3', 'pen'], ['xl-prep', 'Prepositions', 'abc'], ['xl-ex4', 'Exercise 4', 'pen'], ['xl-red', 'Reduction', 'star'], ['xl-ex5', 'Exercise 5', 'pen'], ['xl-check', 'Check yourself', 'ok']],
     blocks: [
-      { type: 'table', anchor: 'xl-what', kicker: 'Step 1 · What is it?', title: 'An adjective describes a noun. So does an adjective clause.',
-        intro: 'An **adjective** is one word (*funny, Japanese, easy*). An **adjective clause** is a group of words with a subject and a verb that does the same job.',
-        head: ['Adjective (one word)', 'Adjective clause'],
-        rows: [
-          ['I have a ==funny== friend.', 'I have a friend ==who makes me laugh a lot==.'],
-          ['He has a ==Japanese== car.', 'He has a car ==which was made in Japan==.'],
-          ['It was an ==easy== test.', 'It was a test ==that everyone passed==.']] },
-      { type: 'note', tone: 'tip', title: 'Right after the noun', text: 'Put the clause **right after** the noun it describes. If it is far away, the sentence becomes confusing.' },
+      { type: 'cards', anchor: 'xl-what', kicker: 'Step 1 · What is it?', title: 'An adjective describes a noun. So does an adjective clause.', cols: 2,
+        intro: 'An **adjective** is one word. An **adjective clause** is a group of words with a subject and a verb that does the same job. Put it **right after** the noun.',
+        items: [
+          { icon: 'abc', t: 'Adjective (one word)', d: 'a ==funny== friend · a ==Japanese== car · an ==easy== test' },
+          { icon: 'list', t: 'Adjective clause', d: 'a friend ==who makes me laugh== · a car ==which was made in Japan== · a test ==that everyone passed==' }] },
 
       { type: 'tabs', anchor: 'xl-who', kicker: 'Step 2 · who, which, that', title: 'Join two sentences', intro: '**who** for people, **which** for things, **that** for both. Tap a tab.',
         items: [
-          { label: 'As the subject', icon: 'people', lead: '*who / which / that* takes the place of *he, she, it, they*.', blocks: [
-            { type: 'table', head: ['Two sentences', 'One sentence'], rows: [
-              ['I have a friend. ==He== works in a shop.', 'I have a friend ==who== works in a shop.'],
-              ['I work with Mrs Kim. ==She== speaks three languages.', 'I work with Mrs Kim, ==who== speaks three languages.'],
-              ['I have a book. ==It== has some nice recipes.', 'I have a book ==which / that== has some nice recipes.']] },
-            { type: 'note', tone: 'warn', title: 'Look at the noun for the verb', text: 'The verb agrees with the noun before *who / which*: *a book which **has**…*, *books which **have**…*, *one of my friends who **live** in France* (the friends live there).' }] },
-          { label: 'As the object', icon: 'abc', lead: '*who / which / that* takes the place of *him, her, it, them*. **Don’t repeat** the pronoun.', blocks: [
-            { type: 'table', head: ['Two sentences', 'One sentence'], rows: [
-              ['I have a friend. I see ==him== every day.', 'I have a friend (==who==) I see ~~him~~ every day.'],
-              ['I have a book. I bought ==it== on Saturday.', 'I have a book (==which==) I bought ~~it~~ on Saturday.'],
-              ['These are the people. I work with ==them==.', 'These are the people (==who==) I work with ~~them~~.']] },
-            { type: 'note', tone: 'tip', title: 'You can leave it out', text: 'When *who / which / that* is the **object**, you can leave it out: *the book **I bought***. When it is the **subject**, you cannot: *a friend **who works** in a shop*.' }] }] },
+          { label: 'As the subject', icon: 'people', lead: '*who / which / that* takes the place of *he, she, it, they*. The verb agrees with the noun before it: *a book which **has** …*, *books which **have** …*', blocks: [
+            { type: 'examples', qLabel: 'Two sentences', aLabel: 'One sentence', items: [
+              { q: 'I have a friend. ==He== works in a shop.', a: 'I have a friend ==who== works in a shop.' },
+              { q: 'I have a book. ==It== has nice recipes.', a: 'I have a book ==which / that== has nice recipes.' }] }] },
+          { label: 'As the object', icon: 'abc', lead: '*who / which / that* takes the place of *him, her, it, them*. **Don’t repeat** the pronoun. You can also leave *who / which / that* out.', blocks: [
+            { type: 'examples', qLabel: 'Two sentences', aLabel: 'One sentence', items: [
+              { q: 'I have a friend. I see ==him== every day.', a: 'I have a friend (==who==) I see ~~him~~ every day.' },
+              { q: 'This is the bag. I bought ==it== on Saturday.', a: 'This is the bag (==which==) I bought ~~it~~ on Saturday.' }] }] }] },
 
       { type: 'exercises', anchor: 'xl-ex1', kicker: 'Exercise 1', title: 'Find the mistake', intro: 'Step 2.',
         items: [
@@ -57,25 +51,16 @@ window.DEC15_LESSON = {
       { type: 'tabs', anchor: 'xl-whose', kicker: 'Step 3 · whose, where, when, why', title: 'Four more words', intro: 'Tap a tab.',
         items: [
           { label: 'whose', icon: 'people', lead: '**whose** takes the place of *his, her, its, their*.', blocks: [
-            { type: 'table', head: ['Two sentences', 'One sentence'], rows: [
-              ['I have a friend. ==Her== name is Janet.', 'I have a friend ==whose== name is Janet.'],
-              ['I have two students. ==Their== classes are on Mondays.', 'I have two students ==whose== classes are on Mondays.'],
-              ['I have a car. ==Its== window is broken.', 'I have a car ==whose== window is broken.'],
-              ['He works with Mr Lee. ==His== father is a surgeon.', 'He works with Mr Lee, ==whose== father is a surgeon.']] }] },
+            { type: 'list', items: ['I have a friend. ==Her== name is Janet. → I have a friend ==whose== name is Janet.', 'I have a car. ==Its== window is broken. → I have a car ==whose== window is broken.', 'I know two boys. ==Their== dad is a pilot. → I know two boys ==whose== dad is a pilot.'] }] },
           { label: 'where', icon: 'map', lead: '**where** = in / at that place. Careful: *where* or *which*?', blocks: [
             { type: 'table', head: ['where + subject + verb', 'which + verb'], rows: [
-              ['There is a restaurant ==where we can buy== Thai food.', 'There is a restaurant ==which is== near my home.'],
-              ['He lives in the house ==where he was born==.', 'He lives in a house ==which has== two bedrooms.'],
-              ['The school ==where my children go== is old.', 'There is a school near us ==which has== ten classrooms.']],
-              foot: 'Quick test: can you add *there* or *in it* at the end? *We can buy Thai food **there*** → *where*.' }] },
+              ['a café ==where we can study==', 'a café ==which is== near my home'],
+              ['the house ==where he was born==', 'a house ==which has== two bedrooms']],
+              foot: 'Quick test: can you add *there* at the end? *We can study **there*** → *where*.' }] },
           { label: 'when', icon: 'clock', lead: '**when** after a time word (*day, year, time, moment*).', blocks: [
-            { type: 'table', head: ['Example'], rows: [
-              ['I remember the day ==when== I arrived in Sydney.'],
-              ['Let’s meet on a day ==when== neither of us is busy.']] }] },
+            { type: 'list', items: ['I remember the day ==when== I met you.', 'Summer is the time ==when== we go to the beach.'] }] },
           { label: 'why', icon: 'info', lead: '**why** after *the reason*. You can leave it out.', blocks: [
-            { type: 'table', head: ['Example'], rows: [
-              ['The reason (==why==) I chose this major was my passion for science.'],
-              ['There was a lot of traffic. ==That is why== I was late.']] }] }] },
+            { type: 'list', items: ['The reason (==why==) I am late is the traffic.', 'I missed the bus. ==That is why== I was late.'] }] }] },
 
       { type: 'exercises', anchor: 'xl-ex2', kicker: 'Exercise 2', title: 'Choose the word', intro: 'Steps 2 and 3.',
         items: [
@@ -83,20 +68,14 @@ window.DEC15_LESSON = {
             blocks: [{ type: 'ieGap', id: 'ieb2w7d9-e2-q1', from: 1, layout: 'sentences', instruction: 'Write **who**, **which**, **whose**, **where** or **when**.', max: 1,
               text: 'I have a friend [[who|that]] is a chef.\nI have a friend [[whose]] hair is very long.\nI often go to a café [[which|that]] is near my home.\nI often go to a café [[where]] I can study quietly.\nI know a restaurant [[whose]] decoration is lovely.\n2020 was a year [[when]] many people worked from home.\nThe man [[who|that]] I met yesterday is from Brazil.' }] }] },
 
-      { type: 'table', anchor: 'xl-def', kicker: 'Step 4 · Commas or not?', title: 'Necessary or extra information?', wide: true,
-        intro: '**Defining** (necessary): it tells us **which one**. No commas. **Non-defining** (extra): we already know which one. **Commas**, and never *that*.',
-        head: ['Necessary: no commas', 'Extra: commas'],
-        rows: [
-          ['I have a friend ==who / that sells fruit== at the market.', 'Sydney==, which is the largest city in Australia,== is very expensive.'],
-          ['People ==who live in this city== are friendly.', 'My father==, who is retired now,== wants to visit Colombia.'],
-          ['She has a book ==which / that is about grammar==.', 'I went to Kyoto==, which used to be the capital of Japan.=='],
-          ['The boy ==you saw at the party== was Toby.', 'Oscar’s birthday==, which is in June,== is very important to him.']],
-        foot: 'Names of people and places (*Sydney, my father, James Bond*) are already clear, so their clauses take **commas**.' },
-      { type: 'table', title: 'One comma, two meanings',
-        head: ['Sentence', 'Meaning'],
-        rows: [
-          ['My brother==, who is 27,== has long hair.', 'I have **one** brother. (His age is extra information.)'],
-          ['My brother ==who is 27== has long hair.', 'I have **more than one** brother. (The one who is 27 has long hair.)']] },
+      { type: 'cards', anchor: 'xl-def', kicker: 'Step 4 · Commas or not?', title: 'Necessary or extra information?', cols: 2,
+        items: [
+          { icon: 'target', t: 'Necessary (defining): no commas', d: 'It tells us **which one**. · People ==who live here== are friendly. · The boy ==you saw== was Toby.' },
+          { icon: 'info', t: 'Extra (non-defining): commas', d: 'We already know which one. Never *that*. · Sydney==, which is very big,== is expensive. · My dad==, who is retired,== loves golf.' }] },
+      { type: 'spot', kicker: 'Try it', title: 'One comma, two meanings', intro: 'Read each sentence and answer.',
+        items: [
+          { lines: [['Ana', 'My brother==, who is 27,== has long hair.']], q: 'How many brothers does Ana have?', options: ['One', 'More than one'], answer: 0, why: 'With commas, *who is 27* is extra information: she has one brother.' },
+          { lines: [['Ben', 'My brother ==who is 27== has long hair.']], q: 'How many brothers does Ben have?', options: ['One', 'More than one'], answer: 1, why: 'No commas: *who is 27* tells us **which** brother, so Ben has more than one.' }] },
 
       { type: 'exercises', anchor: 'xl-ex3', kicker: 'Exercise 3', title: 'Commas or not?', intro: 'Step 4.',
         items: [
@@ -113,25 +92,15 @@ window.DEC15_LESSON = {
         items: [
           { label: 'At the end or in front', icon: 'abc', lead: 'Everyday English puts the preposition at the **end**. Formal English puts it **in front of** *which / whom*.', blocks: [
             { type: 'table', head: ['Everyday', 'Formal'], rows: [
-              ['The sport (which) I am interested ==in== is swimming.', 'The sport ==in which== I am interested is swimming.'],
-              ['Spiders are the animals (which) I am most afraid ==of==.', 'Spiders are the animals ==of which== I am most afraid.'],
-              ['I have a friend (who) I learned a lot ==from==.', 'I have a friend ==from whom== I learned a lot.'],
-              ['We have a house (which) we have lived ==in== for 15 years.', 'We have a house ==in which== / ==where== we have lived for 15 years.']] },
+              ['the sport I am interested ==in==', 'the sport ==in which== I am interested'],
+              ['the friend I learned a lot ==from==', 'the friend ==from whom== I learned a lot'],
+              ['the house we live ==in==', 'the house ==in which== / ==where== we live']] },
             { type: 'note', tone: 'warn', title: 'Two rules', text: 'After a preposition, use **which** (things) or **whom** (people), never *that* or *who*: ~~in that~~, ~~from who~~.\nDon’t use the preposition twice: ~~a house where we live in~~.' }] },
           { label: 'Formal phrases', icon: 'star', lead: 'Phrases for Writing Task 2.', blocks: [
-            { type: 'table', head: ['Example'], rows: [
-              ['There is a formula ==according to which== we can answer many questions.'],
-              ['There are conditions ==under which== people may change their minds.'],
-              ['I have a book ==with the help of which== I learned a lot of grammar.'],
-              ['This is the website ==through which== students apply.'],
-              ['Clean water is something ==without which== we cannot live.'],
-              ['There was a storm, ==as a result of which== many flights were cancelled.']] }] },
-          { label: 'most of which', icon: 'hash', lead: 'After a plural noun and a comma: *one of, some of, most of, none of, all of, each of* + **which** (things) / **whom** (people).', blocks: [
-            { type: 'table', head: ['Two sentences', 'One sentence'], rows: [
-              ['Living abroad has many advantages. One of them is learning a language.', 'Living abroad has many advantages, ==one of which== is learning a language.'],
-              ['This computer has several problems. Most of them are easy to fix.', 'This computer has several problems, ==most of which== are easy to fix.'],
-              ['I had many childhood friends. None of them lives here now.', 'I had many childhood friends, ==none of whom== lives here now.'],
-              ['I have many students. Most of them want to study in Australia.', 'I have many students, ==most of whom== want to study in Australia.']] }] }] },
+            { type: 'chips', groups: [{ items: ['according to which', 'under which', 'through which', 'without which', 'as a result of which'] }] },
+            { type: 'list', items: ['Water is something ==without which== we cannot live.', 'This is the website ==through which== students apply.', 'There was a storm, ==as a result of which== flights were cancelled.'] }] },
+          { label: 'most of which', icon: 'hash', lead: 'After a plural noun and a comma: *one of, some of, most of, none of, all of* + **which** (things) / **whom** (people).', blocks: [
+            { type: 'list', items: ['I have many books, ==most of which== are novels.', 'Fast food causes problems, ==one of which== is weight gain.', 'I met many people, ==most of whom== were teachers.'] }] }] },
 
       { type: 'exercises', anchor: 'xl-ex4', kicker: 'Exercise 4', title: 'Prepositions', intro: 'Step 5.',
         items: [
@@ -140,19 +109,23 @@ window.DEC15_LESSON = {
               text: 'The person with [[whom]] he is negotiating is the chairman of a large company.\nIt is a club [[to]] which many important people belong.\nThe tree under [[which]] they had their picnic was the oldest in the park.\nFast food can cause many problems, one of [[which]] is obesity.\nI met many people at the conference, most of [[whom]] were teachers.\nThere are some situations [[in|under]] which lying is acceptable.' }] }] },
 
       { type: 'steps', anchor: 'xl-red', kicker: 'Step 6 · Reduction', title: 'Make the clause shorter',
-        intro: 'You can reduce the clause when **a verb comes right after** *who / which / that*.',
+        intro: 'You can reduce the clause when **a verb comes right after** *who / which / that*. (*the book **I bought*** has its own subject, so it stays.)',
         items: [
-          { t: 'Take out who / which / that (and be)', d: '*People ~~who are~~ invited to the party …*' },
-          { t: 'Active verb → -ing', d: '*I have a friend ~~who lives~~ **living** in China.* (*lives, is living, lived …* → *living*)' },
-          { t: 'Passive verb → past participle', d: '*Items ~~which are~~ **found** at the airport can be collected at the desk.*' }] },
+          { t: 'Take out who / which / that (and be).', d: '*People ~~who are~~ invited to the party …*' },
+          { t: 'Active verb → -ing.', d: '*I have a friend ~~who lives~~ **living** in China.*' },
+          { t: 'Passive verb → past participle.', d: '*Bags ~~which are~~ **found** on the bus go to the office.*' }] },
       { type: 'table', title: 'Examples', wide: true,
         head: ['Full clause', 'Reduced'],
         rows: [
-          ['The students who are taking this course enjoy it.', 'The students ==taking== this course enjoy it.'],
-          ['He has written books which are used in universities.', 'He has written books ==used== in universities.'],
-          ['He avoids foods which contain chemicals.', 'He avoids foods ==containing== chemicals.'],
-          ['These articles, which were written years ago, are still popular.', 'These articles, ==written== years ago, are still popular.']],
-        foot: 'You cannot reduce it when the clause has **its own subject**: *the book **I bought*** is already short.' },
+          ['the students who are taking this course', 'the students ==taking== this course'],
+          ['books which are used in schools', 'books ==used== in schools'],
+          ['food which contains sugar', 'food ==containing== sugar'],
+          ['cars which are made in Japan', 'cars ==made== in Japan']] },
+      { type: 'reveal', kicker: 'Try it', title: 'Make it shorter', intro: 'Reduce the clause, then tap to check.',
+        items: [
+          { q: 'The man who is standing at the door is my uncle.', a: 'The man ==standing== at the door is my uncle.' },
+          { q: 'The cake which was made by my mum was delicious.', a: 'The cake ==made== by my mum was delicious.' },
+          { q: 'Children who play sport are often healthier.', a: 'Children ==playing== sport are often healthier.' }] },
 
       { type: 'exercises', anchor: 'xl-ex5', kicker: 'Exercise 5', title: 'Reduction', intro: 'Step 6.',
         items: [

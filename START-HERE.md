@@ -251,6 +251,7 @@ Fifteen Learn lessons, `ieb2w7d1`–`ieb2w7d15`, in `lessons/b2/grammar/`, built
 
 - **Links between lessons:** Lesson 4 (*Not only*) and Lesson 7 (*Were I you*) link to Lesson 11, which teaches inversion; Lesson 8 links to Lesson 7 for conditions; Lessons 14 and 15 link to Lesson 8. A link is written `[Lesson 11 · Inversion](#/ieb2w7d11)`.
 - **Not used yet from the notes:** preposition + subject + -ing (*I'm worried about him being late*). *see / hear someone do / doing* is in Lesson 5.
+- **Page design (v4.07):** each lesson mixes at least six kinds of block, chosen by job: column `cards` for rules side by side, `tabs` for related sub-topics, `folds` (toggle menus) for extra detail and more examples, `steps` for a process, `examples` (hide: true, Wrong → Right) for common mistakes, `reveal` for quick try-it questions, `chips` for word lists, `scale` for degrees (in / on / at, how likely, cold → freezing), `spot` for short dialogues. Tables only for side-by-side comparisons (at most three a lesson, short); at most two notes. Examples are short and everyday, with the grammar point highlighted.
 - **Course map:** the Grammar part has a Learn section (`sections` in its entry in `lessons/course.js`, 15 places).
 
 ## Cambridge IELTS 21, 20 and 19 (Listening and Academic Reading, Tests 1–12)

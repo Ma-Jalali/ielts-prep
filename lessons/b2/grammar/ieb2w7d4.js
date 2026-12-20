@@ -8,7 +8,8 @@
       "Not only + sentence" only says "question form" and links to Lesson 11 (Inversion), which teaches it fully.
    C. Conjunctive adverbs and their punctuation: ONLY the two forms the teacher uses (at the start of the sentence + comma;
       in the middle of the second sentence between two commas). The semicolon form is left out on purpose.
-   The discussion quotes (speaking) are left out. The answers to the notes' correction exercises are corrected.
+   Tools: column cards, folds (more parallel parts; connectors by meaning), fix-the-mistake cards, two comparison
+   tables, steps, tabs, a reveal. The discussion quotes (speaking) are left out. The answers to the notes' correction exercises are corrected.
    Ids (lesson, activities, exercises) are the keys of students' saved work: never rename them. */
 window.DEC15_LESSON = {
   id: 'ieb2w7d4', week: 7, day: 4, sheet: true, illus: 'chat',
@@ -27,25 +28,27 @@ window.DEC15_LESSON = {
           { icon: 'list', t: 'C · Conjunctive adverbs', d: '*however, therefore, in addition, for example …*: link two sentences.' }] },
 
       { type: 'key', anchor: 'xl-a', title: 'Part A · Parallel structure', text: 'With **and, but, or, yet**, the two parts must be the **same kind**: noun + noun, adjective + adjective, *-ing* + *-ing* …', sub: 'If the words before them are the same, do not repeat them: *Sara studies at university and ~~she~~ works in a library.*' },
-      { type: 'table', kicker: 'Part A · and, but, or, yet', title: 'The same form on both sides', wide: true,
-        head: ['Example', 'Both parts are …'],
-        rows: [
-          ['Jack has ==a bag== and ==an umbrella==.', 'two nouns'],
-          ['This flat is ==small== yet ==beautiful==.', 'two adjectives'],
-          ['He drives ==fast== but ==carefully==.', 'two adverbs'],
-          ['Sara ==studies== at university and ==works== in a library.', 'two verbs'],
-          ['Maria is ==watching== TV and ==eating== chips.', 'two *-ing* forms'],
-          ['I have ==graduated== in dentistry and ==written== some papers.', 'two past participles'],
-          ['This medicine is good ==for children== and ==for adults==.', 'two prepositional phrases'],
-          ['I want ==to travel== to the US and ==to do== a PhD.', 'two *to* + verb'],
-          ['==The air conditioning is working==, but ==it is still hot in here==.', 'two sentences (comma before *but*)']] },
-      { type: 'table', anchor: 'xl-so', title: 'so and for: only between two sentences',
-        intro: '*so* and *for* always join **two full sentences**, with a **comma** before them.',
-        head: ['Example', 'Meaning'],
-        rows: [
-          ['She studied hard, ==so== she passed the test.', '*so* = the result'],
-          ['I am hungry, ==for== I have not had breakfast.', '*for* = because (formal and a little old-fashioned; *because* is more common)']],
-        foot: '~~I was tired so.~~ ~~So I went to bed.~~ In writing, put the comma and a full sentence on both sides: *I was tired, **so** I went to bed.*' },
+      { type: 'cards', kicker: 'Part A · and, but, or, yet', title: 'The same form on both sides', cols: 3,
+        items: [
+          { icon: 'book', t: 'noun + noun', d: 'Jack has ==a bag== and ==an umbrella==.' },
+          { icon: 'star', t: 'adjective + adjective', d: 'The flat is ==small== yet ==nice==.' },
+          { icon: 'clock', t: 'adverb + adverb', d: 'He drives ==fast== but ==carefully==.' },
+          { icon: 'pen', t: 'verb + verb', d: 'Sara ==studies== and ==works==.' },
+          { icon: 'repeat', t: '-ing + -ing', d: 'Maria is ==watching== TV and ==eating== chips.' },
+          { icon: 'signpost', t: 'to + verb, to + verb', d: 'I want ==to travel== and ==to study==.' }] },
+      { type: 'folds', title: 'More kinds of parallel parts', items: [
+          { title: 'Past participle + past participle', icon: 'pen', blocks: [{ type: 'text', text: 'I have ==finished== my degree and ==found== a job.' }] },
+          { title: 'Phrase + phrase', icon: 'map', blocks: [{ type: 'text', text: 'This medicine is good ==for children== and ==for adults==.' }] },
+          { title: 'Sentence + sentence', icon: 'list', sub: 'a comma before *but*', blocks: [{ type: 'text', text: '==The air conditioner is on==, but ==it is still hot==.' }] }] },
+      { type: 'cards', anchor: 'xl-so', title: 'so and for: only between two sentences', intro: '*so* and *for* always join **two full sentences**, with a **comma** before them.', cols: 2,
+        items: [
+          { icon: 'signpost', t: '==so== = the result', d: 'She studied hard==, so== she passed.' },
+          { icon: 'info', t: '==for== = because (formal)', d: 'I am hungry==, for== I missed breakfast.' }] },
+      { type: 'examples', title: 'Fix the mistake', intro: 'Think, then tap.', hide: true, qLabel: 'Wrong', aLabel: 'Right',
+        items: [
+          { q: 'I like swimming and ~~to run~~.', a: 'I like swimming and **running**.', why: '*-ing* + *-ing*' },
+          { q: 'I was tired ~~so.~~', a: 'I was tired**, so** I went to bed.', why: 'a full sentence on both sides of *so*' },
+          { q: 'The room is clean and ~~it is~~ quiet.', a: 'The room is clean and **quiet**.', why: 'two adjectives; do not repeat *it is*' }] },
 
       { type: 'exercises', anchor: 'xl-exa', kicker: 'Exercise A', title: 'Make it parallel', intro: 'Part A.',
         items: [
@@ -60,38 +63,34 @@ window.DEC15_LESSON = {
                 { q: 'Which is correct?', options: ['It was raining, so we stayed at home.', 'It was raining so, we stayed at home.'], answer: 'A', why: 'The comma goes **before** *so*.' }] }] }] },
 
       { type: 'key', anchor: 'xl-b', title: 'Part B · Pairs', text: 'Correlative conjunctions come in **pairs**, and they need **parallel structure** too.', sub: '*either … or* · *neither … nor* · *both … and* · *not only … but also*' },
-      { type: 'table', kicker: 'Part B · Pairs', title: 'The same form after each part', wide: true,
-        head: ['Example', 'After each part'],
-        rows: [
-          ['Jack has ==both== a bicycle ==and== a motorcycle.', 'two nouns'],
-          ['This house is ==neither== big ==nor== beautiful.', 'two adjectives'],
-          ['My father drives ==not only== slowly ==but also== carelessly.', 'two adverbs'],
-          ['She ==both== works in an office ==and== studies at college.', 'two verbs'],
-          ['Mary is ==neither== studying ==nor== working.', 'two *-ing* forms'],
-          ['She has ==not only== graduated in psychology ==but also== found a job.', 'two past participles'],
-          ['This medicine is good ==both== for children ==and== for adults.', 'two prepositional phrases'],
-          ['I want ==either== to study in Sydney ==or== to work in Perth.', 'two *to* + verb']] },
-      { type: 'table', title: 'Look at the word after the first part', wide: true,
-        intro: 'The word **right after** *both / either / not only* decides what must come after *and / or / but also*.',
+      { type: 'cards', kicker: 'Part B · Pairs', title: 'The same form after each part', cols: 2,
+        items: [
+          { icon: 'book', t: 'two nouns', d: 'Jack has ==both== a bike ==and== a car.' },
+          { icon: 'star', t: 'two adjectives', d: 'The house is ==neither== big ==nor== nice.' },
+          { icon: 'pen', t: 'two verbs', d: 'She ==not only== sings ==but also== dances.' },
+          { icon: 'repeat', t: 'two -ing forms', d: 'Mary is ==either== studying ==or== working.' }] },
+      { type: 'table', title: 'Look at the word after the first part', intro: 'The word **right after** *both / either / not only* decides what must come after *and / or / but also*.',
         head: ['Sentence', 'Why'],
         rows: [
-          ['✓ Jack has **both** ==a bicycle== **and** ==a motorcycle==.', '*both* + noun → *and* + noun. This is the best way.'],
-          ['✓ Jack **both** ==has a bicycle== **and** ==has a motorcycle==.', '*both* + verb → *and* + verb. Correct, but you must repeat *has*, so it sounds heavy.'],
-          ['✗ Jack **both** has a bicycle **and** a motorcycle.', '*both* + verb, but *and* + noun: not parallel.'],
-          ['✓ Life is full of **both** ==happy moments== **and** ==sad moments==.', 'noun + noun'],
-          ['✗ Life is **both** full of happy moments **and** sad moments.', 'adjective (*full*) + noun: not parallel.']],
-        foot: 'So: put the first part as **late** as possible, just before the two things you are joining.' },
-      { type: 'tabs', title: 'Pairs with two full sentences', intro: 'Some pairs can join two sentences.',
+          ['✓ Jack has **both** ==a bicycle== **and** ==a motorcycle==.', '*both* + noun → *and* + noun. The best way.'],
+          ['✓ Jack **both** ==has a bicycle== **and** ==has a motorcycle==.', '*both* + verb → *and* + verb. Correct, but heavy.'],
+          ['✗ Jack **both** has a bicycle **and** a motorcycle.', '*both* + verb, but *and* + noun: not parallel.']] },
+      { type: 'steps', title: 'How to build a pair sentence',
         items: [
-          { label: 'either … or', icon: 'signpost', blocks: [
-            { type: 'table', head: ['Example', 'Pattern'], rows: [
-              ['==Either== you let your circumstances define you, ==or== you define your circumstances.', '*Either* + sentence, *or* + sentence.']] }] },
-          { label: 'not only … but also', icon: 'star', lead: 'After *Not only* at the start of a sentence, use the **question form** (but with a full stop, not a question mark).', blocks: [
+          { t: 'Find the two things you join', d: '*a bicycle* and *a motorcycle*' },
+          { t: 'Put the first word just before the first thing', d: 'Jack has ==both== a bicycle …' },
+          { t: 'Give the second thing the same form', d: '… ==and== a motorcycle. (noun + noun)' }] },
+      { type: 'tabs', title: 'Pairs with two full sentences', intro: 'Some pairs can join two sentences. Tap a tab.',
+        items: [
+          { label: 'either … or', icon: 'signpost', lead: '*Either* + sentence, *or* + sentence.', blocks: [
+            { type: 'cards', cols: 2, items: [
+              { icon: 'signpost', t: 'Example', d: '==Either== you come with us, ==or== you stay at home.' },
+              { icon: 'signpost', t: 'Example', d: '==Either== we take a taxi, ==or== we walk.' }] }] },
+          { label: 'not only … but also', icon: 'star', lead: 'After *Not only* at the start, use the **question form** (with a full stop). This is called inversion: see [Lesson 11 · Inversion](#/ieb2w7d11).', blocks: [
             { type: 'table', head: ['Normal sentence', 'With Not only'], rows: [
-              ['I can speak English, and I can speak French.', 'Not only ==can I== speak English, but I can also speak French.'],
-              ['He studies English, and he works in the mornings.', 'Not only ==does he== study English, but he also works in the mornings.'],
-              ['Families can help, and the government can help.', 'Not only ==can families== help, but the government can also help.']] },
-            { type: 'note', tone: 'info', title: 'Want to know more?', text: 'This word order is called **inversion**. It has its own lesson: [Lesson 11 · Inversion](#/ieb2w7d11).' }] },
+              ['I can swim, and I can dive.', 'Not only ==can I== swim, but I can also dive.'],
+              ['He studies, and he works.', 'Not only ==does he== study, but he also works.'],
+              ['She is clever, and she is kind.', 'Not only ==is she== clever, but she is also kind.']] }] },
           { label: 'neither … nor', icon: 'warn', blocks: [
             { type: 'note', tone: 'warn', title: 'Not with two sentences', text: 'Use *neither … nor* with words and phrases: *She **neither** smokes **nor** drinks.* With two full sentences it sounds old-fashioned, so avoid it.' }] }] },
 
@@ -107,23 +106,22 @@ window.DEC15_LESSON = {
                 { q: 'Which is correct?', options: ['Not only I can cook, but I can also draw.', 'Not only can I cook, but I can also draw.'], answer: 'B', why: 'After *Not only* at the start: question form (*can I*).' },
                 { q: 'Which is correct?', options: ['The hotel was neither clean nor comfortable.', 'The hotel was neither clean nor it was comfortable.'], answer: 'A', why: 'two adjectives: *neither clean nor comfortable*.' }] }] }] },
 
-      { type: 'table', anchor: 'xl-c', kicker: 'Part C · Conjunctive adverbs', title: 'Words that link two sentences', wide: true,
-        head: ['Meaning', 'Connectors'],
-        rows: [
-          ['Adding', 'In addition, · Moreover, · Furthermore, · What is more, · Besides, · In fact, · Indeed, · In other words,'],
-          ['Contrast', 'However, · Nevertheless, · Nonetheless, · On the other hand, · On the contrary, · In contrast, · By contrast,'],
-          ['Result', 'As a result, · As a consequence, · Consequently, · Therefore, · Hence, · Thus, (formal)'],
-          ['Order', 'First of all, · Firstly, · Secondly, · Finally, · Lastly, · Last but not least,'],
-          ['Example', 'For example, · For instance,'],
-          ['Condition', 'Otherwise, (= if not)']] },
-      { type: 'table', title: 'Two places, two ways to use commas', wide: true,
-        intro: 'A conjunctive adverb links two **separate sentences**. Put it in one of two places.',
-        head: ['Where', 'Example'],
-        rows: [
-          ['**1 · At the start** of the second sentence, with a comma after it', 'He studied hard for the exam. ==Therefore,== he passed the test.'],
-          ['**2 · In the middle** of the second sentence, with a comma on both sides', 'He studied hard for the exam. He==, therefore,== passed the test.']],
-        foot: 'Compare with *so* (Part A), which joins two sentences into one: *He studied hard, **so** he passed.* ~~He studied hard, therefore he passed.~~ is wrong: *therefore* cannot join two sentences with only a comma.' },
-      { type: 'note', tone: 'tip', title: 'Commas in the middle: put them around the connector', text: '*Public transport is cheap. It is**, however,** slow.* / *Many people**, for example,** cycle to work.*' },
+      { type: 'folds', anchor: 'xl-c', kicker: 'Part C · Conjunctive adverbs', title: 'Words that link two sentences', intro: 'Grouped by meaning. Open a group.', open: 0,
+        items: [
+          { title: 'Adding', icon: 'list', sub: 'In addition, Moreover …', blocks: [{ type: 'chips', groups: [{ items: ['In addition,', 'Moreover,', 'Furthermore,', 'What is more,', 'Besides,', 'In fact,', 'In other words,'] }] }] },
+          { title: 'Contrast', icon: 'repeat', sub: 'However, On the other hand …', blocks: [{ type: 'chips', groups: [{ items: ['However,', 'Nevertheless,', 'On the other hand,', 'In contrast,', 'On the contrary,'] }] }] },
+          { title: 'Result', icon: 'signpost', sub: 'Therefore, As a result …', blocks: [{ type: 'chips', groups: [{ items: ['As a result,', 'Therefore,', 'Consequently,', 'Thus,', 'Hence,'] }] }] },
+          { title: 'Order', icon: 'hash', sub: 'Firstly, Finally …', blocks: [{ type: 'chips', groups: [{ items: ['First of all,', 'Firstly,', 'Secondly,', 'Finally,', 'Last but not least,'] }] }] },
+          { title: 'Example and condition', icon: 'tip', sub: 'For example, Otherwise …', blocks: [{ type: 'chips', groups: [{ items: ['For example,', 'For instance,', 'Otherwise, (= if not)'] }] }] }] },
+      { type: 'cards', title: 'Two places, two ways to use commas', intro: 'A conjunctive adverb links two **separate sentences**. Put it in one of two places.', cols: 2,
+        items: [
+          { icon: 'signpost', t: '1 · At the start (comma after)', d: 'He studied hard. ==Therefore,== he passed.' },
+          { icon: 'signpost', t: '2 · In the middle (commas on both sides)', d: 'He studied hard. He==, therefore,== passed.' }] },
+      { type: 'note', tone: 'tip', title: 'so or therefore?', text: '*so* joins two sentences into one: *I was late**, so** I ran.* *Therefore* starts a new sentence: ~~I was late, therefore I ran.~~ → *I was late. **Therefore,** I ran.*' },
+      { type: 'reveal', title: 'Try it', intro: 'Add the commas. Then tap.',
+        items: [
+          { q: 'The bus is cheap. It is however slow.', a: 'It is**, however,** slow.' },
+          { q: 'It rained. As a result we stayed home.', a: '**As a result,** we stayed home.' }] },
 
       { type: 'exercises', anchor: 'xl-exc', kicker: 'Exercise C', title: 'Conjunctive adverbs', intro: 'Part C.',
         items: [

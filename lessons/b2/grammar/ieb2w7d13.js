@@ -2,7 +2,8 @@
    A Learn lesson on one page (js/sheet.js, learnPage), built from the teacher's grammar notes ("Present Perfect VS Simple
    Past", "PERIOD", "How long", "It has been … since", "Present Perfect Continuous", the verbs with no continuous form and
    the verbs that happen in one moment). Persian notes left out; the notes' Tehran / Karaj examples are set in Sydney.
-   Corrected from the notes: "since 13 years ago / since 6 years ago" is not standard English, so it is taught as
+   Layout: a comparison table, use cards, time-word chips and folds, a try-it, a for / since
+   method in steps, one-moment-verb mistakes to fix, and tabs for the continuous. Corrected from the notes: "since 13 years ago / since 6 years ago" is not standard English, so it is taught as
    "for 13 years" or "since 2012".
    Ids (lesson, activities, exercises) are the keys of students' saved work: never rename them. */
 window.DEC15_LESSON = {
@@ -15,26 +16,38 @@ window.DEC15_LESSON = {
     tags: ['Grammar', 'Tenses'],
     jump: [['xl-act', 'Actions', 'star'], ['xl-adv', 'Time words', 'clock'], ['xl-ex1', 'Exercise 1', 'pen'], ['xl-per', 'For and since', 'repeat'], ['xl-ex2', 'Exercise 2', 'pen'], ['xl-cont', 'Continuous', 'signpost'], ['xl-ex3', 'Exercise 3', 'pen'], ['xl-check', 'Check yourself', 'ok']],
     blocks: [
-      { type: 'key', title: 'The big idea', text: '**Past simple**: a finished action at a **known time** in the past (*yesterday, in 2019, two years ago*). **Present perfect** (*have / has + past participle*): the past **connected to now**, with **no finished time**.', sub: 'If you say *when*, use the past simple: ~~I have seen him yesterday.~~ → *I **saw** him yesterday.*' },
-      { type: 'table', anchor: 'xl-act', kicker: 'Step 1 · Actions', title: 'No time, or a time?', wide: true,
-        head: ['Present perfect: no time / it matters now', 'Past simple: a finished time'],
+      { type: 'key', title: 'The big idea', text: '**Past simple**: a finished action at a **known time** (*yesterday, in 2019, two years ago*). **Present perfect** (*have / has + past participle*): the past **connected to now**, with **no finished time**.', sub: 'If you say *when*, use the past simple: ~~I have seen him yesterday.~~ → *I **saw** him yesterday.*' },
+      { type: 'table', anchor: 'xl-act', kicker: 'Step 1 · Actions', title: 'No time, or a finished time?', wide: true,
+        head: ['Present perfect: no time', 'Past simple: a finished time'],
         rows: [
-          ['I ==have heard== some good news.', 'I ==had== breakfast at 7.'],
-          ['I ==have been== to Japan twice. (in my life)', 'I ==went== to Japan twice last year.'],
-          ['I ==have forgotten== his name. (I can’t remember it now)', 'He ==wrote== a book two years ago.'],
-          ['I ==have lost== my key. (I don’t have it now)', 'I ==found== a job on Tuesday.'],
-          ['Life ==has become== very expensive in Sydney. (a change)', 'She ==helped== me a lot when I was sick.']] },
-      { type: 'table', anchor: 'xl-adv', kicker: 'Step 2 · Time words', title: 'Words that go with the present perfect', wide: true,
-        head: ['Word', 'Example', 'Where'],
-        rows: [
-          ['==recently, lately==', 'I ==have recently bought== a new laptop.', 'before the past participle, or at the end'],
-          ['==just==', 'My brother ==has just gone== to work.', 'before the past participle'],
-          ['==already==', 'I ==have already checked== my email.', 'before the past participle'],
-          ['==yet==', 'Have you finished ==yet==? / I haven’t done it ==yet==.', 'questions and negatives, at the end'],
-          ['==ever, never==', 'Have you ==ever== been to Perth? / I ==have never== tried surfing.', 'before the past participle'],
-          ['==so far, up to now==', 'I have visited three states ==so far==.', 'at the end'],
-          ['==this week / month / year==', 'I ==have made== some new friends ==this year==.', 'a period that is not finished']],
-        foot: 'With finished times (*yesterday, last week, in 2020, ago, when I was a child*), always use the **past simple**.' },
+          ['I ==have been== to Japan.', 'I ==went== to Japan last year.'],
+          ['I ==have lost== my key.', 'I ==lost== my key on Monday.'],
+          ['She ==has finished== her homework.', 'She ==finished== it an hour ago.'],
+          ['We ==have met== before.', 'We ==met== at Tom’s party.']] },
+      { type: 'cards', title: 'When do we use the present perfect?', cols: 2,
+        items: [
+          { icon: 'map', t: 'Life experience', d: 'I ==have tried== sushi. (some time in my life)' },
+          { icon: 'eye', t: 'A result you can see now', d: 'I ==have lost== my phone. (I don’t have it now)' },
+          { icon: 'repeat', t: 'A change', d: 'Prices ==have gone== up a lot.' },
+          { icon: 'clock', t: 'A time that is not finished', d: 'I ==have drunk== three coffees today.' }] },
+
+      { type: 'chips', anchor: 'xl-adv', kicker: 'Step 2 · Time words', title: 'Which time words go with which tense?',
+        groups: [
+          { label: 'Present perfect', items: ['just', 'already', 'yet', 'ever', 'never', 'recently', 'so far', 'this week', 'today'] },
+          { label: 'Past simple', items: ['yesterday', 'last week', 'in 2020', 'two days ago', 'when I was a child'] }] },
+      { type: 'folds', title: 'Where do the words go?', intro: 'Open each one for examples.',
+        items: [
+          { icon: 'signpost', title: '==just, already, ever, never==', sub: 'before the past participle', blocks: [
+            { type: 'list', items: ['My brother ==has just gone== out.', 'I ==have already eaten==.', 'Have you ==ever been== to Bali?', 'I ==have never seen== snow.'] }] },
+          { icon: 'info', title: '==yet==', sub: 'questions and negatives, at the end', blocks: [
+            { type: 'list', items: ['Have you finished ==yet==?', 'I haven’t done it ==yet==.'] }] },
+          { icon: 'clock', title: '==recently, so far, this week==', sub: 'usually at the end', blocks: [
+            { type: 'list', items: ['I have read two books ==so far==.', 'I have been busy ==this week==.'] }] }] },
+      { type: 'reveal', title: 'Try it', intro: 'Present perfect or past simple? Tap to check.',
+        items: [
+          { q: 'I ___ (see) that film last night.', a: 'I ==saw== it. (*last night* = finished time)' },
+          { q: 'I ___ (never / eat) Thai food.', a: 'I ==have never eaten== it. (in my life)' },
+          { q: 'She ___ (just / call) me.', a: 'She ==has just called== me.' }] },
 
       { type: 'exercises', anchor: 'xl-ex1', kicker: 'Exercise 1', title: 'Present perfect or past simple?', intro: 'Steps 1 and 2.',
         items: [
@@ -47,30 +60,25 @@ window.DEC15_LESSON = {
                 { q: 'She ___ her degree in 2021.', options: ['finished', 'has finished'], answer: 'A', why: '*in 2021*: a finished time' },
                 { q: 'I haven’t finished my essay ___.', options: ['already', 'yet'], answer: 'B', why: '*yet* in negatives, at the end' },
                 { q: 'Two years ago, I ___ to Australia.', options: ['have moved', 'moved'], answer: 'B', why: '*ago*: past simple' },
-                { q: 'House prices ___ a lot in the last ten years.', options: ['rose', 'have risen'], answer: 'B', why: '*in the last ten years* = up to now' }] }] }] },
+                { q: 'Food prices ___ a lot this year.', options: ['rose', 'have risen'], answer: 'B', why: '*this year* is not finished.' }] }] }] },
 
-      { type: 'table', anchor: 'xl-per', kicker: 'Step 3 · For and since', title: 'A period of time', wide: true,
-        intro: '**for** + a length of time (*for 3 years*); **since** + a starting point (*since 2020, since I was a child*).',
-        head: ['Present perfect: it is still true', 'Past simple: it is finished'],
-        rows: [
-          ['I ==have lived== in Sydney ==for== five years. (I still live here)', 'I ==lived== in Perth ==for== ten years. (not now)'],
-          ['I ==have worked== at this company ==since== 2019.', 'I ==worked== in a restaurant ==for== eight years.'],
-          ['I ==have had== my phone ==for== three years.', 'I ==had== an old phone ==for== six years.'],
-          ['We ==have been== friends ==since== we were children.', 'We ==were== friends ==for== eleven years.']],
-        foot: 'Ask with **How long**: *How long **have** you **lived** here?* (still true) / *How long **did** you **live** there?* (finished)' },
-      { type: 'tabs', title: 'Two common problems', intro: 'Tap a tab.',
+      { type: 'steps', anchor: 'xl-per', kicker: 'Step 3 · For and since', title: 'How long? Three questions',
         items: [
-          { label: 'One-moment verbs', icon: 'warn', lead: 'Some verbs happen in **one moment** (*start, begin, finish, marry, buy, arrive, leave, die*). They cannot go with *for* + a period.', blocks: [
-            { type: 'table', head: ['✗ Wrong', '✓ Right'], rows: [
-              ['I ~~have started~~ learning English for two months.', 'I ==have learned== English for two months. / I ==started== learning English two months ago.'],
-              ['I ~~have got married~~ for 20 years.', 'I ==have been married== for 20 years. / I ==got married== 20 years ago.'],
-              ['I ~~have bought~~ my phone for three years.', 'I ==have had== my phone for three years. / I ==bought== it three years ago.'],
-              ['The course ~~has started~~ for two weeks.', 'The course ==started== two weeks ago.']] }] },
-          { label: 'It has been … since', icon: 'clock', lead: 'Another way to say how long: *It has been* + time + *since* + past simple.', blocks: [
-            { type: 'table', head: ['Sentence', 'Same meaning'], rows: [
-              ['I have had my phone for five years.', '==It has been five years since== I ==bought== my phone.'],
-              ['I have studied English for ten years.', '==It has been ten years since== I ==started== learning English.'],
-              ['I haven’t seen my uncle for a long time.', '==It has been a long time since== I ==saw== my uncle.']] }] }] },
+          { t: 'Is it still true now?', d: ['Yes → present perfect: *I ==have lived== here for five years.*', 'No, it is finished → past simple: *I ==lived== in Perth for two years.*'] },
+          { t: 'Do you give a length of time?', d: 'Use ==for==: *for three years, for a week, for a long time*.' },
+          { t: 'Do you give the start?', d: 'Use ==since==: *since 2020, since Monday, since I was a child*.' }] },
+      { type: 'table', title: 'Still true or finished?', wide: true,
+        head: ['Still true: present perfect', 'Finished: past simple'],
+        rows: [
+          ['I ==have worked== here ==since== 2019.', 'I ==worked== in a café ==for== two years.'],
+          ['We ==have been== friends ==for== ten years.', 'We ==were== neighbours ==for== a year.'],
+          ['How long ==have== you ==lived== here?', 'How long ==did== you ==live== there?']] },
+      { type: 'examples', title: 'Watch out: one-moment verbs', intro: '*start, buy, marry, arrive* happen in **one moment**, so they cannot take *for* + a period. Tap to see the right way.', hide: true, qLabel: 'Wrong', aLabel: 'Right',
+        items: [
+          { q: 'I ~~have bought~~ my phone for three years.', a: 'I ==have had== my phone for three years. / I ==bought== it three years ago.', why: '*buy* happens in one moment; *have* can last.' },
+          { q: 'I ~~have started~~ English for two months.', a: 'I ==have studied== English for two months. / I ==started== two months ago.', why: '*start* happens in one moment.' },
+          { q: 'They ~~have got married~~ for ten years.', a: 'They ==have been married== for ten years.', why: '*be married* lasts.' }] },
+      { type: 'note', tone: 'tip', title: 'Another way: It has been … since', text: 'I haven’t seen my uncle for a year. = ==It has been a year since== I ==saw== my uncle.' },
 
       { type: 'exercises', anchor: 'xl-ex2', kicker: 'Exercise 2', title: 'For, since and how long', intro: 'Step 3.',
         items: [
@@ -78,20 +86,15 @@ window.DEC15_LESSON = {
             blocks: [{ type: 'ieGap', id: 'ieb2w7d13-e2-q1', from: 1, layout: 'sentences', instruction: 'Write **ONE** word in each gap.', max: 1,
               text: 'I have lived in this flat [[since]] March.\nShe has been a nurse [[for]] twelve years.\nHow [[long]] have you known your best friend?\nIt has been three years [[since]] I left Colombia.\nI got married five years [[ago]].\nWe have been married [[for]] five years.' }] }] },
 
-      { type: 'tabs', anchor: 'xl-cont', kicker: 'Step 4 · Continuous', title: 'The present perfect continuous', intro: '*have / has been + -ing*: an activity that started in the past and is **still going on**, or has just stopped. It shows how long.',
+      { type: 'tabs', anchor: 'xl-cont', kicker: 'Step 4 · Continuous', title: 'The present perfect continuous', intro: '*have / has been + -ing*: an activity that started in the past and is **still going on**, or has just stopped.',
         items: [
-          { label: 'The form', icon: 'signpost', blocks: [
-            { type: 'table', head: ['Example', 'Meaning'], rows: [
-              ['I ==have been waiting== for you for two hours!', 'still waiting'],
-              ['I ==have been studying== English for two months.', 'still studying'],
-              ['She ==has been cooking== all afternoon. That’s why the kitchen is hot.', 'just stopped; we see the result'],
-              ['I ==have been living== / ==have lived== in Sydney since I was born.', 'both are correct with *live, work, study*']] }] },
-          { label: 'Verbs with no continuous', icon: 'warn', lead: 'These verbs are about **states**, not actions. Use the present perfect simple.', blocks: [
-            { type: 'chips', groups: [{ items: ['like', 'love', 'hate', 'prefer', 'want', 'own', 'have (= own)', 'know', 'understand', 'believe', 'need', 'be'] }] },
-            { type: 'table', head: ['✗ Wrong', '✓ Right'], rows: [
-              ['I ~~have been knowing~~ her for years.', 'I ==have known== her for years.'],
-              ['I ~~have been owning~~ this car since 2018.', 'I ==have owned== this car since 2018.'],
-              ['I ~~have been sending~~ this email for three hours.', 'I ==have been trying to send== this email for three hours. (*send* happens in one moment)']] }] }] },
+          { label: 'The form', icon: 'signpost', lead: '*have / has + been + verb-ing*', blocks: [
+            { type: 'list', items: ['I ==have been waiting== for an hour. (still waiting)', 'She ==has been cooking== all day. (the kitchen is hot)', 'It ==has been raining== since lunch.'] }] },
+          { label: 'Simple or continuous?', icon: 'repeat', lead: 'Continuous = the activity. Simple = the result.', blocks: [
+            { type: 'list', items: ['I ==have been reading== a book. (the activity)', 'I ==have read== three books. (the result: a number)'] }] },
+          { label: 'Verbs with no continuous', icon: 'warn', lead: 'These verbs are **states**, not actions. Use the present perfect simple.', blocks: [
+            { type: 'chips', groups: [{ items: ['like', 'love', 'hate', 'want', 'own', 'have (= own)', 'know', 'understand', 'believe', 'need', 'be'] }] },
+            { type: 'list', items: ['~~I have been knowing her~~ → I ==have known== her for years.', '~~I have been owning~~ → I ==have owned== this car since 2018.'] }] }] },
 
       { type: 'exercises', anchor: 'xl-ex3', kicker: 'Exercise 3', title: 'Simple or continuous?', intro: 'Step 4.',
         items: [

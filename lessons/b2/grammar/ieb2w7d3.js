@@ -2,7 +2,9 @@
    A Learn lesson on one page (js/sheet.js, learnPage), built from the teacher's grammar notes ("Nouns", the quantifier
    tables, containers, means / series / species). Order: singular countable nouns need a determiner → plurals for
    general meaning → irregular plurals → uncountable nouns → nouns with two meanings → quantifiers, with a short
-   exercise after each step. The three quantifier tables in the notes are joined into one. Persian notes left out.
+   exercise after each step. The three quantifier tables in the notes are joined into one, with a scale for
+   a few / few. Tools: cards, tables, folds of word chips, tabs of two-column cards, a scale, fix-the-mistake cards.
+   Persian notes left out.
    Ids (lesson, activities, exercises) are the keys of students' saved work: never rename them. */
 window.DEC15_LESSON = {
   id: 'ieb2w7d3', week: 7, day: 3, sheet: true, illus: 'food',
@@ -18,29 +20,29 @@ window.DEC15_LESSON = {
 
       { type: 'cards', anchor: 'xl-sing', kicker: 'Step 1 · Singular nouns', title: 'A singular countable noun never stands alone', cols: 2,
         items: [
-          { icon: 'warn', t: 'It needs a word in front', d: '*a / an*, *the*, *this / that*, *my / his / her …*: ~~I have car.~~ → *I have **a** car.* / *I sold **my** car.*' },
-          { icon: 'star', t: 'Even with adjectives', d: '*It was **a** really beautiful sunny day.* The *a* stays in front of the adjectives.' },
+          { icon: 'warn', t: 'It needs a word in front', d: '*a, the, this, my …*: ~~I have car.~~ → *I have ==a== car.*' },
+          { icon: 'star', t: 'Even with adjectives', d: '*It was ==a== beautiful sunny day.* The *a* goes before the adjectives.' },
           { icon: 'map', t: 'Exceptions: transport', d: 'by + transport, no *a*: *by car, by bus, by train, by plane, by ferry*.' },
-          { icon: 'book', t: 'Exceptions: places', d: '*at home, at school, at university*; *go to school / university / work*; *go **home*** (no *to*); *go to hospital* (as a patient).' }] },
+          { icon: 'book', t: 'Exceptions: places', d: '*at home, at school, at work*; *go to school*; *go ==home==* (no *to*).' }] },
 
-      { type: 'table', anchor: 'xl-plural', kicker: 'Step 2 · Plural nouns', title: 'Use the plural to talk about things in general', wide: true,
-        head: ['Example', 'Why'],
+      { type: 'table', anchor: 'xl-plural', kicker: 'Step 2 · Plural nouns', title: 'Use the plural for things in general',
+        head: ['In general (no the)', 'Particular things (the)'],
         rows: [
-          ['I like ==apples==. / I enjoy watching ==films==.', 'things in general: no *the*'],
-          ['==Computers== play an important role in our lives.', 'computers in general'],
-          ['We need more ==trees== and ==parks== in our city.', 'after *more*, *enough*, *any*, *no*'],
-          ['==Most doctors== agree. / ==Most of the doctors== in this hospital agree.', '*most* + noun (in general) / *most of the* + noun (a group we know)'],
-          ['When I watch ==movies== … / When I watch ==the movies== you gave me …', 'in general / particular movies']],
-        foot: 'In IELTS essays, general ideas use plural nouns with no *the*: *~~The children~~ **Children** need time to play.*' },
-      { type: 'table', title: 'Irregular plurals to learn',
-        head: ['Singular', 'Plural'],
-        rows: [
-          ['a child · a person', '==children== · ==people== (*persons* only in law and on signs)'],
-          ['a foot · a tooth · a mouse (animal)', '==feet== · ==teeth== · ==mice=='],
-          ['a criterion · a phenomenon', '==criteria== · ==phenomena=='],
-          ['a medium · a fungus', '==media== · ==fungi=='],
-          ['a fish · a sheep · a deer', '==fish== · ==sheep== · ==deer== (no change)'],
-          ['a means · a series · a species', '==means== · ==series== · ==species== (no change: *two species of bird*)']] },
+          ['I like ==apples==.', 'I ate ==the apples== you bought.'],
+          ['==Dogs== are friendly.', '==The dogs== next door are noisy.'],
+          ['I enjoy watching ==films==.', 'I enjoyed ==the films== at the festival.'],
+          ['==Most people== like music.', '==Most of the people== at work like music.']],
+        foot: 'In IELTS essays, general ideas use plural nouns with no *the*: ~~The children~~ ***Children** need time to play.*' },
+      { type: 'folds', title: 'Irregular plurals to learn', intro: 'Open each list.',
+        items: [
+          { title: 'Everyday', icon: 'people', sub: 'child → children', blocks: [{ type: 'chips', groups: [{ items: ['child → children', 'person → people', 'man → men', 'woman → women', 'foot → feet', 'tooth → teeth', 'mouse → mice'] }] }] },
+          { title: 'No change', icon: 'repeat', sub: 'one sheep, two sheep', blocks: [{ type: 'chips', groups: [{ items: ['fish', 'sheep', 'deer', 'means', 'series', 'species'] }] }] },
+          { title: 'Academic words', icon: 'book', sub: 'useful in essays', blocks: [{ type: 'chips', groups: [{ items: ['criterion → criteria', 'phenomenon → phenomena', 'medium → media', 'fungus → fungi'] }] }] }] },
+      { type: 'reveal', title: 'Try it', intro: 'Is the sentence right or wrong? Tap.',
+        items: [
+          { q: 'My brother is doctor.', a: 'Wrong: *My brother is **a** doctor.*' },
+          { q: 'I go to school by bus.', a: 'Right: *by* + transport, no *a*.' },
+          { q: 'The cats are clean animals.', a: 'Wrong: cats in general → ***Cats** are clean animals.*' }] },
 
       { type: 'exercises', anchor: 'xl-ex1', kicker: 'Exercise 1', title: 'Singular and plural', intro: 'Steps 1 and 2.',
         items: [
@@ -59,23 +61,21 @@ window.DEC15_LESSON = {
         groups: [
           { label: 'Very common in IELTS', items: ['information', 'advice', 'research', 'evidence', 'knowledge', 'progress', 'traffic', 'pollution', 'equipment', 'transport', 'accommodation', 'employment'] },
           { label: 'Everyday', items: ['homework', 'housework', 'weather', 'news', 'furniture', 'luggage', 'music', 'money', 'software', 'stuff', 'rubbish', 'clothing', 'behaviour', 'vocabulary', 'damage', 'harm', 'trouble', 'energy'] }] },
-      { type: 'table', title: 'How to count them',
-        head: ['Uncountable', 'Countable'],
-        rows: [
-          ['~~an information~~, ~~advices~~', '==a piece of== information, ==two pieces of== advice'],
-          ['~~a furniture~~, ~~equipments~~', '==a piece of== furniture, ==an item of== equipment'],
-          ['~~a transportation~~', '==a means / form / mode of== transport'],
-          ['~~an entertainment~~', '==a form of== entertainment'],
-          ['~~a news~~', '==a piece of== news'],
-          ['~~two breads~~', '==a loaf of== bread, ==a slice of== pizza, ==a bottle / carton of== milk, ==a jar of== jam, ==a bar of== chocolate, ==a can of== tuna']] },
-      { type: 'tabs', anchor: 'xl-both', kicker: 'Step 4 · Two meanings', title: 'Nouns that can be both', intro: 'Some nouns are uncountable with one meaning and countable with another.',
+      { type: 'cards', title: 'How to count them', intro: 'Put a countable word in front: ~~two breads~~ → *two ==loaves of== bread*.', cols: 3,
         items: [
-          { label: 'time', icon: 'clock', blocks: [{ type: 'table', head: ['Uncountable', 'Countable'], rows: [['I need some ==time== to finish this.', 'I have been to Perth three ==times==.']] }] },
-          { label: 'paper', icon: 'book', blocks: [{ type: 'table', head: ['Uncountable', 'Countable'], rows: [['I need ==a sheet of paper==.', 'I bought ==a paper== (a newspaper). / She has written two ==papers== (research articles).']] }] },
-          { label: 'work', icon: 'pen', blocks: [{ type: 'table', head: ['Uncountable', 'Countable'], rows: [['I have a lot of ==work== today.', 'Shakespeare’s ==works== (pieces of art or writing).']] }] },
-          { label: 'exercise', icon: 'repeat', blocks: [{ type: 'table', head: ['Uncountable', 'Countable'], rows: [['He doesn’t do much ==exercise== (sport).', 'There are many ==exercises== in this book.']] }] },
-          { label: 'hair', icon: 'eye', blocks: [{ type: 'table', head: ['Uncountable', 'Countable'], rows: [['My ==hair== is black.', 'There are two ==hairs== in my soup! (single strands)']] }] },
-          { label: 'food', icon: 'star', blocks: [{ type: 'table', head: ['Uncountable', 'Countable'], rows: [['There is a lot of ==food== on the table.', 'Thai and Korean ==foods== (kinds of food). Also *fruit / fruits*.']] }] }] },
+          { icon: 'hash', t: '==a piece of==', d: 'advice, information, news, furniture' },
+          { icon: 'map', t: '==a means / form of==', d: 'transport, entertainment' },
+          { icon: 'star', t: '==a loaf / slice of==', d: 'bread, pizza, cake' },
+          { icon: 'star', t: '==a bottle / carton of==', d: 'water, milk, juice' },
+          { icon: 'star', t: '==a bar / can / jar of==', d: 'chocolate, tuna, jam' },
+          { icon: 'list', t: '==an item of==', d: 'equipment, clothing' }] },
+      { type: 'tabs', anchor: 'xl-both', kicker: 'Step 4 · Two meanings', title: 'Nouns that can be both', intro: 'Some nouns are uncountable with one meaning and countable with another. Tap a word.',
+        items: [
+          { label: 'time', icon: 'clock', blocks: [{ type: 'cards', cols: 2, items: [{ icon: 'abc', t: 'Uncountable', d: 'I need more ==time==.' }, { icon: 'hash', t: 'Countable (occasions)', d: 'I’ve been to Perth three ==times==.' }] }] },
+          { label: 'paper', icon: 'book', blocks: [{ type: 'cards', cols: 2, items: [{ icon: 'abc', t: 'Uncountable', d: 'I need ==a sheet of paper==.' }, { icon: 'hash', t: 'Countable (newspaper)', d: 'Dad buys ==a paper== every day.' }] }] },
+          { label: 'work', icon: 'pen', blocks: [{ type: 'cards', cols: 2, items: [{ icon: 'abc', t: 'Uncountable', d: 'I have a lot of ==work== today.' }, { icon: 'hash', t: 'Countable (art, books)', d: 'the ==works== of Shakespeare' }] }] },
+          { label: 'exercise', icon: 'repeat', blocks: [{ type: 'cards', cols: 2, items: [{ icon: 'abc', t: 'Uncountable (sport)', d: 'He doesn’t do much ==exercise==.' }, { icon: 'hash', t: 'Countable (tasks)', d: 'There are ten ==exercises== in this unit.' }] }] },
+          { label: 'hair', icon: 'eye', blocks: [{ type: 'cards', cols: 2, items: [{ icon: 'abc', t: 'Uncountable', d: 'My ==hair== is black.' }, { icon: 'hash', t: 'Countable (one strand)', d: 'There are two ==hairs== in my soup!' }] }] }] },
 
       { type: 'exercises', anchor: 'xl-ex2', kicker: 'Exercise 2', title: 'Uncountable nouns', intro: 'Steps 3 and 4.',
         items: [
@@ -86,19 +86,23 @@ window.DEC15_LESSON = {
       { type: 'table', anchor: 'xl-quant', kicker: 'Step 5 · How much, how many', title: 'Quantifiers', wide: true,
         head: ['Countable (books, people)', 'Uncountable (money, time)', 'Both'],
         rows: [
-          ['==many==, ==a large number of==, ==numerous== (formal)', '==much==, ==a large amount of==, ==a great deal of==', '==a lot of==, ==lots of== (informal), ==plenty of=='],
-          ['==a few== (some) / ==few== (almost none)', '==a little== (some) / ==little== (almost none)', '==some=='],
+          ['==many==, ==a large number of==', '==much==, ==a great deal of==', '==a lot of==, ==plenty of=='],
+          ['==a few==, ==few==', '==a little==, ==little==', '==some==, ==any=='],
           ['==fewer==, ==the fewest==', '==less==, ==the least==', '==more==, ==most=='],
-          ['==several==, ==a couple of==, ==a variety of==', '—', '==enough==, ==any==, ==no==']],
-        foot: '*Too many* / *so many* + plural noun; *too much* / *so much* + uncountable noun: *There **are** too **many cars**.* / *There **is** too **much traffic**.*' },
-      { type: 'table', title: 'a few or few? a little or little?',
-        head: ['Example', 'Meaning'],
-        rows: [
-          ['I have ==a few== friends in Sydney.', 'some: positive'],
-          ['I have ==few== friends in Sydney.', 'almost none: negative'],
-          ['There is ==a little== milk left.', 'some: positive'],
-          ['There is ==little== evidence for this.', 'almost none: negative (common in essays)']] },
-      { type: 'note', tone: 'tip', title: 'enough: before a noun, after an adjective', text: '*enough money*, *enough books* (enough + noun). *old enough*, *well enough* (adjective / adverb + enough): *He is old **enough** to vote.*' },
+          ['==several==, ==a couple of==', '—', '==enough==, ==no==']] },
+      { type: 'scale', title: 'From a lot to nothing', intro: '**a few** / **a little** = some (positive). **few** / **little** = almost none (negative).',
+        items: [
+          { v: 'a lot', p: 100, words: ['many friends', 'much money'] },
+          { v: 'some', p: 60, words: ['a few friends', 'a little money'], note: 'positive: *I have **a few** friends here. Good!*' },
+          { v: 'almost none', p: 20, words: ['few friends', 'little money'], note: 'negative: *I have **few** friends here. I feel lonely.*' },
+          { v: 'none', p: 4, words: ['no friends', 'no money'] }] },
+      { type: 'examples', title: 'Fix the mistake', intro: 'Think, then tap.', hide: true, qLabel: 'Wrong', aLabel: 'Right',
+        items: [
+          { q: 'Can I give you ~~an advice~~?', a: 'Can I give you **some advice** / **a piece of advice**?', why: '*advice* is uncountable.' },
+          { q: 'There are ~~less~~ people here today.', a: 'There are **fewer** people here today.', why: '*people* is countable.' },
+          { q: 'How ~~many~~ money do you need?', a: 'How **much** money do you need?', why: '*money* is uncountable.' },
+          { q: 'There is too ~~many~~ traffic.', a: 'There is too **much** traffic.', why: '*traffic* is uncountable.' }] },
+      { type: 'note', tone: 'tip', title: 'enough: before a noun, after an adjective', text: '*enough ==money==* (enough + noun). *old ==enough==* (adjective + enough). More in [Lesson 14](#/ieb2w7d14).' },
 
       { type: 'exercises', anchor: 'xl-ex3', kicker: 'Exercise 3', title: 'Quantifiers', intro: 'Step 5.',
         items: [

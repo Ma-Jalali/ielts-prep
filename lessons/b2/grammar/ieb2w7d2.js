@@ -1,8 +1,8 @@
 /* IELTS · Grammar · Learn · Lesson 2 — Prepositions.
    A Learn lesson on one page (js/sheet.js, learnPage), built from the teacher's grammar notes ("Prepositions").
    Test–teach–test, as the teacher teaches it: students fill in the prepositions FIRST (adjective, verb and noun +
-   preposition), then the extra tips (at / to, in / on, verbs with no preposition, multi-word prepositions, time),
-   then new sentences. Persian notes left out; a few sentences rewritten for Sydney students.
+   preposition), then the answers as three columns, tips in tabs, "fix the mistake" cards for verbs with no
+   preposition, a scale for in / on / at (time), then new sentences. Persian notes left out; a few sentences rewritten for Sydney students.
    Ids (lesson, activities, exercises) are the keys of students' saved work: never rename them. */
 window.DEC15_LESSON = {
   id: 'ieb2w7d2', week: 7, day: 2, sheet: true, illus: 'books',
@@ -12,7 +12,7 @@ window.DEC15_LESSON = {
   finish: { title: 'Next', text: 'Nouns: countable and uncountable' },
   learn: {
     tags: ['Grammar', 'Test first'],
-    jump: [['xl-try', 'Try first', 'pen'], ['xl-tips', 'Extra tips', 'tip'], ['xl-none', 'No preposition', 'warn'], ['xl-time', 'Time', 'clock'], ['xl-more', 'Practise', 'target'], ['xl-check', 'Check yourself', 'ok']],
+    jump: [['xl-try', 'Try first', 'pen'], ['xl-learn', 'Lists', 'list'], ['xl-tips', 'Extra tips', 'tip'], ['xl-none', 'No preposition', 'warn'], ['xl-time', 'Time', 'clock'], ['xl-more', 'Practise', 'target'], ['xl-check', 'Check yourself', 'ok']],
     blocks: [
       { type: 'key', title: 'The big idea', text: 'Many adjectives, verbs and nouns **always take the same preposition**: *interested **in***, *depend **on***, *a solution **to***. Learn them together, as one unit.', sub: 'After a preposition, use a **noun** or an **-ing** verb: *interested in **learning***, not ~~interested in learn~~.' },
 
@@ -20,91 +20,77 @@ window.DEC15_LESSON = {
         items: [
           { id: 'ieb2w7d2-e1', title: 'Adjective + preposition', kind: 'Gap fill',
             blocks: [{ type: 'ieGap', id: 'ieb2w7d2-e1-q1', from: 1, layout: 'sentences', instruction: 'Write **ONE** preposition in each gap.', max: 1,
-              text: 'We weren’t aware [[of]] the problem with our tickets until we got to the airport.\nThe film is based [[on]] a best-selling novel.\nAre you familiar [[with]] the software we use?\nAs the marketing manager, I am responsible [[for]] all our advertising.\nShe is very good [[at]] running and swimming.\nMy grandmother is interested [[in]] gardening.\nMy wife is not very keen [[on]] me buying a sports car.\nMy cousin is fluent [[in]] four languages.\nWe are very satisfied [[with]] the result.\nI am very excited [[about]] my trip to the Blue Mountains.' }] },
+              text: 'We weren’t aware [[of]] the problem with our tickets.\nThe film is based [[on]] a best-selling novel.\nAre you familiar [[with]] the software we use?\nAs the manager, I am responsible [[for]] the shop.\nShe is very good [[at]] running and swimming.\nMy grandmother is interested [[in]] gardening.\nMy wife is not very keen [[on]] me buying a sports car.\nMy cousin is fluent [[in]] four languages.\nWe are very satisfied [[with]] the result.\nI am very excited [[about]] my trip to the Blue Mountains.' }] },
           { id: 'ieb2w7d2-e2', title: 'Verb + preposition', kind: 'Gap fill',
             blocks: [{ type: 'ieGap', id: 'ieb2w7d2-e2-q1', from: 1, layout: 'sentences', instruction: 'Write **ONE** preposition in each gap.', max: 1,
-              text: 'The government has succeeded [[in]] reducing unemployment.\nI know I can rely [[on]] you to keep a secret.\nPlease divide the cake [[into]] four equal parts.\nI can’t concentrate [[on]] my work with all that noise outside.\nI’m going to complain to the manager [[about]] this.\nSimon insisted [[on]] paying for everyone.\nCan you translate this letter [[into]] English for me?\nI may have to borrow some money [[from]] my sister.\nIt’s not always a good idea to lend money [[to]] a friend.\nWe’re not sure about the picnic. It depends [[on]] the weather.\nMy brother sometimes helps me [[with]] the housework.\nI usually play games [[on]] my phone.' }] },
+              text: 'She succeeded [[in]] passing her driving test.\nI know I can rely [[on]] you to keep a secret.\nPlease divide the cake [[into]] four equal parts.\nI can’t concentrate [[on]] my work with all that noise outside.\nI’m going to complain to the manager [[about]] this.\nSimon insisted [[on]] paying for everyone.\nCan you translate this letter [[into]] English for me?\nI may have to borrow some money [[from]] my sister.\nIt’s not always a good idea to lend money [[to]] a friend.\nWe’re not sure about the picnic. It depends [[on]] the weather.\nMy brother sometimes helps me [[with]] the housework.\nI usually play games [[on]] my phone.' }] },
           { id: 'ieb2w7d2-e3', title: 'Noun + preposition', kind: 'Gap fill',
             blocks: [{ type: 'ieGap', id: 'ieb2w7d2-e3-q1', from: 1, layout: 'sentences', instruction: 'Write **ONE** preposition in each gap.', max: 1,
-              text: 'There doesn’t seem to be an easy solution [[to|for]] the problem.\nThe reason [[for]] the delay was bad weather.\nThere is an urgent need [[for]] more nurses in rural areas.\nThe government’s attitude [[to|towards|toward]] working parents is changing.\nI am having some problems [[with]] my new laptop.\nSocial media has a big effect [[on]] teenagers.' }] }] },
+              text: 'There doesn’t seem to be an easy solution [[to|for]] the problem.\nThe reason [[for]] the delay was bad weather.\nThere is a need [[for]] more nurses in small towns.\nMy parents’ attitude [[to|towards|toward]] my job is changing.\nI am having some problems [[with]] my new laptop.\nSocial media has a big effect [[on]] teenagers.' }] }] },
 
-      { type: 'table', kicker: 'Step 2 · Learn', title: 'The answers as a list to learn', wide: true,
-        head: ['Adjective +', 'Verb +', 'Noun +'],
-        rows: [
-          ['aware ==of==, familiar ==with==, satisfied ==with==', 'succeed ==in==, insist ==on==, depend / rely ==on==', 'a solution ==to==, an answer ==to==, a key ==to=='],
-          ['good / bad ==at==, responsible ==for==', 'concentrate ==on==, focus ==on==', 'a reason ==for==, a need ==for==, a demand ==for=='],
-          ['interested ==in==, fluent ==in==', 'complain ==about==, worry ==about==', 'an effect / influence / impact ==on=='],
-          ['keen ==on==, based ==on==', 'borrow ==from==, lend ==to==, translate ==into==', 'an attitude ==to / towards=='],
-          ['excited / passionate ==about==', 'help sb ==with==, divide ==into==', 'a problem ==with==, access ==to==']] },
-
-      { type: 'tabs', anchor: 'xl-tips', kicker: 'Step 2 · Extra tips', title: 'Small words, big differences', intro: 'These pairs are easy to mix up. Tap a tab.',
+      { type: 'cards', anchor: 'xl-learn', kicker: 'Step 2 · Learn', title: 'The answers as lists to learn', intro: 'Learn the word **and** its preposition together.', cols: 3,
         items: [
-          { label: 'at or to?', icon: 'target', lead: '**at** = towards someone, often in anger or as a target. **to** = so that someone can receive it.', blocks: [
-            { type: 'table', head: ['at', 'to'], rows: [
-              ['She **shouted at** me. (she was angry)', 'She **shouted to** me across the street. (so I could hear)'],
-              ['He **threw** a stone **at** the dog. (to hit it)', 'He **threw** the ball **to** his son. (to catch it)'],
-              ['**smile / laugh / stare / look at** someone', '**talk / speak / explain sth to** someone']] }] },
-          { label: 'Feelings', icon: 'speak', lead: 'Adjectives of feeling have their own prepositions.', blocks: [
-            { type: 'table', head: ['Example', 'Pattern'], rows: [
-              ['I’m **excited about** the trip.', 'excited / passionate / enthusiastic / worried ==about== sth'],
-              ['She was **angry with** me **about** the noise.', 'angry ==with== sb ==about / at== sth'],
-              ['We were **surprised by** the result.', 'surprised / shocked ==by / at== sth'],
-              ['This idea is **attractive to** young people.', 'attractive / important / kind ==to== sb']] }] },
-          { label: 'in or on?', icon: 'map', lead: 'Places and transport.', blocks: [
-            { type: 'table', head: ['in', 'on'], rows: [
-              ['**in** the car, **in** a taxi', '**on** the bus, **on** the train, **on** a plane, **on** a bike'],
-              ['**in** the room, **in** the garden', '**on** the floor, the wall, the roof, the balcony'],
-              ['**in** Sydney, **in** Australia', '**on** George Street, **on** the highway'],
-              ['**in** the newspaper, **in** a book', '**on** the internet, TV, the radio, my phone, this website']] },
-            { type: 'note', tone: 'tip', title: 'arrive in or arrive at?', text: '**arrive in** + a city or a country (*arrive in Sydney*). **arrive at** + other places (*arrive at the airport*, *at work*). Never ~~arrive to~~.' }] },
-          { label: 'Phrases', icon: 'list', lead: 'Prepositions of more than one word. Very useful in Writing Task 2.', blocks: [
-            { type: 'table', head: ['Phrase', 'Same meaning'], rows: [
-              ['==according to== the report', '==in accordance with== (formal)'],
-              ['==based on== this research', '==on the basis of=='],
-              ['==along with== other changes', '==in conjunction with== (formal)'],
-              ['==in line with== the rules', '==in parallel with=='],
-              ['==on behalf of== the company', 'for, representing'],
-              ['==at the beginning of==, ==in the middle of==, ==at the end of== the year', '*In the end* = finally, after a long time']] },
-            { type: 'note', tone: 'tip', title: 'Verb + someone + preposition + something', text: '*accuse sb **of** sth*, *remind sb **of** sth*, *impose sth **on** sb*: *The government **imposed** a new tax **on** sugary drinks.*' }] }] },
+          { icon: 'star', t: 'Adjective +', d: 'aware ==of== · familiar ==with== · good ==at== · responsible ==for== · interested ==in== · keen ==on== · excited ==about==' },
+          { icon: 'pen', t: 'Verb +', d: 'depend ==on== · rely ==on== · insist ==on== · succeed ==in== · complain ==about== · borrow ==from== · lend ==to==' },
+          { icon: 'book', t: 'Noun +', d: 'a solution ==to== · a reason ==for== · a need ==for== · an effect ==on== · a problem ==with== · access ==to==' }] },
+      { type: 'reveal', title: 'Try it', intro: 'Say the preposition. Then tap.',
+        items: [
+          { q: 'I’m worried ___ my exam.', a: '**about**' },
+          { q: 'Can I borrow some money ___ you?', a: '**from**' },
+          { q: 'What is the reason ___ the change?', a: '**for**' }] },
 
-      { type: 'table', anchor: 'xl-none', kicker: 'Step 2 · Watch out', title: 'The verb has no preposition, but the noun has one', wide: true,
-        intro: 'A very common mistake: adding a preposition to these verbs.',
+      { type: 'tabs', anchor: 'xl-tips', kicker: 'Step 3 · Extra tips', title: 'Small words, big differences', intro: 'These are easy to mix up. Tap a tab.',
+        items: [
+          { label: 'at or to?', icon: 'target', lead: '**at** = towards a target, often in anger. **to** = so that someone can receive it.', blocks: [
+            { type: 'table', head: ['at', 'to'], rows: [
+              ['She **shouted at** me. (angry)', 'She **shouted to** me. (so I could hear)'],
+              ['He **threw** a stone **at** the window.', 'He **threw** the ball **to** his son.'],
+              ['**look / laugh / smile at** someone', '**talk / explain sth to** someone']] }] },
+          { label: 'Feelings', icon: 'speak', lead: 'Adjectives of feeling have their own prepositions.', blocks: [
+            { type: 'cards', cols: 2, items: [
+              { icon: 'star', t: 'excited / worried ==about==', d: 'I’m **excited about** the trip.' },
+              { icon: 'warn', t: 'angry ==with== sb', d: 'Mum was **angry with** me.' },
+              { icon: 'eye', t: 'surprised ==by / at==', d: 'We were **surprised by** the news.' },
+              { icon: 'people', t: 'kind ==to== sb', d: 'She is always **kind to** animals.' }] }] },
+          { label: 'in or on?', icon: 'map', lead: 'Places, transport and media.', blocks: [
+            { type: 'table', head: ['in', 'on'], rows: [
+              ['**in** the car, **in** a taxi', '**on** the bus, the train, a plane'],
+              ['**in** the room, **in** the garden', '**on** the floor, the wall'],
+              ['**in** Sydney, **in** Australia', '**on** George Street'],
+              ['**in** the newspaper, **in** a book', '**on** the internet, TV, my phone']] },
+            { type: 'note', tone: 'tip', title: 'arrive in or arrive at?', text: '**arrive in** + a city or country (*arrive in Sydney*). **arrive at** + other places (*at the airport*). Never ~~arrive to~~.' }] },
+          { label: 'Phrases', icon: 'list', lead: 'Prepositions of more than one word. Useful in Writing Task 2.', blocks: [
+            { type: 'cards', cols: 2, items: [
+              { icon: 'book', t: '==according to==', d: '*According to* the news, it will rain.' },
+              { icon: 'book', t: '==based on==', d: 'The film is *based on* a true story.' },
+              { icon: 'book', t: '==along with==', d: 'I bought bread, *along with* some milk.' },
+              { icon: 'book', t: '==on behalf of==', d: 'I’m writing *on behalf of* my class.' },
+              { icon: 'clock', t: '==at the end of==', d: '*at the end of* the year (= the last part)' },
+              { icon: 'clock', t: '==in the end==', d: '*In the end*, we stayed home. (= finally)' }] }] }] },
+
+      { type: 'examples', anchor: 'xl-none', kicker: 'Step 4 · Watch out', title: 'Verbs with no preposition', intro: 'A very common mistake: adding a preposition to these verbs. Think, then tap.', hide: true, qLabel: 'Wrong', aLabel: 'Right',
+        items: [
+          { q: 'We discussed ~~about~~ the plan.', a: 'We **discussed** the plan.', why: 'But the noun has one: *a discussion **about***.' },
+          { q: 'She married ~~with~~ a doctor.', a: 'She **married** a doctor.', why: 'Or: *She **is married to** a doctor.*' },
+          { q: 'Please contact ~~with~~ us.', a: 'Please **contact** us.', why: 'Or: *get in contact **with** us*.' },
+          { q: 'Can you explain ~~me~~ the rule?', a: 'Can you **explain** the rule **to me**?', why: '*explain sth **to** sb*' }] },
+      { type: 'table', title: 'Verb or noun?', intro: 'The verb has no preposition, but the noun has one.',
         head: ['Verb: no preposition', 'Noun: with a preposition'],
         rows: [
-          ['We **discussed** ~~about~~ the plan.', 'We had a **discussion about** the plan.'],
-          ['Smoking **affects** your health.', 'Smoking has an **effect on** your health.'],
-          ['The report **emphasises** safety.', 'The report places an **emphasis on** safety.'],
-          ['Students need to **access** the library.', 'Students need **access to** the library.'],
-          ['She **married** ~~with~~ a doctor.', 'She **is married to** a doctor.'],
-          ['Please **contact** ~~with~~ us.', 'Please **get in contact with** us.'],
-          ['Many students **attend** ~~in~~ this class.', '**Attendance at** this class is high.'],
-          ['We need to **answer** ~~to~~ this question.', 'We need an **answer to** this question.'],
-          ['Cities must **face** this problem.', '**In the face of** this problem, …'],
-          ['The two sides **reached** ~~to~~ an agreement.', 'The two sides **came to** an agreement.']],
-        foot: 'More verbs with no preposition: *enter*, *join*, *respect*, *call*, *need*, *teach*, *achieve*, *describe*, *mention*, *explain sth **to** sb* (never ~~explain me~~).' },
+          ['Sugar **affects** your teeth.', 'Sugar has an **effect on** your teeth.'],
+          ['We **discussed** the trip.', 'We had a **discussion about** the trip.'],
+          ['Please **answer** the question.', 'I need an **answer to** the question.'],
+          ['Students can **access** the library.', 'Students have **access to** the library.']] },
+      { type: 'folds', title: 'More verbs with no preposition', items: [
+          { title: 'Open the list', icon: 'list', blocks: [{ type: 'chips', groups: [{ items: ['discuss', 'affect', 'marry', 'contact', 'attend', 'reach', 'enter', 'join', 'call', 'need', 'describe', 'mention', 'answer', 'emphasise'] }] }] }] },
 
-      { type: 'tabs', anchor: 'xl-time', kicker: 'Step 2 · Time', title: 'in, on or at?', intro: 'From long periods to exact times: **in** (big) → **on** (a day) → **at** (a point).',
+      { type: 'scale', anchor: 'xl-time', kicker: 'Step 5 · Time', title: 'in, on or at?', intro: 'From big to small: **in** (long periods) → **on** (days) → **at** (exact points).',
         items: [
-          { label: 'in', icon: 'clock', lead: 'Long periods.', blocks: [
-            { type: 'table', head: ['Example', 'Use'], rows: [
-              ['**in** the morning / afternoon / evening', 'parts of the day'],
-              ['**in** August, **in** 1989', 'months and years (no *the*)'],
-              ['**in** (the) summer', 'seasons'],
-              ['**in** the 1980s, **in** the 21st century', 'decades and centuries']] }] },
-          { label: 'on', icon: 'clock', lead: 'Days and dates.', blocks: [
-            { type: 'table', head: ['Example', 'Use'], rows: [
-              ['**on** Tuesday, **on** Tuesday morning', 'days of the week'],
-              ['**on** 27 July', 'dates'],
-              ['**on** my birthday, **on** Christmas Day', 'special days'],
-              ['**on** holiday, **on** the weekend (US / Australia)', 'some fixed phrases']] }] },
-          { label: 'at', icon: 'clock', lead: 'Exact times and some fixed words.', blocks: [
-            { type: 'table', head: ['Example', 'Use'], rows: [
-              ['**at** 7 o’clock, **at** 6.30', 'clock times'],
-              ['**at** night, **at** midnight, **at** noon', 'fixed words'],
-              ['**at** lunchtime, **at** dinner', 'meals'],
-              ['**at** the weekend (UK), **at** Christmas, **at** Easter', 'holiday periods']] }] }] },
+          { v: 'in', p: 100, words: ['in August', 'in 2001', 'in summer', 'in the morning', 'in the 1990s'], note: 'months, years, seasons, parts of the day' },
+          { v: 'on', p: 60, words: ['on Monday', 'on 14 March', 'on my birthday', 'on Friday night'], note: 'days and dates' },
+          { v: 'at', p: 25, words: ['at 7 o’clock', 'at night', 'at lunchtime', 'at Christmas'], note: 'clock times and fixed words' }] },
 
-      { type: 'exercises', anchor: 'xl-more', kicker: 'Step 3 · Practise', title: 'Use the tips', intro: 'New sentences, using the tips from Step 2.',
+      { type: 'exercises', anchor: 'xl-more', kicker: 'Step 6 · Practise', title: 'Use the tips', intro: 'New sentences, using Steps 2 to 5.',
         items: [
           { id: 'ieb2w7d2-e4', title: 'Preposition or no preposition?', kind: 'Multiple choice',
             blocks: [{ type: 'ieChoice', id: 'ieb2w7d2-e4-q1', from: 1, instruction: 'Choose the correct sentence.',

@@ -3,7 +3,8 @@
    subject, as the object, after a preposition; "HOW + ADJECTIVE / ADVERB"; "It doesn't matter how / what / who").
    Order: what a noun clause is → as the object (word order, if / whether, question word + to) → as the subject (what …,
    that …, singular verb) → after a preposition (the notes name it but give no examples, so examples are added) → how +
-   adjective, with an exercise after each pair of steps.
+   adjective, with an exercise after each pair of steps. Laid out with columns, steps, tabs, lists, tap-to-check questions,
+   folds, "fix the mistake" cards and two tables.
    Ids (lesson, activities, exercises) are the keys of students' saved work: never rename them. */
 window.DEC15_LESSON = {
   id: 'ieb2w7d10', week: 7, day: 10, sheet: true, illus: 'survey',
@@ -13,37 +14,38 @@ window.DEC15_LESSON = {
   finish: { title: 'Next', text: 'Inversion' },
   learn: {
     tags: ['Grammar', 'Clauses'],
-    jump: [['xl-what', 'What is it?', 'info'], ['xl-obj', 'As the object', 'abc'], ['xl-ex1', 'Exercise 1', 'pen'], ['xl-subj', 'As the subject', 'star'], ['xl-prep', 'After a preposition', 'signpost'], ['xl-ex2', 'Exercise 2', 'pen'], ['xl-check', 'Check yourself', 'ok']],
+    jump: [['xl-what', 'What is it?', 'info'], ['xl-obj', 'As the object', 'abc'], ['xl-try', 'Try it', 'eye'], ['xl-ex1', 'Exercise 1', 'pen'], ['xl-subj', 'As the subject', 'star'], ['xl-prep', 'After a preposition', 'signpost'], ['xl-ex2', 'Exercise 2', 'pen'], ['xl-check', 'Check yourself', 'ok']],
     blocks: [
-      { type: 'table', anchor: 'xl-what', kicker: 'Step 1 · What is it?', title: 'A clause in the place of a noun',
-        intro: 'A **noun clause** does the job of a noun. It can be the **object**, the **subject**, or come **after a preposition**.',
-        head: ['Noun', 'Noun clause'],
-        rows: [
-          ['I don’t know ==his address==.', 'I don’t know ==where he lives==. (object)'],
-          ['==Your diet== has a direct effect on your health.', '==What you eat== has a direct effect on your health. (subject)'],
-          ['It depends on ==the price==.', 'It depends on ==how much it costs==. (after a preposition)']] },
+      { type: 'cards', anchor: 'xl-what', kicker: 'Step 1 · What is it?', title: 'A clause in the place of a noun', cols: 3,
+        intro: 'A **noun clause** does the job of a noun. It can be in three places.',
+        items: [
+          { icon: 'abc', t: 'The object', d: 'I don’t know ==his address==. → I don’t know ==where he lives==.' },
+          { icon: 'star', t: 'The subject', d: '==Your food== matters. → ==What you eat== matters.' },
+          { icon: 'signpost', t: 'After a preposition', d: 'It depends on ==the price==. → It depends on ==how much it costs==.' }] },
       { type: 'key', title: 'The most important rule', text: 'A noun clause is **not a question**. Use normal sentence order: **question word + subject + verb**. No *do / does / did*, and no question mark.', sub: '*Where **does he live**?* → *I don’t know where **he lives**.*' },
 
-      { type: 'tabs', anchor: 'xl-obj', kicker: 'Step 2 · As the object', title: 'After know, think, ask, wonder, be sure …', intro: 'Tap a tab.',
+      { type: 'steps', anchor: 'xl-obj', kicker: 'Step 2 · As the object', title: 'Question → noun clause in three steps', intro: 'Question: *Where ==does she work==?*',
+        items: [
+          { t: 'Start with a phrase like *I don’t know*, *Can you tell me*, *I’m not sure*.', d: '*I don’t know …*' },
+          { t: 'Keep the question word.', d: '*I don’t know ==where== …*' },
+          { t: 'Put subject + verb in sentence order. Take out *do / does / did*.', d: '*I don’t know where ==she works==.*' }] },
+      { type: 'tabs', title: 'Three kinds of object clause', intro: 'Tap a tab.',
         items: [
           { label: 'Question words', icon: 'abc', lead: 'Change the question to sentence order.', blocks: [
             { type: 'table', head: ['Question', 'Noun clause'], rows: [
               ['Where is he going?', 'I don’t know ==where he is going==.'],
-              ['What does he do in his free time?', 'I’m not sure ==what he does== in his free time.'],
-              ['How much does she sleep?', 'I can guess ==how much she sleeps==.'],
-              ['Where did he go yesterday?', 'I can’t say ==where he went== yesterday.'],
+              ['What time does it start?', 'Can you tell me ==what time it starts==?'],
+              ['Where did he go?', 'I’m not sure ==where he went==.'],
               ['What should I do?', 'I don’t know ==what I should do==.']] }] },
-          { label: 'Yes / no questions', icon: 'repeat', lead: 'A question with no question word: use **if** or **whether**.', blocks: [
-            { type: 'table', head: ['Question', 'Noun clause'], rows: [
-              ['Do you have a job?', 'I don’t know ==if / whether you have== a job.'],
-              ['Did she tell the truth?', 'I’m not sure ==if / whether she told== the truth.'],
-              ['Can you speak Japanese?', 'Could you tell me ==if / whether you can speak== Japanese?']] },
-            { type: 'note', tone: 'tip', title: 'whether … or not', text: '*whether* is a little more formal, and it goes well with *or not*: *I wonder **whether** it will rain **or not**.*' }] },
+          { label: 'Yes / no questions', icon: 'repeat', lead: 'No question word: use **if** or **whether**. *whether* goes well with *or not*: *I wonder **whether** it will rain **or not**.*', blocks: [
+            { type: 'list', items: ['Do you have a job? → I don’t know ==if / whether you have== a job.', 'Is the shop open? → I’m not sure ==if the shop is== open.', 'Can you swim? → Tell me ==whether you can swim==.'] }] },
           { label: 'Question word + to', icon: 'signpost', lead: 'When the subject is the same, you can use **to + verb**.', blocks: [
-            { type: 'table', head: ['Full clause', 'Short form'], rows: [
-              ['I don’t know what I should do.', 'I don’t know ==what to do==.'],
-              ['He doesn’t know where he should go.', 'He doesn’t know ==where to go==.'],
-              ['She wants to know if she should go on a diet.', 'She wants to know ==whether to go== on a diet. (not ~~if to go~~)']] }] }] },
+            { type: 'list', items: ['I don’t know what I should do. → I don’t know ==what to do==.', 'He doesn’t know where he should go. → He doesn’t know ==where to go==.', 'I can’t decide if I should go. → I can’t decide ==whether to go==. (not ~~if to go~~)'] }] }] },
+      { type: 'reveal', anchor: 'xl-try', kicker: 'Try it', title: 'Change the question', intro: 'Say the noun clause, then tap to check.',
+        items: [
+          { q: 'Where is the station? → Can you tell me …', a: 'Can you tell me ==where the station is==?' },
+          { q: 'What does this word mean? → I don’t know …', a: 'I don’t know ==what this word means==.' },
+          { q: 'Did she call? → I’m not sure …', a: 'I’m not sure ==if / whether she called==.' }] },
 
       { type: 'exercises', anchor: 'xl-ex1', kicker: 'Exercise 1', title: 'Word order', intro: 'Step 2.',
         items: [
@@ -60,42 +62,30 @@ window.DEC15_LESSON = {
       { type: 'tabs', anchor: 'xl-subj', kicker: 'Step 3 · As the subject', title: 'A clause at the start of the sentence', intro: 'Very useful in Writing Task 2. The verb after the clause is **singular**.',
         items: [
           { label: 'What / How / Where …', icon: 'star', blocks: [
-            { type: 'table', head: ['Example'], rows: [
-              ['==What you eat== **has** a direct effect on your health.'],
-              ['==What you are talking about== **is** not my concern.'],
-              ['==How much you study== **is** not enough.'],
-              ['==How long the course takes== **depends** on you.'],
-              ['==Where you go and what you do== **can** lead to problems.']] }] },
+            { type: 'list', items: ['==What you eat== **has** an effect on your health.', '==How much you sleep== **is** important.', '==Where you live== **changes** your life.'] }] },
           { label: 'What … is …', icon: 'target', lead: 'A strong way to give an opinion or a suggestion.', blocks: [
-            { type: 'table', head: ['Example', 'Pattern'], rows: [
-              ['==What the government should do is== invest more in public transport.', 'What … is + (to) verb'],
-              ['==What I suggest is== going on a trip as soon as possible.', 'What … is + -ing'],
-              ['==What I think is that== we should relax more at weekends.', 'What … is that + sentence'],
-              ['==What we can do to reduce traffic is== use public transport more.', '']] }] },
-          { label: 'That …', icon: 'abc', lead: 'A *that* clause can be the subject. It is formal, and the verb is singular.', blocks: [
-            { type: 'table', head: ['Example', 'More common'], rows: [
-              ['==That many children have to work== **is** a serious problem.', '==It is== a serious problem ==that== many children have to work.'],
-              ['==That the climate is changing== **is** clear.', '==It is== clear ==that== the climate is changing.']] }] }] },
-      { type: 'tabs', anchor: 'xl-prep', kicker: 'Step 4 · After a preposition', title: 'After about, on, of, in …', intro: 'Tap a tab.',
+            { type: 'cards', cols: 3, items: [
+              { icon: 'pen', t: 'What … is + (to) verb', d: '==What you should do is== rest.' },
+              { icon: 'repeat', t: 'What … is + -ing', d: '==What I suggest is== going home early.' },
+              { icon: 'chat', t: 'What … is that + sentence', d: '==What I think is that== we need a break.' }] }] },
+          { label: 'That …', icon: 'abc', lead: 'A *that* clause can be the subject. It is formal; the *It is … that* form is more common.', blocks: [
+            { type: 'table', head: ['Formal', 'More common'], rows: [
+              ['==That children need sleep== **is** clear.', '==It is== clear ==that== children need sleep.'],
+              ['==That prices are rising== **is** a problem.', '==It is== a problem ==that== prices are rising.']] }] }] },
+      { type: 'folds', anchor: 'xl-prep', kicker: 'Step 4 · After a preposition', title: 'After about, on, of, in …', intro: 'Tap to open each one.',
         items: [
-          { label: 'After a preposition', icon: 'signpost', blocks: [
-            { type: 'table', head: ['Example'], rows: [
-              ['I’m worried ==about what he said==.'],
-              ['Your score depends ==on how much you practise==.'],
-              ['We talked ==about where we should go== on holiday.'],
-              ['I’m interested ==in how people learn languages==.'],
-              ['There is no agreement ==on whether this is a good idea==.']] },
-            { type: 'note', tone: 'warn', title: 'whether, not if', text: 'After a preposition, use *whether*: *We talked about **whether** to move.* (not ~~about if~~)' }] },
-          { label: 'How + adjective', icon: 'eye', lead: '*how* + adjective or adverb, then sentence order.', blocks: [
-            { type: 'table', head: ['Question', 'Noun clause'], rows: [
-              ['How easy is it?', 'I don’t know ==how easy it is==.'],
-              ['How hard was the exam?', 'He wanted to know ==how hard the exam was==.'],
-              ['How fast does he drive?', 'You can’t believe ==how fast he drives==.']] }] },
-          { label: 'It doesn’t matter …', icon: 'repeat', blocks: [
-            { type: 'table', head: ['Example'], rows: [
-              ['==It doesn’t matter how hard it is==; keep trying.'],
-              ['==It doesn’t matter what books you study==; practice is the key.'],
-              ['==It doesn’t matter who you are==; you have to follow the rules.']] }] }] },
+          { title: 'After a preposition', icon: 'signpost', sub: 'about what, on how much …', blocks: [
+            { type: 'list', items: ['I’m worried ==about what he said==.', 'Your score depends ==on how much you practise==.', 'We talked ==about where to go== on holiday.'] }] },
+          { title: 'how + adjective', icon: 'eye', sub: 'how easy it is', blocks: [
+            { type: 'list', items: ['How easy is it? → I don’t know ==how easy it is==.', 'How fast does he drive? → You can’t believe ==how fast he drives==.'] }] },
+          { title: 'It doesn’t matter …', icon: 'repeat', sub: 'how / what / who', blocks: [
+            { type: 'list', items: ['==It doesn’t matter how hard it is==; keep trying.', '==It doesn’t matter who you are==; you must follow the rules.'] }] }] },
+      { type: 'note', tone: 'warn', title: 'whether, not if', text: 'After a preposition, use *whether*: *We talked about **whether** to move.* (not ~~about if~~)' },
+      { type: 'examples', title: 'Fix the mistake', intro: 'Find the mistake, then tap to check.', hide: true, qLabel: 'Wrong', aLabel: 'Right',
+        items: [
+          { q: 'I don’t know where ~~does she live~~.', a: 'I don’t know where ==she lives==.', why: 'sentence order; no *does*' },
+          { q: 'What you eat ~~affect~~ your health.', a: 'What you eat ==affects== your health.', why: 'A noun clause subject takes a singular verb.' },
+          { q: 'Tell me what time ~~is it~~.', a: 'Tell me what time ==it is==.', why: 'subject + verb' }] },
 
       { type: 'exercises', anchor: 'xl-ex2', kicker: 'Exercise 2', title: 'Subject and preposition', intro: 'Steps 3 and 4.',
         items: [

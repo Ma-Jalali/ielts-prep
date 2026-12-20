@@ -3,7 +3,8 @@
    Kept short, as the teacher asked: the five types (zero, 1, 2, 3, mixed) with better everyday and IELTS examples, the
    other condition words (unless, as long as, provided that) and in case (which the notes list as a condition word but
    means something different). The notes' "REDUCTION" (Were I you, Had I known, Should you see) is inversion: here it is
-   only shown in one note, with a link to Lesson 11 (Inversion), which teaches it.
+   only shown in one note, with a link to Lesson 11 (Inversion), which teaches it. Laid out with steps, a scale, one table,
+   tabs, tap-to-check questions, "fix the mistake" cards, columns and a short dialogue.
    Ids (lesson, activities, exercises) are the keys of students' saved work: never rename them. */
 window.DEC15_LESSON = {
   id: 'ieb2w7d7', week: 7, day: 7, sheet: true, illus: 'globe',
@@ -13,47 +14,54 @@ window.DEC15_LESSON = {
   finish: { title: 'Next', text: 'Adverb clauses' },
   learn: {
     tags: ['Grammar', 'if sentences'],
-    jump: [['xl-types', 'The five types', 'list'], ['xl-ex1', 'Exercise 1', 'pen'], ['xl-words', 'Other words', 'signpost'], ['xl-ex2', 'Exercise 2', 'pen'], ['xl-check', 'Check yourself', 'ok']],
+    jump: [['xl-how', 'How to choose', 'signpost'], ['xl-types', 'The five types', 'list'], ['xl-try', 'Try it', 'eye'], ['xl-ex1', 'Exercise 1', 'pen'], ['xl-words', 'Other words', 'abc'], ['xl-ex2', 'Exercise 2', 'pen'], ['xl-check', 'Check yourself', 'ok']],
     blocks: [
       { type: 'key', title: 'The big idea', text: 'Ask two questions: **Is it real (possible) or imaginary?** and **Is it about the present, the future or the past?** The answers tell you which type to use.', sub: 'The *if* part can come first (with a comma) or second (no comma): *If it rains, we’ll stay home.* / *We’ll stay home if it rains.*' },
-      { type: 'table', anchor: 'xl-types', kicker: 'Step 1 · The five types', title: 'At a glance', wide: true,
-        head: ['Type', 'Use', 'if part', 'Main part'],
+      { type: 'steps', anchor: 'xl-how', kicker: 'Step 1 · How to choose', title: 'Two questions, one answer',
+        items: [
+          { t: 'Is it always true?', d: 'Yes → **Zero**: *If you ==heat== ice, it ==melts==.*' },
+          { t: 'Is it real and possible in the future?', d: 'Yes → **Type 1**: *If it ==rains==, we ==will stay== home.*' },
+          { t: 'Is it imaginary now or in the future?', d: 'Yes → **Type 2**: *If I ==had== a car, I ==would drive== to work.*' },
+          { t: 'Is it imaginary in the past (it did not happen)?', d: 'Yes → **Type 3**: *If I ==had woken up== earlier, I ==wouldn’t have missed== the bus.*' },
+          { t: 'Did a past action change the present?', d: 'Yes → **Mixed**: *If I ==hadn’t eaten== so much, I ==wouldn’t feel== sick now.*' }] },
+      { type: 'scale', kicker: 'How likely?', title: 'From always true to impossible', intro: 'Each type shows how real the situation is.',
+        items: [
+          { v: 'Zero', p: 100, words: ['If you ==drop== an egg, it ==breaks==.'], note: 'always true' },
+          { v: 'Type 1', p: 70, words: ['If I ==see== Sam, I ==will tell== him.'], note: 'possible' },
+          { v: 'Type 2', p: 30, words: ['If I ==won== the lottery, I ==would travel==.'], note: 'imaginary or unlikely' },
+          { v: 'Type 3', p: 4, words: ['If I ==had known==, I ==would have come==.'], note: 'impossible: it is in the past' }] },
+      { type: 'table', anchor: 'xl-types', kicker: 'The five types', title: 'The verb forms at a glance', wide: true,
+        head: ['Type', 'if part', 'Main part'],
         rows: [
-          ['Zero', 'facts, things that are always true', '**present** simple', '**present** simple'],
-          ['Type 1', 'a real possibility in the future', '**present** simple', '**will / can / may** + verb'],
-          ['Type 2', 'imaginary, now or in the future', '**past** simple (*were*)', '**would / could / might** + verb'],
-          ['Type 3', 'imaginary, in the past (often regrets)', '**had** + past participle', '**would have** + past participle'],
-          ['Mixed', 'a past action, a present result', '**had** + past participle', '**would** + verb (now)']] },
-      { type: 'tabs', title: 'Examples of each type', intro: 'Tap a tab.',
+          ['Zero', '**present** simple', '**present** simple'],
+          ['Type 1', '**present** simple', '**will / can / may** + verb'],
+          ['Type 2', '**past** simple (*were*)', '**would / could / might** + verb'],
+          ['Type 3', '**had** + past participle', '**would have** + past participle'],
+          ['Mixed', '**had** + past participle', '**would** + verb (now)']] },
+      { type: 'tabs', title: 'More examples of each type', intro: 'Tap a tab.',
         items: [
           { label: 'Zero', icon: 'star', lead: 'Facts and things that always happen.', blocks: [
-            { type: 'table', head: ['Example'], rows: [
-              ['If you ==heat== water to 100 °C, it ==boils==.'],
-              ['If you ==stay== in the sun too long, you ==get== sunburnt.'],
-              ['If people ==don’t sleep== enough, they ==find== it hard to concentrate.']] }] },
-          { label: 'Type 1', icon: 'target', lead: 'Real: it is possible.', blocks: [
-            { type: 'table', head: ['Example'], rows: [
-              ['If I ==study== hard, I ==will pass== the IELTS test.'],
-              ['If it ==rains== tomorrow, we ==can go== to the museum instead.'],
-              ['If governments ==invest== in public transport, fewer people ==will drive== to work.']] },
-            { type: 'note', tone: 'warn', title: 'No will in the if part', text: '~~If it will rain~~ → *If it **rains**, …*' }] },
-          { label: 'Type 2', icon: 'eye', lead: 'Imaginary: it is not true now, or it probably won’t happen.', blocks: [
-            { type: 'table', head: ['Example'], rows: [
-              ['If I ==had== a million dollars, I ==would buy== a house near the beach.'],
-              ['If I ==were== you, I ==wouldn’t do== that. (advice)'],
-              ['If I ==lived== closer to the city, I ==could walk== to work.'],
-              ['If everyone ==used== public transport, there ==would be== less pollution.']] },
-            { type: 'note', tone: 'tip', title: 'Use were', text: 'In formal English, use *were* for every person: *If I **were** …*, *If she **were** …*' }] },
+            { type: 'list', items: ['If you ==heat== water to 100 °C, it ==boils==.', 'If I ==drink== coffee at night, I ==can’t== sleep.', 'If you ==don’t water== plants, they ==die==.'] }] },
+          { label: 'Type 1', icon: 'target', lead: 'Real: it is possible. **No *will*** in the *if* part.', blocks: [
+            { type: 'list', items: ['If I ==study== hard, I ==will pass== the test.', 'If it ==rains== tomorrow, we ==can go== to the cinema.', 'If you ==hurry==, you ==will catch== the train.'] }] },
+          { label: 'Type 2', icon: 'eye', lead: 'Imaginary: it is not true now. Use *were* for every person: *If I **were** …*', blocks: [
+            { type: 'list', items: ['If I ==had== more money, I ==would buy== a new phone.', 'If I ==were== you, I ==wouldn’t do== that. (advice)', 'If I ==lived== near the beach, I ==could swim== every day.'] }] },
           { label: 'Type 3', icon: 'clock', lead: 'Imaginary past: it did not happen. Often a regret.', blocks: [
-            { type: 'table', head: ['Example'], rows: [
-              ['If I ==had studied== harder, I ==would have passed== the test. (I didn’t study; I failed.)'],
-              ['If you ==had told== me, I ==would have lent== you some money.'],
-              ['If we ==had left== earlier, we ==wouldn’t have missed== the flight.']] }] },
+            { type: 'list', items: ['If I ==had studied==, I ==would have passed==. (I didn’t study.)', 'If you ==had told== me, I ==would have helped== you.', 'If we ==had left== earlier, we ==wouldn’t have missed== the flight.'] }] },
           { label: 'Mixed', icon: 'repeat', lead: 'A past action that changes the present.', blocks: [
-            { type: 'table', head: ['Example'], rows: [
-              ['If I ==had studied== hard last year, I ==would be== at university now.'],
-              ['If I ==hadn’t moved== to Sydney, I ==wouldn’t know== my best friend.'],
-              ['If she ==had taken== the job, she ==would be living== in Perth now.']] }] }] },
+            { type: 'list', items: ['If I ==had gone== to bed early, I ==wouldn’t be== tired now.', 'If I ==hadn’t moved== to Sydney, I ==wouldn’t know== you.', 'If she ==had taken== the job, she ==would be== rich now.'] }] }] },
+      { type: 'reveal', anchor: 'xl-try', kicker: 'Try it', title: 'Which type is it?', intro: 'Decide, then tap to check.',
+        items: [
+          { q: 'If I were taller, I would play basketball.', a: '**Type 2**: imaginary now (I am not tall).' },
+          { q: 'If you freeze water, it turns to ice.', a: '**Zero**: always true.' },
+          { q: 'If she had called me, I would have answered.', a: '**Type 3**: the past (she didn’t call).' },
+          { q: 'If I miss the bus, I will walk.', a: '**Type 1**: possible in the future.' }] },
+      { type: 'examples', title: 'Fix the mistake', intro: 'Find the mistake, then tap to check.', hide: true, qLabel: 'Wrong', aLabel: 'Right',
+        items: [
+          { q: 'If it ~~will rain~~, we will stay home.', a: 'If it ==rains==, we will stay home.', why: 'No *will* in the *if* part.' },
+          { q: 'If I ~~would have~~ a car, I would drive.', a: 'If I ==had== a car, I would drive.', why: 'Type 2: past simple in the *if* part.' },
+          { q: 'If I had known, I ~~would come~~.', a: 'If I had known, I ==would have come==.', why: 'Type 3: *would have* + past participle.' },
+          { q: 'If I ~~was~~ you, I would apologise. (formal essay)', a: 'If I ==were== you, I would apologise.', why: 'Formal English: *were* for every person.' }] },
 
       { type: 'exercises', anchor: 'xl-ex1', kicker: 'Exercise 1', title: 'Which type?', intro: 'Step 1.',
         items: [
@@ -70,15 +78,16 @@ window.DEC15_LESSON = {
             blocks: [{ type: 'ieGap', id: 'ieb2w7d7-e2-q1', from: 1, layout: 'sentences', instruction: 'Write the correct form of the verb in brackets.', max: 3,
               text: 'If I [[had]] (have) more free time, I would learn to surf.\nIf we [[had booked|’d booked]] (book) earlier, we would have got cheaper tickets.\nIf you [[press]] (press) this button, the machine starts.\nIf the government [[builds]] (build) more houses, prices will fall.\nIf I had known about the party, I [[would have come|’d have come]] (come).' }] }] },
 
-      { type: 'table', anchor: 'xl-words', kicker: 'Step 2 · Other words', title: 'Other words for “if”', wide: true,
-        head: ['Word', 'Meaning', 'Example'],
-        rows: [
-          ['==unless==', 'if … not', 'You won’t pass ==unless you practise==. (= if you don’t practise)'],
-          ['==as long as==, ==so long as==', 'only if', 'You can borrow my car ==as long as you drive carefully==.'],
-          ['==provided (that)==, ==providing (that)==, ==on condition that==', 'only if (formal)', 'Students may leave early ==provided that they have finished==.'],
-          ['==suppose==, ==supposing==', 'imagine if', '==Suppose you lost your passport==, what would you do?']] },
-      { type: 'note', tone: 'warn', title: 'in case is not the same as if', text: '*in case* = to be ready for something that **might** happen. *Take an umbrella **in case** it rains.* (Take it now, because it might rain.) Compare: *Take an umbrella **if** it rains.* (Take it only when it rains.)' },
-      { type: 'note', tone: 'info', title: 'A formal way: Were I you …', text: 'In formal writing, *if* can be left out and the verb comes first: *If I were you* → ***Were I** you*; *If I had known* → ***Had I** known*; *If you should see John* → ***Should you** see John*. This is **inversion**: see [Lesson 11 · Inversion](#/ieb2w7d11).' },
+      { type: 'cards', anchor: 'xl-words', kicker: 'Step 2 · Other words', title: 'Other words for “if”', cols: 2,
+        items: [
+          { icon: 'no', t: '==unless== = if … not', d: 'You won’t pass ==unless you practise==.' },
+          { icon: 'ok', t: '==as long as== = only if', d: 'You can borrow my car ==as long as you drive carefully==.' },
+          { icon: 'book', t: '==provided (that)== = only if (formal)', d: 'You can leave early ==provided that you finish==.' },
+          { icon: 'eye', t: '==suppose / supposing== = imagine if', d: '==Suppose you lost your phone==, what would you do?' }] },
+      { type: 'spot', kicker: 'in case', title: 'in case is not the same as if', intro: '*in case* = to be ready for something that **might** happen.',
+        items: [
+          { lines: [['Mum', 'Take an umbrella ==in case== it rains.'], ['Leo', 'But it’s sunny now!']], q: 'When should Leo take the umbrella?', options: ['Now, because it might rain later', 'Only when it starts raining'], answer: 0, why: '*in case* = do it now, to be ready. *Take an umbrella **if** it rains* = only when it rains.' }] },
+      { type: 'note', tone: 'info', title: 'A formal way: Were I you …', text: 'In formal writing, *if* can be left out and the verb comes first: *If I were you* → ***Were I** you*; *If I had known* → ***Had I** known*. This is **inversion**: see [Lesson 11 · Inversion](#/ieb2w7d11).' },
 
       { type: 'exercises', anchor: 'xl-ex2', kicker: 'Exercise 2', title: 'Other words', intro: 'Step 2.',
         items: [

@@ -1,7 +1,8 @@
 /* IELTS · Grammar · Learn · Lesson 1 — Subject–verb agreement.
    A Learn lesson on one page (js/sheet.js, learnPage), built from the teacher's grammar notes ("SUBJECT-VERB AGREEMENT").
    Test–teach–test, as the teacher teaches it: students try the sentences FIRST and read the reason after each one
-   (the `why` of every question), then the rules in one place, then a second set of new sentences.
+   (the `why` of every question), then the rules (steps, tabs with cards, word lists in folds, fix-the-mistake cards),
+   then new sentences.
    Changed from the notes: a few sentences rewritten for Sydney students; Persian notes left out.
    Ids (lesson, activities, exercises) are the keys of students' saved work: never rename them. */
 window.DEC15_LESSON = {
@@ -12,7 +13,7 @@ window.DEC15_LESSON = {
   finish: { title: 'Next', text: 'Prepositions' },
   learn: {
     tags: ['Grammar', 'Test first'],
-    jump: [['xl-try', 'Try first', 'pen'], ['xl-rules', 'The rules', 'list'], ['xl-more', 'Practise', 'target'], ['xl-check', 'Check yourself', 'ok']],
+    jump: [['xl-try', 'Try first', 'pen'], ['xl-rules', 'The subject', 'target'], ['xl-groups', 'Word groups', 'list'], ['xl-more', 'Practise', 'target'], ['xl-check', 'Check yourself', 'ok']],
     blocks: [
       { type: 'key', title: 'The big idea', text: 'A **singular** subject takes a **singular** verb (*is, was, has, works*). A **plural** subject takes a **plural** verb (*are, were, have, work*).', sub: 'The hard part is finding the real subject. That is what this lesson practises.' },
 
@@ -21,8 +22,8 @@ window.DEC15_LESSON = {
           { id: 'ieb2w7d1-e1', title: 'Singular or plural?', kind: 'Choose the verb', tip: 'Look for the **real subject** of each sentence. Do not guess from the word just before the verb.',
             blocks: [{ type: 'ieChoice', id: 'ieb2w7d1-e1-q1', from: 1, instruction: 'Choose the correct verb.',
               items: [
-                { q: 'The results of the experiment ___ published in a science journal.', options: ['was', 'were'], answer: 'B', why: 'The subject is *the results* (plural). *of the experiment* only describes it.' },
-                { q: 'The weather in the northern states ___ very hot in summer.', options: ['gets', 'get'], answer: 'A', why: 'The subject is *the weather* (singular). *in the northern states* only describes it.' },
+                { q: 'The results of the test ___ on the website.', options: ['was', 'were'], answer: 'B', why: 'The subject is *the results* (plural). *of the experiment* only describes it.' },
+                { q: 'The weather in the north ___ very hot in summer.', options: ['gets', 'get'], answer: 'A', why: 'The subject is *the weather* (singular). *in the northern states* only describes it.' },
                 { q: 'One of the countries I would like to visit ___ Italy.', options: ['is', 'are'], answer: 'A', why: '*One of* + plural noun takes a singular verb: the subject is *one*.' },
                 { q: 'None of the students ___ late today.', options: ['was', 'were'], answer: 'B', why: 'With a plural noun after *none of*, a plural verb is normal. (A singular verb is also possible in very formal writing.)' },
                 { q: 'Washing the dishes ___ the children’s job.', options: ['is', 'are'], answer: 'A', why: 'An *-ing* subject is one action: singular verb.' },
@@ -31,7 +32,7 @@ window.DEC15_LESSON = {
                 { q: 'My cousin, along with my aunt and uncle, ___ in a café in Bondi.', options: ['works', 'work'], answer: 'A', why: 'The subject is *my cousin*. *along with …* is extra information.' },
                 { q: 'A lot of the students ___ already here.', options: ['is', 'are'], answer: 'B', why: '*A lot of*, *some of*, *most of*: look at the noun after *of*. *students* is plural.' },
                 { q: 'Some of the furniture in our flat ___ second-hand.', options: ['is', 'are'], answer: 'A', why: '*furniture* is uncountable, so *some of the furniture* is singular.' },
-                { q: 'Three-quarters of the book ___ about life in the nineteenth century.', options: ['is', 'are'], answer: 'A', why: 'Fractions and percentages: look at the noun after *of*. *the book* is singular.' },
+                { q: 'Half of the book ___ about his childhood.', options: ['is', 'are'], answer: 'A', why: '*Half of*, percentages and fractions: look at the noun after *of*. *the book* is singular.' },
                 { q: 'Each student in the class ___ to have a dictionary.', options: ['has', 'have'], answer: 'A', why: '*Each* and *every* are singular.' },
                 { q: 'Each of the students ___ a laptop.', options: ['has', 'have'], answer: 'A', why: '*Each of* + plural noun: the subject is *each*, so singular.' },
                 { q: 'There ___ some interesting photos in today’s paper.', options: ['is', 'are'], answer: 'B', why: 'After *there is / there are*, look at the noun that follows: *photos* is plural.' },
@@ -39,44 +40,57 @@ window.DEC15_LESSON = {
                 { q: 'Economics ___ Dan’s favourite subject.', options: ['is', 'are'], answer: 'A', why: 'Subjects ending in *-s* are singular: *economics, physics, mathematics, politics*.' },
                 { q: 'Ten minutes ___ enough time to finish this exercise.', options: ['is', 'are'], answer: 'A', why: 'An amount of time, money or distance is one amount: singular.' },
                 { q: 'The police ___ coming. I have already called them.', options: ['is', 'are'], answer: 'B', why: '*The police* is always plural.' },
-                { q: 'The elderly in Australia ___ cared for in many different ways.', options: ['is', 'are'], answer: 'B', why: '*The + adjective* means a group of people (*the elderly* = elderly people): plural.' },
+                { q: 'The elderly often ___ help with technology.', options: ['needs', 'need'], answer: 'B', why: '*The + adjective* means a group of people (*the elderly* = elderly people): plural.' },
                 { q: 'Japanese ___ difficult for English speakers to learn.', options: ['is', 'are'], answer: 'A', why: '*Japanese* here is the language: singular. Compare: *The Japanese* (= Japanese people) *have* a long history.' }] }] }] },
 
-      { type: 'tabs', anchor: 'xl-rules', kicker: 'Step 2 · The rules', title: 'The rules in one place', intro: 'Everything you met in Step 1, grouped. Tap a tab.',
+      { type: 'steps', anchor: 'xl-rules', kicker: 'Step 2 · The rules', title: 'How to find the real subject', intro: 'Do these three things with every sentence.',
         items: [
-          { label: 'Find the subject', icon: 'target', lead: 'The verb agrees with the **main noun**, not with the words that describe it.', blocks: [
-            { type: 'table', head: ['Example', 'Rule'], rows: [
-              ['The **number** of cars in Sydney ==has== grown.', 'X **of** Y: the verb agrees with X.'],
-              ['**Living** in big cities ==is== expensive.', 'X **in** Y: the verb agrees with X.'],
-              ['The **teacher**, as well as the students, ==was== happy.', '*as well as / along with / together with* do not count.'],
-              ['The **students** who live near the campus ==walk== to class.', 'An adjective clause does not change the subject.']] },
-            { type: 'note', tone: 'tip', title: 'A quick trick', text: 'Cover the words between the subject and the verb: *The results ~~of the experiment~~ **were** …*' }] },
-          { label: 'Always singular', icon: 'hash', lead: 'These subjects take a singular verb.', blocks: [
-            { type: 'table', head: ['Example', 'Rule'], rows: [
-              ['==Each== student **has** a book. / ==Every== room **is** clean.', '*each, every, everyone, nobody, something …*'],
-              ['==One of== my friends **lives** in Perth.', '*one of* + plural noun'],
-              ['==Studying== languages **helps** your memory.', 'an *-ing* subject'],
-              ['==Physics== **is** hard. ==The news== **is** good.', 'words ending in *-s* that are one thing'],
-              ['==The Philippines== **is** in Asia.', 'one country with a plural name'],
-              ['==Five kilometres== **is** a long walk.', 'an amount of time, money or distance'],
-              ['==The number of== students **has** risen.', '*the number of* (one number)']] }] },
-          { label: 'Always plural', icon: 'people', lead: 'These subjects take a plural verb.', blocks: [
-            { type: 'table', head: ['Example', 'Rule'], rows: [
-              ['==My brother and my sister== **live** in Melbourne.', '*A and B*'],
-              ['==The police== **are** outside. ==People== **are** friendly.', '*police, people, cattle*'],
-              ['==The rich== **pay** more tax. ==The young== **are** online.', '*the + adjective* = a group of people (*the elderly, the poor, the unemployed*)'],
-              ['==The French== **love** good food.', '*the + nationality* = the people'],
-              ['==A number of== students **were** late.', '*a number of* = many']] }] },
-          { label: 'Look after “of”', icon: 'eye', lead: 'With these words, the noun after **of** decides.', blocks: [
-            { type: 'table', head: ['Singular / uncountable noun', 'Plural noun'], rows: [
-              ['Half **of the film** ==is== boring.', 'Half **of Australians** ==are== under 40.'],
+          { t: 'Find the verb', d: '*The box of apples ==is== heavy.*' },
+          { t: 'Cover the words in the middle', d: 'Phrases with *of, in, with, as well as* only describe: *The box ~~of apples~~ is heavy.*' },
+          { t: 'Ask: one thing or more than one?', d: '*The box* = one thing → singular verb **is**.' }] },
+      { type: 'reveal', title: 'Try it', intro: 'Find the real subject. Then tap.',
+        items: [
+          { q: 'The keys to the car ___ on the table. (is / are)', a: '**are**: the subject is *the keys*.' },
+          { q: 'My friend, as well as her parents, ___ coming. (is / are)', a: '**is**: the subject is *my friend*.' },
+          { q: 'The colour of the walls ___ blue. (is / are)', a: '**is**: the subject is *the colour*.' }] },
+      { type: 'tabs', anchor: 'xl-groups', kicker: 'Step 3 · Word groups', title: 'Singular, plural or “look after of”', intro: 'Tap a tab.',
+        items: [
+          { label: 'Always singular', icon: 'hash', lead: 'These subjects take a **singular** verb.', blocks: [
+            { type: 'cards', cols: 2, items: [
+              { icon: 'hash', t: 'each, every, everyone', d: '==Each== student **has** a book.' },
+              { icon: 'hash', t: 'one of + plural', d: '==One of== my friends **lives** in Perth.' },
+              { icon: 'repeat', t: 'an -ing subject', d: '==Swimming== **is** good for you.' },
+              { icon: 'book', t: 'one thing ending in -s', d: '==The news== **is** good. ==Maths== **is** hard.' },
+              { icon: 'clock', t: 'time, money, distance', d: '==Ten dollars== **is** enough.' },
+              { icon: 'list', t: 'the number of', d: '==The number of== cars **has** grown.' }] }] },
+          { label: 'Always plural', icon: 'people', lead: 'These subjects take a **plural** verb.', blocks: [
+            { type: 'cards', cols: 2, items: [
+              { icon: 'people', t: 'A and B', d: '==My brother and sister== **live** in Melbourne.' },
+              { icon: 'people', t: 'people, police', d: '==The police== **are** outside.' },
+              { icon: 'people', t: 'the + adjective', d: '==The young== **are** online a lot.' },
+              { icon: 'map', t: 'the + nationality', d: '==The French== **love** good food.' },
+              { icon: 'list', t: 'a number of (= many)', d: '==A number of== students **were** late.' }] }] },
+          { label: 'Look after “of”', icon: 'eye', lead: 'With *half, most, some, a lot, 10%*: the noun **after of** decides.', blocks: [
+            { type: 'table', head: ['Singular or uncountable', 'Plural'], rows: [
+              ['Half **of the cake** ==is== gone.', 'Half **of the cakes** ==are== gone.'],
               ['Most **of the money** ==was== spent.', 'Most **of the shops** ==were== closed.'],
-              ['Some **of the furniture** ==is== new.', 'Some **of the desks** ==are== broken.'],
-              ['Ten percent **of the land** ==is== desert.', 'Ten percent **of the workers** ==are== part-time.'],
-              ['A lot **of the traffic** ==comes== from the city.', 'A lot **of the students** ==come== from Asia.']] },
-            { type: 'note', tone: 'tip', title: 'There is / there are', text: 'The same idea: look at the noun after the verb. *There **is** a problem.* / *There **are** two problems.*' }] }] },
+              ['Some **of the milk** ==is== old.', 'Some **of the eggs** ==are== broken.'],
+              ['A lot **of the food** ==comes== from Asia.', 'A lot **of the students** ==come== from Asia.']] }] }] },
+      { type: 'folds', title: 'More words to know', intro: 'Open a list when you need it.',
+        items: [
+          { title: 'Singular words that end in -s', icon: 'book', blocks: [{ type: 'chips', groups: [{ items: ['news', 'maths', 'physics', 'economics', 'politics', 'the United States', 'the Philippines', 'the Netherlands'] }] }] },
+          { title: 'Singular pronouns', icon: 'hash', blocks: [{ type: 'chips', groups: [{ items: ['everyone', 'everybody', 'someone', 'nobody', 'nothing', 'something', 'each', 'every'] }] }] },
+          { title: 'Groups of people (plural)', icon: 'people', blocks: [{ type: 'chips', groups: [{ items: ['the rich', 'the poor', 'the young', 'the elderly', 'the unemployed', 'the French', 'the Japanese'] }] }] },
+          { title: 'Words that do not change the subject', icon: 'no', sub: 'Skip them when you look for the subject', blocks: [{ type: 'chips', groups: [{ items: ['as well as', 'along with', 'together with', 'with', 'of …', 'in …', 'who …'] }] }] }] },
+      { type: 'examples', title: 'Fix the mistake', intro: 'Each sentence has one mistake. Think, then tap.', hide: true, qLabel: 'Wrong', aLabel: 'Right',
+        items: [
+          { q: 'The price of phones ~~are~~ high.', a: 'The price of phones **is** high.', why: 'The subject is *the price*.' },
+          { q: 'Everyone ~~love~~ holidays.', a: 'Everyone **loves** holidays.', why: '*Everyone* is singular.' },
+          { q: 'The police ~~is~~ here.', a: 'The police **are** here.', why: '*The police* is always plural.' },
+          { q: 'There ~~is~~ two cats in the garden.', a: 'There **are** two cats in the garden.', why: 'After *there*, look at the noun: *two cats*.' }] },
+      { type: 'note', tone: 'tip', title: 'There is / there are', text: 'Look at the noun **after** the verb. *There **is** a problem.* / *There **are** two problems.*' },
 
-      { type: 'exercises', anchor: 'xl-more', kicker: 'Step 3 · Practise', title: 'Now try some new sentences', intro: 'Use the rules from Step 2.',
+      { type: 'exercises', anchor: 'xl-more', kicker: 'Step 4 · Practise', title: 'Now try some new sentences', intro: 'Use the rules from Steps 2 and 3.',
         items: [
           { id: 'ieb2w7d1-e2', title: 'Choose the verb', kind: 'Multiple choice',
             blocks: [{ type: 'ieChoice', id: 'ieb2w7d1-e2-q1', from: 1, instruction: 'Choose the correct verb.',
