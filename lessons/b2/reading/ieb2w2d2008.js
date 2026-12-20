@@ -9,7 +9,7 @@ window.DEC15_LESSON = {
   title: 'Cambridge IELTS 20 · Test 4',
   duration: 'About 60 minutes',
   journey: 'A full Academic Reading test from Cambridge IELTS 20: three passages and 40 questions. The life and work of the American painter Georgia O’Keeffe, how places around the world are adapting to climate change, and a new role for livestock guard dogs.',
-  finish: { title: 'Next', text: 'Practice tests' },
+  finish: { title: 'Next', text: 'Test 9' },
   sections: [{
     id: 'test', number: '01', minutes: 60, tone: 'blue', art: 'reading',
     title: 'Questions 1–40', subtitle: 'Academic · three passages · 40 questions',

@@ -1158,7 +1158,7 @@ function sectionPage(w, secId, grpId) {
         <span class="tl-parts">${(g.chips || ['Part 1', 'Part 2', 'Part 3', 'Part 4']).map(k => `<i>${esc(k)}</i>`).join('')}</span></span>${go}`;
       return `<li class="${done ? 'is-done' : ''}${now ? ' is-now' : ''}" style="--dc:${w?.color || '#2b67d1'}"><a href="#/${d.id}" aria-label="Test ${n}: ${esc(d.book || d.title)}${done ? ', done' : ''}">${inner}</a></li>`; }).join('');
     const range = soon.length ? (soon.length === 1 ? `Test ${soon[0].n}` : `Tests ${soon[0].n}–${soon[soon.length - 1].n}`) : '';
-    body += `${ready.length ? `<ol class="ll-list tl-list">${rows}</ol>` : ''}${range ? `<p class="tl-soon" style="--dc:${w?.color || '#2b67d1'}"><span aria-hidden="true">${icon('clock')}</span>${esc(range)}: coming soon</p>` : ''}`;
+    body += `${ready.length ? `<ol class="ll-list tl-list${ready.length > 4 ? ' is-pairs' : ''}">${rows}</ol>` : ''}${range ? `<p class="tl-soon" style="--dc:${w?.color || '#2b67d1'}"><span aria-hidden="true">${icon('clock')}</span>${esc(range)}: coming soon</p>` : ''}`;
   } else {   // Practise: choose a part (one card each), then its exercises as a list (or a grid, the student's choice)
     const g = sec.groups.find(x => x.id === grpId) || sec.groups.find(x => x.id === lsGet(remember + '-grp', '')) || sec.groups[0]; lsSet(remember + '-grp', g.id);
     const pic = x => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PI[x.icon || x.id] || '<path d="M5 12h14"/>'}</svg>`;
@@ -2637,7 +2637,7 @@ document.addEventListener('change', e => {
   if (forms && forms.onChange(t)) return;
   if (guide && guide.onChange(t, () => rerender())) return;
   if (t.matches?.('[data-ws-lesson]')) { if (t.value && t.value !== lesson.id) location.hash = '#/' + t.value + '/notebook'; return; }
-  if (t.matches?.('[data-sheet-done]')) { lesson.sections.forEach(x => x.activities.forEach(a => { state.done[a.id] = t.checked; })); save(); if (t.checked) window.IELTSFrame?.win(); rerender(); if (t.checked && !milestone(document.querySelector('[data-sheet-done]'))) { const w = lesson.learn ? 'Lesson' : 'Exercise'; toast(ME() ? `${w} finished. Well done, ${ME()}!` : `${w} finished. Nice work.`); } return; }
+  if (t.matches?.('[data-sheet-done]')) { lesson.sections.forEach(x => x.activities.forEach(a => { state.done[a.id] = t.checked; })); save(); if (t.checked) window.IELTSFrame?.win(); rerender(); if (t.checked && !milestone(document.querySelector('[data-sheet-done]'))) { const w = lesson.learn ? 'Lesson' : 'Exercise'; toast(ME() ? `${w} finished. Well done, ${ME()}!` : `${w} finished. Nice work.`); play?.confetti?.(document.querySelector('[data-sheet-done]')); } return; }   /* and a small burst of the season's petals */
   if (t.dataset.done) {
     state.done[t.dataset.done] = t.checked; save(); if (t.checked) window.IELTSFrame?.win(); rerender(); clearTimeout(klass?._ct); if (klass) klass._ct = setTimeout(() => klass.loadCounts(), 4000);
     if (t.checked) {
@@ -2656,6 +2656,7 @@ document.addEventListener('click', e => {
   if (d.skFilter !== undefined) { const box = t.closest('.sk-panel'), k = d.skFilter;   // show only the exercises with one type of question
     box.querySelectorAll('[data-sk-filter]').forEach(b => { const on = b === t; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
     box.querySelectorAll('.sk-list > li, .ex-grid > li').forEach(li => { li.hidden = !!k && !(li.dataset.cats || '').split(' ').includes(k); });
+    box.querySelectorAll('.sk-list.is-cols').forEach(ol => ol.style.setProperty('--rows', Math.max(1, Math.ceil(ol.querySelectorAll(':scope > li:not([hidden])').length / 2))));   // two columns stay balanced
     box.classList.toggle('is-filtered', !!k); box.dataset.filter = k; return; }
   if (play && play.onClick(t, d)) return;
   if (kit && kit.onClick(t, d)) return;
@@ -2843,7 +2844,11 @@ window.addEventListener('hashchange', () => { const a = lastHash.match(/^#\/skil
   const same = a && b && a[1] === b[1] && a[2] === b[2], y = window.scrollY;   // another part or type in the same section: stay where you are
   const picked = same && !!document.querySelector('.sk-pk.is-open');   // a phone chose a type from the open menu
   const skill = a && b && a[1] === b[1];   // Learn, Practise or Test of the same skill: stay where you are, with the tabs in view
-  render(); if (same || skill) window.scrollTo(0, y); else window.scrollTo(0, 0);
+  /* a new page (not another tab of the same skill, which slides on its own): the old page dissolves into the new one,
+     while the side panel and the top bar stay where they are (css/atelier.css "page transitions") */
+  const swap = () => { render(); if (same || skill) window.scrollTo(0, y); else window.scrollTo(0, 0); };
+  if (!skill && document.startViewTransition && !calm() && !document.hidden) { document.documentElement.classList.add('vt-on'); const vt = document.startViewTransition(swap); vt.finished.finally(() => document.documentElement.classList.remove('vt-on')); }
+  else swap();
   if (skill && !same) { const nav = document.querySelector('.sk-tabs'), top = nav ? nav.getBoundingClientRect().top : 0; if (top < 64) window.scrollTo(0, Math.max(0, window.scrollY + top - 84)); }
   if (picked) { const pk = document.querySelector('.sk-pk'); if (pk) window.scrollTo(0, window.scrollY + pk.getBoundingClientRect().top - 124); }   // the menu folds up: show the button and its exercises
   $('#main').focus({ preventScroll: true }); });

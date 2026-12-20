@@ -77,12 +77,12 @@ window.DEC15_COURSE = {
         { id: 'learn', title: 'Learn', icon: 'book', blurb: 'Strategy lessons: how the test works and how to approach each part. Start here, in order.', groups: [
           { id: 'learn', title: 'Strategy lessons', base: 0, size: 5, map: true, slots: ['Listening overview', 'Part 1: everyday conversation', 'Part 2: everyday monologue', 'Part 3: academic discussion', 'Part 4: academic lecture'] }] },
         { id: 'practise', title: 'Practise', icon: 'target', blurb: 'Short exercises, one part of the test at a time. Choose a part, then an exercise.', groups: [
-          { id: 'part1', qs: 'Questions 1–10', title: 'Part 1', by: 'By part', sub: 'A conversation in an everyday context', base: 100, size: 25 },
-          { id: 'part2', qs: 'Questions 11–20', title: 'Part 2', by: 'By part', sub: 'A monologue in an everyday context', base: 200, size: 25 },
-          { id: 'part3', qs: 'Questions 21–30', title: 'Part 3', by: 'By part', sub: 'A discussion in an educational context', base: 300, size: 25 },
-          { id: 'part4', qs: 'Questions 31–40', title: 'Part 4', by: 'By part', sub: 'A lecture on an academic subject', base: 400, size: 25 }] },
+          { id: 'part1', qs: 'Questions 1–10', title: 'Part 1', by: 'By part', sub: 'A conversation in an everyday context', base: 100, size: 25, cols: 2 },
+          { id: 'part2', qs: 'Questions 11–20', title: 'Part 2', by: 'By part', sub: 'A monologue in an everyday context', base: 200, size: 25, cols: 2 },
+          { id: 'part3', qs: 'Questions 21–30', title: 'Part 3', by: 'By part', sub: 'A discussion in an educational context', base: 300, size: 25, cols: 2 },
+          { id: 'part4', qs: 'Questions 31–40', title: 'Part 4', by: 'By part', sub: 'A lecture on an academic subject', base: 400, size: 25, cols: 2 }] },
         { id: 'test', title: 'Test', icon: 'clock', blurb: 'Full practice tests: all four parts, 40 questions, about 30 minutes, under test conditions.', groups: [
-          { id: 'tests', title: 'Practice tests', base: 2000, size: 10, test: true, meta: '4 parts · 40 questions · about 30 minutes', chips: ['Part 1', 'Part 2', 'Part 3', 'Part 4', 'Key & scripts'] }] }
+          { id: 'tests', title: 'Practice tests', base: 2000, size: 12, test: true, meta: '4 parts · 40 questions · about 30 minutes', chips: ['Part 1', 'Part 2', 'Part 3', 'Part 4', 'Key & scripts'] }] }
       ],
       days: [
         { id: 'ieb2w1d1', day: 1, status: 'ready', title: 'Listening overview', sub: 'Two videos, the four parts, the day of the test and the marking', art: 'listening', parts: ['Lesson 1'], stages: ['learn'], tones: ['teal'], scripts: ['lessons/b2/listening/ieb2w1d1.js'] },
@@ -198,6 +198,10 @@ window.DEC15_COURSE = {
         { id: 'ieb2w1d2006', day: 2006, status: 'ready', title: 'Cambridge IELTS 20 · Test 2', book: 'Cambridge IELTS 20', sub: '4 parts · 40 questions · about 30 minutes', art: 'listening', parts: ['Test 6'], stages: ['test'], tones: ['teal'], scripts: ['lessons/b2/listening/ieb2w1d2006.js'] },
         { id: 'ieb2w1d2007', day: 2007, status: 'ready', title: 'Cambridge IELTS 20 · Test 3', book: 'Cambridge IELTS 20', sub: '4 parts · 40 questions · about 30 minutes', art: 'listening', parts: ['Test 7'], stages: ['test'], tones: ['teal'], scripts: ['lessons/b2/listening/ieb2w1d2007.js'] },
         { id: 'ieb2w1d2008', day: 2008, status: 'ready', title: 'Cambridge IELTS 20 · Test 4', book: 'Cambridge IELTS 20', sub: '4 parts · 40 questions · about 30 minutes', art: 'listening', parts: ['Test 8'], stages: ['test'], tones: ['teal'], scripts: ['lessons/b2/listening/ieb2w1d2008.js'] },
+        { id: 'ieb2w1d2009', day: 2009, status: 'ready', title: 'Cambridge IELTS 19 · Test 1', book: 'Cambridge IELTS 19', sub: '4 parts · 40 questions · about 30 minutes', art: 'listening', parts: ['Test 9'], stages: ['test'], tones: ['teal'], scripts: ['lessons/b2/listening/ieb2w1d2009.js'] },
+        { id: 'ieb2w1d2010', day: 2010, status: 'ready', title: 'Cambridge IELTS 19 · Test 2', book: 'Cambridge IELTS 19', sub: '4 parts · 40 questions · about 30 minutes', art: 'listening', parts: ['Test 10'], stages: ['test'], tones: ['teal'], scripts: ['lessons/b2/listening/ieb2w1d2010.js'] },
+        { id: 'ieb2w1d2011', day: 2011, status: 'ready', title: 'Cambridge IELTS 19 · Test 3', book: 'Cambridge IELTS 19', sub: '4 parts · 40 questions · about 30 minutes', art: 'listening', parts: ['Test 11'], stages: ['test'], tones: ['teal'], scripts: ['lessons/b2/listening/ieb2w1d2011.js'] },
+        { id: 'ieb2w1d2012', day: 2012, status: 'ready', title: 'Cambridge IELTS 19 · Test 4', book: 'Cambridge IELTS 19', sub: '4 parts · 40 questions · about 30 minutes', art: 'listening', parts: ['Test 12'], stages: ['test'], tones: ['teal'], scripts: ['lessons/b2/listening/ieb2w1d2012.js'] },
       ] },
     { n: 2, theme: 'Reading', color: '#2b67d1', group: 'skills', art: 'reading', short: 'Reading', tag: '3 passages · 60 minutes', tone: 'blue', folder: 'lessons/b2/reading', summary: '',
       /* Learn · Practise · Test, as in Listening. Learn: the teacher's training notes ("Reading", RAD TIME), one lesson per
@@ -220,7 +224,7 @@ window.DEC15_COURSE = {
           { id: 'head', title: 'Paragraph headings', sub: 'Choose a heading for each paragraph', base: 1100, size: 99, open: true, noun: 'Exercise', learn: 'ieb2w2d13' },
           { id: 'mcq', title: 'Multiple choice and pick from a list', sub: 'One answer, or several from a longer list', base: 1200, size: 99, open: true, noun: 'Exercise', learn: 'ieb2w2d14' }] },
         { id: 'test', title: 'Test', icon: 'clock', blurb: 'Full Academic practice tests: three passages, 40 questions, 60 minutes, under test conditions.', groups: [
-          { id: 'tests', title: 'Practice tests', base: 2000, size: 10, test: true, meta: 'Academic · 3 passages · 40 questions · 60 minutes', chips: ['Passage 1', 'Passage 2', 'Passage 3', 'Answer key'] }] }
+          { id: 'tests', title: 'Practice tests', base: 2000, size: 12, test: true, meta: 'Academic · 3 passages · 40 questions · 60 minutes', chips: ['Passage 1', 'Passage 2', 'Passage 3', 'Answer key'] }] }
       ],
       days: [
         { id: 'ieb2w2d1', day: 1, status: 'ready', title: 'Reading overview', sub: 'The test, the scores and how to improve', art: 'reading', parts: ['Lesson 1'], stages: ['learn'], tones: ['blue'], scripts: ['lessons/b2/reading/ieb2w2d1.js'] },
@@ -343,6 +347,10 @@ window.DEC15_COURSE = {
         { id: 'ieb2w2d2006', day: 2006, status: 'ready', title: 'Cambridge IELTS 20 · Test 2', book: 'Cambridge IELTS 20', sub: 'Academic · 3 passages · 40 questions · 60 min', art: 'reading', parts: ['Test 6'], stages: ['test'], tones: ['blue'], scripts: ['lessons/b2/reading/ieb2w2d2006.js'] },
         { id: 'ieb2w2d2007', day: 2007, status: 'ready', title: 'Cambridge IELTS 20 · Test 3', book: 'Cambridge IELTS 20', sub: 'Academic · 3 passages · 40 questions · 60 min', art: 'reading', parts: ['Test 7'], stages: ['test'], tones: ['blue'], scripts: ['lessons/b2/reading/ieb2w2d2007.js'] },
         { id: 'ieb2w2d2008', day: 2008, status: 'ready', title: 'Cambridge IELTS 20 · Test 4', book: 'Cambridge IELTS 20', sub: 'Academic · 3 passages · 40 questions · 60 min', art: 'reading', parts: ['Test 8'], stages: ['test'], tones: ['blue'], scripts: ['lessons/b2/reading/ieb2w2d2008.js'] },
+        { id: 'ieb2w2d2009', day: 2009, status: 'ready', title: 'Cambridge IELTS 19 · Test 1', book: 'Cambridge IELTS 19', sub: 'Academic · 3 passages · 40 questions · 60 min', art: 'reading', parts: ['Test 9'], stages: ['test'], tones: ['blue'], scripts: ['lessons/b2/reading/ieb2w2d2009.js'] },
+        { id: 'ieb2w2d2010', day: 2010, status: 'ready', title: 'Cambridge IELTS 19 · Test 2', book: 'Cambridge IELTS 19', sub: 'Academic · 3 passages · 40 questions · 60 min', art: 'reading', parts: ['Test 10'], stages: ['test'], tones: ['blue'], scripts: ['lessons/b2/reading/ieb2w2d2010.js'] },
+        { id: 'ieb2w2d2011', day: 2011, status: 'ready', title: 'Cambridge IELTS 19 · Test 3', book: 'Cambridge IELTS 19', sub: 'Academic · 3 passages · 40 questions · 60 min', art: 'reading', parts: ['Test 11'], stages: ['test'], tones: ['blue'], scripts: ['lessons/b2/reading/ieb2w2d2011.js'] },
+        { id: 'ieb2w2d2012', day: 2012, status: 'ready', title: 'Cambridge IELTS 19 · Test 4', book: 'Cambridge IELTS 19', sub: 'Academic · 3 passages · 40 questions · 60 min', art: 'reading', parts: ['Test 12'], stages: ['test'], tones: ['blue'], scripts: ['lessons/b2/reading/ieb2w2d2012.js'] },
       ] },
     { n: 3, theme: 'Writing Task 1 (Academic)', color: '#e2552f', group: 'skills', art: 'chart', short: 'Writing Task 1', tag: '150+ words · about 20 minutes', tone: 'clay', folder: 'lessons/b2/writing-task1', summary: '', 
       /* Learn: nine lessons, each with the teacher's video (Google Drive folder 1G34gAQJ3Qc0ghn6vpNfyfXQYTdnmeY37), then

@@ -13,7 +13,7 @@ window.DEC15_LESSON = {
   title: 'Cambridge IELTS 20 · Test 4',
   duration: 'About 30 minutes',
   journey: 'A full Listening test from Cambridge IELTS 20: four parts and 40 questions. Advice on a family visit, a football stadium tour and football history, teaching handwriting to children, and birds of prey around a bird sanctuary in Zambia.',
-  finish: { title: 'Next', text: 'Practice tests' },
+  finish: { title: 'Next', text: 'Test 9' },
   sections: [{
     id: 'test', number: '01', minutes: 30, tone: 'teal', art: 'listening',
     title: 'Questions 1–40', subtitle: 'Four parts · 40 questions',
