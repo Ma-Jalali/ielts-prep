@@ -85,6 +85,12 @@ The first name you give a student on the Students page (`first_name` in `ielts_m
 3. **The weather where the student is:** sun, clouds, rain or snow. It asks the free Open-Meteo service for the weather in the main city of the device's time zone (for example "Tehran" for Asia/Tehran), at most every 45 minutes. It does not ask for the device's location and sends nothing about the student. If the service cannot be reached, there is no weather frame.
 4. **Otherwise nothing.**
 
+The reward frame also appears after any celebration (a perfect exercise, a test at 85% or more) and after a full practice test at Band 6.5 or higher.
+
+**Celebrations** (`js/play.js` confetti) burst as petals in spring, summer flowers, leaves in autumn or snowflakes in winter, with a few gold stars.
+
+**Long lessons scroll faster:** lesson sections off screen are not drawn until they come near (`css/atelier.css`, `content-visibility`). The scroll bar can change length a little the first time you scroll down a long lesson.
+
 To look at one, open the browser console and run `IELTSFrame.preview('blossom')` (or `none`, `moon`, `leaves`, `bunting`, `rainbow`, `daisy`, `laurel`, `sun`, `cloud`, `rain`, `snow`); `IELTSFrame.preview()` goes back to the real one.
 
 **Study-time messages** (`js/studytime.js`): when a student has studied for 30 minutes, 1, 2, 3 and 4 hours in a day, a card with their character appears at the top right for about 9 seconds (it stays while the pointer is on it), for example "Isla, half an hour already. You've got this." Only time on screen counts: the student clicked, typed or scrolled in the last 2 minutes, or a recording is playing. The count starts again every day, and the teacher is not counted. Each milestone has 12 messages, shown in a shuffled order with no repeats until all 12 have been seen. The 3- and 4-hour messages also suggest a break. Edit the messages at the top of `js/studytime.js`. To see a card, open the browser console and run `IELTSStudyTime.preview(60)` (or 30, 120, 180, 240).

@@ -189,3 +189,14 @@ button:has(> .pic-moon) .ch-portrait .ch-eyes { animation: chYawnEyes 9s ease-in
 .xs-tw { animation: xsTw 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes xsTw { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.55) rotate(20deg); opacity: .55; } }
 @media (prefers-reduced-motion: reduce) { .xs-tw { animation: none; } }
+
+/* ───────── celebrations: petals, leaves or snowflakes of the season, with gold sparkles (js/play.js confetti) ───────── */
+.confetti i { width: 11px; height: 11px; border-radius: 80% 0 80% 0; box-shadow: inset -1px -1px 0 rgba(24, 33, 63, .08); will-change: transform, opacity; }
+.confetti i:nth-child(3n) { width: 9px; height: 13px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; }
+.confetti.cf-winter i { border-radius: 50%; width: 8px; height: 8px; box-shadow: 0 0 0 1.5px #b9cbe6; }
+.confetti.cf-autumn i { border-radius: 0 80% 0 80%; }
+.confetti i.cf-spark { width: 13px; height: 13px; border-radius: 0; box-shadow: none; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+
+/* ───────── long lessons: sections off screen are not drawn until they come near (much smoother scrolling) ───────── */
+html[data-course="ielts"] #main :is(section.xl-band:not(.is-facts), section.xs-end) { content-visibility: auto; contain-intrinsic-size: auto 560px; }
+@media print { html[data-course="ielts"] #main :is(section.xl-band, section.xs-end) { content-visibility: visible; } }

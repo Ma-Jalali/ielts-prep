@@ -35,8 +35,11 @@ window.createDEC15Play = function ({ getState, save, rerender, esc, strip, icon,
     if (reduce()) return;
     const r = (from?.querySelector?.('.quiz-bar') || from)?.getBoundingClientRect?.() || { left: innerWidth / 2, top: innerHeight / 3, width: 0 }, box = document.createElement('div');
     box.className = 'confetti'; box.setAttribute('aria-hidden', 'true');
-    const colors = ['#e3a843', '#2b776e', '#b0512a', '#3a58a0', '#7a4a8c', '#6fbf8b'];
-    for (let k = 0; k < 46; k++) { const i = document.createElement('i'); i.style.cssText = `left:${r.left + r.width / 2}px;top:${Math.max(40, r.top)}px;background:${colors[k % 6]};--dx:${(Math.random() - .5) * 520}px;--dy:${-140 - Math.random() * 260}px;--r:${Math.random() * 720 - 360}deg;animation-delay:${Math.random() * 90}ms`; box.appendChild(i); }
+    /* petals, leaves or snowflakes of the season outside, with a few gold sparkles (css/atelier.css "celebrations") */
+    const season = window.IELTSSeasonNow ? window.IELTSSeasonNow() : 'spring';
+    const colors = { spring: ['#f7b3c8', '#f28bab', '#fde0ea', '#ffffff'], summer: ['#f6c453', '#ef6f5b', '#ffffff', '#8cc272'], autumn: ['#dc7a30', '#eeb04a', '#b8532a', '#f5cb6c'], winter: ['#ffffff', '#dfe9f7', '#c9daf0', '#ffffff'] }[season] || ['#e3a843', '#2b776e'];
+    box.classList.add('cf-' + season); window.IELTSFrame?.win();   // doing well: the portrait gets today's reward frame
+    for (let k = 0; k < 46; k++) { const i = document.createElement('i'); if (k % 7 === 0) i.className = 'cf-spark'; i.style.cssText = `left:${r.left + r.width / 2}px;top:${Math.max(40, r.top)}px;background:${k % 7 === 0 ? '#f0b84e' : colors[k % colors.length]};--dx:${(Math.random() - .5) * 520}px;--dy:${-140 - Math.random() * 260}px;--r:${Math.random() * 720 - 360}deg;animation-delay:${Math.random() * 90}ms`; box.appendChild(i); }
     document.body.appendChild(box); setTimeout(() => box.remove(), 1700);
   }
 

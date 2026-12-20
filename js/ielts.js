@@ -355,6 +355,7 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
       const r = bs.reduce((s, x) => s + counts(x)[0], 0), n = bs.reduce((s, x) => s + counts(x)[1], 0), ex = findBlock(d.ieCheckAll);
       const line = `${r} / ${n} correct · Band ${bandOf(ex, r).toFixed(1)}`, nth = ME() ? firstTests(d.ieCheckAll) : 0;
       toast(!ME() ? line : nth === 1 ? `${ME()}, that is your first full practice test! ${line}` : nth === 5 || nth === 10 ? `${nth} full practice tests, ${ME()}! ${line}` : `${ME()}, ${line}`);
+      if (bandOf(ex, r) >= 6.5) window.IELTSFrame?.win();   // a good test: the portrait gets today's reward frame
       if (nth === 1 || nth === 5 || nth === 10) confetti?.(document.getElementById('ix-' + d.ieCheckAll)); else if (r / n >= .85) confetti?.(document.getElementById('ix-' + d.ieCheckAll)); return true; }
     if (d.ieCheckPart) { const ex = findBlock(d.ieCheckPart), tb = ex && ex.tabs[Number(d.i)]; if (!tb) return true; const qs = qBlocks(tb);
       qs.forEach(x => { st().checked[x.id] = true; }); save(); rerender();
