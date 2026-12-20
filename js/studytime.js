@@ -123,6 +123,9 @@
     let st = get(k, null); if (!st || st.day !== today()) st = { day: today(), ms: 0, shown: [], last: now };
     if (now - lastAct < IDLE || playing()) st.ms += Math.max(0, Math.min(now - (st.last || now), STEP * 2));   // a sleeping laptop does not count
     st.last = now;
+    /* a log of every day's study time, kept for the year in review (js/yearreview.js): { since: '2026-12-20', days: { '2026-12-20': ms } } */
+    const t = new Date(), iso = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`, lk = 'ielts-study-log:' + m.id;
+    const log = get(lk, null) || { since: iso, days: {} }; if (log.days[iso] !== st.ms) { log.days[iso] = st.ms; put(lk, log); }
     const due = MILES.filter(x => st.ms >= x * 60000 && !st.shown.includes(x));
     if (due.length) { st.shown.push(...due); put(k, st); const top = due[due.length - 1]; show(top, pick(top, m), m); return; }   // only the highest, if several are due at once
     put(k, st);
