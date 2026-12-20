@@ -8,7 +8,7 @@
    racing from Sydney to Hobart) with Aussie words and what they mean. Replaces js/campus.js when it is loaded. */
 (function () {
   const OZ = () => window.IELTSOz;
-  /* the map: longitude / latitude to the picture (viewBox 0 -64 1200 684) */
+  /* the map: longitude / latitude to the picture (viewBox 0 -50 1200 616) */
   const X = lon => 200 + (lon - 112) * 19, Y = lat => -40 + (-lat - 10) * 16.5;
   const f = v => +(+v).toFixed(1), P = ([lo, la]) => [f(X(lo)), f(Y(la))];
   /* a smooth closed (or open) line through the points */
@@ -31,12 +31,12 @@
   /* where each city is, its state, its round window (centre in the picture) and the part of its painting the window shows */
   const CITIES = {
     sydney: { at: [151.21, -33.87], st: 'NSW', win: [1110, 300], crop: [70, 14, 190, 190], tag: ['r', 0] },
-    melbourne: { at: [144.96, -37.81], st: 'VIC', win: [740, 518], crop: [50, 14, 190, 190], tag: ['l', 44] },
+    melbourne: { at: [144.96, -37.81], st: 'VIC', win: [740, 476], crop: [50, 14, 190, 190], tag: ['l', 44] },
     brisbane: { at: [153.03, -27.47], st: 'QLD', win: [1110, 132], crop: [100, 14, 210, 210], tag: ['l', 0] },
     perth: { at: [115.86, -31.95], st: 'WA', win: [102, 292], crop: [240, 14, 190, 190], tag: ['r', -50] },
-    adelaide: { at: [138.6, -34.93], st: 'SA', win: [540, 488], crop: [340, 14, 210, 210], tag: ['l', 16] },
-    hobart: { at: [147.33, -42.88], st: 'TAS', win: [960, 518], crop: [130, 14, 210, 210], tag: ['r', 0] },
-    canberra: { at: [149.13, -35.28], st: 'ACT', win: [1112, 478], crop: [390, 14, 190, 190], tag: ['r', 52] } };
+    adelaide: { at: [138.6, -34.93], st: 'SA', win: [540, 476], crop: [340, 14, 210, 210], tag: ['l', 16] },
+    hobart: { at: [147.33, -42.88], st: 'TAS', win: [960, 476], crop: [130, 14, 210, 210], tag: ['r', 0] },
+    canberra: { at: [149.13, -35.28], st: 'ACT', win: [1112, 474], crop: [390, 14, 190, 190], tag: ['r', 52] } };
   const R = 54;   // the round windows' radius
 
   /* the city paintings for the windows: drawn once per city and time of day, then kept as pictures */
@@ -102,21 +102,21 @@
       return `${town ? `<circle cx="${x}" cy="${y}" r="2.400" fill="${NIGHT ? '#ffd778' : '#fffaf0'}" stroke="${ink}" stroke-width="1"/>${NIGHT ? `<circle cx="${x}" cy="${y}" r="7" fill="#ffd778" opacity=".25"/>` : ''}` : ''}
         <text x="${x + (town && !below ? dx : 0)}" y="${y + (below ? 13 : town ? 3.400 : 0)}" text-anchor="${town && !below ? (left ? 'end' : 'start') : 'middle'}" font-family="${town ? 'Manrope, sans-serif' : 'Fraunces, Georgia, serif'}" font-size="${town ? 9 : 8.600}" font-weight="${town ? 800 : 500}" ${town ? '' : 'font-style="italic"'} fill="${NIGHT ? '#e3e9ff' : ink}" fill-opacity="${town ? .75 : .55}" stroke="${NIGHT ? '#1c2a66' : '#fffaf0'}" stroke-width="2.400" stroke-opacity=".55" paint-order="stroke">${n}</text>`; }).join('');
     const sea = (x, y, t, k = 12) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="${k}" letter-spacing="2" fill="${NIGHT ? '#cfe0ff' : '#2d5d8a'}" fill-opacity="${NIGHT ? .45 : .55}">${t}</text>`;
-    const seas = sea(170, 470, 'Indian Ocean', 16) + sea(430, -30, 'Timor Sea') + sea(650, -50, 'Arafura Sea') + sea(905, 30, 'Coral Sea', 14) + sea(1000, 432, 'Tasman Sea', 13) + sea(330, 600, 'Southern Ocean', 16) + sea(560, 348, 'Great Australian Bight', 10) + sea(870, 465, 'Bass Strait', 8.600)
+    const seas = sea(170, 470, 'Indian Ocean', 16) + sea(430, -30, 'Timor Sea') + sea(650, -34, 'Arafura Sea') + sea(905, 30, 'Coral Sea', 14) + sea(1000, 432, 'Tasman Sea', 13) + sea(300, 540, 'Southern Ocean', 16) + sea(560, 348, 'Great Australian Bight', 10) + sea(870, 465, 'Bass Strait', 8.600)
       + `<text x="${X(150.4) + 18}" y="${Y(-18.6)}" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="9" fill="${NIGHT ? '#bff0ec' : '#1f7f7a'}" fill-opacity=".8" transform="rotate(48 ${X(150.4) + 18} ${Y(-18.6)})">Great Barrier Reef</text>`;
     /* a compass rose */
-    const compass = T(56, 560, `<circle r="26" fill="#fffaf0" fill-opacity=".55" stroke="${ink}" stroke-opacity=".25"/><path d="M0-24 5 0 0 24-5 0z" fill="${ink}" fill-opacity=".75"/><path d="M-24 0 0 5 24 0 0-5z" fill="${ink}" fill-opacity=".35"/><path d="M0-24 5 0H-5z" fill="#d6283c"/><circle r="2.400" fill="#fffaf0"/>
+    const compass = T(52, 508, `<circle r="26" fill="#fffaf0" fill-opacity=".55" stroke="${ink}" stroke-opacity=".25"/><path d="M0-24 5 0 0 24-5 0z" fill="${ink}" fill-opacity=".75"/><path d="M-24 0 0 5 24 0 0-5z" fill="${ink}" fill-opacity=".35"/><path d="M0-24 5 0H-5z" fill="#d6283c"/><circle r="2.400" fill="#fffaf0"/>
       <text y="-30" text-anchor="middle" font-family="Outfit, Manrope, sans-serif" font-size="10" font-weight="800" fill="${ink}" fill-opacity=".7">N</text>`);
-    const back = `<svg class="cp-back" viewBox="0 -64 1200 684" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    const back = `<svg class="cp-back" viewBox="0 -50 1200 616" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="ozm-sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${SEA[0]}"/><stop offset=".55" stop-color="${SEA[1]}"/><stop offset="1" stop-color="${SEA[2]}"/></linearGradient>
         <radialGradient id="ozm-red" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${dim('#d9784a')}" stop-opacity=".55"/><stop offset=".6" stop-color="${dim('#e09460')}" stop-opacity=".25"/><stop offset="1" stop-color="#e09460" stop-opacity="0"/></radialGradient>
         <clipPath id="ozm-land"><path d="${land}"/></clipPath>
-        <filter id="ozm-paint" filterUnits="userSpaceOnUse" x="0" y="-64" width="1200" height="684"><feTurbulence type="fractalNoise" baseFrequency=".02 .03" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
-        <filter id="ozm-grain" filterUnits="userSpaceOnUse" x="0" y="-64" width="1200" height="684"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="5"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .16  0 0 0 0 .22  0 0 0 .9 -.42"/></filter>
-        <filter id="ozm-wash" filterUnits="userSpaceOnUse" x="0" y="-64" width="1200" height="684"><feTurbulence type="fractalNoise" baseFrequency=".009 .016" numOctaves="3" seed="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.5 -.62"/></filter>
+        <filter id="ozm-paint" filterUnits="userSpaceOnUse" x="0" y="-50" width="1200" height="616"><feTurbulence type="fractalNoise" baseFrequency=".02 .03" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        <filter id="ozm-grain" filterUnits="userSpaceOnUse" x="0" y="-50" width="1200" height="616"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="5"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .16  0 0 0 0 .22  0 0 0 .9 -.42"/></filter>
+        <filter id="ozm-wash" filterUnits="userSpaceOnUse" x="0" y="-50" width="1200" height="616"><feTurbulence type="fractalNoise" baseFrequency=".009 .016" numOctaves="3" seed="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.5 -.62"/></filter>
       </defs>
-      <rect y="-64" width="1200" height="684" fill="url(#ozm-sea)"/>${waves}
+      <rect y="-50" width="1200" height="616" fill="url(#ozm-sea)"/>${waves}
       <g filter="url(#ozm-paint)">
         <path d="${land}" fill="none" stroke="${NIGHT ? '#33508f' : '#cfe8f6'}" stroke-width="16" stroke-linejoin="round" opacity=".8"/><path d="${land}" fill="none" stroke="${NIGHT ? '#3d5d9e' : '#e6f4fa'}" stroke-width="7" stroke-linejoin="round"/>
         ${reef}${islands}
@@ -125,9 +125,9 @@
         ${dunes}${spinifex}${lake([137.3, -28.4], 14, 7)}${lake([136.2, -31], 7, 3.400)}${lake([139.6, -29.4], 4, 2.600)}${murray}${mountains}${rainforest}
         <path d="${land}" fill="none" stroke="#fffaf0" stroke-width="2.400" stroke-linejoin="round"/>${borders}
       </g>
-      ${stateNames}${seas}${stuart}${eyre}${rail}${placeNames}${compass}
+      ${stateNames}${seas}${eyre}${rail}${placeNames}${compass}
       
-      <rect y="-64" width="1200" height="684" filter="url(#ozm-wash)" opacity="${NIGHT ? .1 : .28}"/><rect y="-64" width="1200" height="684" filter="url(#ozm-grain)" opacity="${NIGHT ? .45 : .3}"/>
+      <rect y="-50" width="1200" height="616" filter="url(#ozm-wash)" opacity="${NIGHT ? .1 : .28}"/><rect y="-50" width="1200" height="616" filter="url(#ozm-grain)" opacity="${NIGHT ? .45 : .3}"/>
     </svg>`;
 
     /* ── speech bubbles in Australian English, with the meaning underneath ── */
@@ -171,8 +171,6 @@
 
     /* ── the cities: a pin, a line to the round window, the window's frame and its ribbon ── */
     const ULURU = at(131.04, -25.34);
-    const routes = Object.entries(CITIES).filter(([cty]) => by(cityArt[cty])).map(([, o]) => { const [x, y] = Pt(o.at), mx = (ULURU[0] + x) / 2, my = (ULURU[1] + y) / 2 - 40;
-      return `<path d="M${ULURU[0]} ${ULURU[1] - 10}Q${f(mx)} ${f(my)} ${x} ${y}" stroke="${NIGHT ? '#ffe9b0' : '#fffaf0'}" stroke-width="2.400" stroke-dasharray="1 6" stroke-linecap="round" fill="none" opacity=".9"/>`; }).join('');
     const ABBR = { NSW: 'New South Wales', VIC: 'Victoria', QLD: 'Queensland', WA: 'Western Australia', SA: 'South Australia', TAS: 'Tasmania', ACT: 'Australian Capital Territory' };
     /* on a phone the windows would be too small to read: the map fits the screen and each pin gets a pill with the part and the city */
     const phoneTag = (px, py, o, t, nm, col) => { const sub = `${nm.toUpperCase()} · ${o.st}`, tw = Math.max(t.length * 18.500, sub.length * 14.500) + 28, [dir, oy] = o.tag || ['r', 0];
@@ -185,15 +183,15 @@
       const dx = cx - px, dy = cy - py, L = Math.hypot(dx, dy), ex = cx - dx / L * (R + 4), ey = cy - dy / L * (R + 4);
       const rw = Math.max(t.length * 8.400, (nm + ' · ' + o.st).length * 6.200, sub.length * 5) + 30;
       return `<a class="cp-place ozm-place" href="#/skill/${w.n}" aria-label="${esc(w.theme)} in ${esc(nm)}, ${esc(ABBR[o.st])}: ${esc(sub)}">
-        <path class="ozm-win" d="M${px} ${py}L${f(ex)} ${f(ey)}" stroke="${col}" stroke-width="2" stroke-dasharray="4 3" opacity=".9"/>
+        <path class="ozm-win" d="M${px} ${py}L${f(ex)} ${f(ey)}" stroke="${col}" stroke-width="1.600" stroke-linecap="round" opacity=".55"/><circle class="ozm-win" cx="${f(ex)}" cy="${f(ey)}" r="2.600" fill="${col}"/>
         <g transform="translate(${px} ${py})"><circle r="9" fill="${col}" opacity=".22"/><path d="M0 0c-4-5-6-8-6-11a6 6 0 0 1 12 0c0 3-2 6-6 11z" fill="${col}" stroke="#fff" stroke-width="1.400"/><circle cy="-11" r="2.200" fill="#fff"/></g>
-        <g class="cp-lift ozm-win" transform="translate(${cx} ${cy})">
+        <g class="ozm-win" transform="translate(${cx} ${cy})"><g class="cp-lift">
           <circle r="${R + 5}" fill="${ink}" opacity=".16" transform="translate(0 4)"/><circle r="${R}" fill="transparent" stroke="#fffaf0" stroke-width="7"/><circle r="${R + 3.600}" fill="none" stroke="${col}" stroke-width="2.600"/>
           <g transform="translate(0 ${R - 6})"><path d="M${f(-rw / 2 - 8)} 4h10v30h-10l4-15z" fill="${mix(col, '#000000', .25)}"/><path d="M${f(rw / 2 + 8)} 4h-10v30h10l-4-15z" fill="${mix(col, '#000000', .25)}"/>
             <rect x="${f(-rw / 2)}" y="-4" width="${f(rw)}" height="44" rx="6" fill="${col}"/><rect x="${f(-rw / 2 + 3)}" y="-1" width="${f(rw - 6)}" height="38" rx="4" fill="none" stroke="#fff" stroke-opacity=".35" stroke-dasharray="2 3"/>
             <text y="11" text-anchor="middle" font-family="Outfit, Manrope, sans-serif" font-size="13" font-weight="800" fill="#fff">${esc(t)}</text>
             <text y="23.200" text-anchor="middle" font-family="Manrope, sans-serif" font-size="8.400" font-weight="800" letter-spacing=".5" fill="#fff" fill-opacity=".92">${esc(nm.toUpperCase())} · ${o.st}</text><text y="34" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="8.400" fill="#fff" fill-opacity=".9">${esc(sub)}</text></g>
-        </g></a>`; }).join('');
+        </g></g></a>`; }).join('');
     const tags = Object.entries(CITIES).map(([cty, o]) => { const w = by(cityArt[cty]); if (!w) return ''; const [px, py] = Pt(o.at);
       return `<a href="#/skill/${w.n}" tabindex="-1" aria-hidden="true">${phoneTag(px, py, o, w.short || w.theme, (NAMES[cty] || [cty])[0], w.color || '#0e8a8f')}</a>`; }).join('');
     const uluru = T(ULURU[0], ULURU[1], `<ellipse cy="2" rx="34" ry="6" fill="${ink}" opacity=".14"/><path d="M-30 2c2-10 8-17 18-19 10-2 20-1 26 4 5 4 8 9 9 15z" fill="${dim('#c8562f')}"/><path d="M-22-6c8-6 20-7 30-3M-16-12c6-2 12-2 18 0M-26-2c10-2 24-2 34 0" stroke="${dim('#a8401f')}" stroke-width="1" fill="none"/><path d="M10-14c4 3 8 8 10 14l3 2H12c0-6-1-11-2-16z" fill="${dim('#a8401f')}" opacity=".5"/>
@@ -207,9 +205,9 @@
         <circle cx="1040" cy="-8" r="70" fill="#dfe6ff" opacity=".1"/><path d="M1052-28a24 24 0 1 0 12 40 19 19 0 0 1-12-40z" fill="#f4f1dc"/>
         ${Object.values(CITIES).map(o => { const [x, y] = Pt(o.at); return `<circle cx="${x}" cy="${y}" r="16" fill="#ffd778" opacity=".22"/>`; }).join('')}`
       : `<circle cx="1040" cy="-10" r="80" fill="#ffe6a8" opacity="${MORN ? .5 : .35}"/><circle cx="1040" cy="-10" r="26" fill="${MORN ? '#ffbf78' : '#ffd88a'}"/><circle cx="1032" cy="-18" r="8" fill="#fff" opacity=".35"/>`;
-    const pos = (x, y, w) => `left:${(x / 12).toFixed(2)}%;top:${((y + 64) / 6.84).toFixed(2)}%;width:${(w / 12).toFixed(2)}%`;
+    const pos = (x, y, w) => `left:${(x / 12).toFixed(2)}%;top:${((y + 50) / 6.16).toFixed(2)}%;width:${(w / 12).toFixed(2)}%`;
     const cloudF = (x, y, k, i) => `<div class="cp-f cp-cloudf" style="${pos(x - 36 * k, y - 16 * k, 72 * k)};animation-duration:${40 + i * 9}s;animation-delay:-${i * 7}s"><svg viewBox="-36 -16 72 24"><path d="M-34 6a12 12 0 0 1 12-14 18 18 0 0 1 33-5 13 13 0 0 1 21 9 9 9 0 0 1 2 10z" fill="${NIGHT ? '#39457f' : '#fff'}" fill-opacity=".92"/><path d="M-22-6a13 13 0 0 1 12-9" stroke="#fff" stroke-opacity="${NIGHT ? .2 : .9}" stroke-width="2.200" fill="none" stroke-linecap="round"/></svg></div>`;
-    const who = window.IELTS_GATE?.firstName || '', BK = 1.3, RL = Math.max(84, Math.round((who.trim() ? 'for ' + who.trim().slice(0, 22) : 'your road to Band 7').length * 7.4 + 34)), BW = 30 + 6 + RL + 30;
+    const who = window.IELTS_GATE?.firstName || '', BK = 1.3, RL = window.IELTSBalloon && window.IELTSBalloon.ribbon ? window.IELTSBalloon.ribbon(who) : 120, BW = 30 + 6 + RL + 30;
     /* what travels a long way moves as small HTML layers (css/atelier.css "the map of Australia"), measured in cqw */
     const u = v => (v / 12).toFixed(2) + 'cqw';
     const arc = (a, b, c2, n = 24) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n, x = (1 - t) ** 2 * a[0] + 2 * (1 - t) * t * c2[0] + t * t * b[0], y = (1 - t) ** 2 * a[1] + 2 * (1 - t) * t * c2[1] + t * t * b[1];
@@ -237,11 +235,11 @@
       return `<img class="ozm-pic" alt="" aria-hidden="true" data-city="${cty}" data-art="${art}" data-phase="${PH}" style="${pos(cx - R, cy - R, R * 2)}">`; }).join('');
     setTimeout(fillPictures, 60);
 
-    const under = `<svg class="cp-under" viewBox="0 -64 1200 684" preserveAspectRatio="none" aria-hidden="true" focusable="false">${sky}<g pointer-events="none">${!NIGHT ? [[300, 120, 1], [322, 130, .7], [720, 400, .8], [1000, 380, .7]].map(([x, y, k], i) => `<g class="rm-bird" style="animation-delay:-${i * .4}s"><g transform="translate(${x} ${y}) scale(${k * 1.3})"><g class="oz-keep oz-flap" style="animation-delay:-${i * .13}s"><path d="M-8 .6Q-5-3.600-1 0M8 .6Q5-3.600 1 0" stroke="#6b7a95" stroke-width="1.500" fill="none" stroke-linecap="round"/></g></g></g>`).join('') : ''}</g></svg>`;
-    const front = `<svg class="campus-svg cp-front ozm-front" viewBox="0 -64 1200 684" role="group" aria-label="Course map of Australia: ${esc(parts.map(w => { const cty = CITY[w.art]; return cty ? `${w.theme} in ${(NAMES[cty] || [cty])[0]}` : w.theme; }).join(', '))}. Start with any part.">
-      ${routes}${life}${uluru}${places}
+    const under = `<svg class="cp-under" viewBox="0 -50 1200 616" preserveAspectRatio="none" aria-hidden="true" focusable="false">${sky}<g pointer-events="none">${!NIGHT ? [[700, 30, 1], [722, 40, .7], [720, 400, .8], [1000, 380, .7]].map(([x, y, k], i) => `<g class="rm-bird" style="animation-delay:-${i * .4}s"><g transform="translate(${x} ${y}) scale(${k * 1.3})"><g class="oz-keep oz-flap" style="animation-delay:-${i * .13}s"><path d="M-8 .6Q-5-3.600-1 0M8 .6Q5-3.600 1 0" stroke="#6b7a95" stroke-width="1.500" fill="none" stroke-linecap="round"/></g></g></g>`).join('') : ''}</g></svg>`;
+    const front = `<svg class="campus-svg cp-front ozm-front" viewBox="0 -50 1200 616" role="group" aria-label="Course map of Australia: ${esc(parts.map(w => { const cty = CITY[w.art]; return cty ? `${w.theme} in ${(NAMES[cty] || [cty])[0]}` : w.theme; }).join(', '))}. Start with any part.">
+      ${life}${uluru}${places}
       ${NIGHT ? '' : ''}${bubbles}${ugday}
     </svg>`;
-    return `<div class="cp-paint ozm" data-rm>${back}<div class="cp-sky" aria-hidden="true">${SKYF}</div>${under}<div class="ozm-pics" aria-hidden="true">${pics}</div>${front}<div class="cp-snow ozm-movers" aria-hidden="true">${MOVERS}</div><svg class="ozm-tags" viewBox="0 -64 1200 684" aria-hidden="true" focusable="false">${tags}</svg></div>`;
+    return `<div class="cp-paint ozm" data-rm>${back}<div class="cp-sky" aria-hidden="true">${SKYF}</div>${under}<div class="ozm-pics" aria-hidden="true">${pics}</div>${front}<div class="cp-snow ozm-movers" aria-hidden="true">${MOVERS}</div><svg class="ozm-tags" viewBox="0 -50 1200 616" aria-hidden="true" focusable="false">${tags}</svg></div>`;
   };
 })();
