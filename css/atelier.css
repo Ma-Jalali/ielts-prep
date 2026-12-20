@@ -216,3 +216,24 @@ html[data-course="ielts"] #main :is(section.xl-band:not(.is-facts), section.xs-e
 img.rm-back, img.cp-back { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .rm-top { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; overflow: visible; }
 .rm-isle { will-change: transform; }
+
+/* ───────── practice tests in two columns, left to right (Test 1 | Test 2, Test 3 | Test 4 …), when there are more than four ───────── */
+@media (min-width: 981px) {
+  .ll-list.tl-list.is-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; align-items: stretch; }
+  .ll-list.tl-list.is-pairs li > a { padding: 16px 16px 16px 16px; gap: 14px; }
+  .ll-list.tl-list.is-pairs .ll-n { width: 46px; height: 46px; font-size: 1.15rem; }
+  .ll-list.tl-list.is-pairs .ll-tx b { font-size: 1.06rem; }
+  .ll-list.tl-list.is-pairs .ll-tx small { white-space: normal; }
+  .ll-list.tl-list.is-pairs .tl-parts { flex-wrap: wrap; }
+}
+
+/* ───────── page transitions: the old page dissolves into the new one (js/app.js hashchange), side panel and top bar still ───────── */
+@media (min-width: 901px) { html[data-course="ielts"] .sidebar { view-transition-name: side-panel; } }
+html[data-course="ielts"] .masthead { view-transition-name: top-bar; }
+::view-transition-old(root) { animation: vtOut .22s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: vtIn .34s cubic-bezier(0, 0, .2, 1) .06s both; }
+::view-transition-group(side-panel), ::view-transition-group(top-bar) { animation-duration: .2s; }
+@keyframes vtOut { to { opacity: 0; } }
+@keyframes vtIn { from { opacity: 0; } }
+html.vt-on #main.route-in > * { animation: none; }   /* the transition already fades the page in */
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
