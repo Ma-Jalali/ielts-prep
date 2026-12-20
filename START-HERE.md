@@ -98,7 +98,7 @@ Listening is organised in three sections. Rename anything in `lessons/course.js`
 | **Learn** | 6 strategy lessons, in order: Listening overview, Parts 1–4, Skills and strategies. Shown on the road map. | 1–6 |
 | **Practise · By part** | Part 1, Part 2, Part 3, Part 4: 20 exercises each, shown as a grid of numbered tiles | 101–120, 201–220, 301–320, 401–420 |
 | **Practise · By question type** | Multiple choice, Matching, Note completion, Table completion, Diagram completion, Maps: 10 places each, which you can extend up to 99 | 501…, 601…, 701…, 801…, 901…, 1001… |
-| **Test** | 10 full practice tests: 4 parts, 40 questions, about 30 minutes. Tests 1–4 are **Cambridge IELTS 21**, Tests 1–4 | 2001–2010 |
+| **Test** | 10 full practice tests: 4 parts, 40 questions, about 30 minutes. Tests 1–4 are **Cambridge IELTS 21**, Tests 1–4; Tests 5–8 are **Cambridge IELTS 20**, Tests 1–4 | 2001–2010 |
 
 **How students find their way:**
 - The Listening page has three tabs, Learn, Practise and Test, each showing progress. The side panel shows the same three under Listening.
@@ -196,17 +196,17 @@ Built from the teacher's notes "IELTS Speaking Section" and their Part 2 book (a
 - **Test** (the third tab): 20 full speaking tests (`ieb2w5d2001`–`2020`), from Cambridge IELTS 21, 20, 19, 18 and 17: one card per book (groups `cam21`…`cam17`, four days each: `span: 4`), and under it the book's four tests.
 - Practise topics and tests **open in place, as toggles**, like the Writing model answers: the groups' `inline` points at `lessons/b2/speaking/sp-practice-data.js` / `sp-tests-data.js`, which the two scripts write next to the pages. A new book: add `tools/data/sp-tests-NN.js`, add it to the list at the top of `tools/sp-tests.js` (new tests at the end), and add a group with the next base (2020, 2024…). Each page has the real Part 1, 2 and 3 questions with record buttons, and Band 7 sample answers in toggles, all from one candidate per test. Built by `node tools/sp-tests.js` from `tools/data/sp-tests-NN.js`: edit the data, never the pages. Keep the sample answers at B2 level and the ==highlights== few (about one per Part 1 answer, seven in the talk, one or two per Part 3 answer); the script refuses more.
 
-## Cambridge IELTS 21 (Listening and Academic Reading, Tests 1–4)
+## Cambridge IELTS 21 and 20 (Listening and Academic Reading, Tests 1–8)
 
-The four tests of Cambridge IELTS 21 are Listening and Reading Tests 1–4 (lessons `ieb2w1d2001`–`2004` and `ieb2w2d2001`–`2004`). Writing and Speaking are not added. Reading is marked as **Academic**.
+The four tests of Cambridge IELTS 21 are Listening and Reading Tests 1–4 (lessons `ieb2w1d2001`–`2004` and `ieb2w2d2001`–`2004`). The four tests of **Cambridge IELTS 20** come right after them as Tests 5–8 (lessons `ieb2w1d2005`–`2008` and `ieb2w2d2005`–`2008`; their titles say "Cambridge IELTS 20 · Test 1"–"Test 4", as in the book). Their Writing and Speaking are not added here (Speaking has its own tests). Reading is marked as **Academic**.
 
 - Each test is one **ieExam** block (`js/ielts.js`, `css/ielts.css`): a header with the book, the test, a timer and the student's progress, then **tabs**. Listening has five: Part 1–4 and **Answers & scripts**. Reading has four: Passage 1–3 and **Answer key**.
 - Each Listening part uses the same recording player as the exercises (waveform, ±10 seconds, speed, volume, resume; `window.IELTSPlayer` in `js/sheet.js`, controls in `js/player.js`). Each recording sits just above the questions it is for. Each Reading passage shows the passage on the left and the questions on the right.
 - **Check answers per part:** inside a test the question groups have no button of their own; each part (or passage) has one **Check answers** at its foot, on the left, with **Next** on the right (in the last part, Next leads to the answers).
 - The last tab: **Check all answers** marks every part at once and gives the score and band (the Listening or Academic Reading table). The key is hidden until the student opens it or checks. The Listening scripts show where each answer is heard (a numbered marker) and highlight the answer.
-- All 320 answers were checked against the book's key; any form the key accepts (for example "the 13th of January") is marked right. `node tools/check-exam.js <lesson file>` lists a test's 40 answers and checks the numbering.
-- Pictures: `assets/lessons/c21/` (the Test 2 map).
-- **Recordings** stay in Google Drive (folder `1mJfTP-efjVj7USlV2NiKBXlAG8TVh9Fv`) and stream through the `ielts-audio` relay, as in the exercises; nothing is stored in Supabase except each file's id in `public.ielts_audio`. A new or replaced recording needs its id added to that table. Google can block a file it takes for a copyright match ("in violation of our Terms of Service"); then nobody but the owner can open it and the player shows "could not play". Replace the file (a new upload gets a new id) and put the new id in the lesson and in `public.ielts_audio`.
+- All 640 answers were checked against the books' keys; any form the key accepts (for example "the 13th of January") is marked right. `node tools/check-exam.js <lesson file>` lists a test's 40 answers and checks the numbering.
+- Pictures: `assets/lessons/c21/` (the Test 2 map) and `assets/lessons/c20/` (Cambridge 20).
+- **Recordings** stay in Google Drive (Cambridge 21: folder `1mJfTP-efjVj7USlV2NiKBXlAG8TVh9Fv`; Cambridge 20: folder `1L5NhBrJ6qweJPTHIo0V_-OMAvsxp3UI6`, one file per part) and stream through the `ielts-audio` relay, as in the exercises; nothing is stored in Supabase except each file's id in `public.ielts_audio`. A new or replaced recording needs its id added to that table. Google can block a file it takes for a copyright match ("in violation of our Terms of Service"); then nobody but the owner can open it and the player shows "could not play". Replace the file (a new upload gets a new id) and put the new id in the lesson and in `public.ielts_audio`.
 
 ## IELTS question types you can add (Studio → Add block)
 
