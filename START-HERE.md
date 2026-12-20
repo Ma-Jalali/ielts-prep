@@ -87,6 +87,8 @@ The first name you give a student on the Students page (`first_name` in `ielts_m
 
 The reward frame also appears after any celebration (a perfect exercise, a test at 85% or more) and after a full practice test at Band 6.5 or higher.
 
+**Lesson cards on a skill's page** (`learnList` in `js/app.js`, styles at the end of `css/atelier.css`; the Test list shares them): warm paper with a little grain and a brush-stroke edge in the skill's colour. "Lesson 3" is written in italic. The lesson up next has the road map's gold ring around its number. A finished lesson shows a tick and keeps a pressed flower in the colours of the season. Lessons not ready yet are sketched with a dashed outline.
+
 **Celebrations** (`js/play.js` confetti) burst as petals in spring, summer flowers, leaves in autumn or snowflakes in winter, with a few gold stars.
 
 **Long lessons scroll faster:** lesson sections off screen are not drawn until they come near (`css/atelier.css`, `content-visibility`). The scroll bar can change length a little the first time you scroll down a long lesson.

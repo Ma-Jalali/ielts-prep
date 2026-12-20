@@ -1078,6 +1078,11 @@ const qparts = sub => String(sub || '').split(/,\s*|\s+and\s+/).map(x => x.trim(
   .map(t => { const q = QTYPES.find(([, , re]) => re.test(t)); return { t: t.charAt(0).toUpperCase() + t.slice(1), k: q ? q[0] : 'fill' }; });
 /* Learn lessons as a clean list: a coloured number, the lesson, one line about it, and where you are.
    One column for a short list, two (filled down the columns: 1–5, then 6–10) for a longer one. */
+/* a pressed flower for a finished lesson: petals in the colours of the season outside, a different turn for each lesson */
+function pressed(k) {
+  const pal = { spring: ['#f7b3c8', '#f28bab'], summer: ['#f6c453', '#ef8a5b'], autumn: ['#e08a3c', '#c9662e'], winter: ['#c9b6ee', '#a993dd'] }[window.IELTSSeasonNow ? window.IELTSSeasonNow() : 'spring'], c = pal[k % 2];
+  return `<i class="ll-pressed" aria-hidden="true"><svg viewBox="-20 -20 40 40" style="transform:rotate(${(k * 47) % 60 - 30}deg)"><path d="M2 4c4 5 7 9 8 15" stroke="#7fa36a" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M6 11c4-1 6 0 8 2-3 1-6 0-8-2z" fill="#8fbf8a"/>${[0, 72, 144, 216, 288].map(a => `<ellipse cy="-7" rx="4.6" ry="7" fill="${c}" opacity=".88" transform="rotate(${a})"/>`).join('')}<circle r="3.2" fill="#f6d77e"/><circle r="3.2" fill="none" stroke="#e3a843" stroke-width=".6"/></svg></i>`;
+}
 function learnList(g, at, w) {
   let next = false; const n = g.size, two = n > 6;
   const prac = (secOf(w) || []).flatMap(x => x.groups).filter(x => !x.map && !x.test), tint = i => { const k = g.kinds?.[i], j = k ? prac.findIndex(x => x.id === k) : -1; return j < 0 ? null : { c: PART_TINT[j % PART_TINT.length], ic: PI[k], n: j + 1 }; };
@@ -1085,7 +1090,8 @@ function learnList(g, at, w) {
     const st = !ready ? '<span class="ll-st is-soon">Coming soon</span>' : done ? `<span class="ll-st is-done">${icon('check')}Complete</span>` : a ? `<span class="ll-st is-on">In progress <small>${a}/${b}</small></span>` : now ? '<span class="ll-st is-next">Up next</span>' : '';
     const go = !ready ? '' : `<span class="ll-go${now || (a && !done) ? ' is-main' : ''}">${done ? 'Review' : a ? 'Continue' : 'Start'}${icon('arrow')}</span>`;
     const inner = `<span class="ll-n" aria-hidden="true">${done ? icon('check') : k}</span><span class="ll-tx"><span class="ll-k">Lesson ${k}${st}</span><b>${esc(ready ? d.title : g.slots?.[i] || `Lesson ${k}`)}</b>${ready && d.sub ? `<small>${esc(d.sub)}</small>` : ''}${ready && a && !done ? `<span class="ll-bar"><i style="width:${Math.round(100 * a / b)}%"></i></span>` : ''}</span>${go}`;
-    return `<li class="${done ? 'is-done' : ''}${now ? ' is-now' : ''}${ready ? '' : ' is-soon'}" style="--dc:${w?.color || '#2b67d1'}">${ready ? `<a href="#/${d.id}">${inner}</a>` : `<div>${inner}</div>`}</li>`; }).join('');
+    const keep = done ? pressed(k) : '';   // a finished lesson keeps a pressed flower in its corner (css/atelier.css)
+    return `<li class="${done ? 'is-done' : ''}${now ? ' is-now' : ''}${ready ? '' : ' is-soon'}" style="--dc:${w?.color || '#2b67d1'}">${ready ? `<a href="#/${d.id}">${inner}${keep}</a>` : `<div>${inner}</div>`}</li>`; }).join('');
   return `<ol class="ll-list${two ? ' is-two' : ''}" style="--rows:${Math.ceil(n / 2)}">${rows}</ol>`;
 }
 /* Model answers that open in place: load the group's data file once, then fill every open-able answer on the page */
