@@ -1,0 +1,55 @@
+/* The year in review (js/yearreview.js): a card over the home page with fireworks over a night harbour,
+   the year's numbers and a pressed flower for every finished lesson. Moves with transform and opacity only. */
+.yr-back { position: fixed; inset: 0; z-index: 120; background: rgba(11, 18, 56, .42); backdrop-filter: blur(3px); opacity: 0; transition: opacity .35s ease; }
+.yr-back.is-on { opacity: 1; }
+.yr-card { position: fixed; z-index: 121; left: 50%; top: 50%; width: min(560px, calc(100vw - 28px)); max-height: calc(100vh - 28px); overflow: auto;
+  border-radius: 26px; background: #fffdf8; color: #18213f; box-shadow: 0 40px 90px -30px rgba(11, 18, 56, .7), 0 2px 8px rgba(11, 18, 56, .12);
+  opacity: 0; transform: translate(-50%, -46%) scale(.96); transition: opacity .4s ease, transform .5s cubic-bezier(.2, .9, .3, 1.1); overscroll-behavior: contain; }
+.yr-card.is-on { opacity: 1; transform: translate(-50%, -50%); }
+.yr-sky { display: block; width: 100%; height: 190px; }
+.yr-x { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .16); color: #fff; font-size: 1.35rem; line-height: 1; cursor: pointer; }
+.yr-x:hover, .yr-x:focus-visible { background: rgba(255, 255, 255, .3); }
+.yr-body { position: relative; padding: 0 30px 28px; text-align: center; }
+.yr-pic { display: block; width: 84px; height: 84px; margin: -44px auto 6px; border-radius: 50%; overflow: hidden; background: #fff; border: 4px solid #fffdf8; box-shadow: 0 8px 20px -8px rgba(11, 18, 56, .5); }
+.yr-pic svg { display: block; width: 100%; height: 100%; }
+.yr-kick { margin: 12px 0 4px; font: 700 .72rem/1.2 var(--sans, 'Manrope', sans-serif); letter-spacing: .16em; text-transform: uppercase; color: #8a6a1f; }
+.yr-body h2 { margin: 0; font: 600 clamp(1.5rem, 4.4vw, 1.95rem)/1.18 'Fraunces', Georgia, serif; color: #141a45; }
+.yr-sub { margin: 6px 0 18px; font: italic 400 1.08rem/1.4 'Fraunces', Georgia, serif; color: #4b5272; }
+.yr-tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.yr-tile { box-sizing: border-box; flex: 1 1 88px; max-width: 150px; padding: 12px 10px; border-radius: 16px; background: #f5f1e6; display: grid; gap: 2px; }
+.yr-tile b { font: 600 1.7rem/1.1 'Fraunces', Georgia, serif; color: #141a45; }
+.yr-tile span { font: 600 .78rem/1.3 var(--sans, 'Manrope', sans-serif); color: #5d6480; }
+.yr-h { margin: 22px 0 8px; font: 700 .8rem/1.3 var(--sans, 'Manrope', sans-serif); letter-spacing: .06em; color: #5d6480; }
+.yr-flowers { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; max-width: 440px; margin: 0 auto; }
+.yr-flowers i { width: 30px; height: 30px; display: block; opacity: 0; transform: scale(.4); animation: yr-bloom .5s cubic-bezier(.2, .9, .3, 1.3) forwards; animation-delay: calc(.35s + var(--i) * 45ms); }
+.yr-flowers svg { width: 100%; height: 100%; display: block; }
+.yr-more { align-self: center; padding: 0 6px; font: 700 .8rem var(--sans, 'Manrope', sans-serif); color: #5d6480; }
+.yr-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin: 8px 0 0; font: 600 .78rem/1.4 var(--sans, 'Manrope', sans-serif); color: #5d6480; }
+.yr-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.yr-legend b { color: #18213f; }
+.yr-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.yr-empty { margin: 4px 0 0; font: italic 400 1rem/1.4 'Fraunces', Georgia, serif; color: #5d6480; }
+.yr-note { margin: 22px auto 0; max-width: 430px; padding-top: 18px; border-top: 1px solid #ece5d3; }
+.yr-note p { margin: 0 0 8px; font: 400 .98rem/1.6 var(--sans, 'Manrope', sans-serif); color: #333a5c; }
+.yr-ko { margin: 14px 0 0; font: 600 1.15rem/1.4 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; color: #141a45; }
+.yr-ko small { display: block; font: 600 .72rem/1.4 var(--sans, 'Manrope', sans-serif); letter-spacing: .1em; text-transform: uppercase; color: #8a6a1f; }
+.yr-sign { margin: 10px 0 18px; font: italic 400 1rem/1.4 'Fraunces', Georgia, serif; color: #4b5272; }
+.yr-ok { border: 0; border-radius: 999px; padding: 12px 26px; background: #141a45; color: #fff; font: 700 .95rem var(--sans, 'Manrope', sans-serif); cursor: pointer; }
+.yr-ok:hover, .yr-ok:focus-visible { background: #26306b; }
+/* fireworks: each burst grows and fades, then waits for its turn again */
+.yr-fw-in { transform-box: fill-box; transform-origin: center; opacity: 0; animation: yr-burst 3.3s ease-out infinite; animation-delay: var(--d); }
+.yr-glint { opacity: 0; animation: yr-glint 3.3s ease-out infinite; animation-delay: var(--d); }
+@keyframes yr-burst { 0% { opacity: 0; transform: scale(.15); } 8% { opacity: 1; } 40% { opacity: .9; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.12); } }
+@keyframes yr-glint { 0%, 6% { opacity: 0; } 18% { opacity: 1; } 60%, 100% { opacity: 0; } }
+@keyframes yr-bloom { to { opacity: 1; transform: none; } }
+.yr-card.is-still .yr-fw-in { animation: none; opacity: .9; }
+.yr-card.is-still .yr-glint { animation: none; opacity: .8; }
+.yr-card.is-still .yr-flowers i { animation: none; opacity: 1; transform: none; }
+/* the small button on the home page that opens the card again */
+.yr-chip { position: fixed; right: 20px; bottom: 20px; z-index: 70; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 0; border-radius: 999px;
+  background: #141a45; color: #fff; font: 700 .88rem var(--sans, 'Manrope', sans-serif); cursor: pointer; box-shadow: 0 14px 30px -12px rgba(11, 18, 56, .6); }
+.yr-chip svg { width: 16px; height: 16px; color: #f6c453; }
+.yr-chip:hover, .yr-chip:focus-visible { background: #26306b; }
+@media (max-width: 640px) { .yr-body { padding: 0 18px 22px; } .yr-sky { height: 150px; } .yr-chip { right: 14px; bottom: 84px; } }
+@media (prefers-reduced-motion: reduce) { .yr-card, .yr-back { transition: opacity .2s; } .yr-card { transform: translate(-50%, -50%); } }
+@media print { .yr-card, .yr-back, .yr-chip { display: none !important; } }

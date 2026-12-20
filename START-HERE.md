@@ -101,6 +101,11 @@ To look at one, open the browser console and run `IELTSFrame.preview('blossom')`
 
 **Study-time messages** (`js/studytime.js`): when a student has studied for 30 minutes, 1, 2, 3 and 4 hours in a day, a card with their character appears at the top right for about 9 seconds (it stays while the pointer is on it), for example "Isla, half an hour already. You've got this." Only time on screen counts: the student clicked, typed or scrolled in the last 2 minutes, or a recording is playing. The count starts again every day, and the teacher is not counted. Each milestone has 12 messages, shown in a shuffled order with no repeats until all 12 have been seen. The 3- and 4-hour messages also suggest a break. Edit the messages at the top of `js/studytime.js`. To see a card, open the browser console and run `IELTSStudyTime.preview(60)` (or 30, 120, 180, 240).
 
+**The year in review** (`js/yearreview.js`, styles in `css/yearreview.css`): at the end of the year the home page opens a card that looks back on the student's year: fireworks over a night harbour, their character, "A whole year of work, Isla. Look how far you've come.", the lessons they finished, the words they saved and the practice tests they marked, a pressed flower for every finished lesson in the colour of its skill, a short note for the new year and 새해 복 많이 받으세요 (Happy New Year).
+- It opens by itself once, on the first visit to the home page from 31 December to 15 January (the device's own date). In that time a small "Your 2026" button at the bottom right opens it again. In January it looks back on the year just ended.
+- Everything it counts is on the student's device. Hours and days of study come from a daily log that `js/studytime.js` began keeping in December 2026, so they appear from the 2027 review on.
+- Students only. Change the dates, the note and the sign-off at the top of `js/yearreview.js`. To see it, open the browser console and run `IELTSYearReview.preview()`.
+
 The name is kept out of error messages on purpose. A teacher signed in sees their own name in the same places.
 
 ## Listening: Learn · Practise · Test
