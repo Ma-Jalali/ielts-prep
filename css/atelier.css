@@ -21,7 +21,7 @@
 .rm-ribbon { animation: rmRibbon 4.6s ease-in-out infinite; transform-box: fill-box; transform-origin: left center; }
 .rm-sails { animation: rmTurn 11s linear infinite; transform-box: view-box; }
 .rm-smoke { animation: rmSmoke 5.1s ease-out infinite; transform-box: fill-box; transform-origin: center; opacity: 0; }
-.rm-flow { animation: rmFlow 2.6s linear infinite; }
+.rm-flow { }   /* still: dashes cannot move without repainting */
 .rm-shimmer { animation: rmShim 3.4s ease-in-out infinite; }
 .rm-boat { animation: rmBoat 6s ease-in-out infinite; }
 .rm-swim { animation: rmSwim 24s ease-in-out infinite alternate; }
@@ -186,7 +186,7 @@ button:has(> .pic-moon) .ch-portrait .ch-eyes { animation: chYawnEyes 9s ease-in
 @media (prefers-reduced-motion: reduce) { .cp-f, .cp-bob { animation: none !important; } .cp-fallf { display: none; } }
 
 /* ───────── the lesson pictures (js/sheet-art.js): sparkles that softly twinkle ───────── */
-.xs-tw { animation: xsTw 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.xs-tw { transform-box: fill-box; transform-origin: center; }   /* still: a twinkle here repainted the whole picture */
 @keyframes xsTw { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.55) rotate(20deg); opacity: .55; } }
 @media (prefers-reduced-motion: reduce) { .xs-tw { animation: none; } }
 
@@ -201,40 +201,18 @@ button:has(> .pic-moon) .ch-portrait .ch-eyes { animation: chYawnEyes 9s ease-in
 html[data-course="ielts"] #main :is(section.xl-band:not(.is-facts), section.xs-end) { content-visibility: auto; contain-intrinsic-size: auto 560px; }
 @media print { html[data-course="ielts"] #main :is(section.xl-band, section.xs-end) { content-visibility: visible; } }
 
-/* ───────── the lesson cards on a skill's page (js/app.js learnList): paper, a painted edge, a pressed flower when done ───────── */
-.ll-list li > a, .ll-list li > div { border-radius: 22px; border: 1px solid color-mix(in srgb, var(--dc) 15%, #ebe5d8);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 160px 160px, linear-gradient(100deg, color-mix(in srgb, var(--dc) 5%, #fffdf8), #fffdf8 46%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 1px 2px rgba(24, 33, 63, .04), 0 12px 24px -20px color-mix(in srgb, var(--dc) 55%, #18213f);
-  transition: transform .3s cubic-bezier(.2, .9, .3, 1.2), box-shadow .3s, border-color .3s; }
-/* the edge: one brush stroke in the skill's colour instead of a ruled bar */
-.ll-list li > a::before, .ll-list li > div::before { left: 0; top: 10px; bottom: 10px; width: 7px; border-radius: 0; opacity: .9; background: var(--dc);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 100' preserveAspectRatio='none'%3E%3Cpath d='M2.6 1c2.6 9-.8 19 .8 29s2 23-.6 35 2.200 21 .8 34h2.800c1.400-11-1.800-21 .2-33s-.8-25 .8-35S3.800 9 5.600 1z'/%3E%3C/svg%3E") 0 0 / 100% 100%;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 100' preserveAspectRatio='none'%3E%3Cpath d='M2.6 1c2.6 9-.8 19 .8 29s2 23-.6 35 2.200 21 .8 34h2.800c1.400-11-1.800-21 .2-33s-.8-25 .8-35S3.800 9 5.600 1z'/%3E%3C/svg%3E") 0 0 / 100% 100%; }
-.ll-list li > a:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--dc) 38%, #fff); box-shadow: inset 0 1px 0 #fff, 0 2px 4px rgba(24, 33, 63, .05), 0 20px 32px -22px color-mix(in srgb, var(--dc) 75%, #18213f); }
-.ll-list li > a:hover .ll-n { transform: rotate(-7deg) scale(1.06); }
-.ll-n { font-family: 'Fraunces', Georgia, serif; font-weight: 600; transition: transform .35s cubic-bezier(.2, .9, .3, 1.4); }
-/* "Lesson 3": written, not stamped */
-.ll-k { font: italic 400 .98rem/1.2 'Fraunces', Georgia, serif; letter-spacing: 0; text-transform: none; color: color-mix(in srgb, var(--dc) 82%, #18213f); gap: 10px; }
-.ll-st { height: 22px; padding: 0 10px; font: 700 .72rem/1 var(--sans, 'Manrope', sans-serif); font-style: normal; letter-spacing: .01em; }
-.ll-st.is-next { background: #18213f; color: #fff; gap: 6px; }
-.ll-st.is-next::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #f0b84e; }
-.ll-st.is-done { background: color-mix(in srgb, var(--dc) 10%, #fff); color: color-mix(in srgb, var(--dc) 85%, #18213f); }
-/* up next: the same gold ring as the stop on the road map */
-.ll-list li.is-now > a { border-color: color-mix(in srgb, #e3a843 45%, #fff); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 160px 160px, linear-gradient(100deg, #fff4dc, #fffdf8 52%); }
-.ll-list li.is-now .ll-n { position: relative; }
-.ll-list li.is-now .ll-n::after { content: ''; position: absolute; inset: -9px; border-radius: 50%; border: 1.6px dashed rgba(227, 168, 67, .85); animation: rmTurn 16s linear infinite; }
-.ll-list li.is-now .ll-n::before { content: ''; position: absolute; inset: -14px; border-radius: 50%; background: radial-gradient(circle, rgba(240, 184, 78, .28), rgba(240, 184, 78, 0) 70%); z-index: -1; }
-/* done: the number becomes a tick in the skill's colour, and a pressed flower rests in the corner */
-.ll-list li.is-done .ll-n { background: radial-gradient(circle at 32% 28%, color-mix(in srgb, var(--dc) 55%, #fff), var(--dc) 62%); box-shadow: 0 0 0 4px color-mix(in srgb, var(--dc) 12%, #fff), inset 0 1px 0 rgba(255, 255, 255, .35), 0 10px 16px -10px var(--dc); }
+/* ───────── the lesson cards on a skill's page (js/app.js learnList): the cards as they were, plus a pressed flower when
+   a lesson is finished and a warmer progress bar ───────── */
+.ll-list li > a, .ll-list li > div { position: relative; }
 .ll-pressed { position: absolute; right: 132px; top: 50%; width: 46px; height: 46px; margin-top: -23px; pointer-events: none; opacity: .9; filter: drop-shadow(0 1px 1px rgba(24, 33, 63, .12)); }
 .ll-list.is-two .ll-pressed { right: auto; left: 44px; top: 8px; margin: 0; width: 26px; height: 26px; }
 .ll-pressed svg { display: block; width: 100%; height: 100%; }
-/* not ready yet: sketched in pencil */
-.ll-list li.is-soon > div { opacity: 1; background: transparent; border: 1.5px dashed color-mix(in srgb, var(--dc) 28%, #d9d3c6); box-shadow: none; }
-.ll-list li.is-soon > div::before { opacity: .3; }
-.ll-list li.is-soon .ll-n { filter: none; background: transparent; color: color-mix(in srgb, var(--dc) 70%, #8a93ab); box-shadow: inset 0 0 0 1.6px color-mix(in srgb, var(--dc) 40%, #d9d3c6); }
-.ll-list li.is-soon .ll-tx b { color: #5a6382; font-weight: 600; }
-.ll-bar { height: 5px; background: color-mix(in srgb, var(--dc) 10%, #efeae0); }
+.ll-bar { height: 5px; }
 .ll-bar i { background: linear-gradient(90deg, #f0b84e, var(--dc)); }
-@media (max-width: 720px) { .ll-pressed, .ll-list.is-two .ll-pressed { right: auto; left: 36px; top: 6px; margin: 0; width: 24px; height: 24px; } .ll-list li.is-now .ll-n::after { inset: -6px; } }
-@media (prefers-reduced-motion: reduce) { .ll-list li.is-now .ll-n::after { animation: none; } .ll-list li > a, .ll-n { transition: none; } }
+@media (max-width: 720px) { .ll-pressed, .ll-list.is-two .ll-pressed { right: auto; left: 36px; top: 6px; margin: 0; width: 24px; height: 24px; } }
+
+/* the paintings' moving parts, each in a tiny drawing of its own over the still picture (js/roadmap.js, the end) */
+.rm-isle { position: absolute; overflow: visible; pointer-events: none; z-index: 1; }
+img.rm-back, img.cp-back { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.rm-top { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; overflow: visible; }
+.rm-isle { will-change: transform; }

@@ -87,7 +87,9 @@ The first name you give a student on the Students page (`first_name` in `ielts_m
 
 The reward frame also appears after any celebration (a perfect exercise, a test at 85% or more) and after a full practice test at Band 6.5 or higher.
 
-**Lesson cards on a skill's page** (`learnList` in `js/app.js`, styles at the end of `css/atelier.css`; the Test list shares them): warm paper with a little grain and a brush-stroke edge in the skill's colour. "Lesson 3" is written in italic. The lesson up next has the road map's gold ring around its number. A finished lesson shows a tick and keeps a pressed flower in the colours of the season. Lessons not ready yet are sketched with a dashed outline.
+**Lesson cards on a skill's page** (`learnList` in `js/app.js`): the cards keep their design. A finished lesson also keeps a small pressed flower in the colours of the season, and the progress bar of a lesson in progress runs from gold to the skill's colour.
+
+**Keeping the paintings smooth** (end of `js/roadmap.js`): once a road map or the home town is on the page, its painted backdrop becomes a plain picture, drawn once. Every part that moves goes into a tiny drawing of its own that the browser slides without painting, so nothing redraws the whole landscape while she scrolls. Small motions inside those parts rest (except her pet's hop), and the river's dashes and the lesson pictures' sparkles hold still. Anything that moves in the paintings should move with transform or opacity only.
 
 **Celebrations** (`js/play.js` confetti) burst as petals in spring, summer flowers, leaves in autumn or snowflakes in winter, with a few gold stars.
 
