@@ -7,7 +7,7 @@ window.DEC15_LESSON = {
   title: 'Cambridge IELTS 21 · Test 4',
   duration: 'About 30 minutes',
   journey: 'A full Listening test from Cambridge IELTS 21: four parts and 40 questions. A shopping survey, a business exhibition, houses of the future and music therapy for surgical patients.',
-  finish: { title: 'Next', text: 'Practice tests' },
+  finish: { title: 'Next', text: 'Test 5' },
   sections: [{
     id: 'test', number: '01', minutes: 30, tone: 'teal', art: 'listening',
     title: 'Questions 1–40', subtitle: 'Four parts · 40 questions',
