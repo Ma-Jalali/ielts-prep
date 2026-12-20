@@ -9,28 +9,35 @@
    light layer on top with everything that moves (transforms and opacity only). Same contract as courseMapRich in
    js/app.js: stops are .cm-stop groups with data-go, states cm-past / cm-now / cm-next. Styles: css/atelier.css. */
 /* The balloon that carries her name on its ribbon: on every road map, and over the town on the home page. */
-/* the ribbon takes turns with a few short, kind messages with her name (only the first when motion is reduced);
-   "Isla ♥" has a drawn heart, not an emoji. Messages too long for a long name are left out. */
-const balloonSays = who => { const name = String(who || '').trim().slice(0, 22);
-  return name ? [['for ' + name], [name, 'heart'], ['Go, ' + name + '!'], ['You’ve got this, ' + name], ['Proud of you, ' + name], ['Band 7, ' + name + '!']]
-    .filter(([t], i) => i < 2 || t.length <= 24) : [['your road to Band 7']]; };
-const balloonRibbon = who => Math.max(84, Math.round(Math.max(...balloonSays(who).map(([t, h]) => t.length * 7.4 + (h ? 18 : 0))) + 34));
-window.IELTSBalloon = function (accent, who, id) {
+/* the ribbon has one short, kind message with her name, a different one for each skill (the scene of its road map);
+   the home page and the sign-in page say "for Isla". "Isla ♥" has a drawn heart, not an emoji.
+   A message too long for a long name (over 24 characters) falls back to "for Isla". Change them here. */
+const BALLOON_SAYS = {
+  listening: n => 'Go, ' + n + '!',                 // Listening (Sydney)
+  reading: n => 'Proud of you, ' + n,               // Reading (Melbourne)
+  chart: n => 'You’ve got this, ' + n,              // Writing Task 1 (Brisbane)
+  essay: n => 'Band 7, ' + n + '!',                 // Writing Task 2 (Perth)
+  discussion: n => [n, 'heart'],                    // Speaking (Adelaide): "Isla ♥"
+  research: n => 'Keep shining, ' + n,              // Vocabulary (Hobart)
+  critical: n => 'I believe in you, ' + n           // Grammar (Canberra)
+};
+const balloonSay = (who, kind) => { const name = String(who || '').trim().slice(0, 22); if (!name) return ['your road to Band 7'];
+  const m = BALLOON_SAYS[kind] ? BALLOON_SAYS[kind](name) : 'for ' + name, say = Array.isArray(m) ? m : [m];
+  return say[1] || say[0].length <= 24 ? say : ['for ' + name]; };
+const balloonRibbon = (who, kind) => { const [t, h] = balloonSay(who, kind); return Math.max(84, Math.round(t.length * 7.4 + (h ? 18 : 0) + 34)); };
+window.IELTSBalloon = function (accent, who, id, kind) {
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), INK = '#18213f';
-  /* the ribbon takes turns with a few short, kind messages with her name (one stays when motion is reduced);
-     a drawn heart, not an emoji, for "Isla ♥". Messages too long for a long name are left out. */
-  const SAYS0 = balloonSays(who), SAYS = SAYS0.length > 1 ? Array.from({ length: 6 }, (_, i) => SAYS0[i % SAYS0.length]) : SAYS0, rl = balloonRibbon(who), waves = Math.max(3, Math.round(rl / 26)), wl = rl / waves;
+  const SAY = balloonSay(who, kind), rl = balloonRibbon(who, kind), waves = Math.max(3, Math.round(rl / 26)), wl = rl / waves;
   const rpath = `M10 0${Array.from({ length: waves }, (_, i) => `q${(wl / 2).toFixed(1)} ${i % 2 ? 5 : -5} ${wl.toFixed(1)} 0`).join('')}`;
   const waveY = x => { const u = Math.min(Math.max((x - 10) / wl, 0), waves - .001), i = Math.floor(u), t = u - i; return 2 * t * (1 - t) * (i % 2 ? 5 : -5); };
   const HEART = 'M0 2.6C-1.2 1.5-4.4-.8-4.4-3.2c0-1.5 1.1-2.600 2.400-2.600.9 0 1.600.5 2 1.200.4-.7 1.100-1.200 2-1.200 1.300 0 2.400 1.100 2.400 2.600 0 2.400-3.200 4.700-4.400 5.800z';
-  const N = SAYS.length, STEP = 5;
-  const say = ([t, h], i) => { const mid = 10 + rl / 2, tw = t.length * 7.4, off = h ? -9 : 0, hx = mid + off + tw / 2 + 9;
+  const say = ([t, h]) => { const mid = 10 + rl / 2, tw = t.length * 7.4, off = h ? -9 : 0, hx = mid + off + tw / 2 + 9;
     const heart = h ? `<g transform="translate(${hx.toFixed(1)} ${(waveY(hx) + 1).toFixed(1)}) scale(1.35)"><path d="${HEART}" fill="#e5484d"/><path d="M-2.600-3.600c.4-.7 1-1 1.600-1" stroke="#fff" stroke-opacity=".7" stroke-width=".8" fill="none" stroke-linecap="round"/></g>` : '';
-    return `<g class="oz-keep rm-say${i ? '' : ' is-first'}"${N > 1 ? ` style="animation-duration:${N * STEP}s;animation-delay:${(i * STEP - STEP * .1).toFixed(2)}s"` : ''}><text font-family="Fraunces, Georgia, serif" font-style="italic" font-size="14.5" fill="${INK}" dy="4.6"><textPath href="#${id}" startOffset="${((rl / 2 + off) / rl * 100).toFixed(1)}%" text-anchor="middle">${esc(t)}</textPath></text>${heart}</g>`; };
+    return `<g class="rm-say"><text font-family="Fraunces, Georgia, serif" font-style="italic" font-size="14.5" fill="${INK}" dy="4.6"><textPath href="#${id}" startOffset="${((rl / 2 + off) / rl * 100).toFixed(1)}%" text-anchor="middle">${esc(t)}</textPath></text>${heart}</g>`; };
   const ribbon = `<g class="rm-ribbon"><path d="M0 0h10" stroke="#8a6f4e" stroke-width=".9"/><path id="${id}" d="${rpath}" fill="none" stroke="#fffaf0" stroke-width="18" stroke-linecap="butt"/>
       <path d="M${rl + 9.5} -9l8 9-8 9z" fill="#fffaf0"/>
       <path d="${rpath}" fill="none" stroke="#e3a843" stroke-width="1" transform="translate(0 -7.2)" opacity=".8"/><path d="${rpath}" fill="none" stroke="#e3a843" stroke-width="1" transform="translate(0 7.2)" opacity=".8"/>
-      ${SAYS.map(say).join('')}</g>`;
+      ${say(SAY)}</g>`;
   return `<path d="M0-28c-16 0-26 11-26 24 0 11 9 18 15 25l3 5h16l3-5c6-7 15-14 15-25 0-13-10-24-26-24z" fill="${accent}"/>
       <path d="M0-28c-8 0-12 11-12 24 0 11 4 18 7 25l2 5h6l2-5c3-7 7-14 7-25 0-13-4-24-12-24z" fill="#f6c453"/>
       <path d="M0-28c-2.4 0-3.8 11-3.8 24 0 11 1.6 18 2.200 25l.6 5h2l.6-5c.6-7 2.200-14 2.200-25 0-13-1.400-24-3.800-24z" fill="#fffaf0"/>
@@ -339,7 +346,7 @@ window.IELTSRoadmap = function (stops, opt = {}) {
     ${cloud(118, 52, 1, 0, 46)}${cloud(486, 34, .78, -9, 58)}${cloud(866, 30, .66, -18, 52)}${cloud(30, 104, .5, -5, 64)}
     ${CITY ? '' : birds}
     <!-- the balloon, with her name on the ribbon -->
-    <g class="rm-voyage"><g class="rm-balloon">${T(opt.balloon ? opt.balloon[0] : 350, opt.balloon ? opt.balloon[1] : 46, opt.balloon ? opt.balloon[2] || .95 : .95, window.IELTSBalloon(accent, opt.name, 'rm' + U + '-rib'))}</g></g>
+    <g class="rm-voyage"><g class="rm-balloon">${T(opt.balloon ? opt.balloon[0] : 350, opt.balloon ? opt.balloon[1] : 46, opt.balloon ? opt.balloon[2] || .95 : .95, window.IELTSBalloon(accent, opt.name, 'rm' + U + '-rib', opt.scene))}</g></g>
     ${CITY ? '' : `
     <!-- windmill sails -->
     <g class="rm-sails" style="transform-origin:${WM[0]}px ${wy}px">${[0, 90, 180, 270].map(a => `<g transform="rotate(${a} ${WM[0]} ${wy})"><path d="M${WM[0]} ${wy}v-30" stroke="${trunk}" stroke-width="1.500"/><path d="M${WM[0] + 1.2} ${wy - 7}h8v-22h-8z" fill="${c('#fffaf0')}" stroke="${c('#c9b89a')}" stroke-width=".7"/><path d="M${WM[0] + 1.2} ${wy - 14}h8M${WM[0] + 1.2} ${wy - 21}h8M${WM[0] + 5.2} ${wy - 7}v-22" stroke="${c('#c9b89a')}" stroke-width=".6"/></g>`).join('')}</g><circle cx="${WM[0]}" cy="${wy}" r="2.600" fill="${trunk}"/>
