@@ -264,3 +264,9 @@ html.vt-on #main.route-in > * { animation: none; }   /* the transition already f
 @keyframes ozJet { 50% { transform: scaleY(.94); opacity: .85; } }
 @keyframes ozBurst { 0% { opacity: 0; transform: scale(.2); } 8% { opacity: 1; } 40% { opacity: .8; transform: scale(1); } 60%, 100% { opacity: 0; transform: scale(1.12); } }
 @keyframes ozVivid { 0%, 100% { opacity: 0; } 15%, 33% { opacity: 1; } 48% { opacity: 0; } }
+/* a graduate's cap thrown up and caught again */
+.oz-cap { animation: ozCap 3.6s ease-in-out infinite; transform-box: view-box; }
+@keyframes ozCap { 0%, 30%, 100% { transform: translateY(0) rotate(0); } 55% { transform: translateY(-26px) rotate(200deg); } }
+/* the name card: a still "motion" so it gets a drawing of its own and stays above drifting clouds */
+.oz-label, .oz-tag { animation: ozStill 60s linear infinite; }
+@keyframes ozStill { to { opacity: 1; } }
