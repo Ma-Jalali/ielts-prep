@@ -75,6 +75,8 @@ The first name you give a student on the Students page (`first_name` in `ielts_m
 - **Her pet hops** beside her character on the road.
 - The painting moves only while it is on screen, and stays still for people who ask their device for less motion.
 
+**The lesson pictures** (`js/sheet-art.js`, the 32 drawings in skill and lesson headers and the top menu) sit in a small painted setting that follows the hour: by day soft hills and a sun, at dusk a warm evening sky, and after 20:00 a night version with a dark blue sky, a moon and stars, and the picture a little dimmed. Their sparkles twinkle.
+
 **The sign-in page** shows the end of the painted road beside the form: the Band 7 flag, the school and the balloon with the name of whoever last signed in on that device. Its season follows the month (December to February is winter, and so on) and its sky follows the hour.
 
 **The frame around the portrait** on the home page (`IELTSWreath` and `IELTSFrame` in `js/roadmap.js`). It is plain by default and answers what is happening, in this order:

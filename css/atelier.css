@@ -184,3 +184,8 @@ button:has(> .pic-moon) .ch-portrait .ch-eyes { animation: chYawnEyes 9s ease-in
 @keyframes cpFallF { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 6% { opacity: .95; } 50% { transform: translate(var(--sx, 3cqw), 28cqw) rotate(190deg); } 94% { opacity: .9; } 100% { transform: translate(0, 58cqw) rotate(380deg); opacity: 0; } }
 [data-rm].rm-rest .cp-f, [data-rm].rm-rest .cp-bob { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .cp-f, .cp-bob { animation: none !important; } .cp-fallf { display: none; } }
+
+/* ───────── the lesson pictures (js/sheet-art.js): sparkles that softly twinkle ───────── */
+.xs-tw { animation: xsTw 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes xsTw { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.55) rotate(20deg); opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .xs-tw { animation: none; } }
