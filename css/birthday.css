@@ -1,0 +1,52 @@
+/* Birthday morning (js/birthday.js): a card over the home page with a morning sky, paper lanterns and petals.
+   Moves with transform and opacity only. */
+.bd-back { position: fixed; inset: 0; z-index: 120; background: rgba(60, 40, 50, .28); backdrop-filter: blur(3px); opacity: 0; transition: opacity .35s ease; }
+.bd-back.is-on { opacity: 1; }
+.bd-card { position: fixed; z-index: 121; left: 50%; top: 50%; width: min(520px, calc(100vw - 28px)); max-height: calc(100vh - 28px); overflow: auto;
+  border-radius: 26px; background: #fffaf6; color: #3a2a33; box-shadow: 0 40px 90px -30px rgba(90, 50, 60, .55), 0 2px 8px rgba(90, 50, 60, .1);
+  opacity: 0; transform: translate(-50%, -46%) scale(.96); transition: opacity .4s ease, transform .5s cubic-bezier(.2, .9, .3, 1.1); overscroll-behavior: contain; }
+.bd-card.is-on { opacity: 1; transform: translate(-50%, -50%); }
+.bd-sky { display: block; width: 100%; height: 190px; }
+.bd-x { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .6); color: #5a3e4a; font-size: 1.35rem; line-height: 1; cursor: pointer; }
+.bd-x:hover, .bd-x:focus-visible { background: #fff; }
+.bd-body { position: relative; padding: 0 30px 28px; text-align: center; }
+.bd-pic { display: block; width: 84px; height: 84px; margin: -44px auto 6px; border-radius: 50%; overflow: hidden; background: #fff; border: 4px solid #fffaf6; box-shadow: 0 8px 20px -8px rgba(90, 50, 60, .45); }
+.bd-pic svg { display: block; width: 100%; height: 100%; }
+.bd-kick { margin: 12px 0 4px; font: 700 .72rem/1.2 var(--sans, 'Manrope', sans-serif); letter-spacing: .16em; text-transform: uppercase; color: #c0577a; }
+.bd-body h2 { margin: 0; font: 600 clamp(1.6rem, 4.6vw, 2rem)/1.18 'Fraunces', Georgia, serif; color: #3a2a33; }
+.bd-ko { margin: 8px 0 0; font: 600 1.2rem/1.4 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; color: #c0577a; }
+.bd-ko small { display: block; font: 600 .7rem/1.4 var(--sans, 'Manrope', sans-serif); letter-spacing: .1em; text-transform: uppercase; color: #a07a86; }
+.bd-note { margin: 18px auto 0; max-width: 400px; }
+.bd-note p { margin: 0 0 8px; font: 400 1rem/1.6 var(--sans, 'Manrope', sans-serif); color: #4a3a43; }
+.bd-soup { display: inline-flex; align-items: center; gap: 12px; margin: 10px 0 0; padding: 10px 18px 10px 12px; border-radius: 999px; background: #fdeee9;
+  font: italic 400 1rem/1.3 'Fraunces', Georgia, serif; color: #5a3e4a; }
+.bd-bowl { width: 48px; height: 39px; flex: none; }
+.bd-sign { margin: 16px 0 18px; font: italic 400 1.05rem/1.4 'Fraunces', Georgia, serif; color: #6a4e5a; }
+.bd-ok { border: 0; border-radius: 999px; padding: 12px 28px; background: #c0577a; color: #fff; font: 700 .95rem var(--sans, 'Manrope', sans-serif); cursor: pointer; }
+.bd-ok:hover, .bd-ok:focus-visible { background: #a8466a; }
+/* the lanterns sway, the petals drift down, the sun glows, the soup steams */
+.bd-sway { transform-box: view-box; animation: bd-sway 4.2s ease-in-out infinite alternate; animation-delay: calc(var(--d) * -1); }
+.bd-lamp .bd-sway { transform-origin: 0 0; }
+.bd-petal { animation: bd-fall 7s linear infinite; animation-delay: calc(var(--d) * -1); }
+.bd-sunrays { transform-box: fill-box; transform-origin: center; animation: bd-glow 5s ease-in-out infinite alternate; }
+.bd-steam path { animation: bd-steam 2.6s ease-in-out infinite; }
+.bd-steam path:nth-child(2) { animation-delay: .5s; } .bd-steam path:nth-child(3) { animation-delay: 1s; }
+@keyframes bd-sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes bd-fall { 0% { transform: translate(0, -30px); opacity: 0; } 10% { opacity: .9; } 85% { opacity: .9; } 100% { transform: translate(var(--x), 210px); opacity: 0; } }
+@keyframes bd-glow { from { transform: scale(.94); opacity: .85; } to { transform: scale(1.06); opacity: 1; } }
+@keyframes bd-steam { 0% { opacity: 0; transform: translateY(4px); } 40% { opacity: .9; } 100% { opacity: 0; transform: translateY(-6px); } }
+.bd-card.is-still .bd-sway, .bd-card.is-still .bd-petal, .bd-card.is-still .bd-sunrays, .bd-card.is-still .bd-steam path { animation: none; }
+.bd-card.is-still .bd-petal { opacity: .8; }
+/* the small button on the home page that opens the card again, all day */
+.bd-chip { position: fixed; right: 20px; bottom: 20px; z-index: 70; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 0; border-radius: 999px;
+  background: #c0577a; color: #fff; font: 700 .88rem var(--sans, 'Manrope', sans-serif); cursor: pointer; box-shadow: 0 14px 30px -12px rgba(150, 60, 90, .6); }
+.bd-chip svg { width: 14px; height: 17px; color: #ffe08f; }
+.bd-chip:hover, .bd-chip:focus-visible { background: #a8466a; }
+@media (max-width: 640px) { .bd-body { padding: 0 18px 22px; } .bd-sky { height: 150px; } .bd-chip { right: 14px; bottom: 84px; } }
+@media (prefers-reduced-motion: reduce) { .bd-card, .bd-back { transition: opacity .2s; } .bd-card { transform: translate(-50%, -50%); } }
+@media print { .bd-card, .bd-back, .bd-chip { display: none !important; } }
+/* the Birthday field in the teacher's character designer (js/students.js): day and month side by side */
+.av-bday { display: flex; gap: 10px; max-width: 340px; }
+.av-bday .av-lang { width: auto; min-width: 0; }
+.av-bday .av-lang:first-child { flex: 0 0 96px; }
+.av-bday .av-lang:last-child { flex: 1; }

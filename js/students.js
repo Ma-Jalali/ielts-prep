@@ -49,6 +49,13 @@ window.IELTSStudents = (() => {
   const tile = (k, v, label, on, picture) => `<button type="button" class="av-tile${on ? ' on' : ''}" data-av="${k}" data-v="${v}" aria-pressed="${on}">${picture}<small>${esc(label)}</small></button>`;
   const TABS = [['basics', 'Basics'], ['face', 'Face'], ['hair', 'Hair &amp; head'], ['clothes', 'Clothes'], ['fun', 'Pet &amp; scene']];
   let tab = 'basics';
+  /* their birthday, day and month only (avatar.birthday = 'MM-DD'): on that day their home page opens a birthday card (js/birthday.js).
+     Only the teacher sets it, here; it is kept with their character on the server, never in the website's files. */
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const bdaySec = () => { const [bm, bd] = String(ed.avatar.birthday || '').split('-').map(Number), opt = (v, t, on) => `<option value="${v}"${on ? ' selected' : ''}>${t}</option>`;
+    return `<section class="av-sec"><h4>Birthday <small>day and month only: a birthday card on their home page that morning</small></h4><div class="av-bday">
+      <select class="av-lang" data-av-bday="d" aria-label="Day"><option value="">Day</option>${[...Array(31)].map((_, i) => opt(i + 1, i + 1, bd === i + 1)).join('')}</select>
+      <select class="av-lang" data-av-bday="m" aria-label="Month"><option value="">Month</option>${MONTHS.map((t, i) => opt(i + 1, t, bm === i + 1)).join('')}</select></div></section>`; };
   const dot = (k, v, label, colour, on) => `<button type="button" class="av-dot${on ? ' on' : ''}" data-av="${k}" data-v="${v}" aria-pressed="${on}" title="${esc(label)}" aria-label="${esc(label)}" style="--c:${colour}"></button>`;
   function edHTML() {
     const C = CH(), L = C.resolve(ed.gender, ed.avatar), O = C.OPTIONS, look = over => Object.assign({}, ed.avatar, over);
@@ -67,7 +74,8 @@ window.IELTSStudents = (() => {
             + sec('Quick start <small>sets the skin and hair; change anything after</small>', Object.entries(C.HERITAGE).map(([k, h]) => chip('heritage', k, h.label, L.heritage === k)).join(''))
             + sec('Skin tone', Object.entries(O.skin).map(([k, v]) => dot('skin', k, v, C.SWATCH.skin(k), L.skin === k)).join(''))
             + `<section class="av-sec"><h4>First language <small>a hello on ${ed.mine ? 'your' : 'their'} home page, and a “well done” above the answer key</small></h4>
-            <select class="av-lang" data-av-lang><option value="">Not set</option>${langs.map(([k, v]) => `<option value="${k}"${ed.lang === k ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></section>` : ''}
+            <select class="av-lang" data-av-lang><option value="">Not set</option>${langs.map(([k, v]) => `<option value="${k}"${ed.lang === k ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></section>`
+            + (ed.mine ? '' : bdaySec()) : ''}
           ${tab === 'face' ? sec('Expression', Object.entries(O.expression).map(([k, v]) => tile('expression', k, v, L.expression === k, C.portrait(ed.gender, 52, look({ expression: k })))).join(''), ' is-tiles')
             + sec('Eye colour', Object.entries(O.eyes).map(([k, v]) => dot('eyes', k, v, C.SWATCH.eyes(k), L.eyes === k)).join(''))
             + sec('On the cheeks', Object.entries(O.face).map(([k, v]) => chip('face', k, v, L.face === k)).join(''))
@@ -100,16 +108,17 @@ window.IELTSStudents = (() => {
     pop = true; paintEd(); }
   function randomLook() { const C = CH(), O = C.OPTIONS, any = o => { const k = Object.keys(o); return k[Math.floor(Math.random() * k.length)]; };
     const g = C.norm(ed.gender), hairs = Object.keys(O.hair).filter(h => !['cap', 'hijab', 'bald'].includes(h) && (g === 'male' ? !['long', 'wavy', 'curlylong', 'braid', 'bun', 'ponytail'].includes(h) || Math.random() < .1 : g === 'female' ? !['buzz', 'spiky', 'manbun'].includes(h) : true));
-    ed.avatar = { skin: any(O.skin), hair: hairs[Math.floor(Math.random() * hairs.length)], hairColor: Math.random() < .8 ? ['black', 'darkbrown', 'brown', 'auburn', 'ginger', 'blonde'][Math.floor(Math.random() * 6)] : any(O.hairColor), top: any(O.top),
+    const bday = ed.avatar.birthday; ed.avatar = { skin: any(O.skin), hair: hairs[Math.floor(Math.random() * hairs.length)], hairColor: Math.random() < .8 ? ['black', 'darkbrown', 'brown', 'auburn', 'ginger', 'blonde'][Math.floor(Math.random() * 6)] : any(O.hairColor), top: any(O.top),
       outfit: g === 'female' ? (Math.random() < .5 ? 'dress' : any(O.outfit)) : g === 'male' ? 'trousers' : any(O.outfit), glasses: Math.random() < .3 ? any(O.glasses) : 'none', beard: g === 'male' && Math.random() < .4 ? any(O.beard) : 'none', earrings: g === 'male' ? 'none' : any(O.earrings),
       expression: any(O.expression), eyes: any(O.eyes), face: Math.random() < .35 ? any(O.face) : 'none', hat: Math.random() < .45 ? any(O.hat) : 'none', pet: Math.random() < .6 ? any(O.pet) : 'none', carry: Math.random() < .4 ? any(O.carry) : 'none', bg: any(O.bg) };
+    if (bday) ed.avatar.birthday = bday;   // a new look keeps the birthday
     pop = true; paintEd(); }
   document.addEventListener('click', async e => { if (!edEl || !edEl.contains(e.target)) return;
     if (e.target === edEl || e.target.closest('[data-av-close]')) { closeEd(); return; }
     const b = e.target.closest('[data-av]'); if (b) { setAv(b.dataset.av, b.dataset.v); return; }
     if (e.target.closest('[data-av-random]')) { randomLook(); return; }
     const tb = e.target.closest('[data-av-tab]'); if (tb) { tab = tb.dataset.avTab; pop = false; paintEd(); const o = edEl.querySelector('.av-opts'); if (o) o.scrollTop = 0; edEl.querySelector('.av-tab.on')?.focus(); return; }
-    if (e.target.closest('[data-av-reset]')) { ed.avatar = {}; paintEd(); return; }
+    if (e.target.closest('[data-av-reset]')) { ed.avatar = ed.avatar.birthday ? { birthday: ed.avatar.birthday } : {}; paintEd(); return; }
     const s = e.target.closest('[data-av-save]'); if (!s) return;
     const look = { gender: CH().norm(ed.gender), avatar: ed.avatar, lang: ed.lang || '' };
     if (!ed.who) { addLook = look; closeEd(); paint(); return; }
@@ -124,6 +133,9 @@ window.IELTSStudents = (() => {
       if (m) { m.gender = look.gender; m.avatar = look.avatar; m.first_language = look.lang; } const name = ed.name; closeEd(); say(`${name}’s character is saved. They will see it the next time they open the site.`); }
     catch (err) { s.disabled = false; s.textContent = 'Save'; alert(err.message); } });
   document.addEventListener('change', e => { if (edEl && e.target.matches('[data-av-lang]')) { ed.lang = e.target.value; paintEd(); } });
+  document.addEventListener('change', e => { if (!edEl || !e.target.matches('[data-av-bday]')) return;
+    const d = Number(edEl.querySelector('[data-av-bday="d"]').value), m = Number(edEl.querySelector('[data-av-bday="m"]').value);
+    if (d && m) ed.avatar.birthday = `${String(m).padStart(2, '0')}-${String(Math.min(d, new Date(2024, m, 0).getDate())).padStart(2, '0')}`; else delete ed.avatar.birthday; });
   document.addEventListener('keydown', e => { if (edEl && e.key === 'Escape') closeEd(); });
 
   function mount(node) { el = node; el.innerHTML = html(); if (!list) load();

@@ -106,6 +106,12 @@ To look at one, open the browser console and run `IELTSFrame.preview('blossom')`
 - Everything it counts is on the student's device. Hours and days of study come from a daily log that `js/studytime.js` began keeping in December 2026, so they appear from the 2027 review on.
 - Students only. Change the dates, the note and the sign-off at the top of `js/yearreview.js`. To see it, open the browser console and run `IELTSYearReview.preview()`.
 
+**Birthday morning** (`js/birthday.js`, styles in `css/birthday.css`): on a student's birthday their home page opens a card: a morning sky with the sun coming up, a string of paper lanterns and petals in the air, their character, "Happy birthday, Isla." and 생일 축하해요, a short note, and a little bowl of miyeokguk (the seaweed soup eaten on birthdays in Korea) with "Have you had your miyeokguk yet?".
+- **Set the birthday** on the Students page: open the student's character (the picture beside their name), Basics, then **Birthday** (day and month). Only the day and month are kept, with the student's character on the server, never in the website's files. The student does not see this field.
+- It opens by itself once that day, on the home page (the device's own date). All that day a small "Your birthday" button at the bottom right opens it again. A birthday on 29 February is celebrated on 28 February in other years.
+- Students only. Change the words at the top of `js/birthday.js`. To see it, open the browser console and run `IELTSBirthday.preview()`.
+- The server keeps the birthday because `birthday` is in the list of character fields in `supabase/functions/ielts-admin/index.ts`. Deploy that function again if you change it.
+
 The name is kept out of error messages on purpose. A teacher signed in sees their own name in the same places.
 
 ## Listening: Learn · Practise · Test
