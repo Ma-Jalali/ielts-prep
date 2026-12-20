@@ -116,8 +116,10 @@ window.IELTSFrame = (() => {
 })();
 
 /* The hour of the day, for the sky: dawn, day, dusk or night. */
-/* The season outside, by the month (northern hemisphere), for the sign-in page. */
-window.IELTSSeasonNow = () => ['winter', 'winter', 'spring', 'spring', 'spring', 'summer', 'summer', 'summer', 'autumn', 'autumn', 'autumn', 'winter'][new Date().getMonth()];
+/* The season outside, by the month, for the sign-in page and the home town. The students live in Australia, so on a
+   device set to an Australian (or other southern) time zone the seasons are the southern ones: December is summer. */
+window.IELTSSouth = (() => { try { const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; return /^(Australia|Antarctica)\//.test(tz) || /^(Pacific\/(Auckland|Chatham|Fiji|Noumea)|America\/(Sao_Paulo|Santiago|Montevideo|Asuncion|Argentina\/.*)|Africa\/(Johannesburg|Maputo|Harare|Windhoek|Gaborone|Maseru|Mbabane))$/.test(tz); } catch (e) { return false; } })();
+window.IELTSSeasonNow = () => { const m = (new Date().getMonth() + (window.IELTSSouth ? 6 : 0)) % 12; return ['winter', 'winter', 'spring', 'spring', 'spring', 'summer', 'summer', 'summer', 'autumn', 'autumn', 'autumn', 'winter'][m]; };
 window.IELTSSkyPhase = h => { h = h ?? new Date().getHours(); return h >= 5 && h < 8 ? 'dawn' : h >= 8 && h < 17 ? 'day' : h >= 17 && h < 20 ? 'dusk' : 'night'; };
 
 window.IELTSRoadmap = function (stops, opt = {}) {
@@ -128,12 +130,16 @@ window.IELTSRoadmap = function (stops, opt = {}) {
   const rgb = h => { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
   const mix = (a, b, t) => { const A = rgb(a), B = rgb(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
   const hour = opt.hour ?? new Date().getHours();
-  const phase = opt.phase || window.IELTSSkyPhase(hour);
-  const LIGHT = { dawn: ['#ff9c8a', .12], day: ['#ffffff', 0], dusk: ['#ef7240', .19], night: ['#131a47', .6] }[phase];
+  /* An Australian city (js/oz.js) for a skill's own map; the old seasons stay for the sign-in page (opt.season). */
+  const OZ = window.IELTSOz && !opt.season ? window.IELTSOz.cityOf(opt) : null;
+  const phase = OZ ? ({ dawn: 'morning', day: 'afternoon', dusk: 'afternoon' }[opt.phase] || opt.phase || window.IELTSOz.forcedPhase() || window.IELTSOz.phase(hour)) : opt.phase || window.IELTSSkyPhase(hour);
+  const LIGHT = { dawn: ['#ff9c8a', .12], day: ['#ffffff', 0], dusk: ['#ef7240', .19], night: ['#131a47', .6], morning: ['#ffb27a', .07], afternoon: ['#fff1d0', .03] }[phase];
+  if (OZ && phase === 'night') LIGHT[0] = '#1c2a66', LIGHT[1] = .5;   // a city night: moonlit, a little bluer than the farm's
   const c = h => LIGHT[1] ? mix(h, LIGHT[0], LIGHT[1]) : h;
   const night = phase === 'night';
   const cr = h => night ? mix(h, LIGHT[0], .34) : c(h);   // the road keeps a little moonlight
-  const SKY = { dawn: ['#aebfe6', '#f3c6cf', '#fde3c0'], day: ['#bcdcf2', '#dfeef4', '#fbf0d9'], dusk: ['#625f9f', '#ee967f', '#fbd396'], night: ['#0c1232', '#1b2658', '#3a4780'] }[phase];
+  const SKY = { dawn: ['#aebfe6', '#f3c6cf', '#fde3c0'], day: ['#bcdcf2', '#dfeef4', '#fbf0d9'], dusk: ['#625f9f', '#ee967f', '#fbd396'], night: ['#0c1232', '#1b2658', '#3a4780'],
+    morning: ['#9fc2ea', '#f4cdb9', '#fde4bd'], afternoon: ['#5ea6e4', '#a9d4f2', '#e9f4f4'] }[phase];
 
   /* ── the season of each skill ── */
   const SEASONS = {
@@ -146,7 +152,7 @@ window.IELTSRoadmap = function (stops, opt = {}) {
     harvest:  { far: '#f0e2b6', near: '#e6d089', fore: '#d2b455', crown: ['#a5bf6a', '#84a252', '#c5d98f'], leaf: ['#a5bf6a', '#84a252', '#c5d98f'], pine: '#77935a', f1: '#f1d67c', f2: '#e7bd4c', row1: '#dcb54a', row2: '#c99a2e', flowers: ['#e0752f', '#ffffff', '#d6283c', '#f6c453'], fall: 'seed', fallC: ['#fff6cf', '#ffffff'], water: ['#a3cbd6', '#d3e8ea'] }
   };
   const SCENE = { listening: 'spring', reading: 'summer', chart: 'autumn', essay: 'winter', discussion: 'lavender', research: 'garden', critical: 'harvest' };
-  const season = SEASONS[opt.season] ? opt.season : SCENE[opt.scene] || 'spring', S = SEASONS[season], snowy = season === 'winter';
+  const season = OZ || (SEASONS[opt.season] ? opt.season : SCENE[opt.scene] || 'spring'), S = OZ ? window.IELTSOz.palette(OZ) : SEASONS[season], snowy = season === 'winter';
   const accent = opt.accent || '#0e8a8f';
 
   /* ── small parts ── */
@@ -169,6 +175,9 @@ window.IELTSRoadmap = function (stops, opt = {}) {
   const bird = (x, y, k, d) => AN('rm-bird', d, T(x, y, k, `<path d="M-7 0q3.5-4.4 7 0q3.5-4.4 7 0" stroke="${c('#5d6e85')}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`));
   const sheep = (x, y, k = 1, f = 1, nib = false) => T(x, y, k, `<g transform="scale(${f} 1)"><ellipse cy="7" rx="9" ry="1.8" fill="${INK}" opacity=".09"/><path d="M-4 3v4M3 3v4" stroke="#3d4a52" stroke-width="1.6" stroke-linecap="round"/><circle cx="-5" cy="-1" r="3.6" fill="${c('#fffdf8')}"/><circle cx="0" cy="-2.4" r="4.4" fill="${c('#fffdf8')}"/><circle cx="4.6" cy="-.6" r="3.6" fill="${c('#fffdf8')}"/><circle cx="-1" cy="1.6" r="3.6" fill="${c('#f3ecde')}"/><g class="${nib ? 'rm-nibble' : ''}"><ellipse cx="8.6" cy="-2.4" rx="2.6" ry="2.2" fill="#3d4a52"/><circle cx="9.4" cy="-3" r=".5" fill="#fff"/><path d="M7-4.4l-1.4-1.2" stroke="#3d4a52" stroke-width="1.2" stroke-linecap="round"/></g></g>`);
   const lit = night ? '#ffd778' : phase === 'dusk' ? '#ffe2a0' : c('#a9d0d8');   // a window
+
+  const CITY = OZ ? window.IELTSOz.paint(OZ, { c, mix, T, AN, INK, U, accent, tree, bush, flower, tuft, phase, SKY }) : null;
+  if (CITY && !opt.balloon) opt = { ...opt, balloon: CITY.balloon };
 
   /* ── the road: a smooth line through the stops, sampled so that flowers can follow it ── */
   const pts = stops.map((_, i) => { const k = N > 1 ? i / (N - 1) : opt.single === 'end' ? 1 : 0; return [Math.round(140 + 765 * k), Math.round(216 - 84 * k + (i % 2 ? -9 : 8))]; });
@@ -234,23 +243,7 @@ window.IELTSRoadmap = function (stops, opt = {}) {
 
   /* ═══ the still backdrop ═══ */
   const VB = opt.view ? opt.view.join(' ') : `0 0 ${W} ${H}`, PAR = opt.view ? 'xMidYMid slice' : null;   // opt.view: show only a part of the painting, filling its box (the sign-in page)
-  const back = `<svg class="rm-back" viewBox="${VB}" preserveAspectRatio="${PAR || 'none'}" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="rm${U}-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${SKY[0]}"/><stop offset=".55" stop-color="${SKY[1]}"/><stop offset="1" stop-color="${SKY[2]}"/></linearGradient>
-      <radialGradient id="rm${U}-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${night ? '#dfe6ff' : phase === 'day' ? '#fff0b8' : '#ffd08a'}" stop-opacity="${night ? .5 : .95}"/><stop offset=".45" stop-color="${night ? '#aab8f0' : '#ffe1a6'}" stop-opacity=".32"/><stop offset="1" stop-color="#ffe1a6" stop-opacity="0"/></radialGradient>
-      <linearGradient id="rm${U}-mA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mA}"/><stop offset="1" stop-color="${mix(mA, SKY[2], .55)}"/></linearGradient>
-      <linearGradient id="rm${U}-mB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mB}"/><stop offset="1" stop-color="${mix(mB, SKY[2], .6)}"/></linearGradient>
-      <linearGradient id="rm${U}-far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c(mix(S.far, '#ffffff', .25))}"/><stop offset="1" stop-color="${c(S.far)}"/></linearGradient>
-      <linearGradient id="rm${U}-near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c(S.near)}"/><stop offset="1" stop-color="${c(S.fore)}"/></linearGradient>
-      <linearGradient id="rm${U}-lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c(mix(S.water[0], SKY[1], .35))}"/><stop offset="1" stop-color="${c(S.water[1])}"/></linearGradient>
-      <linearGradient id="rm${U}-mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mist}" stop-opacity="0"/><stop offset=".6" stop-color="${mist}" stop-opacity="${night ? .2 : .55}"/><stop offset="1" stop-color="${mist}" stop-opacity="0"/></linearGradient>
-      <pattern id="rm${U}-rows" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)"><path d="M0 4h8" stroke="${c(S.row1)}" stroke-width="1.6"/></pattern>
-      <pattern id="rm${U}-rows2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(12)"><path d="M0 3.5h7" stroke="${c(S.row2)}" stroke-width="1.8"/></pattern>
-      <filter id="rm${U}-paint" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><feTurbulence type="fractalNoise" baseFrequency=".03 .045" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter>
-      <filter id="rm${U}-wash" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><feTurbulence type="fractalNoise" baseFrequency=".011 .02" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.5 -.62"/></filter>
-      <filter id="rm${U}-grain" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="2"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .16  0 0 0 0 .22  0 0 0 .9 -.42"/></filter>
-    </defs>
-    <rect width="${W}" height="${H}" fill="url(#rm${U}-sky)"/>
+  const farm = () => `
     ${stars}
     <circle cx="640" cy="60" r="92" fill="url(#rm${U}-glow)"/>
     ${night ? `<circle cx="640" cy="60" r="20" fill="#f4f1dc"/><circle cx="632" cy="53" r="20" fill="${SKY[0]}" opacity=".0"/><circle cx="634" cy="54" r="3.4" fill="#d9d5bb" opacity=".6"/><circle cx="646" cy="66" r="2.2" fill="#d9d5bb" opacity=".6"/><circle cx="648" cy="52" r="1.5" fill="#d9d5bb" opacity=".5"/>`
@@ -297,6 +290,26 @@ window.IELTSRoadmap = function (stops, opt = {}) {
       ${season === 'lavender' ? cypress(96, 284, 1) + cypress(108, 286, .8) + cypress(1000 - 150, 258, .9) : pine(880, 254, .8)}
       ${bush(300, 276, .8)}${bush(470, 268, .7)}${bush(128, 280, .7)}
     </g>
+`;
+  const back = `<svg class="rm-back" viewBox="${VB}" preserveAspectRatio="${PAR || 'none'}" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="rm${U}-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${SKY[0]}"/><stop offset=".55" stop-color="${SKY[1]}"/><stop offset="1" stop-color="${SKY[2]}"/></linearGradient>
+      <radialGradient id="rm${U}-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${night ? '#dfe6ff' : phase === 'day' ? '#fff0b8' : '#ffd08a'}" stop-opacity="${night ? .5 : .95}"/><stop offset=".45" stop-color="${night ? '#aab8f0' : '#ffe1a6'}" stop-opacity=".32"/><stop offset="1" stop-color="#ffe1a6" stop-opacity="0"/></radialGradient>
+      <linearGradient id="rm${U}-mA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mA}"/><stop offset="1" stop-color="${mix(mA, SKY[2], .55)}"/></linearGradient>
+      <linearGradient id="rm${U}-mB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mB}"/><stop offset="1" stop-color="${mix(mB, SKY[2], .6)}"/></linearGradient>
+      <linearGradient id="rm${U}-far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c(mix(S.far, '#ffffff', .25))}"/><stop offset="1" stop-color="${c(S.far)}"/></linearGradient>
+      <linearGradient id="rm${U}-near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c(S.near)}"/><stop offset="1" stop-color="${c(S.fore)}"/></linearGradient>
+      <linearGradient id="rm${U}-lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c(mix(S.water[0], SKY[1], .35))}"/><stop offset="1" stop-color="${c(S.water[1])}"/></linearGradient>
+      <linearGradient id="rm${U}-mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mist}" stop-opacity="0"/><stop offset=".6" stop-color="${mist}" stop-opacity="${night ? .2 : .55}"/><stop offset="1" stop-color="${mist}" stop-opacity="0"/></linearGradient>
+      <pattern id="rm${U}-rows" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)"><path d="M0 4h8" stroke="${c(S.row1)}" stroke-width="1.6"/></pattern>
+      <pattern id="rm${U}-rows2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(12)"><path d="M0 3.5h7" stroke="${c(S.row2)}" stroke-width="1.8"/></pattern>
+      ${CITY ? CITY.defs : ''}
+      <filter id="rm${U}-paint" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><feTurbulence type="fractalNoise" baseFrequency=".03 .045" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+      <filter id="rm${U}-wash" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><feTurbulence type="fractalNoise" baseFrequency=".011 .02" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.5 -.62"/></filter>
+      <filter id="rm${U}-grain" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="2"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .16  0 0 0 0 .22  0 0 0 .9 -.42"/></filter>
+    </defs>
+    <rect width="${W}" height="${H}" fill="url(#rm${U}-sky)"/>
+    ${CITY ? `${CITY.sky}${CITY.back}<g filter="url(#rm${U}-paint)">${CITY.park}</g>${CITY.fore}` : farm()}
     <rect width="${W}" height="${H}" filter="url(#rm${U}-wash)" opacity="${night ? .1 : .34}"/>
     <rect width="${W}" height="${H}" filter="url(#rm${U}-grain)" opacity="${night ? .5 : .36}"/>
   </svg>`;
@@ -308,11 +321,12 @@ window.IELTSRoadmap = function (stops, opt = {}) {
       <linearGradient id="cm${U}-now" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8cf6c"/><stop offset="1" stop-color="#dc972b"/></linearGradient>
       <linearGradient id="cm${U}-next" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#f1e7d4"/></linearGradient>
     </defs>
-    ${night ? '' : `<g class="rm-rays" style="transform-origin:640px 60px">${Array.from({ length: 12 }, (_, i) => `<path d="M640 22v-${i % 2 ? 9 : 15}" stroke="${phase === 'day' ? '#f3c96d' : '#ffb876'}" stroke-width="2.4" stroke-linecap="round" opacity=".42" transform="rotate(${i * 30} 640 60)"/>`).join('')}</g>`}
+    ${CITY ? CITY.front : ''}    ${night || CITY ? '' : `<g class="rm-rays" style="transform-origin:640px 60px">${Array.from({ length: 12 }, (_, i) => `<path d="M640 22v-${i % 2 ? 9 : 15}" stroke="${phase === 'day' ? '#f3c96d' : '#ffb876'}" stroke-width="2.4" stroke-linecap="round" opacity=".42" transform="rotate(${i * 30} 640 60)"/>`).join('')}</g>`}
     ${cloud(118, 52, 1, 0, 46)}${cloud(486, 34, .78, -9, 58)}${cloud(866, 30, .66, -18, 52)}${cloud(30, 104, .5, -5, 64)}
-    ${birds}
+    ${CITY ? '' : birds}
     <!-- the balloon, with her name on the ribbon -->
     <g class="rm-voyage"><g class="rm-balloon">${T(opt.balloon ? opt.balloon[0] : 350, opt.balloon ? opt.balloon[1] : 46, opt.balloon ? opt.balloon[2] || .95 : .95, window.IELTSBalloon(accent, opt.name, 'rm' + U + '-rib'))}</g></g>
+    ${CITY ? '' : `
     <!-- windmill sails -->
     <g class="rm-sails" style="transform-origin:${WM[0]}px ${wy}px">${[0, 90, 180, 270].map(a => `<g transform="rotate(${a} ${WM[0]} ${wy})"><path d="M${WM[0]} ${wy}v-30" stroke="${trunk}" stroke-width="1.500"/><path d="M${WM[0] + 1.2} ${wy - 7}h8v-22h-8z" fill="${c('#fffaf0')}" stroke="${c('#c9b89a')}" stroke-width=".7"/><path d="M${WM[0] + 1.2} ${wy - 14}h8M${WM[0] + 1.2} ${wy - 21}h8M${WM[0] + 5.2} ${wy - 7}v-22" stroke="${c('#c9b89a')}" stroke-width=".6"/></g>`).join('')}</g><circle cx="${WM[0]}" cy="${wy}" r="2.600" fill="${trunk}"/>
     <!-- smoke from the chimney -->
@@ -330,17 +344,18 @@ window.IELTSRoadmap = function (stops, opt = {}) {
     <!-- a kite over the school -->
     <g class="rm-kite"><path d="M968 244C962 214 950 196 938 180" stroke="${INK}" stroke-opacity=".4" stroke-width=".7" fill="none"/>${T(938, 180, 1, `<path d="M0-9 6 0 0 11-6 0z" fill="#f6c453"/><path d="M0-9 6 0H-6z" fill="${accent}"/><path d="M0 11c2 4-2 6 0 10" stroke="${accent}" stroke-width="1" fill="none" stroke-linecap="round"/>`)}</g>
     ${T(968, 252, 1, `<circle cy="-9" r="2.200" fill="#f0c9a0"/><path d="M-2-6.600h4l1 7h-6z" fill="${accent}"/><path d="M-1 .4v4M1 .4v4" stroke="${INK}" stroke-width="1.200" stroke-linecap="round"/><path d="M1.600-5l1.400-4" stroke="#f0c9a0" stroke-width="1.100" stroke-linecap="round"/>`)}
+    `}
     <!-- the road -->
     <path d="${road}" stroke="${INK}" stroke-opacity=".1" stroke-width="25" fill="none" stroke-linecap="round" transform="translate(0 5)"/>
     <path d="${road}" stroke="${cr(snowy ? '#cfdbe8' : '#e0d0b0')}" stroke-width="22" fill="none" stroke-linecap="round"/>
     <path d="${road}" stroke="${cr('#fffaf0')}" stroke-width="17" fill="none" stroke-linecap="round"/>
     <path d="${road}" stroke="${INK}" stroke-opacity=".28" stroke-width="2.200" stroke-dasharray="2 9" fill="none" stroke-linecap="round"/>
     ${walkedTo > 0 ? `<path class="rm-walked" d="${poly(samples.slice(0, walkedTo + 1))}" stroke="#eeb04a" stroke-width="3.200" fill="none" stroke-linecap="round" pathLength="1"/>` : ''}
-    <g transform="translate(${bx} ${by}) rotate(${ang})">${[-15, -9, -3, 3, 9, 15].map(px => `<path d="M${px}-8.500v17" stroke="${c('#c9a777')}" stroke-width="1" opacity=".7"/>`).join('')}${rail(-11.500)}${rail(11.500)}</g>
+    ${CITY ? '' : `<g transform="translate(${bx} ${by}) rotate(${ang})">${[-15, -9, -3, 3, 9, 15].map(px => `<path d="M${px}-8.500v17" stroke="${c('#c9a777')}" stroke-width="1" opacity=".7"/>`).join('')}${rail(-11.500)}${rail(11.500)}</g>`}
     ${blooms.join('')}
     <!-- the signpost where it starts -->
     <g transform="translate(64 ${pts[0][1] + 6})"><rect x="-1.600" y="-28" width="3.200" height="32" rx="1" fill="${trunk}"/><path d="M-3-39h34l6 7.500-6 7.500H-3z" fill="#fffaf0" stroke="#c9b89a" stroke-width="1.200"/><text x="14" y="-27.800" text-anchor="middle" font-size="10.500" font-style="italic" font-family="Fraunces, Georgia, serif" fill="${INK}">Start</text></g>
-    ${tree(560, 252, .9)}${bush(620, 326, .9)}${bush(840, 322, .8)}${bush(390, 334, .75)}
+    ${CITY ? '' : `${tree(560, 252, .9)}${bush(620, 326, .9)}${bush(840, 322, .8)}${bush(390, 334, .75)}`}
     ${stops.map((w, i) => { const [x, y] = pts[i], st = stateOf(w), last = i === N - 1;
       return `<g class="cm-stop cm-${st}${w.go ? ' cm-link' : ''}" transform="translate(${x} ${y})"${w.go ? ` data-go="${esc(w.go)}" role="link" tabindex="0" aria-label="${esc(w.aria || w.label)}"` : ''}>
         ${st === 'now' ? '<circle class="rm-halo" r="32" fill="#f0b84e" opacity=".26"/><circle r="27" fill="none" stroke="#e3a843" stroke-opacity=".6" stroke-width="1.400" stroke-dasharray="3 5" class="rm-spin"/>' : ''}
@@ -357,12 +372,15 @@ window.IELTSRoadmap = function (stops, opt = {}) {
         ${st === 'now' ? walker : ''}
       </g>`; }).join('')}
     ${stops.map((w, i) => lab(w, i)).join('')}
+    ${CITY ? '' : `
     <!-- the near meadow: grasses and flowers in front -->
     ${tree(500, 330, 1.05)}${tree(976, 334, .95)}${tree(10, 348, .85)}
     ${[[22, 322], [300, 318], [424, 336], [470, 356], [700, 350], [780, 348], [880, 318], [930, 352], [128, 350], [600, 362], [350, 366], [840, 366], [60, 368], [250, 356]].map(([x, y], i) => snowy ? `<circle cx="${x}" cy="${y - 2}" r="1.800" fill="#d6283c"/><circle cx="${x + 3}" cy="${y}" r="1.500" fill="#d6283c"/><path d="M${x - 2} ${y + 2}c2-3 4-3 7-1" stroke="#5d8a83" stroke-width="1.200" fill="none"/>` : `<g class="rm-sway" style="animation-delay:${-(i * .6)}s">${flower(x, y, S.flowers[i % S.flowers.length], 1.05)}</g>`).join('')}
     ${[[200, 340], [256, 372], [340, 344], [520, 366], [664, 340], [742, 366], [952, 330], [590, 344], [90, 344], [410, 372], [900, 372]].map(([x, y]) => tuft(x, y)).join('')}
-    ${butterflies}${fireflies}
+    `}
+    ${butterflies}${CITY ? '' : fireflies}
     <g class="rm-falling">${falling}</g>
+    ${CITY ? CITY.label : ''}
   </svg>`;
 
   return `<div class="rm rm-${phase} rm-${season}${opt.view ? ' rm-fill' : ''}" data-rm>${back}${front}</div>`;
