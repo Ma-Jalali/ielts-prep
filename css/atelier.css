@@ -337,15 +337,10 @@ html.vt-on #main.route-in > * { animation: none; }   /* the transition already f
   .cp-paint.ozm .ozm-tags { display: block; }
 }
 
-/* the balloon's ribbon takes turns with its messages (js/roadmap.js IELTSBalloon): each one fades in, stays, fades out */
-.rm-say { opacity: 0; }
-.rm-say.is-first { opacity: 1; }
-.rm-say[style*="animation-duration"] { animation-name: rmSay; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-fill-mode: backwards; }
-@keyframes rmSay { 0% { opacity: 0; } 2.500% { opacity: 1; } 15% { opacity: 1; } 17.500%, 100% { opacity: 0; } }
 /* a sleepy koala's z z z float up */
 .oz-zzz { animation: ozZzz 3.600s ease-in-out infinite; }
 @keyframes ozZzz { 0% { transform: translate(0, 2px); opacity: 0; } 30% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translate(3px, -5px); opacity: 0; } }
 /* the course map's city windows: a steady glow on hover, no jump (a jump moved the window out from under the pointer, and it flickered) */
 .ozm-place .cp-lift, .ozm-place:hover .cp-lift, .ozm-place:focus-visible .cp-lift { transform: none; transition: filter .25s ease; }
 .ozm-place:hover .cp-lift, .ozm-place:focus-visible .cp-lift { filter: drop-shadow(0 0 6px rgba(255, 250, 235, .95)) drop-shadow(0 6px 10px rgba(24, 33, 63, .22)); }
-@media (prefers-reduced-motion: reduce) { .rm-say[style*="animation-duration"] { animation: none !important; } .oz-zzz { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .oz-zzz { animation: none !important; } }
