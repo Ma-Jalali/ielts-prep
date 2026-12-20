@@ -149,3 +149,38 @@ button:has(> .pic-moon) .ch-portrait .ch-eyes { animation: chYawnEyes 9s ease-in
 .gate-k { font: italic 400 1.05rem/1 'Fraunces', Georgia, serif !important; letter-spacing: 0 !important; text-transform: none !important; color: #b0672a !important; }
 @media (max-width: 760px) { .gate-side.has-paint { min-height: 190px; } .gate-side.has-paint > p { display: none; } }
 .rm.rm-fill .rm-voyage { animation: none; }
+
+/* ───────── the home page's town: painted backdrop, a living front layer (js/campus.js) ───────── */
+.cp-paint { position: relative; min-width: 760px; line-height: 0; isolation: isolate; }
+.cp-back { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; transform: translateZ(0); }
+.cp-front { position: relative; z-index: 1; }
+.cp-gear { animation: rmTurn 9s linear infinite; transform-box: fill-box; transform-origin: center; }
+.cp-blink { animation: cpBlink 2.2s steps(1) infinite; }
+@keyframes cpBlink { 50% { opacity: .1; } }
+.cp-owl { animation: cpOwl 5s infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes cpOwl { 0%, 46%, 50%, 100% { transform: scaleY(1); } 48% { transform: scaleY(.1); } }
+.cp-note { animation: cpNote 4.2s ease-out infinite; opacity: 0; }
+@keyframes cpNote { 0% { transform: translate(0, 0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(10px, -46px); opacity: 0; } }
+.cp-fall { animation-name: cpFall !important; }
+@keyframes cpFall { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 6% { opacity: .95; } 50% { transform: translate(var(--sx, 30px), 340px) rotate(190deg); } 94% { opacity: .9; } 100% { transform: translate(0, 690px) rotate(380deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cp-paint *, .cp-paint [class] { animation: none !important; } .cp-note, .cp-fall { display: none; } }
+.cp-under, .cp-over { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; transform: translateZ(0); }
+.cp-under { z-index: 0; } .cp-over { z-index: 2; }
+/* the town: what drifts across it is HTML on the compositor; distances in cqw so they scale with the picture */
+.cp-paint { container-type: inline-size; }
+.cp-sky, .cp-snow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.cp-sky { z-index: 0; } .cp-snow { z-index: 3; }
+.cp-f { position: absolute; will-change: transform; line-height: 0; }
+.cp-f svg { display: block; width: 100%; height: auto; overflow: visible; }
+.cp-cloudf { animation: cpDrift 46s ease-in-out infinite alternate; }
+@keyframes cpDrift { to { transform: translateX(3cqw); } }
+.cp-raysf { animation: rmTurn 90s linear infinite; }
+.cp-balloonf { animation: cpVoyage 80s ease-in-out infinite alternate; }
+@keyframes cpVoyage { from { transform: translateX(-3cqw); } to { transform: translateX(10cqw); } }
+.cp-bob { animation: cpBob 7s ease-in-out infinite; will-change: transform; }
+@keyframes cpBob { 50% { transform: translateY(-.7cqw) rotate(-1.2deg); } }
+.cp-balloonf .rm-ribbon { animation: none; }
+.cp-fallf { animation: cpFallF 14s linear infinite; }
+@keyframes cpFallF { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 6% { opacity: .95; } 50% { transform: translate(var(--sx, 3cqw), 28cqw) rotate(190deg); } 94% { opacity: .9; } 100% { transform: translate(0, 58cqw) rotate(380deg); opacity: 0; } }
+[data-rm].rm-rest .cp-f, [data-rm].rm-rest .cp-bob { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .cp-f, .cp-bob { animation: none !important; } .cp-fallf { display: none; } }
