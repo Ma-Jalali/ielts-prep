@@ -6,7 +6,8 @@
     W = '#fff', PK = '#fbd3d8', SB = '#cfdcf6', YL = '#fde3b3', MT = '#cdeee7', CR = '#fff7ea', GR = '#e7eaf2', WD = '#c98a52', WD2 = '#a86c3a';
   const o = (w = 2.4) => `stroke="${K}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
   const O = o();
-  const spark = (x, y, c = G, k = 1) => `<path d="M${x} ${y - 7 * k}q1.5 5.5 7 7-5.5 1.5-7 7-1.5-5.5-7-7 5.5-1.5 7-7z" fill="${c}"/>`;
+  let tw = 0;   // sparkles twinkle, each a little after the last (css/atelier.css)
+  const spark = (x, y, c = G, k = 1) => `<path class="xs-tw" style="animation-delay:-${((tw++ * .73) % 3).toFixed(2)}s" d="M${x} ${y - 7 * k}q1.5 5.5 7 7-5.5 1.5-7 7-1.5-5.5-7-7 5.5-1.5 7-7z" fill="${c}"/>`;
   const plus = (x, y, c = G, k = 1) => `<path d="M${x} ${y - 6 * k}v${12 * k}M${x - 6 * k} ${y}h${12 * k}" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/>`;
   const dot = (x, y, c = S, r = 3.2) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
   const ring = (x, y, c = R, r = 5) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${c}" stroke-width="2.4"/>`;
@@ -228,6 +229,26 @@
       ${spark(40, 54)}${plus(290, 150, S, .8)}${dot(276, 30, R)}`
   };
   A.phone = A.headset;
-  window.IELTSSheetArt = (k, cls = '') => A[k] ? `<svg class="xs-art ${cls}" viewBox="0 0 320 220" aria-hidden="true" focusable="false">${['mountain', 'eco'].includes(k) ? '' : `<rect x="18" y="16" width="284" height="188" rx="44" fill="var(--xs-soft)"/><circle cx="270" cy="40" r="44" fill="#fff" opacity=".45"/>`}${A[k]}</svg>` : '';
+  /* behind each picture, a small painted setting like the road map's, in the light of the hour: by day soft hills and a
+     sun; at dusk a warm evening sky; after 20:00 the night version, a dark blue sky with a moon and stars and the
+     picture a little dimmed, as if in the evening. A little paper grain on top. */
+  let u = 0;
+  const setting = () => { const id = 'xsa' + (++u), ph = window.IELTSSkyPhase ? window.IELTSSkyPhase() : 'day', night = ph === 'night', dusk = ph === 'dusk';
+    const star = (x, y, k, i, tw) => `<path${tw ? ` class="xs-tw" style="animation-delay:-${(i * .9).toFixed(1)}s"` : ''} d="M${x} ${y - 4 * k}l${1.1 * k} ${2.9 * k} ${2.9 * k} ${1.1 * k}-${2.9 * k} ${1.1 * k}-${1.1 * k} ${2.9 * k}-${1.1 * k}-${2.9 * k}-${2.9 * k}-${1.1 * k} ${2.9 * k}-${1.1 * k}z" fill="#fff8e0"/>`;
+    const tile = night ? `<rect x="18" y="16" width="284" height="188" fill="url(#${id}n)"/>${[[44, 40, .8], [96, 28, .5], [150, 46, .6], [206, 30, .9], [236, 70, .5], [292, 96, .6], [60, 92, .5], [120, 76, .4], [186, 62, .45]].map(([x, y, k], i) => star(x, y, k, i, i % 3 === 0)).join('')}
+        <circle cx="266" cy="48" r="34" fill="#dfe6ff" opacity=".12"/><path d="M262 30a17 17 0 1 0 17 26 13.500 13.500 0 0 1-17-26z" fill="#f6e3a4"/>
+        <path d="M18 168c46-22 92-18 132-8s88 6 152-16v60H18z" fill="#4a589f" opacity=".75"/><path d="M18 184c60-14 120-4 170-10s80-12 114-4v34H18z" fill="#5a68ab" opacity=".7"/>`
+      : `<rect x="18" y="16" width="284" height="188" fill="var(--xs-soft)"/>${dusk ? `<rect x="18" y="16" width="284" height="188" fill="url(#${id}d)"/>` : ''}
+        <circle cx="270" cy="40" r="46" fill="#fff" opacity=".5"/><circle cx="270" cy="40" r="19" fill="${dusk ? '#ffb27a' : '#ffe2a0'}"/><circle cx="263" cy="33" r="5.500" fill="#fff" opacity=".55"/>
+        <path d="M18 168c46-22 92-18 132-8s88 6 152-16v60H18z" fill="#fff" opacity=".55"/><path d="M18 184c60-14 120-4 170-10s80-12 114-4v34H18z" fill="#fff" opacity=".5"/>`;
+    const before = `<defs><clipPath id="${id}c"><rect x="18" y="16" width="284" height="188" rx="44"/></clipPath>
+        <linearGradient id="${id}n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2a62"/><stop offset="1" stop-color="#3a4785"/></linearGradient>
+        <linearGradient id="${id}d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a6e6" stop-opacity=".45"/><stop offset=".7" stop-color="#ffc59a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd9b0" stop-opacity=".3"/></linearGradient>
+        <filter id="${id}g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="${u % 9}"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .16  0 0 0 0 .24  0 0 0 .8 -.38"/></filter></defs>
+      <g clip-path="url(#${id}c)">${tile}</g>`;
+    const after = `<g clip-path="url(#${id}c)" pointer-events="none">${night ? '<rect x="18" y="16" width="284" height="188" fill="#141c48" opacity=".16"/>' : ''}<rect x="18" y="16" width="284" height="188" filter="url(#${id}g)" opacity="${night ? .4 : .26}"/></g>`;
+    return [before, after]; };
+  window.IELTSSheetArt = (k, cls = '') => { if (!A[k]) return ''; const [b, a] = ['mountain', 'eco'].includes(k) ? ['', ''] : setting();
+    return `<svg class="xs-art ${cls}" viewBox="0 0 320 220" aria-hidden="true" focusable="false">${b}${A[k]}${a}</svg>`; };
   window.IELTSSheetArt.keys = Object.keys(A);
 })();
