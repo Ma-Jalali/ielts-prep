@@ -9,7 +9,7 @@ window.DEC15_LESSON = {
   title: 'Strong adjectives',
   duration: 'About 40 minutes',
   journey: 'Words like exhausted, delicious and essential, the words that go with them (absolutely, not very), and useful pairs such as highly recommended and bitterly cold.',
-  finish: { title: 'Well done', text: 'You have finished all twelve grammar lessons.' },
+  finish: { title: 'Next', text: 'Present perfect and past simple' },
   learn: {
     tags: ['Grammar', 'Vocabulary'],
     jump: [['xl-list', 'The list', 'list'], ['xl-very', 'very or absolutely?', 'warn'], ['xl-ex1', 'Exercise 1', 'pen'], ['xl-pairs', 'Useful pairs', 'star'], ['xl-ex2', 'Exercise 2', 'pen'], ['xl-check', 'Check yourself', 'ok']],

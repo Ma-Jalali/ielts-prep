@@ -13,7 +13,7 @@ The course has seven parts: the four skills, with Writing split into Task 1 (Aca
 | 3 | Writing Task 1 (Academic) | `lessons/b2/writing-task1/` |
 | 4 | Writing Task 2 | `lessons/b2/writing-task2/` |
 | 5 | Speaking | `lessons/b2/speaking/` |
-| 6 | Grammar | `lessons/b2/grammar/` (12 Learn lessons) |
+| 6 | Grammar | `lessons/b2/grammar/` (15 Learn lessons) |
 | 7 | Vocabulary | `lessons/b2/vocabulary/` |
 
 The lessons are still to be planned: each skill is empty in `lessons/course.js` and shows "To plan" on the course map. Add each lesson to its skill's `days`, in the order students study it.
@@ -229,7 +229,7 @@ Built from the teacher's notes "IELTS Speaking Section" and their Part 2 book (a
 
 ## Grammar: Learn
 
-Twelve Learn lessons, `ieb2w7d1`–`ieb2w7d12`, in `lessons/b2/grammar/`, built from the teacher's grammar notes (`Grammar_ih.docx`), put in teaching order and tidied. Each is one Learn page (`learnPage` in `js/sheet.js`), like Writing Task 1, with no video: short rules with simple examples (tables, tabs, cards), a **short exercise after each step** (a fold that marks itself; **Answers** at its foot gives each answer and, for multiple choice, *Why*), then *Check yourself* (true or false) and *Remember*. Each file's top comment says which parts of the notes it uses and what was corrected or left out. The Persian notes, the Persian translation exercise and the speaking and discussion tasks in the notes are not used.
+Fifteen Learn lessons, `ieb2w7d1`–`ieb2w7d15`, in `lessons/b2/grammar/`, built from the teacher's grammar notes (`Grammar_ih.docx`), put in teaching order and tidied. Each is one Learn page (`learnPage` in `js/sheet.js`), like Writing Task 1, with no video: short rules with simple examples (tables, tabs, cards), a **short exercise after each step** (a fold that marks itself; **Answers** at its foot gives each answer and, for multiple choice, *Why*), then *Check yourself* (true or false) and *Remember*. Each file's top comment says which parts of the notes it uses and what was corrected or left out. The Persian notes, the Persian translation exercise and the speaking and discussion tasks in the notes are not used.
 
 | Lesson | Topic | What is in it |
 |---|---|---|
@@ -245,10 +245,13 @@ Twelve Learn lessons, `ieb2w7d1`–`ieb2w7d12`, in `lessons/b2/grammar/`, built 
 | 10 | Noun clauses | As the object (word order, if / whether, what to do), as the subject, after a preposition, *how* + adjective |
 | 11 | Inversion | Negative words (*Never have I …*), *Not only*, conditionals without *if* (*Had I known*), *So do I / Neither can I*, a short story |
 | 12 | Strong adjectives | Regular and strong adjectives, *very* or *absolutely*, adverb + adjective pairs (*fully aware, highly recommended*) |
+| 13 | Present perfect and past simple | No time or a finished time, *just / already / yet / ever*, *for / since / How long*, one-moment verbs (*started … ago*), *It has been … since*, the present perfect continuous and state verbs |
+| 14 | too, enough and as … as | *too* (+ to verb), *too many / much*, *so … that*, *enough* (word order), *as … as*, *not as … as*, *three times as … as*, exclamations (*How …! / What a …!*) |
+| 15 | Tense agreement | Thinking verbs in the past + past (*I thought you would call*), time clauses (*when / as soon as / until* + present for the future) |
 
-- **Links between lessons:** Lesson 4 (*Not only*) and Lesson 7 (*Were I you*) link to Lesson 11, which teaches inversion; Lesson 8 links to Lesson 7 for conditions. A link is written `[Lesson 11 · Inversion](#/ieb2w7d11)`.
-- **Not used yet from the notes:** present perfect and past simple, present perfect continuous, *too / enough / as … as*, exclamations (*What a day!*), *think / believe* + past (reported thoughts), preposition + subject + -ing. They could become later lessons (13–).
-- **Course map:** the Grammar part has a Learn section (`sections` in its entry in `lessons/course.js`, 12 places).
+- **Links between lessons:** Lesson 4 (*Not only*) and Lesson 7 (*Were I you*) link to Lesson 11, which teaches inversion; Lesson 8 links to Lesson 7 for conditions; Lessons 14 and 15 link to Lesson 8. A link is written `[Lesson 11 · Inversion](#/ieb2w7d11)`.
+- **Not used yet from the notes:** preposition + subject + -ing (*I'm worried about him being late*). *see / hear someone do / doing* is in Lesson 5.
+- **Course map:** the Grammar part has a Learn section (`sections` in its entry in `lessons/course.js`, 15 places).
 
 ## Cambridge IELTS 21, 20 and 19 (Listening and Academic Reading, Tests 1–12)
 
