@@ -1,6 +1,7 @@
 /* IELTS Prep · birthday morning. On a student's birthday their home page opens a card: a morning sky with the sun
-   coming up, a string of paper lanterns and petals in the air, their character, "Happy birthday" in English and
-   Korean, a small bowl of miyeokguk (the seaweed soup eaten on birthdays in Korea) and a short note.
+   coming up, a string of paper lanterns and petals in the air, their character, "Happy birthday" and a short note.
+   For a student whose first language is Korean (Students page), also 생일 축하해요 and a small bowl of miyeokguk
+   (the seaweed soup eaten on birthdays in Korea).
    - The birthday is the day and month the teacher sets on the Students page (the character designer, Basics), kept
      with the student's character on the server (avatar.birthday = 'MM-DD'), never in the website's files.
      A birthday on 29 February is celebrated on 28 February in other years.
@@ -10,7 +11,7 @@
    Words: change TITLE, KOREAN, NOTE and SIGN below freely. {n} is the student's first name. */
 (() => {
   const TITLE = 'Happy birthday, {n}.';
-  const KOREAN = '생일 축하해요', KOREAN_EN = 'Happy birthday';
+  const KOREAN = '생일 축하해요', KOREAN_EN = 'Happy birthday';   // the Korean line and the miyeokguk: only for a student whose first language is Korean
   const NOTE = [
     'Today is your day. Be gentle with yourself, eat something delicious, and if you open a lesson at all, let it be just for fun.',
     'The course will be right here tomorrow.'];
@@ -22,6 +23,7 @@
   const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
   const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage full */ } };
   const student = () => { const g = G(); return g?.member && !g.isAdmin && g.firstName ? g.member : null; };
+  const korean = m => (m?.lang || m?.first_language) === 'ko';   // their first language, set by the teacher on the Students page
   const onHome = () => !location.hash || location.hash === '#' || location.hash === '#/';
   const bdayOf = m => { const v = String(m?.avatar?.birthday || ''); return /^\d{2}-\d{2}$/.test(v) ? v.split('-').map(Number) : null; };
   const isToday = (m, d = new Date()) => { const b = bdayOf(m); if (!b) return false; const [bm, bd] = b, leap = new Date(d.getFullYear(), 1, 29).getMonth() === 1;
@@ -75,9 +77,9 @@
         ${pic ? `<span class="bd-pic">${pic}</span>` : ''}
         <p class="bd-kick">${esc(today)}</p>
         <h2 id="bd-title">${esc(fill(TITLE))}</h2>
-        <p class="bd-ko" lang="ko">${esc(KOREAN)} <small lang="en">${esc(KOREAN_EN)}</small></p>
+        ${korean(m) ? `<p class="bd-ko" lang="ko">${esc(KOREAN)} <small lang="en">${esc(KOREAN_EN)}</small></p>` : ''}
         <div class="bd-note">${NOTE.map(p => `<p>${esc(fill(p))}</p>`).join('')}</div>
-        <p class="bd-soup">${bowl}<span>${esc(SOUP)}</span></p>
+        ${korean(m) ? `<p class="bd-soup">${bowl}<span>${esc(SOUP)}</span></p>` : ''}
         <p class="bd-sign">${esc(SIGN)}</p>
         <button type="button" class="bd-ok">Thank you</button>
       </div>`;
