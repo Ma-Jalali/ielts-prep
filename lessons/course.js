@@ -66,7 +66,7 @@ window.DEC15_COURSE = {
     { n: 4, label: 'Writing Task 2', sub: 'To plan' },
     { n: 5, label: 'Speaking', sub: 'To plan' },
     { n: 6, label: 'Vocabulary', sub: 'To plan' },
-    { n: 7, label: 'Grammar', sub: 'To plan' }
+    { n: 7, label: 'Grammar', sub: '12 lessons' }
   ],
   weeks: [
     { n: 1, theme: 'Listening', color: '#0e8a8f', group: 'skills', art: 'listening', short: 'Listening', tag: '4 parts · 40 questions', tone: 'teal', folder: 'lessons/b2/listening', summary: '',
@@ -647,6 +647,27 @@ window.DEC15_COURSE = {
         /* sp-tests:end */
       ] },
     { n: 6, theme: 'Vocabulary', color: '#1f9254', group: 'language', art: 'research', short: 'Vocabulary', tag: '', tone: 'green', folder: 'lessons/b2/vocabulary', summary: '', days: [] },
-    { n: 7, theme: 'Grammar', color: '#c97a0a', group: 'language', art: 'critical', short: 'Grammar', tag: '', tone: 'amber', folder: 'lessons/b2/grammar', summary: '', days: [] }
+    { n: 7, theme: 'Grammar', color: '#c97a0a', group: 'language', art: 'critical', short: 'Grammar', tag: '12 lessons', tone: 'amber', folder: 'lessons/b2/grammar', summary: '',
+      /* Learn: twelve lessons from the teacher's grammar notes, in teaching order: the basics first (agreement, prepositions,
+         nouns, connectors, verb patterns, the passive), then conditionals and the three kinds of clause, then inversion and
+         strong adjectives. Each lesson: short rules with simple examples, and a short exercise after each step. */
+      sections: [
+        { id: 'learn', title: 'Learn', icon: 'book', blurb: 'Grammar lessons in order: short rules, simple examples and a quick exercise after each step.', groups: [
+          { id: 'learn', title: 'Lessons', base: 0, size: 12, map: true, slots: ['Subject–verb agreement', 'Prepositions', 'Nouns: countable and uncountable', 'Connectors', 'Verb patterns', 'The passive', 'Conditionals', 'Adverb clauses', 'Adjective clauses', 'Noun clauses', 'Inversion', 'Strong adjectives'] }] }
+      ],
+      days: [
+        { id: 'ieb2w7d1', day: 1, status: 'ready', title: 'Subject–verb agreement', sub: 'Singular or plural verb?', art: 'critical', parts: ['Lesson 1'], stages: ['learn'], tones: ['amber'], scripts: ['lessons/b2/grammar/ieb2w7d1.js'] },
+        { id: 'ieb2w7d2', day: 2, status: 'ready', title: 'Prepositions', sub: 'The small words that go with adjectives, verbs and nouns', art: 'critical', parts: ['Lesson 2'], stages: ['learn'], tones: ['amber'], scripts: ['lessons/b2/grammar/ieb2w7d2.js'] },
+        { id: 'ieb2w7d3', day: 3, status: 'ready', title: 'Nouns: countable and uncountable', sub: 'a, -s, many or much?', art: 'critical', parts: ['Lesson 3'], stages: ['learn'], tones: ['amber'], scripts: ['lessons/b2/grammar/ieb2w7d3.js'] },
+        { id: 'ieb2w7d4', day: 4, status: 'ready', title: 'Connectors', sub: 'and, but, both … and, however: linking words and ideas', art: 'critical', parts: ['Lesson 4'], stages: ['learn'], tones: ['amber'], scripts: ['lessons/b2/grammar/ieb2w7d4.js'] },
+        { id: 'ieb2w7d5', day: 5, status: 'ready', title: 'Verb patterns', sub: 'to do, do or doing?', art: 'critical', parts: ['Lesson 5'], stages: ['learn'], tones: ['amber'], scripts: ['lessons/b2/grammar/ieb2w7d5.js'] },
+        { id: 'ieb2w7d6', day: 6, status: 'ready', title: 'The passive', sub: 'be + past participle', art: 'critical', parts: ['Lesson 6'], stages: ['learn'], tones: ['amber'], scripts: ['lessons/b2/grammar/ieb2w7d6.js'] },
+        { id: 'ieb2w7d7', day: 7, status: 'ready', title: 'Conditionals', sub: 'Real and imaginary if sentences', art: 'critical', parts: ['Lesson 7'], stages: ['learn'], tones: ['amber'], scripts: ['lessons/b2/grammar/ieb2w7d7.js'] },
+        { id: 'ieb2w7d8', day: 8, status: 'ready', title: 'Adverb clauses', sub: 'When, why, although, so … that, and reduction', art: 'critical', parts: ['Lesson 8'], stages: ['learn'], tones: ['amber'], scripts: ['lessons/b2/grammar/ieb2w7d8.js'] },
+        { id: 'ieb2w7d9', day: 9, status: 'ready', title: 'Adjective clauses', sub: 'who, which, that, whose, where, when, why', art: 'critical', parts: ['Lesson 9'], stages: ['learn'], tones: ['amber'], scripts: ['lessons/b2/grammar/ieb2w7d9.js'] },
+        { id: 'ieb2w7d10', day: 10, status: 'ready', title: 'Noun clauses', sub: 'what, where, if, whether, how …', art: 'critical', parts: ['Lesson 10'], stages: ['learn'], tones: ['amber'], scripts: ['lessons/b2/grammar/ieb2w7d10.js'] },
+        { id: 'ieb2w7d11', day: 11, status: 'ready', title: 'Inversion', sub: 'Never have I …, Not only is it …, Had I known …', art: 'critical', parts: ['Lesson 11'], stages: ['learn'], tones: ['amber'], scripts: ['lessons/b2/grammar/ieb2w7d11.js'] },
+        { id: 'ieb2w7d12', day: 12, status: 'ready', title: 'Strong adjectives', sub: 'exhausted, delicious, absolutely …', art: 'critical', parts: ['Lesson 12'], stages: ['learn'], tones: ['amber'], scripts: ['lessons/b2/grammar/ieb2w7d12.js'] }
+      ] }
   ]
 };
