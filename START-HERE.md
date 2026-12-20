@@ -125,7 +125,7 @@ Listening is organised in three sections. Rename anything in `lessons/course.js`
 
 | Section | What is in it | Lesson numbers (id `ieb2w1d<number>`) |
 |---|---|---|
-| **Learn** | 6 strategy lessons, in order: Listening overview, Parts 1–4, Skills and strategies. Shown on the road map. | 1–6 |
+| **Learn** | 6 strategy lessons, in order: Listening overview, Parts 1–4, Skills and strategies. Shown as numbered stops on the road map (no names on the map; names in the list below it). | 1–6 |
 | **Practise · By part** | Part 1, Part 2, Part 3, Part 4: 25 exercises each, in two columns (1–13 on the left, 14–25 on the right; `cols: 2` in course.js), or as a grid of numbered tiles | 101–120, 201–220, 301–320, 401–420 |
 | **Practise · By question type** | Multiple choice, Matching, Note completion, Table completion, Diagram completion, Maps: 10 places each, which you can extend up to 99 | 501…, 601…, 701…, 801…, 901…, 1001… |
 | **Test** | 12 full practice tests: 4 parts, 40 questions, about 30 minutes. Tests 1–4 are **Cambridge IELTS 21**, Tests 1–4; Tests 5–8 are **Cambridge IELTS 20**, Tests 1–4; Tests 9–12 are **Cambridge IELTS 19**, Tests 1–4. Shown in two columns, Test 1 beside Test 2 | 2001–2012 |
