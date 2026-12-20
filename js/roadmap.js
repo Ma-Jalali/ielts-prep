@@ -429,7 +429,7 @@ window.IELTSRoadmap = function (stops, opt = {}) {
       if (sx) isle.style.setProperty('--sx', sx);
       el.style.animation = 'none';
       /* smaller motions inside it would be painted every frame: they rest, except her pet's hop */
-      el.querySelectorAll('*').forEach(c => { const k = getComputedStyle(c); if (k.animationName !== 'none' && k.animationIterationCount === 'infinite' && !c.closest('.ch-pet-walk')) c.style.animation = 'none'; });
+      el.querySelectorAll('*').forEach(c => { const k = getComputedStyle(c); if (k.animationName !== 'none' && k.animationIterationCount === 'infinite' && !c.closest('.ch-pet-walk, .oz-keep')) c.style.animation = 'none'; });
       el.replaceWith(document.createComment('moves in its own drawing')); g.appendChild(el); isle.appendChild(g); after.push(isle); n++;
     }
     svg.after(...after); return n;
