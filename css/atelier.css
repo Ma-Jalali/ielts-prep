@@ -327,14 +327,16 @@ html.vt-on #main.route-in > * { animation: none; }   /* the transition already f
 [data-rm].rm-rest .ozm-movers .cp-f { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .ozm-movers .cp-f { animation: none !important; opacity: 0; } }
 
-/* on a phone the whole of Australia fits the screen: the round windows and the speech bubbles would be too small to read,
-   so each pin gets a pill with its part and city instead (js/ozmap.js phoneTag) */
-.ozm-tags { display: none; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; }
-.ozm-tags a { pointer-events: auto; }
+/* on a phone the picture shows Australia only (js/ozmap.js PHONE): no round windows, no balloon;
+   a row of buttons under the map, each with the colour of its pin */
+.ozm-legend { display: none; }
 @media (max-width: 640px) {
   .cp-paint.ozm, .cp-paint.ozm .campus-svg { min-width: 0; }
-  .cp-paint.ozm .ozm-win, .cp-paint.ozm .ozm-pics, .cp-paint.ozm .ozm-bub, [data-rm] svg .ozm-bub { display: none; }
-  .cp-paint.ozm .ozm-tags { display: block; }
+  .cp-paint.ozm .ozm-win, .cp-paint.ozm .ozm-pics, .cp-paint.ozm .cp-balloonf { display: none; }
+  .ozm-legend { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 10px 12px; background: #fff; line-height: 1.1; }
+  .ozm-legend a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px 6px 8px; border-radius: 999px; background: color-mix(in srgb, var(--c) 10%, #fff); border: 1px solid color-mix(in srgb, var(--c) 35%, #fff); color: var(--ink, #18213f); text-decoration: none; font: 700 .8rem/1.1 var(--sans, system-ui); }
+  .ozm-legend i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; }
+  .ozm-legend small { font-weight: 600; color: var(--muted, #5a6382); font-size: .72rem; }
 }
 
 /* a sleepy koala's z z z float up */
