@@ -327,3 +327,13 @@ html.vt-on #main.route-in > * { animation: none; }   /* the transition already f
 @keyframes ozmBob { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(-2px) rotate(3deg); } }
 [data-rm].rm-rest .ozm-movers .cp-f { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .ozm-movers .cp-f { animation: none !important; opacity: 0; } }
+
+/* on a phone the whole of Australia fits the screen: the round windows and the speech bubbles would be too small to read,
+   so each pin gets a pill with its part and city instead (js/ozmap.js phoneTag) */
+.ozm-tags { display: none; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; }
+.ozm-tags a { pointer-events: auto; }
+@media (max-width: 640px) {
+  .cp-paint.ozm, .cp-paint.ozm .campus-svg { min-width: 0; }
+  .cp-paint.ozm .ozm-win, .cp-paint.ozm .ozm-pics, .cp-paint.ozm .ozm-bub, [data-rm] svg .ozm-bub { display: none; }
+  .cp-paint.ozm .ozm-tags { display: block; }
+}

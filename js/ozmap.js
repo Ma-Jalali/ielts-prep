@@ -30,13 +30,13 @@
     NSW: ['NEW SOUTH', 'WALES', [145.4, -31.9]], VIC: ['VICTORIA', '', [143.6, -36.9]], TAS: ['TASMANIA', '', [146.6, -44.4]] };
   /* where each city is, its state, its round window (centre in the picture) and the part of its painting the window shows */
   const CITIES = {
-    sydney: { at: [151.21, -33.87], st: 'NSW', win: [1110, 300], crop: [70, 14, 190, 190] },
-    melbourne: { at: [144.96, -37.81], st: 'VIC', win: [740, 540], crop: [50, 14, 190, 190] },
-    brisbane: { at: [153.03, -27.47], st: 'QLD', win: [1110, 132], crop: [100, 14, 210, 210] },
-    perth: { at: [115.86, -31.95], st: 'WA', win: [102, 292], crop: [240, 14, 190, 190] },
-    adelaide: { at: [138.6, -34.93], st: 'SA', win: [540, 488], crop: [340, 14, 210, 210] },
-    hobart: { at: [147.33, -42.88], st: 'TAS', win: [960, 540], crop: [130, 14, 210, 210] },
-    canberra: { at: [149.13, -35.28], st: 'ACT', win: [1112, 478], crop: [390, 14, 190, 190] } };
+    sydney: { at: [151.21, -33.87], st: 'NSW', win: [1110, 300], crop: [70, 14, 190, 190], tag: ['r', 0] },
+    melbourne: { at: [144.96, -37.81], st: 'VIC', win: [740, 518], crop: [50, 14, 190, 190], tag: ['l', 44] },
+    brisbane: { at: [153.03, -27.47], st: 'QLD', win: [1110, 132], crop: [100, 14, 210, 210], tag: ['l', 0] },
+    perth: { at: [115.86, -31.95], st: 'WA', win: [102, 292], crop: [240, 14, 190, 190], tag: ['r', -50] },
+    adelaide: { at: [138.6, -34.93], st: 'SA', win: [540, 488], crop: [340, 14, 210, 210], tag: ['l', 16] },
+    hobart: { at: [147.33, -42.88], st: 'TAS', win: [960, 518], crop: [130, 14, 210, 210], tag: ['r', 0] },
+    canberra: { at: [149.13, -35.28], st: 'ACT', win: [1112, 478], crop: [390, 14, 190, 190], tag: ['r', 52] } };
   const R = 54;   // the round windows' radius
 
   /* the city paintings for the windows: drawn once per city and time of day, then kept as pictures */
@@ -132,7 +132,7 @@
 
     /* ── speech bubbles in Australian English, with the meaning underneath ── */
     const bubble = (x, y, txt, mean, d = 0) => { const w = Math.max(txt.length * 6, (mean || '').length * 4.300) + 16, h = mean ? 24 : 15;
-      return AN('rm-balloon', d, `<path d="M${f(x - w / 2)} ${y - h}h${f(w)}v${h}h-${f(w / 2 - 6)}l-5 6-1-6H${f(x - w / 2)}z" fill="#fffdf6" stroke="${ink}" stroke-opacity=".25" stroke-width=".8" stroke-linejoin="round"/><text x="${x}" y="${y - h + 10.600}" text-anchor="middle" font-size="9.600" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="600" fill="${ink}">${txt}</text>${mean ? `<text x="${x}" y="${y - 4.400}" text-anchor="middle" font-size="7.200" font-family="Manrope, sans-serif" font-weight="700" fill="${ink}" fill-opacity=".62">${mean}</text>` : ''}`, ';animation-duration:6s'); };
+      return AN('rm-balloon ozm-bub', d, `<path d="M${f(x - w / 2)} ${y - h}h${f(w)}v${h}h-${f(w / 2 - 6)}l-5 6-1-6H${f(x - w / 2)}z" fill="#fffdf6" stroke="${ink}" stroke-opacity=".25" stroke-width=".8" stroke-linejoin="round"/><text x="${x}" y="${y - h + 10.600}" text-anchor="middle" font-size="9.600" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="600" fill="${ink}">${txt}</text>${mean ? `<text x="${x}" y="${y - 4.400}" text-anchor="middle" font-size="7.200" font-family="Manrope, sans-serif" font-weight="700" fill="${ink}" fill-opacity=".62">${mean}</text>` : ''}`, ';animation-duration:6s'); };
 
     /* ── life on the map ── */
     const at = (lo, la) => Pt([lo, la]);
@@ -174,20 +174,28 @@
     const routes = Object.entries(CITIES).filter(([cty]) => by(cityArt[cty])).map(([, o]) => { const [x, y] = Pt(o.at), mx = (ULURU[0] + x) / 2, my = (ULURU[1] + y) / 2 - 40;
       return `<path d="M${ULURU[0]} ${ULURU[1] - 10}Q${f(mx)} ${f(my)} ${x} ${y}" stroke="${NIGHT ? '#ffe9b0' : '#fffaf0'}" stroke-width="2.400" stroke-dasharray="1 6" stroke-linecap="round" fill="none" opacity=".9"/>`; }).join('');
     const ABBR = { NSW: 'New South Wales', VIC: 'Victoria', QLD: 'Queensland', WA: 'Western Australia', SA: 'South Australia', TAS: 'Tasmania', ACT: 'Australian Capital Territory' };
+    /* on a phone the windows would be too small to read: the map fits the screen and each pin gets a pill with the part and the city */
+    const phoneTag = (px, py, o, t, nm, col) => { const sub = `${nm.toUpperCase()} · ${o.st}`, tw = Math.max(t.length * 18.500, sub.length * 14.500) + 28, [dir, oy] = o.tag || ['r', 0];
+      const right = dir === 'r' && px + 14 + tw < 1196, x0 = right ? px + 14 : px - 14 - tw, cy = py - 10 + oy;
+      return `<g class="ozm-tag" aria-hidden="true"><rect x="${f(x0)}" y="${f(cy - 34)}" width="${f(tw)}" height="68" rx="16" fill="${col}" stroke="#fff" stroke-width="4"/>
+        <text x="${f(x0 + tw / 2)}" y="${f(cy - 3)}" text-anchor="middle" font-family="Outfit, Manrope, sans-serif" font-size="32" font-weight="800" fill="#fff">${esc(t)}</text>
+        <text x="${f(x0 + tw / 2)}" y="${f(cy + 23)}" text-anchor="middle" font-family="Manrope, sans-serif" font-size="22" font-weight="800" letter-spacing="1" fill="#fff" fill-opacity=".92">${esc(sub)}</text></g>`; };
     const places = Object.entries(CITIES).map(([cty, o]) => { const art = cityArt[cty], w = by(art); if (!w) return '';
       const [px, py] = Pt(o.at), [cx, cy] = o.win, nm = (NAMES[cty] || [cty])[0], col = w.color || '#0e8a8f', t = w.short || w.theme, sub = meta(w);
       const dx = cx - px, dy = cy - py, L = Math.hypot(dx, dy), ex = cx - dx / L * (R + 4), ey = cy - dy / L * (R + 4);
       const rw = Math.max(t.length * 8.400, (nm + ' · ' + o.st).length * 6.200, sub.length * 5) + 30;
       return `<a class="cp-place ozm-place" href="#/skill/${w.n}" aria-label="${esc(w.theme)} in ${esc(nm)}, ${esc(ABBR[o.st])}: ${esc(sub)}">
-        <path d="M${px} ${py}L${f(ex)} ${f(ey)}" stroke="${col}" stroke-width="2" stroke-dasharray="4 3" opacity=".9"/>
+        <path class="ozm-win" d="M${px} ${py}L${f(ex)} ${f(ey)}" stroke="${col}" stroke-width="2" stroke-dasharray="4 3" opacity=".9"/>
         <g transform="translate(${px} ${py})"><circle r="9" fill="${col}" opacity=".22"/><path d="M0 0c-4-5-6-8-6-11a6 6 0 0 1 12 0c0 3-2 6-6 11z" fill="${col}" stroke="#fff" stroke-width="1.400"/><circle cy="-11" r="2.200" fill="#fff"/></g>
-        <g class="cp-lift" transform="translate(${cx} ${cy})">
+        <g class="cp-lift ozm-win" transform="translate(${cx} ${cy})">
           <circle r="${R + 5}" fill="${ink}" opacity=".16" transform="translate(0 4)"/><circle r="${R}" fill="transparent" stroke="#fffaf0" stroke-width="7"/><circle r="${R + 3.600}" fill="none" stroke="${col}" stroke-width="2.600"/>
           <g transform="translate(0 ${R - 6})"><path d="M${f(-rw / 2 - 8)} 4h10v30h-10l4-15z" fill="${mix(col, '#000000', .25)}"/><path d="M${f(rw / 2 + 8)} 4h-10v30h10l-4-15z" fill="${mix(col, '#000000', .25)}"/>
             <rect x="${f(-rw / 2)}" y="-4" width="${f(rw)}" height="44" rx="6" fill="${col}"/><rect x="${f(-rw / 2 + 3)}" y="-1" width="${f(rw - 6)}" height="38" rx="4" fill="none" stroke="#fff" stroke-opacity=".35" stroke-dasharray="2 3"/>
             <text y="11" text-anchor="middle" font-family="Outfit, Manrope, sans-serif" font-size="13" font-weight="800" fill="#fff">${esc(t)}</text>
             <text y="23.200" text-anchor="middle" font-family="Manrope, sans-serif" font-size="8.400" font-weight="800" letter-spacing=".5" fill="#fff" fill-opacity=".92">${esc(nm.toUpperCase())} · ${o.st}</text><text y="34" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="8.400" fill="#fff" fill-opacity=".9">${esc(sub)}</text></g>
         </g></a>`; }).join('');
+    const tags = Object.entries(CITIES).map(([cty, o]) => { const w = by(cityArt[cty]); if (!w) return ''; const [px, py] = Pt(o.at);
+      return `<a href="#/skill/${w.n}" tabindex="-1" aria-hidden="true">${phoneTag(px, py, o, w.short || w.theme, (NAMES[cty] || [cty])[0], w.color || '#0e8a8f')}</a>`; }).join('');
     const uluru = T(ULURU[0], ULURU[1], `<ellipse cy="2" rx="34" ry="6" fill="${ink}" opacity=".14"/><path d="M-30 2c2-10 8-17 18-19 10-2 20-1 26 4 5 4 8 9 9 15z" fill="${dim('#c8562f')}"/><path d="M-22-6c8-6 20-7 30-3M-16-12c6-2 12-2 18 0M-26-2c10-2 24-2 34 0" stroke="${dim('#a8401f')}" stroke-width="1" fill="none"/><path d="M10-14c4 3 8 8 10 14l3 2H12c0-6-1-11-2-16z" fill="${dim('#a8401f')}" opacity=".5"/>
       <g transform="translate(36 -2)"><rect x="-1.400" y="-58" width="2.800" height="58" fill="#7c5f42"/><g transform="translate(2 -50)"><path d="M0-10h66l9 10-9 10H0z" fill="${ink}"/><text x="35" y="4" text-anchor="middle" font-family="Outfit, Manrope, sans-serif" font-size="10.400" font-weight="800" letter-spacing=".6" fill="#fff">START</text></g>
         <g transform="translate(-2 -27)"><path d="M0-10h-78l-9 10 9 10H0z" fill="#d6283c"/><text x="-41" y="4" text-anchor="middle" font-family="Outfit, Manrope, sans-serif" font-size="10.400" font-weight="800" letter-spacing=".6" fill="#fff">ANYWHERE</text></g></g>
@@ -234,6 +242,6 @@
       ${routes}${life}${uluru}${places}
       ${NIGHT ? '' : ''}${bubbles}${ugday}
     </svg>`;
-    return `<div class="cp-paint ozm" data-rm>${back}<div class="cp-sky" aria-hidden="true">${SKYF}</div>${under}<div class="ozm-pics" aria-hidden="true">${pics}</div>${front}<div class="cp-snow ozm-movers" aria-hidden="true">${MOVERS}</div></div>`;
+    return `<div class="cp-paint ozm" data-rm>${back}<div class="cp-sky" aria-hidden="true">${SKYF}</div>${under}<div class="ozm-pics" aria-hidden="true">${pics}</div>${front}<div class="cp-snow ozm-movers" aria-hidden="true">${MOVERS}</div><svg class="ozm-tags" viewBox="0 -64 1200 684" aria-hidden="true" focusable="false">${tags}</svg></div>`;
   };
 })();
