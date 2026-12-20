@@ -106,8 +106,20 @@
   document.addEventListener('change', e => { if (e.target.closest?.('.xs')) answered(); });
   document.addEventListener('click', e => { if (!e.target.closest?.('[data-xs-answers]')) return; const k = document.querySelector('.xs .xs-fold.is-key'); if (!k) return; k.open = true; const bar = document.querySelector('[data-xs-nav]'); scrollTo({ top: k.getBoundingClientRect().top + scrollY - (document.querySelector('.masthead')?.offsetHeight || 0) - (bar?.offsetHeight || 0) - 14, behavior: 'smooth' }); });
 
+  /* ── a skill's road map is wider than a phone: it scrolls sideways inside its card. Start it at the "Up next" stop
+     and show a small "swipe" cue (with a fade at the edge that has more) until the student scrolls it. ── */
+  function roads() { if (!phone()) return;
+    document.querySelectorAll('.skill-map:not([data-m-road])').forEach(sec => { if (sec.scrollWidth <= sec.clientWidth + 8) return; sec.dataset.mRoad = '1';
+      const now = sec.querySelector('.cm-now') || sec.querySelector('.cm-next'), r = now?.getBoundingClientRect(), b = sec.getBoundingClientRect();
+      if (r && r.width) sec.scrollLeft = Math.max(0, sec.scrollLeft + r.left + r.width / 2 - b.left - sec.clientWidth / 2);
+      const wrap = document.createElement('div'); wrap.className = 'm-road'; sec.before(wrap); wrap.appendChild(sec);
+      const cue = document.createElement('span'); cue.className = 'm-road-cue'; cue.setAttribute('aria-hidden', 'true'); cue.innerHTML = `<i>${ic('<path d="M5 12h14M14 7l5 5-5 5"/>')}</i>Swipe for more`; wrap.appendChild(cue);
+      const edges = () => { wrap.classList.toggle('has-l', sec.scrollLeft > 6); wrap.classList.toggle('has-r', sec.scrollLeft < sec.scrollWidth - sec.clientWidth - 6); };
+      sec.addEventListener('scroll', () => { edges(); if (Math.abs(sec.scrollLeft - (+sec.dataset.mStart || 0)) > 24) wrap.classList.add('is-moved'); }, { passive: true });
+      sec.dataset.mStart = sec.scrollLeft; edges(); }); }
+
   /* the app redraws #main: wire the new page */
   const main = document.getElementById('main');
-  if (main) new MutationObserver(() => { hint(); watch(); answered(); }).observe(main, { childList: true });
-  hint(); watch(); answered();
+  if (main) new MutationObserver(() => { hint(); watch(); answered(); setTimeout(roads, 60); }).observe(main, { childList: true });
+  hint(); watch(); answered(); setTimeout(roads, 60);
 })();

@@ -329,7 +329,7 @@ window.createDEC15Guide = function ({ esc, icon, days, toast }) {
             <span class="gx-tl-r"><em class="gx-kind is-${t.kind}">${t.kind === 'real' ? 'Counts' : t.kind === 'practice' ? 'Practice' : 'Check-in'}</em>${when}</span></li>`; }).join(''); })()}</ol></div>
     </section>
     <section class="gd-tabs-wrap" id="gd-s-four"><div class="gx-sec-head"><h2 class="gd-h2">The four assessments</h2><p>Choose one to see what you do</p></div>
-      <div class="gd-tabs" role="tablist">${TABS.map(([k, l, s]) => `<button type="button" role="tab" data-gd-tab="${k}" aria-selected="${asTab === k}"><span class="gx-tab-ic" aria-hidden="true">${TAB_IC[k]}</span><span><b>${l}</b><small>${s}</small></span></button>`).join('')}</div>
+      <div class="gd-tabs" role="tablist">${TABS.map(([k, l, s]) => `<button type="button" role="tab" data-gd-tab="${k}" aria-selected="${asTab === k}"><span class="gx-tab-ic" aria-hidden="true">${TAB_IC[k] || TAB_IC[{ listening: 'ear', reading: 'book', writing: 'pen', speaking: 'mic' }[k]] || ''}</span><span><b>${l}</b><small>${s}</small></span></button>`).join('')}</div>
       <div class="gd-tab" role="tabpanel">${tabBody(asTab)}</div>
     </section>
     <section id="gd-s-ready"><div class="gx-sec-head"><h2 class="gd-h2">Before every assessment</h2><p>Tick each one — it is saved on this device</p></div>
