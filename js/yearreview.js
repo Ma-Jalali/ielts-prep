@@ -15,15 +15,16 @@
   const FROM = [11, 31], UNTIL = [0, 15];   // [month (0 = January), day]: from 31 December to 15 January
   const NOTE = [
     'Thank you for every lesson you showed up for: the early mornings, the late evenings and the hard ones in between.',
-    'Next year is the year of your test, {n}, and you will walk into it with all of this behind you.'];
+    'Every one of those lessons is yours to keep, {n}, wherever your English takes you next.'];
   const SIGN = 'See you in the new year.';
-  const KOREAN = '새해 복 많이 받으세요', KOREAN_EN = 'Happy New Year';
+  const KOREAN = '새해 복 많이 받으세요', KOREAN_EN = 'Happy New Year';   // shown only to a student whose first language is Korean (Students page)
 
   const G = () => window.IELTS_GATE;
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
   const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage full */ } };
   const student = () => { const g = G(); return g?.member && !g.isAdmin && g.firstName ? g.member : null; };
+  const korean = m => (m?.lang || m?.first_language) === 'ko';   // their first language, set by the teacher on the Students page
   const onHome = () => !location.hash || location.hash === '#' || location.hash === '#/';
   const md = d => d.getMonth() * 100 + d.getDate();
   const inWindow = (d = new Date()) => { const t = md(d), a = FROM[0] * 100 + FROM[1], b = UNTIL[0] * 100 + UNTIL[1]; return a <= b ? t >= a && t <= b : t >= a || t <= b; };
@@ -109,7 +110,7 @@
         <h3 class="yr-h">${y.lessons ? 'A pressed flower for every lesson you finished' : 'Your pressed flowers'}</h3>
         ${garden}
         <div class="yr-note">${NOTE.map(p => `<p>${esc(p.replace(/\{n\}/g, name || 'this'))}</p>`).join('')}</div>
-        <p class="yr-ko" lang="ko">${esc(KOREAN)} <small lang="en">${esc(KOREAN_EN)}</small></p>
+        ${korean(m) ? `<p class="yr-ko" lang="ko">${esc(KOREAN)} <small lang="en">${esc(KOREAN_EN)}</small></p>` : ''}
         <p class="yr-sign">${esc(SIGN)}</p>
         <button type="button" class="yr-ok">Into ${year + 1}</button>
       </div>`;
