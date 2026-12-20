@@ -368,12 +368,68 @@ window.IELTSRoadmap = function (stops, opt = {}) {
   return `<div class="rm rm-${phase} rm-${season}${opt.view ? ' rm-fill' : ''}" data-rm>${back}${front}</div>`;
 };
 
-/* Still when out of sight: the painting only moves while it is on screen. */
+/* Keeping the paintings light (road map, home town): measured, the moving parts made the browser redraw the whole
+   picture on every frame, and the painted backdrop's filters were drawn again with it, so scrolling could stall.
+   Once a painting is on the page:
+   1. its still backdrop becomes a plain picture (an <img>), drawn once and kept;
+   2. every part that moves for ever moves out into a tiny drawing of its own, laid exactly over the same place, so a
+      turning windmill redraws a windmill and never the whole landscape;
+   3. it rests (stops moving) while it is off screen. */
 (() => {
-  if (!('IntersectionObserver' in window)) return;
-  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('rm-rest', !e.isIntersecting)), { rootMargin: '80px' });
-  const scan = () => document.querySelectorAll('[data-rm]:not([data-rm-seen])').forEach(el => { el.setAttribute('data-rm-seen', ''); io.observe(el); });
+  if (typeof document === 'undefined' || !document.addEventListener) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  function still(svg) {   // 1. the painted backdrop as a picture
+    try { const img = new Image(); img.className = svg.getAttribute('class'); img.alt = ''; img.setAttribute('aria-hidden', 'true'); img.decoding = 'async';
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+      img.onload = () => svg.replaceWith(img); } catch (e) { /* keep the drawing */ }
+  }
+  function islands(box, svg) {   // 2. each moving part in a drawing of its own
+    const vb = svg.viewBox.baseVal; if (!vb || !vb.width) return;
+    const br = box.getBoundingClientRect(), sr = svg.getBoundingClientRect(); if (!sr.width || !br.width) return false;
+    const root = svg.getScreenCTM(); if (!root) return false; const inv = root.inverse();
+    const moving = [...svg.querySelectorAll('*')].filter(el => { const cs = getComputedStyle(el); return cs.animationName !== 'none' && cs.animationIterationCount === 'infinite'; });
+    const top = moving.filter(el => !moving.some(o => o !== el && o.contains(el)));
+    const z = getComputedStyle(svg).zIndex, after = []; let n = 0;
+    for (const el of top) {
+      const par = el.parentNode.getScreenCTM && el.parentNode.getScreenCTM(); if (!par) continue;
+      const P = inv.multiply(par), own = el.transform && el.transform.baseVal.consolidate(), M = own ? P.multiply(own.matrix) : P;
+      let bb; try { bb = el.getBBox(); } catch (e) { continue; } if (!bb.width && !bb.height) continue;
+      const pts = [[bb.x, bb.y], [bb.x + bb.width, bb.y], [bb.x, bb.y + bb.height], [bb.x + bb.width, bb.y + bb.height]].map(([x, y]) => [M.a * x + M.c * y + M.e, M.b * x + M.d * y + M.f]);
+      const x0 = Math.min(...pts.map(p => p[0])) - 2, y0 = Math.min(...pts.map(p => p[1])) - 2, x1 = Math.max(...pts.map(p => p[0])) + 2, y1 = Math.max(...pts.map(p => p[1])) + 2;
+      const isle = document.createElementNS(NS, 'svg'); isle.setAttribute('class', 'rm-isle'); isle.setAttribute('aria-hidden', 'true'); isle.setAttribute('focusable', 'false');
+      isle.setAttribute('viewBox', `${x0} ${y0} ${x1 - x0} ${y1 - y0}`); isle.setAttribute('preserveAspectRatio', 'none');
+      const kx = sr.width / vb.width, ky = sr.height / vb.height, L = sr.left - br.left + (x0 - vb.x) * kx, T = sr.top - br.top + (y0 - vb.y) * ky;
+      isle.style.cssText = `left:${(100 * L / br.width).toFixed(3)}%;top:${(100 * T / br.height).toFixed(3)}%;width:${(100 * (x1 - x0) * kx / br.width).toFixed(3)}%;height:${(100 * (y1 - y0) * ky / br.height).toFixed(3)}%;${z !== 'auto' ? 'z-index:' + z : ''}`;
+      const g = document.createElementNS(NS, 'g'); g.setAttribute('transform', `matrix(${P.a} ${P.b} ${P.c} ${P.d} ${P.e} ${P.f})`);
+      /* the motion itself moves onto the little drawing as a whole, which the browser can slide without painting */
+      const cs = getComputedStyle(el), o = cs.transformOrigin.split(' ').map(parseFloat), W = x1 - x0, H = y1 - y0;
+      /* the pivot: for 'fill-box' it is measured from the part's own box, for 'view-box' in the picture's coordinates */
+      const fill = cs.transformBox === 'fill-box', ox = fill ? (bb.width ? o[0] / bb.width : .5) : (o[0] - x0) / W, oy = fill ? (bb.height ? o[1] / bb.height : .5) : (o[1] - y0) / H;
+      const sx = el.style.getPropertyValue('--sx');
+      isle.style.transformOrigin = `${(100 * Math.min(1, Math.max(0, ox))).toFixed(1)}% ${(100 * Math.min(1, Math.max(0, oy))).toFixed(1)}%`;
+      isle.style.animation = `${cs.animationName} ${cs.animationDuration} ${cs.animationTimingFunction} ${cs.animationDelay} ${cs.animationIterationCount} ${cs.animationDirection} ${cs.animationFillMode}`;
+      if (sx) isle.style.setProperty('--sx', sx);
+      el.style.animation = 'none';
+      /* smaller motions inside it would be painted every frame: they rest, except her pet's hop */
+      el.querySelectorAll('*').forEach(c => { const k = getComputedStyle(c); if (k.animationName !== 'none' && k.animationIterationCount === 'infinite' && !c.closest('.ch-pet-walk')) c.style.animation = 'none'; });
+      el.replaceWith(document.createComment('moves in its own drawing')); g.appendChild(el); isle.appendChild(g); after.push(isle); n++;
+    }
+    svg.after(...after); return n;
+  }
+  function light(box) {
+    if (box.hasAttribute('data-rm-light')) return; const r = box.getBoundingClientRect(); if (!r.width) return;   // not laid out yet: next time
+    box.setAttribute('data-rm-light', '');
+    if (!box.classList.contains('rm-fill')) box.querySelectorAll(':scope > svg.rm-front, :scope > svg.cp-under, :scope > svg.cp-front, :scope > svg.cp-over').forEach(svg => islands(box, svg));
+    /* the road map's place labels stay on top of everything that moves */
+    const front = box.querySelector(':scope > svg.rm-front'), labs = front ? front.querySelectorAll('.cm-label') : [];
+    if (labs.length && !box.classList.contains('rm-fill')) { const top = document.createElementNS(NS, 'svg'); top.setAttribute('class', 'rm-top'); top.setAttribute('aria-hidden', 'true');
+      top.setAttribute('viewBox', front.getAttribute('viewBox')); labs.forEach(l => top.appendChild(l)); box.appendChild(top); }
+    box.querySelectorAll(':scope > svg.rm-back, :scope > svg.cp-back').forEach(still);
+  }
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('rm-rest', !e.isIntersecting)), { rootMargin: '80px' }) : null;
+  const scan = () => document.querySelectorAll('[data-rm]').forEach(el => { if (!el.hasAttribute('data-rm-seen')) { el.setAttribute('data-rm-seen', ''); io && io.observe(el); } light(el); });
   let queued = false;
-  new MutationObserver(() => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; scan(); }); }).observe(document.documentElement, { childList: true, subtree: true });
+  new MutationObserver(() => { if (queued) return; queued = true; requestAnimationFrame(() => requestAnimationFrame(() => { queued = false; scan(); })); }).observe(document.documentElement, { childList: true, subtree: true });
+  addEventListener('resize', () => requestAnimationFrame(scan));
   scan();
 })();
