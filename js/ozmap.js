@@ -165,9 +165,9 @@
       ${bigBanana(...at(153.2, -30.3))}${surfer(X(153.4) + 14, Y(-28) + 8)}${turtle(X(149.2) + 26, Y(-20.6) + 4)}
       ${whale(1006, 214, 0)}${whale(260, 560, -2.600)}${whale(980, 22, -1.300)}
       ${AN('oz-dolphin', -1, T(170, 236, `<path d="M-10 2c4-8 12-10 18-4l3 2-3 1c-4-4-11-4-15 2z" fill="#6f8aa6"/><path d="M-1-4.600c.6-1.600 1.800-2.600 3-3-.4 1.400-.4 2.400 0 3.400z" fill="#5e7895"/>`), ';animation-duration:7s')}`;
-    const bubbles = `${bubble(...at(144.2, -32.1).map((v, i) => i ? v - 32 : v), 'Strewth, it’s hot!', 'strewth = wow / really?', -1)}
-      ${bubble(X(132.2), Y(-12.6) - 10, 'Crikey!', 'crikey = wow!', -2)}${bubble(X(150.6), Y(-31.6) - 22, 'No worries!', 'no worries = it’s OK', -3)}
-      ${bubble(X(127.2), Y(-22.6) - 26, 'Are we there yet?', '', -4)}${bubble(X(145.8), Y(-38.7) - 18, 'Brrr!', '', -1.400)}`;
+    const bubbles = `${bubble(...at(144.2, -32.1).map((v, i) => i ? v - 54 : v), 'Strewth, it’s hot!', 'strewth = wow / really?', -1)}
+      ${bubble(X(132.2), Y(-12.6) - 10, 'Crikey!', 'crikey = wow!', -2)}${bubble(X(150.6), Y(-31.6) - 46, 'No worries!', 'no worries = it’s OK', -3)}
+      ${bubble(X(127.2), Y(-22.6) - 26, 'Are we there yet?', '', -4)}${bubble(X(145.8), Y(-38.7) - 30, 'Brrr!', '', -1.400)}`;
 
     /* ── the cities: a pin, a line to the round window, the window's frame and its ribbon ── */
     const ULURU = at(131.04, -25.34);
