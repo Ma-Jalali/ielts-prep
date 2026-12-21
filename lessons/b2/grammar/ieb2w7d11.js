@@ -19,31 +19,31 @@ window.DEC15_LESSON = {
       { type: 'key', title: 'The big idea', text: 'When a sentence **starts** with a negative word (*Never, Rarely, Not only …*), use the **question form**: the auxiliary verb comes before the subject. End with a **full stop**, not a question mark.', sub: 'It is formal and strong. Use one or two in an essay or in Speaking Part 3, not in every sentence.' },
       { type: 'steps', anchor: 'xl-how', kicker: 'How it works', title: 'Make an inversion in three steps',
         items: [
-          { t: 'Put the negative word first.', d: 'I have ==never== seen snow. → ==Never== …' },
-          { t: 'Find the auxiliary and put it next.', d: ['*be, can, will, should, have* → move it: *Never ==have== …*', 'No auxiliary? Add ==do / does / did==: *He never calls.* → *Never ==does== he call.*'] },
-          { t: 'Then the subject and the rest. Full stop.', d: '*Never ==have I== seen snow.*' }] },
+          { t: 'Put the negative word first.', d: 'I have **never** seen snow. → **Never** …' },
+          { t: 'Find the auxiliary and put it next.', d: ['*be, can, will, should, have* → move it: *Never **have** …*', 'No auxiliary? Add **do / does / did**: *He never calls.* → *Never **does** he call.*'] },
+          { t: 'Then the subject and the rest. Full stop.', d: '*Never **have I** seen snow.*' }] },
       { type: 'table', title: 'Before and after', wide: true,
         head: ['Normal sentence', 'With inversion'],
         rows: [
-          ['He ==never calls== me.', 'Never ==does he call== me.'],
-          ['I ==have never seen== snow.', 'Never ==have I seen== snow.'],
-          ['I can ==rarely== sleep late.', 'Rarely ==can I== sleep late.'],
-          ['The flat ==is== small, and it is dark.', 'Not only ==is it== small, but it is also dark.']] },
+          ['He **never calls** me.', 'Never **does he call** me.'],
+          ['I **have never seen** snow.', 'Never **have I seen** snow.'],
+          ['I can **rarely** sleep late.', 'Rarely **can I** sleep late.'],
+          ['The flat **is** small, and it is dark.', 'Not only **is it** small, but it is also dark.']] },
 
       { type: 'cards', anchor: 'xl-neg', kicker: 'Step 1 · Negative words', title: 'Words that start an inversion', cols: 2,
         items: [
-          { icon: 'no', t: '==Never== (before)', d: 'Never ==have I eaten== sushi.' },
-          { icon: 'clock', t: '==Rarely / Seldom / Hardly ever==', d: 'Rarely ==do I eat== fast food.' },
-          { icon: 'eye', t: '==Little== (= not at all)', d: 'Little ==did he know== the truth.' },
-          { icon: 'star', t: '==Not only … but also==', d: 'Not only ==is it== cheap, but it is also fast.' },
-          { icon: 'warn', t: '==On no account / Under no circumstances==', d: 'Under no circumstances ==will I give== up.' },
-          { icon: 'signpost', t: '==Not until / Only when==', d: 'Only when I got home ==did I see== the message.' }] },
+          { icon: 'no', t: '**Never** (before)', d: 'Never **have I eaten** sushi.' },
+          { icon: 'clock', t: '**Rarely / Seldom / Hardly ever**', d: 'Rarely **do I eat** fast food.' },
+          { icon: 'eye', t: '**Little** (= not at all)', d: 'Little **did he know** the truth.' },
+          { icon: 'star', t: '**Not only … but also**', d: 'Not only **is it** cheap, but it is also fast.' },
+          { icon: 'warn', t: '**On no account / Under no circumstances**', d: 'Under no circumstances **will I give** up.' },
+          { icon: 'signpost', t: '**Not until / Only when**', d: 'Only when I got home **did I see** the message.' }] },
       { type: 'note', tone: 'tip', title: 'Not until and Only when', text: 'The inversion comes in the **second** part, after the clause: *Not until I moved to Sydney **did I start** surfing.*' },
       { type: 'examples', title: 'Fix the mistake', intro: 'Each sentence has one mistake. Think, then tap to check.', hide: true, qLabel: 'Wrong', aLabel: 'Right',
         items: [
-          { q: '~~Never I have~~ been to Paris.', a: 'Never ==have I== been to Paris.', why: 'Question form after *Never*.' },
-          { q: 'Rarely ~~she goes~~ out at night.', a: 'Rarely ==does she go== out at night.', why: 'No auxiliary, so add *does*.' },
-          { q: 'Never have I seen such a big dog~~?~~', a: 'Never have I seen such a big dog==.==', why: 'It is a statement: full stop.' }] },
+          { q: '~~Never I have~~ been to Paris.', a: 'Never **have I** been to Paris.', why: 'Question form after *Never*.' },
+          { q: 'Rarely ~~she goes~~ out at night.', a: 'Rarely **does she go** out at night.', why: 'No auxiliary, so add *does*.' },
+          { q: 'Never have I seen such a big dog~~?~~', a: 'Never have I seen such a big dog**.**', why: 'It is a statement: full stop.' }] },
 
       { type: 'exercises', anchor: 'xl-ex1', kicker: 'Exercise 1', title: 'Make the inversion', intro: 'Step 1.',
         items: [
@@ -53,12 +53,12 @@ window.DEC15_LESSON = {
 
       { type: 'tabs', anchor: 'xl-if', kicker: 'Step 2 · Without if', title: 'Conditionals without if (formal)', intro: 'Take out *if* and put *were*, *had* or *should* first. (Conditionals are in [Lesson 7](#/ieb2w7d7).)',
         items: [
-          { label: 'Were', icon: 'signpost', lead: '*If I were …* → ==Were I== …', blocks: [
-            { type: 'list', items: ['If I were you, I would call her. → ==Were I== you, I would call her.', 'If I were rich, I would travel. → ==Were I== rich, I would travel.'] }] },
-          { label: 'Had', icon: 'clock', lead: '*If I had + past participle* → ==Had I== …', blocks: [
-            { type: 'list', items: ['If I had known, I would have helped. → ==Had I== known, I would have helped.', 'If we had left early, we would have caught the bus. → ==Had we== left early, …'] }] },
-          { label: 'Should', icon: 'info', lead: '*If you should …* → ==Should you== …', blocks: [
-            { type: 'list', items: ['If you should see Tom, say hello. → ==Should you== see Tom, say hello.', 'If you should need help, call me. → ==Should you== need help, call me.'] }] }] },
+          { label: 'Were', icon: 'signpost', lead: '*If I were …* → **Were I** …', blocks: [
+            { type: 'list', items: ['If I were you, I would call her. → **Were I** you, I would call her.', 'If I were rich, I would travel. → **Were I** rich, I would travel.'] }] },
+          { label: 'Had', icon: 'clock', lead: '*If I had + past participle* → **Had I** …', blocks: [
+            { type: 'list', items: ['If I had known, I would have helped. → **Had I** known, I would have helped.', 'If we had left early, we would have caught the bus. → **Had we** left early, …'] }] },
+          { label: 'Should', icon: 'info', lead: '*If you should …* → **Should you** …', blocks: [
+            { type: 'list', items: ['If you should see Tom, say hello. → **Should you** see Tom, say hello.', 'If you should need help, call me. → **Should you** need help, call me.'] }] }] },
       { type: 'note', tone: 'warn', title: 'Only were, had and should', text: '~~Did I know~~ the answer, I would tell you. → *If I knew* the answer, I would tell you.' },
 
       { type: 'spot', anchor: 'xl-so', kicker: 'Step 3 · Agreeing', title: 'So do I, Neither can I', intro: 'In conversation, *So* (after a positive sentence) and *Neither* (after a negative one) also take the question form. Choose B’s answer.',
@@ -69,10 +69,10 @@ window.DEC15_LESSON = {
       { type: 'table', title: 'The two ways to agree', wide: true,
         head: ['A says', 'B agrees', 'Or'],
         rows: [
-          ['I like tea.', '==So do I==.', 'I do too.'],
-          ['I’m hungry.', '==So am I==.', 'I am too.'],
-          ['I can’t drive.', '==Neither can I==.', 'I can’t either.'],
-          ['I didn’t like it.', '==Neither did I==.', 'I didn’t either.']],
+          ['I like tea.', '**So do I**.', 'I do too.'],
+          ['I’m hungry.', '**So am I**.', 'I am too.'],
+          ['I can’t drive.', '**Neither can I**.', 'I can’t either.'],
+          ['I didn’t like it.', '**Neither did I**.', 'I didn’t either.']],
         foot: 'In writing: *Children love these games, and **so do** their parents.*' },
 
       { type: 'exercises', anchor: 'xl-ex2', kicker: 'Exercise 2', title: 'Without if, and agreeing', intro: 'Steps 2 and 3.',
@@ -88,13 +88,13 @@ window.DEC15_LESSON = {
                 { q: 'Never ___ such a busy airport.', options: ['I have seen', 'have I seen', 'I saw'], answer: 'B', why: 'question form after *Never*' }] }] }] },
 
       { type: 'model', anchor: 'xl-story', kicker: 'Read', title: 'A short story with inversion', label: 'Inversion in a story', intro: 'Find the six inversions (highlighted).',
-        text: '==Rarely had he felt== so nervous. ==Never before had he felt== such a connection, until their eyes met across the room. ==Little did he know== that she would become his wife. ==On no account could he forget== their first conversation. ==Not only was she== kind, but she was also very funny. ==Had he not gone== to that party, he would never have met her.',
+        text: '**Rarely had he felt** so nervous. **Never before had he felt** such a connection, until their eyes met across the room. **Little did he know** that she would become his wife. **On no account could he forget** their first conversation. **Not only was she** kind, but she was also very funny. **Had he not gone** to that party, he would never have met her.',
         notes: ['*Rarely had he*, *Never before had he*: question form after a negative word.', '*Had he not gone* = *If he had not gone* (Step 2).'] },
       { type: 'reveal', title: 'Try it', intro: 'Make each sentence start with the word in brackets. Then tap to check.',
         items: [
-          { q: 'I have never felt so happy. (*Never*)', a: 'Never ==have I felt== so happy.' },
-          { q: 'We rarely see our cousins. (*Rarely*)', a: 'Rarely ==do we see== our cousins.' },
-          { q: 'If I had known, I would have come. (*Had*)', a: '==Had I known==, I would have come.' }] },
+          { q: 'I have never felt so happy. (*Never*)', a: 'Never **have I felt** so happy.' },
+          { q: 'We rarely see our cousins. (*Rarely*)', a: 'Rarely **do we see** our cousins.' },
+          { q: 'If I had known, I would have come. (*Had*)', a: '**Had I known**, I would have come.' }] },
 
       { type: 'check', anchor: 'xl-check', kicker: 'Check yourself', title: 'True or false?',
         items: [

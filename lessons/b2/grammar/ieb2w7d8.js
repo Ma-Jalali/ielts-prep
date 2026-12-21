@@ -20,33 +20,33 @@ window.DEC15_LESSON = {
       { type: 'cards', anchor: 'xl-what', kicker: 'Step 1 · What is it?', title: 'One word, or a whole clause', cols: 2,
         intro: 'A **clause** is a group of words with a **subject** and a **verb**. An adverb clause does the job of an adverb: it says *when, why, how …*',
         items: [
-          { icon: 'abc', t: 'Adverb (one word)', d: 'I woke up ==early==. · She left ==quickly==.' },
-          { icon: 'list', t: 'Adverb clause (subject + verb)', d: 'I woke up ==when it was still dark==. · She left ==because she was late==.' }] },
-      { type: 'note', tone: 'tip', title: 'Two positions, one comma rule', text: 'The clause can come **first** (put a comma after it) or **second** (no comma).\n\n*==When it was dark,== I woke up.* / *I woke up ==when it was dark==.*' },
+          { icon: 'abc', t: 'Adverb (one word)', d: 'I woke up **early**. · She left **quickly**.' },
+          { icon: 'list', t: 'Adverb clause (subject + verb)', d: 'I woke up **when it was still dark**. · She left **because she was late**.' }] },
+      { type: 'note', tone: 'tip', title: 'Two positions, one comma rule', text: 'The clause can come **first** (put a comma after it) or **second** (no comma).\n\n***When it was dark,** I woke up.* / *I woke up **when it was dark**.*' },
 
       { type: 'tabs', anchor: 'xl-time', kicker: 'Step 2 · Time and place', title: 'When? Where?', intro: 'Tap a tab.',
         items: [
           { label: 'Time', icon: 'clock', lead: 'For the future, use the **present** after these words: ~~When I will arrive~~ → *When I **arrive**, I’ll call you.*', blocks: [
             { type: 'chips', groups: [{ items: ['when', 'while', 'as soon as', 'once', 'until', 'before', 'after', 'whenever', 'since'] }] },
-            { type: 'list', items: ['==When I finish school==, I will travel.', '==While I was cooking==, the lights went out.', 'Call me ==as soon as you arrive==.', 'Wait ==until the light turns green==.', 'Wash your hands ==before you eat==.', 'I have lived here ==since I was a child==.'] }] },
+            { type: 'list', items: ['**When I finish school**, I will travel.', '**While I was cooking**, the lights went out.', 'Call me **as soon as you arrive**.', 'Wait **until the light turns green**.', 'Wash your hands **before you eat**.', 'I have lived here **since I was a child**.'] }] },
           { label: 'Place', icon: 'map', blocks: [
-            { type: 'list', items: ['I like living ==where there are many trees==.', 'My dog follows me ==wherever I go==.'] }] }] },
+            { type: 'list', items: ['I like living **where there are many trees**.', 'My dog follows me **wherever I go**.'] }] }] },
       { type: 'tabs', anchor: 'xl-why', kicker: 'Step 3 · Reason and purpose', title: 'Why? What for?', intro: 'The key question each time: is it followed by a **sentence** or by a **noun / -ing**?',
         items: [
           { label: 'Reason', icon: 'target', blocks: [
             { type: 'table', head: ['+ sentence (subject + verb)', '+ noun / -ing'], rows: [
-              ['==because== the bus was late', '==because of== the late bus'],
-              ['==since== / ==as== I was tired', '==due to== / ==owing to== the rain'],
-              ['==due to the fact that== it rained (formal)', '==thanks to== your help (a good result)']] }] },
+              ['**because** the bus was late', '**because of** the late bus'],
+              ['**since** / **as** I was tired', '**due to** / **owing to** the rain'],
+              ['**due to the fact that** it rained (formal)', '**thanks to** your help (a good result)']] }] },
           { label: 'Purpose', icon: 'signpost', lead: 'After *so that*, we usually use *can* (present) or *could* (past).', blocks: [
             { type: 'cards', cols: 2, items: [
-              { icon: 'list', t: 'so that + sentence', d: 'I study every day ==so that I can pass== the test.' },
-              { icon: 'pen', t: 'to / in order to + verb', d: 'I study every day ==to pass== the test. · I saved money ==in order to buy== a car.' }] }] }] },
+              { icon: 'list', t: 'so that + sentence', d: 'I study every day **so that I can pass** the test.' },
+              { icon: 'pen', t: 'to / in order to + verb', d: 'I study every day **to pass** the test. · I saved money **in order to buy** a car.' }] }] }] },
       { type: 'reveal', kicker: 'Try it', title: 'Sentence or noun?', intro: 'Choose the word, then tap to check.',
         items: [
-          { q: 'We stayed inside (because / because of) the rain.', a: '==because of==: *the rain* is a noun.' },
-          { q: 'We stayed inside (because / because of) it was raining.', a: '==because==: a sentence follows.' },
-          { q: 'I got up early (so that / to) catch the bus.', a: '==to==: a verb follows.' }] },
+          { q: 'We stayed inside (because / because of) the rain.', a: '**because of**: *the rain* is a noun.' },
+          { q: 'We stayed inside (because / because of) it was raining.', a: '**because**: a sentence follows.' },
+          { q: 'I got up early (so that / to) catch the bus.', a: '**to**: a verb follows.' }] },
 
       { type: 'exercises', anchor: 'xl-ex1', kicker: 'Exercise 1', title: 'Time, reason and purpose', intro: 'Steps 2 and 3.',
         items: [
@@ -64,20 +64,20 @@ window.DEC15_LESSON = {
         items: [
           { label: 'Contrast', icon: 'repeat', blocks: [
             { type: 'table', head: ['+ sentence', '+ noun / -ing'], rows: [
-              ['==Although== it was cold, we swam.', '==Despite== the cold, we swam.'],
-              ['==Even though== I was tired, I went out.', '==In spite of== being tired, I went out.']] },
-            { type: 'list', items: ['Two things that are different: *I love tea, ==while / whereas== my sister loves coffee.*'] }] },
+              ['**Although** it was cold, we swam.', '**Despite** the cold, we swam.'],
+              ['**Even though** I was tired, I went out.', '**In spite of** being tired, I went out.']] },
+            { type: 'list', items: ['Two things that are different: *I love tea, **while / whereas** my sister loves coffee.*'] }] },
           { label: 'Result', icon: 'star', lead: 'Something is so big, good, bad … that there is a result.', blocks: [
             { type: 'cards', cols: 2, items: [
-              { icon: 'ok', t: 'so + adjective / adverb + that', d: 'He was ==so tired that== he fell asleep.' },
-              { icon: 'ok', t: 'so many / much + noun + that', d: 'There was ==so much traffic that== we were late.' },
-              { icon: 'star', t: 'such a + adjective + singular noun + that', d: 'It was ==such a nice day that== we went out.' },
-              { icon: 'star', t: 'such + adjective + plural noun + that', d: 'They are ==such kind people that== I feel at home.' }] }] }] },
+              { icon: 'ok', t: 'so + adjective / adverb + that', d: 'He was **so tired that** he fell asleep.' },
+              { icon: 'ok', t: 'so many / much + noun + that', d: 'There was **so much traffic that** we were late.' },
+              { icon: 'star', t: 'such a + adjective + singular noun + that', d: 'It was **such a nice day that** we went out.' },
+              { icon: 'star', t: 'such + adjective + plural noun + that', d: 'They are **such kind people that** I feel at home.' }] }] }] },
       { type: 'examples', title: 'Fix the mistake', intro: 'Find the mistake, then tap to check.', hide: true, qLabel: 'Wrong', aLabel: 'Right',
         items: [
           { q: 'Although I was tired, ~~but~~ I went out.', a: 'Although I was tired, I went out.', why: 'No *but* after *although*.' },
-          { q: '~~Despite of~~ the rain, we played.', a: '==Despite== the rain, we played.', why: '*despite* or *in spite of*, never *despite of*.' },
-          { q: 'It was ~~so~~ a good film that I saw it twice.', a: 'It was ==such== a good film that I saw it twice.', why: '*such a* + adjective + noun' }] },
+          { q: '~~Despite of~~ the rain, we played.', a: '**Despite** the rain, we played.', why: '*despite* or *in spite of*, never *despite of*.' },
+          { q: 'It was ~~so~~ a good film that I saw it twice.', a: 'It was **such** a good film that I saw it twice.', why: '*such a* + adjective + noun' }] },
 
       { type: 'exercises', anchor: 'xl-ex2', kicker: 'Exercise 2', title: 'Contrast and result', intro: 'Step 4.',
         items: [
@@ -93,23 +93,23 @@ window.DEC15_LESSON = {
 
       { type: 'steps', anchor: 'xl-red', kicker: 'Step 5 · Reduction', title: 'Make the clause shorter in three steps',
         items: [
-          { t: 'Check: is the subject the same on both sides?', d: '*While ==Jack== was studying, ==Jack== met Sara.* Yes → you can reduce. No → you cannot.' },
+          { t: 'Check: is the subject the same on both sides?', d: '*While **Jack** was studying, **Jack** met Sara.* Yes → you can reduce. No → you cannot.' },
           { t: 'Take out the subject (and *be*).', d: '*While ~~Jack was~~ studying, Jack met Sara.*' },
           { t: 'Change the verb.', d: ['Active → **-ing**: *After ~~I went~~ **going** home, I had dinner.*', 'Passive → **being + past participle**: *After ~~she was~~ **being** chosen, she trained harder.*'] }] },
       { type: 'table', title: 'Examples', wide: true,
         head: ['Full clause', 'Reduced'],
         rows: [
-          ['While Jack was studying, he met Sara.', '==While studying==, Jack met Sara.'],
-          ['Before Sara came here, she worked in a café.', '==Before coming== here, Sara worked in a café.'],
-          ['After I went home, I had dinner.', '==After going== home, I had dinner.'],
-          ['Since I started this course, I have learned a lot.', '==Since starting== this course, I have learned a lot.']] },
+          ['While Jack was studying, he met Sara.', '**While studying**, Jack met Sara.'],
+          ['Before Sara came here, she worked in a café.', '**Before coming** here, Sara worked in a café.'],
+          ['After I went home, I had dinner.', '**After going** home, I had dinner.'],
+          ['Since I started this course, I have learned a lot.', '**Since starting** this course, I have learned a lot.']] },
       { type: 'folds', title: 'More examples', intro: 'Tap to open.',
         items: [
           { title: 'Passive clauses', icon: 'repeat', sub: 'being + past participle', blocks: [
-            { type: 'list', items: ['After John was chosen as manager, … → ==After being chosen== as manager, John …', 'Once the cake is baked, … → ==Once baked==, the cake is left to cool.'] }] },
+            { type: 'list', items: ['After John was chosen as manager, … → **After being chosen** as manager, John …', 'Once the cake is baked, … → **Once baked**, the cake is left to cool.'] }] },
           { title: 'Reason clauses', icon: 'target', sub: 'take out *because*', blocks: [
-            { type: 'list', items: ['Because I was hungry, I ordered a pizza. → ==Being hungry==, I ordered a pizza.'] }] }] },
-      { type: 'note', tone: 'warn', title: 'Different subjects: do not reduce', text: '*While ==Susan== was eating, ==the cat== jumped onto the table.* Two subjects, so no reduction.\n\n~~While eating, the cat jumped onto the table~~ would mean the **cat** was eating!' },
+            { type: 'list', items: ['Because I was hungry, I ordered a pizza. → **Being hungry**, I ordered a pizza.'] }] }] },
+      { type: 'note', tone: 'warn', title: 'Different subjects: do not reduce', text: '*While **Susan** was eating, **the cat** jumped onto the table.* (Two subjects, so you cannot reduce it.)\n\n~~While eating, the cat jumped onto the table~~ would mean the **cat** was eating!' },
 
       { type: 'exercises', anchor: 'xl-ex3', kicker: 'Exercise 3', title: 'Reduction', intro: 'Step 5.',
         items: [

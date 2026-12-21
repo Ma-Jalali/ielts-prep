@@ -30,13 +30,14 @@
        list      { items: ['…'], tone? }                                        a checklist
        faq       { items: [{ q, a }] }                                          questions and answers, folded
        check     { items: [{ s, answer: true|false, why }] }                    true or false, answer on a tap
-       table     { head: ['…'], rows: [['…']], foot? }   head 'Example' first: the example leads (plain text) and the pattern after it is bold
+       table     { head: ['…'], rows: [['…']], foot?, merge?: n }  merge: column n is one cell down the table   head 'Example' first: the example leads (plain text) and the pattern after it is bold
        tabs      { items: [{ label, blocks: [...] }] }                          tabs: one panel shows at a time
        folds     { items: [{ title, sub?, blocks: [...] }], open? }             folded sections (open one at a time)
        cards     { items: [{ icon?, t, d }] }                                   small tip cards
        steps     { items: [{ t, d }] }                                          numbered steps (before / while / after …)
        chips     { groups: [{ label?, items: ['…'] }], tone? }                  words as chips (spelling lists, sounds)
        note      { tone: 'tip' | 'warn' | 'info', title?, text }                a callout
+       part      { n, of, title, text?, words?: ['…'] }                         a banner that starts part n of a long lesson
        text      { text }                                                       paragraphs
        reveal    { items: [{ q, a }] }                                          a question; the answer on a tap
        spot      { items: [{ lines: [[who, said]], q, options: [], answer: 0, why }] }   a short dialogue and a question
@@ -76,7 +77,7 @@
     const many = (blocks, top, base) => (blocks || []).map((x, i) => draw(x, top, `${base}.${i}`)).join('') + (ED ? ctx.builder.addHTML(base, top) : '');
     const KICK = { examples: 'Examples', recap: 'Summary', versus: 'Try it', scale: 'Reference', videos: 'Watch', parts: 'The test', facts: 'At a glance', list: 'Remember', faq: 'Questions', check: 'Check yourself', table: 'Reference', tabs: 'Tips', folds: 'Tips', cards: 'Tips', steps: 'Method', chips: 'Words', note: '', text: '', reveal: 'Try it', spot: 'Try it', exercises: 'In-class exercises', image: '', model: 'Model answer', write: 'Your turn' };
     function draw(b, top, path) {
-      const out = b.type === 'note' ? R.note(b) : b.type === 'divider' ? R.divider(b) : b.type === 'key' ? `<div${b.anchor ? ` id="${esc(b.anchor)}"` : ''}>${R.key(b)}</div>`
+      const out = b.type === 'note' ? R.note(b) : b.type === 'divider' ? R.divider(b) : b.type === 'part' ? R.part(b) : b.type === 'key' ? `<div${b.anchor ? ` id="${esc(b.anchor)}"` : ''}>${R.key(b)}</div>`
         : top ? `<section class="xl-band${b.tone ? ' is-' + esc(b.tone) : ''} is-${esc(b.type)}"${b.anchor ? ` id="${esc(b.anchor)}"` : ''}>${head(b, KICK[b.type] || '', true)}${inner(b, true, path)}</section>`
         : `<div class="xl-sub is-${esc(b.type)}${b.tone ? ' is-' + esc(b.tone) : ''}">${head(b, '', false)}${inner(b, false, path)}</div>`;
       return ED ? ctx.builder.wrap(b, path, out, top) : out;
@@ -93,7 +94,13 @@
       facts: b => `<ul class="xl-facts${(b.items || []).length < 6 ? ' is-' + (b.items || []).length : ''}">${(b.items || []).map(([big, small]) => `<li><b>${esc(big)}</b><span>${fmt(small)}</span></li>`).join('')}</ul>`,
       list: b => `<ul class="xl-list">${(b.items || []).map(t => `<li><span class="xl-tick">${sv('ok', 2.6)}</span><span>${fmt(t)}</span></li>`).join('')}</ul>`,
       faq: b => `<div class="xl-faq">${(b.items || []).map((f, i) => `<details${i === 0 && b.open !== false ? ' open' : ''}><summary><span>${fmt(f.q)}</span><i class="xs-chev" aria-hidden="true"></i></summary><div>${paras(f.a)}</div></details>`).join('')}</div>`,
-      table: b => `<div class="xl-table${b.wide ? ' is-wide' : ''}${/^examples?$/i.test((b.head || [])[0] || '') ? ' is-ex' : ''}"><table>${(b.head || []).length ? `<thead><tr>${b.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>` : ''}<tbody>${(b.rows || []).map(r => `<tr>${r.map((c, j) => j ? `<td>${fmt(c)}</td>` : `<th scope="row">${fmt(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>${b.foot ? `<p class="xl-foot">${fmt(b.foot)}</p>` : ''}`,
+      /* merge: n = column n is one cell down the whole table (written in the first row only), e.g. "and / or / but / yet" between two columns */
+      table: b => { const rows = b.rows || [], m = Number(b.merge) > 0 ? Number(b.merge) : -1;
+        return `<div class="xl-table${b.wide ? ' is-wide' : ''}${m > 0 ? ' is-merged' : ''}${/^examples?$/i.test((b.head || [])[0] || '') ? ' is-ex' : ''}"><table>${(b.head || []).length ? `<thead><tr>${b.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>` : ''}<tbody>${rows.map((r, i) => `<tr>${r.map((c, j) => j === m ? (i ? '' : `<td class="is-merge" rowspan="${rows.length}">${String(c).split('\n').map(x => `<span>${fmt(x)}</span>`).join('')}</td>`) : j ? `<td>${fmt(c)}</td>` : `<th scope="row">${fmt(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>${b.foot ? `<p class="xl-foot">${fmt(b.foot)}</p>` : ''}`; },
+      /* a part of a long lesson: a clear banner that says "Part 2 of 3", what the part is about, and where you are */
+      part: b => { const n = Number(b.n) || 1, of = Number(b.of) || n;
+        return `<section class="xl-part"${b.anchor ? ` id="${esc(b.anchor)}"` : ''}><span class="xl-part-n" aria-hidden="true">${n}</span><div class="xl-part-tx"><span class="xl-part-k">Part ${n} of ${of}</span><h2>${esc(b.title || '')}</h2>${b.text ? `<p>${fmt(b.text)}</p>` : ''}${(b.words || []).length ? `<ul class="xl-part-w">${b.words.map(w => `<li>${fmt(w)}</li>`).join('')}</ul>` : ''}</div>
+          <ol class="xl-part-dots" aria-label="Part ${n} of ${of}">${Array.from({ length: of }, (_, i) => `<li class="${i + 1 < n ? 'is-done' : i + 1 === n ? 'is-on' : ''}">${i + 1}</li>`).join('')}</ol></section>`; },
       check: b => `<ol class="xl-check">${(b.items || []).map((c, i) => `<li data-xl-ans="${c.answer ? 'T' : 'F'}"><span class="xl-cn">${i + 1}</span><div class="xl-cq"><p>${fmt(c.s)}</p>
           <div class="xl-tf"><button type="button" data-xl-tf="T">True</button><button type="button" data-xl-tf="F">False</button></div><p class="xl-why" hidden><b class="xl-verdict"></b> ${fmt(c.why)}</p></div></li>`).join('')}</ol>`,
       tabs: (b, top, path) => { const id = `xlt${++tn}`, sel = Math.min(UI.tab(path), Math.max(0, (b.items || []).length - 1));

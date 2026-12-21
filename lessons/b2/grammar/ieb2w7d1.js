@@ -45,7 +45,7 @@ window.DEC15_LESSON = {
 
       { type: 'steps', anchor: 'xl-rules', kicker: 'Step 2 · The rules', title: 'How to find the real subject', intro: 'Do these three things with every sentence.',
         items: [
-          { t: 'Find the verb', d: '*The box of apples ==is== heavy.*' },
+          { t: 'Find the verb', d: '*The box of apples **is** heavy.*' },
           { t: 'Cover the words in the middle', d: 'Phrases with *of, in, with, as well as* only describe: *The box ~~of apples~~ is heavy.*' },
           { t: 'Ask: one thing or more than one?', d: '*The box* = one thing → singular verb **is**.' }] },
       { type: 'reveal', title: 'Try it', intro: 'Find the real subject. Then tap.',
@@ -57,25 +57,25 @@ window.DEC15_LESSON = {
         items: [
           { label: 'Always singular', icon: 'hash', lead: 'These subjects take a **singular** verb.', blocks: [
             { type: 'cards', cols: 2, items: [
-              { icon: 'hash', t: 'each, every, everyone', d: '==Each== student **has** a book.' },
-              { icon: 'hash', t: 'one of + plural', d: '==One of== my friends **lives** in Perth.' },
-              { icon: 'repeat', t: 'an -ing subject', d: '==Swimming== **is** good for you.' },
-              { icon: 'book', t: 'one thing ending in -s', d: '==The news== **is** good. ==Maths== **is** hard.' },
-              { icon: 'clock', t: 'time, money, distance', d: '==Ten dollars== **is** enough.' },
-              { icon: 'list', t: 'the number of', d: '==The number of== cars **has** grown.' }] }] },
+              { icon: 'hash', t: 'each, every, everyone', d: '**Each** student **has** a book.' },
+              { icon: 'hash', t: 'one of + plural', d: '**One of** my friends **lives** in Perth.' },
+              { icon: 'repeat', t: 'an -ing subject', d: '**Swimming** **is** good for you.' },
+              { icon: 'book', t: 'one thing ending in -s', d: '**The news** **is** good. **Maths** **is** hard.' },
+              { icon: 'clock', t: 'time, money, distance', d: '**Ten dollars** **is** enough.' },
+              { icon: 'list', t: 'the number of', d: '**The number of** cars **has** grown.' }] }] },
           { label: 'Always plural', icon: 'people', lead: 'These subjects take a **plural** verb.', blocks: [
             { type: 'cards', cols: 2, items: [
-              { icon: 'people', t: 'A and B', d: '==My brother and sister== **live** in Melbourne.' },
-              { icon: 'people', t: 'people, police', d: '==The police== **are** outside.' },
-              { icon: 'people', t: 'the + adjective', d: '==The young== **are** online a lot.' },
-              { icon: 'map', t: 'the + nationality', d: '==The French== **love** good food.' },
-              { icon: 'list', t: 'a number of (= many)', d: '==A number of== students **were** late.' }] }] },
+              { icon: 'people', t: 'A and B', d: '**My brother and sister** **live** in Melbourne.' },
+              { icon: 'people', t: 'people, police', d: '**The police** **are** outside.' },
+              { icon: 'people', t: 'the + adjective', d: '**The young** **are** online a lot.' },
+              { icon: 'map', t: 'the + nationality', d: '**The French** **love** good food.' },
+              { icon: 'list', t: 'a number of (= many)', d: '**A number of** students **were** late.' }] }] },
           { label: 'Look after “of”', icon: 'eye', lead: 'With *half, most, some, a lot, 10%*: the noun **after of** decides.', blocks: [
             { type: 'table', head: ['Singular or uncountable', 'Plural'], rows: [
-              ['Half **of the cake** ==is== gone.', 'Half **of the cakes** ==are== gone.'],
-              ['Most **of the money** ==was== spent.', 'Most **of the shops** ==were== closed.'],
-              ['Some **of the milk** ==is== old.', 'Some **of the eggs** ==are== broken.'],
-              ['A lot **of the food** ==comes== from Asia.', 'A lot **of the students** ==come== from Asia.']] }] }] },
+              ['Half **of the cake** **is** gone.', 'Half **of the cakes** **are** gone.'],
+              ['Most **of the money** **was** spent.', 'Most **of the shops** **were** closed.'],
+              ['Some **of the milk** **is** old.', 'Some **of the eggs** **are** broken.'],
+              ['A lot **of the food** **comes** from Asia.', 'A lot **of the students** **come** from Asia.']] }] }] },
       { type: 'folds', title: 'More words to know', intro: 'Open a list when you need it.',
         items: [
           { title: 'Singular words that end in -s', icon: 'book', blocks: [{ type: 'chips', groups: [{ items: ['news', 'maths', 'physics', 'economics', 'politics', 'the United States', 'the Philippines', 'the Netherlands'] }] }] },

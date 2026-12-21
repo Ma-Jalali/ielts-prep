@@ -18,56 +18,56 @@ window.DEC15_LESSON = {
       { type: 'key', title: 'The big idea', text: 'A **strong** (extreme) adjective already means *very*: *exhausted* = very tired, *delicious* = very tasty.', sub: 'Strong adjectives make your Speaking and Writing more precise and more interesting, which helps your Lexical Resource score.' },
       { type: 'scale', anchor: 'xl-scale', kicker: 'Step 1 · Strong words', title: 'From freezing to boiling', intro: 'The words at the top and the bottom are **strong**: they already mean *very cold* and *very hot*.',
         items: [
-          { v: 'boiling', p: 100, words: ['==boiling== (strong)'], note: 'It’s ==boiling== today. Let’s go to the beach.' },
+          { v: 'boiling', p: 100, words: ['**boiling** (strong)'], note: 'It’s **boiling** today. Let’s go to the beach.' },
           { v: 'hot', p: 80, words: ['hot'], note: 'It’s very hot in summer.' },
           { v: 'warm', p: 60, words: ['warm'], note: 'The water is warm.' },
           { v: 'cool', p: 40, words: ['cool'], note: 'It’s cool in the evening.' },
           { v: 'cold', p: 20, words: ['cold'], note: 'It’s very cold in winter.' },
-          { v: 'freezing', p: 4, words: ['==freezing== (strong)'], note: 'Take a coat. It’s ==freezing== outside!' }] },
+          { v: 'freezing', p: 4, words: ['**freezing** (strong)'], note: 'Take a coat. It’s **freezing** outside!' }] },
 
       { type: 'tabs', anchor: 'xl-list', kicker: 'Step 2 · The list', title: 'Regular and strong adjectives', intro: 'Tap a tab. Each card shows the regular word, the strong word and an easy example.',
         items: [
           { label: 'Feelings', icon: 'people', blocks: [
             { type: 'cards', cols: 2, items: [
-              { icon: 'clock', t: 'tired → ==exhausted==', d: 'After work I was ==exhausted==.' },
-              { icon: 'warn', t: 'angry → ==furious==', d: 'Dad was ==furious== about the broken window.' },
-              { icon: 'eye', t: 'scared → ==terrified==', d: 'I’m ==terrified== of spiders.' },
-              { icon: 'star', t: 'surprised → ==amazed==', d: 'I was ==amazed== by the view.' },
-              { icon: 'ok', t: 'happy → ==delighted, thrilled==', d: 'She was ==thrilled== with her score.' },
-              { icon: 'no', t: 'sad → ==devastated==', d: 'He was ==devastated== when his dog died.' }] }] },
+              { icon: 'clock', t: 'tired → **exhausted**', d: 'After work I was **exhausted**.' },
+              { icon: 'warn', t: 'angry → **furious**', d: 'Dad was **furious** about the broken window.' },
+              { icon: 'eye', t: 'scared → **terrified**', d: 'I’m **terrified** of spiders.' },
+              { icon: 'star', t: 'surprised → **amazed**', d: 'I was **amazed** by the view.' },
+              { icon: 'ok', t: 'happy → **delighted, thrilled**', d: 'She was **thrilled** with her score.' },
+              { icon: 'no', t: 'sad → **devastated**', d: 'He was **devastated** when his dog died.' }] }] },
           { label: 'Size and looks', icon: 'eye', blocks: [
             { type: 'cards', cols: 2, items: [
-              { icon: 'zoom', t: 'big → ==huge, enormous==', d: 'Their new house is ==huge==.' },
-              { icon: 'zoom', t: 'small → ==tiny==', d: 'My first flat was ==tiny==.' },
-              { icon: 'star', t: 'beautiful → ==stunning, gorgeous==', d: 'The beach is ==stunning==.' },
-              { icon: 'people', t: 'crowded → ==packed==', d: 'The train was ==packed== this morning.' }] }] },
+              { icon: 'zoom', t: 'big → **huge, enormous**', d: 'Their new house is **huge**.' },
+              { icon: 'zoom', t: 'small → **tiny**', d: 'My first flat was **tiny**.' },
+              { icon: 'star', t: 'beautiful → **stunning, gorgeous**', d: 'The beach is **stunning**.' },
+              { icon: 'people', t: 'crowded → **packed**', d: 'The train was **packed** this morning.' }] }] },
           { label: 'Food and body', icon: 'target', blocks: [
             { type: 'cards', cols: 2, items: [
-              { icon: 'ok', t: 'tasty → ==delicious==', d: 'This soup is ==delicious==.' },
-              { icon: 'clock', t: 'hungry → ==starving==', d: 'I didn’t have lunch. I’m ==starving==.' },
-              { icon: 'warn', t: 'hot / cold → ==boiling / freezing==', d: 'My hands are ==freezing==.' }] }] },
+              { icon: 'ok', t: 'tasty → **delicious**', d: 'This soup is **delicious**.' },
+              { icon: 'clock', t: 'hungry → **starving**', d: 'I didn’t have lunch. I’m **starving**.' },
+              { icon: 'warn', t: 'hot / cold → **boiling / freezing**', d: 'My hands are **freezing**.' }] }] },
           { label: 'Opinions', icon: 'chat', blocks: [
             { type: 'cards', cols: 2, items: [
-              { icon: 'ok', t: 'good → ==excellent, fantastic, brilliant==', d: 'The film was ==fantastic==.' },
-              { icon: 'no', t: 'bad → ==terrible, awful==', d: 'The traffic was ==terrible== today.' },
-              { icon: 'speak', t: 'funny → ==hilarious==', d: 'His jokes are ==hilarious==.' },
-              { icon: 'book', t: 'interesting → ==fascinating==', d: 'The museum was ==fascinating==.' },
-              { icon: 'target', t: 'important → ==essential, vital==', d: 'Sleep is ==essential== for health.' },
-              { icon: 'warn', t: 'difficult → ==impossible==', d: 'Parking in the city is ==impossible==.' }] }] }] },
+              { icon: 'ok', t: 'good → **excellent, fantastic, brilliant**', d: 'The film was **fantastic**.' },
+              { icon: 'no', t: 'bad → **terrible, awful**', d: 'The traffic was **terrible** today.' },
+              { icon: 'speak', t: 'funny → **hilarious**', d: 'His jokes are **hilarious**.' },
+              { icon: 'book', t: 'interesting → **fascinating**', d: 'The museum was **fascinating**.' },
+              { icon: 'target', t: 'important → **essential, vital**', d: 'Sleep is **essential** for health.' },
+              { icon: 'warn', t: 'difficult → **impossible**', d: 'Parking in the city is **impossible**.' }] }] }] },
 
       { type: 'table', anchor: 'xl-very', kicker: 'Step 3 · very or absolutely?', title: 'Which words go in front?', wide: true,
         head: ['Regular adjectives', 'Strong adjectives'],
         rows: [
-          ['==very== tired, ==extremely== hot', '==absolutely== exhausted, ==totally== amazing'],
-          ['==a bit / quite== cold', '==completely== different, ==virtually== impossible'],
-          ['==really== tired', '==really== exhausted'],
+          ['**very** tired, **extremely** hot', '**absolutely** exhausted, **totally** amazing'],
+          ['**a bit / quite** cold', '**completely** different, **virtually** impossible'],
+          ['**really** tired', '**really** exhausted'],
           ['~~absolutely tired~~', '~~very exhausted~~, ~~very delicious~~']] },
       { type: 'note', tone: 'tip', title: 'really is safe', text: '**really** goes with both: *really tired*, *really exhausted*. If you are not sure, use *really*.' },
       { type: 'examples', title: 'Fix the mistake', intro: 'Think, then tap to check.', hide: true, qLabel: 'Wrong', aLabel: 'Right',
         items: [
-          { q: 'The cake was ~~very delicious~~.', a: 'The cake was ==absolutely delicious==.', why: '*delicious* is strong: not *very*.' },
-          { q: 'I’m ~~absolutely tired~~.', a: 'I’m ==very tired==. / I’m ==absolutely exhausted==.', why: '*tired* is regular.' },
-          { q: 'The room was ~~extremely tiny~~.', a: 'The room was ==really tiny==.', why: '*tiny* is strong: use *really* or *absolutely*.' }] },
+          { q: 'The cake was ~~very delicious~~.', a: 'The cake was **absolutely delicious**.', why: '*delicious* is strong: not *very*.' },
+          { q: 'I’m ~~absolutely tired~~.', a: 'I’m **very tired**. / I’m **absolutely exhausted**.', why: '*tired* is regular.' },
+          { q: 'The room was ~~extremely tiny~~.', a: 'The room was **really tiny**.', why: '*tiny* is strong: use *really* or *absolutely*.' }] },
 
       { type: 'exercises', anchor: 'xl-ex1', kicker: 'Exercise 1', title: 'Strong adjectives', intro: 'Steps 1 to 3.',
         items: [
@@ -86,29 +86,29 @@ window.DEC15_LESSON = {
 
       { type: 'folds', anchor: 'xl-pairs', kicker: 'Step 4 · Useful pairs', title: 'Adverbs that go with certain adjectives', intro: 'These pairs sound natural in Speaking and Writing. Open one at a time.',
         items: [
-          { icon: 'ok', title: '==fully== …', sub: 'aware, booked, charged', blocks: [
+          { icon: 'ok', title: '**fully** …', sub: 'aware, booked, charged', blocks: [
             { type: 'chips', groups: [{ items: ['fully aware', 'fully booked', 'fully charged', 'fully furnished'] }] },
-            { type: 'list', items: ['The hotel is ==fully booked==.', 'My phone is ==fully charged==.'] }] },
-          { icon: 'people', title: '==deeply== …', sub: 'feelings', blocks: [
+            { type: 'list', items: ['The hotel is **fully booked**.', 'My phone is **fully charged**.'] }] },
+          { icon: 'people', title: '**deeply** …', sub: 'feelings', blocks: [
             { type: 'chips', groups: [{ items: ['deeply moved', 'deeply shocked', 'deeply disappointed', 'deeply grateful'] }] },
-            { type: 'list', items: ['I was ==deeply moved== by the film.', 'We are ==deeply grateful== for your help.'] }] },
-          { icon: 'star', title: '==highly== …', sub: 'recommended, successful, effective', blocks: [
+            { type: 'list', items: ['I was **deeply moved** by the film.', 'We are **deeply grateful** for your help.'] }] },
+          { icon: 'star', title: '**highly** …', sub: 'recommended, successful, effective', blocks: [
             { type: 'chips', groups: [{ items: ['highly recommended', 'highly successful', 'highly effective', 'highly unlikely'] }] },
-            { type: 'list', items: ['This restaurant is ==highly recommended==.', 'It is ==highly unlikely== to rain today.'] }] },
-          { icon: 'warn', title: '==bitterly== …', sub: 'cold, disappointed (negative)', blocks: [
+            { type: 'list', items: ['This restaurant is **highly recommended**.', 'It is **highly unlikely** to rain today.'] }] },
+          { icon: 'warn', title: '**bitterly** …', sub: 'cold, disappointed (negative)', blocks: [
             { type: 'chips', groups: [{ items: ['bitterly cold', 'bitterly disappointed', 'bitterly opposed'] }] },
-            { type: 'list', items: ['It was ==bitterly cold== on the mountain.', 'She was ==bitterly disappointed== with her result.'] }] },
-          { icon: 'no', title: '==utterly== …', sub: 'ridiculous, useless (often negative)', blocks: [
+            { type: 'list', items: ['It was **bitterly cold** on the mountain.', 'She was **bitterly disappointed** with her result.'] }] },
+          { icon: 'no', title: '**utterly** …', sub: 'ridiculous, useless (often negative)', blocks: [
             { type: 'chips', groups: [{ items: ['utterly ridiculous', 'utterly useless', 'utterly exhausted'] }] },
-            { type: 'list', items: ['This old phone is ==utterly useless==.'] }] },
-          { icon: 'eye', title: '==truly== …', sub: 'amazing, beautiful', blocks: [
+            { type: 'list', items: ['This old phone is **utterly useless**.'] }] },
+          { icon: 'eye', title: '**truly** …', sub: 'amazing, beautiful', blocks: [
             { type: 'chips', groups: [{ items: ['truly amazing', 'truly beautiful', 'truly remarkable'] }] },
-            { type: 'list', items: ['The view was ==truly amazing==.'] }] }] },
+            { type: 'list', items: ['The view was **truly amazing**.'] }] }] },
       { type: 'reveal', title: 'Try it', intro: 'Which adverb goes with the adjective? Tap to check.',
         items: [
-          { q: '___ booked (a hotel with no free rooms)', a: '==fully== booked' },
-          { q: '___ cold (very, very cold weather)', a: '==bitterly== cold' },
-          { q: '___ recommended (everyone says it is good)', a: '==highly== recommended' }] },
+          { q: '___ booked (a hotel with no free rooms)', a: '**fully** booked' },
+          { q: '___ cold (very, very cold weather)', a: '**bitterly** cold' },
+          { q: '___ recommended (everyone says it is good)', a: '**highly** recommended' }] },
 
       { type: 'exercises', anchor: 'xl-ex2', kicker: 'Exercise 2', title: 'Useful pairs', intro: 'Step 4.',
         items: [
