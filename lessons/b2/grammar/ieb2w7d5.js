@@ -4,6 +4,8 @@
    → verbs that take both, with a short exercise after each pair of steps. Tools: tabs with word chips and column cards,
    a reveal, a fold for "to" as a preposition, two comparison tables, fix-the-mistake cards. Persian notes left out; some examples rewritten
    (e.g. "For reaching my goals, nothing can stop me" is not good English and is not used).
+   Layout (v4.09, like Lesson 4): 2 parts, each starting with a part banner (Part n of 2) and ending with its exercise;
+   patterns and word lists are in tables (on a phone, a 3-column table shows one card per row).
    Ids (lesson, activities, exercises) are the keys of students' saved work: never rename them. */
 window.DEC15_LESSON = {
   id: 'ieb2w7d5', week: 7, day: 5, sheet: true, illus: 'people',
@@ -13,36 +15,38 @@ window.DEC15_LESSON = {
   finish: { title: 'Next', text: 'The passive' },
   learn: {
     tags: ['Grammar', 'to do or doing?'],
-    jump: [['xl-to', 'to + verb', 'signpost'], ['xl-base', 'Base form', 'abc'], ['xl-ex1', 'Exercise 1', 'pen'], ['xl-ing', '-ing', 'repeat'], ['xl-both', 'Both', 'eye'], ['xl-ex2', 'Exercise 2', 'pen'], ['xl-check', 'Check yourself', 'ok']],
+    jump: [['xl-p1', 'Part 1 · to + verb, base form', 'signpost'], ['xl-ex1', 'Part 1 · Exercise', 'pen'], ['xl-p2', 'Part 2 · -ing, both', 'repeat'], ['xl-ex2', 'Part 2 · Exercise', 'pen'], ['xl-check', 'Check yourself', 'ok']],
     blocks: [
-      { type: 'cards', kicker: 'Three patterns', title: 'After a verb, the next verb takes one of three forms', cols: 3,
+      { type: 'cards', kicker: 'This lesson', title: 'After a verb, the next verb takes one of three forms', intro: '**Part 1**: *to* + verb and the base form. **Part 2**: *-ing*, and verbs that take both. Each part ends with its own exercise.', cols: 3,
         items: [
           { icon: 'signpost', t: 'to + verb', d: 'I want **to study**.' },
           { icon: 'abc', t: 'base form', d: 'He didn’t let me **go**.' },
           { icon: 'repeat', t: '-ing', d: 'I enjoy **going** to the beach.' }] },
 
-      { type: 'tabs', anchor: 'xl-to', kicker: 'Step 1 · to + verb', title: 'to + verb: the most common pattern', intro: 'Most verbs that take another verb use *to*. Tap a tab.',
+      { type: 'part', anchor: 'xl-p1', n: 1, of: 2, title: 'to + verb and the base form', text: 'Most verbs take **to + verb**. A few words take the **base form** (no *to*).', words: ['want to go', 'decide to stay', 'let me go', 'had better go'] },
+      { type: 'tabs', anchor: 'xl-to', kicker: 'Part 1 · to + verb', title: 'to + verb: the most common pattern', intro: 'Most verbs that take another verb use *to*. Tap a tab.',
         items: [
           { label: 'Verb + to', icon: 'signpost', lead: '*I **want to study** medicine.* / *I **decided to stay**.*', blocks: [
             { type: 'chips', groups: [{ label: 'Common verbs', items: ['want', 'need', 'hope', 'plan', 'decide', 'agree', 'refuse', 'promise', 'learn', 'manage', 'afford', 'seem'] }] }] },
           { label: 'Verb + person + to', icon: 'people', lead: '*I **want you to help** me.* / *Mum **told me to wait**.*', blocks: [
             { type: 'chips', groups: [{ label: 'Common verbs', items: ['want', 'ask', 'tell', 'allow', 'encourage', 'advise', 'expect', 'persuade'] }] }] },
           { label: 'Purpose', icon: 'target', lead: '*to* + verb also says **why**.', blocks: [
-            { type: 'cards', cols: 2, items: [
-              { icon: 'target', t: 'Why are you studying English?', d: 'I’m studying English **to go** to university.' },
-              { icon: 'target', t: 'Why did you buy a sandwich?', d: 'I bought it **to eat** on the train.' }] }] },
+            { type: 'table', head: ['Question', 'Answer'], rows: [
+              ['Why are you studying English?', 'I’m studying English **to go** to university.'],
+              ['Why did you buy a sandwich?', 'I bought it **to eat** on the train.']] }] },
           { label: 'It is + adjective', icon: 'star', lead: 'It is + adjective + (for someone) + to + verb. Very useful in Writing Task 2.', blocks: [
-            { type: 'cards', cols: 2, items: [
-              { icon: 'star', t: 'It is hard …', d: 'It is **hard** (for me) **to wake up** early.' },
-              { icon: 'star', t: 'It is important …', d: 'It is **important** **to exercise** every day.' }] }] }] },
-      { type: 'cards', anchor: 'xl-base', kicker: 'Step 2 · Base form', title: 'The base form (no to) after these words', cols: 3,
-        items: [
-          { icon: 'ok', t: 'let sb + verb (allow)', d: 'Dad **lets me drive** his car.' },
-          { icon: 'warn', t: 'make sb + verb (force)', d: 'My boss **made me stay** late.' },
-          { icon: 'clock', t: 'used to + verb (past)', d: 'I **used to play** football.' },
-          { icon: 'star', t: 'would rather (prefer)', d: 'I’**d rather stay** home.' },
-          { icon: 'tip', t: 'had better (advice)', d: 'You’**d better hurry**.' },
-          { icon: 'abc', t: 'can, should, must …', d: 'You **should rest**.' }] },
+            { type: 'table', head: ['It is + adjective', 'Example'], rows: [
+              ['It is **hard** …', 'It is **hard** (for me) **to wake up** early.'],
+              ['It is **important** …', 'It is **important** **to exercise** every day.']] }] }] },
+      { type: 'table', anchor: 'xl-base', kicker: 'Part 1 · Base form', title: 'The base form (no to) after these words',
+        head: ['Word', 'Meaning', 'Example'],
+        rows: [
+          ['**let** + person + verb', 'allow', 'Dad **lets me drive** his car.'],
+          ['**make** + person + verb', 'force', 'My boss **made me stay** late.'],
+          ['**used to** + verb', 'in the past, not now', 'I **used to play** football.'],
+          ['**would rather** + verb', 'prefer', 'I’**d rather stay** home.'],
+          ['**had better** + verb', 'advice', 'You’**d better hurry**.'],
+          ['**can, should, must …** + verb', 'modal verbs', 'You **should rest**.']] },
       { type: 'note', tone: 'tip', title: 'had better or it is better to?', text: '*had better* is for a person: *You**’d better** study.* For a general idea: *It is better **to** study a little every day.*' },
       { type: 'reveal', title: 'Try it', intro: 'to + verb or the base form? Tap.',
         items: [
@@ -50,7 +54,7 @@ window.DEC15_LESSON = {
           { q: 'I hope ___ (see) you soon.', a: '**to see**: *hope* + to + verb' },
           { q: 'Can you help me ___ (carry) this?', a: '**carry** or **to carry**: both are correct after *help*.' }] },
 
-      { type: 'exercises', anchor: 'xl-ex1', kicker: 'Exercise 1', title: 'to + verb or the base form?', intro: 'Steps 1 and 2.',
+      { type: 'exercises', anchor: 'xl-ex1', kicker: 'Part 1 · Exercise', title: 'to + verb or the base form?', intro: 'Use Part 1.',
         items: [
           { id: 'ieb2w7d5-e1', title: 'Choose the form', kind: 'Multiple choice',
             blocks: [{ type: 'ieChoice', id: 'ieb2w7d5-e1-q1', from: 1, instruction: 'Choose the correct form.',
@@ -63,19 +67,17 @@ window.DEC15_LESSON = {
                 { q: 'I went to the library ___ some books.', options: ['for borrow', 'to borrow', 'for borrowing'], answer: 'B', why: 'purpose: to + verb' },
                 { q: 'I would rather ___ at home tonight.', options: ['to stay', 'stay', 'staying'], answer: 'B', why: '*would rather* + base form' }] }] }] },
 
-      { type: 'tabs', anchor: 'xl-ing', kicker: 'Step 3 · -ing', title: 'Three places for -ing', intro: 'An *-ing* verb used like a noun is called a **gerund**. Tap a tab.',
+      { type: 'part', anchor: 'xl-p2', n: 2, of: 2, title: '-ing, and verbs that take both', text: 'Where we use **-ing**, and the few verbs that take *to* **or** *-ing*, sometimes with a different meaning.', words: ['enjoy swimming', 'by cooking', 'stop smoking', 'stop to buy'] },
+      { type: 'tabs', anchor: 'xl-ing', kicker: 'Part 2 · -ing', title: 'Three places for -ing', intro: 'An *-ing* verb used like a noun is called a **gerund**. Tap a tab.',
         items: [
           { label: 'As the subject', icon: 'star', lead: 'An action as the subject. It takes a **singular** verb (Lesson 1).', blocks: [
-            { type: 'cards', cols: 3, items: [
-              { icon: 'star', t: 'Swimming', d: '**Swimming** **is** good exercise.' },
-              { icon: 'star', t: 'Eating', d: '**Eating** vegetables **is** healthy.' },
-              { icon: 'star', t: 'Living', d: '**Living** abroad **is** exciting.' }] }] },
+            { type: 'list', items: ['**Swimming** **is** good exercise.', '**Eating** vegetables **is** healthy.', '**Living** abroad **is** exciting.'] }] },
           { label: 'After a preposition', icon: 'abc', lead: 'After *in, on, of, for, by, with, without, before, after …*, use a noun or *-ing*.', blocks: [
-            { type: 'cards', cols: 2, items: [
-              { icon: 'abc', t: 'by', d: 'You save money **by cooking** at home.' },
-              { icon: 'abc', t: 'without', d: 'She left **without saying** goodbye.' },
-              { icon: 'abc', t: 'in', d: 'I’m interested **in learning** Japanese.' },
-              { icon: 'abc', t: 'before', d: 'Wash your hands **before eating**.' }] },
+            { type: 'table', head: ['Preposition', 'Example'], rows: [
+              ['**by**', 'You save money **by cooking** at home.'],
+              ['**without**', 'She left **without saying** goodbye.'],
+              ['**in**', 'I’m interested **in learning** Japanese.'],
+              ['**before**', 'Wash your hands **before eating**.']] },
             { type: 'folds', items: [
               { title: 'Watch out: sometimes to is a preposition', icon: 'warn', sub: 'then it takes -ing', blocks: [
                 { type: 'text', text: '*I look forward **to seeing** you.* / *I’m used **to getting up** early.*' },
@@ -83,12 +85,12 @@ window.DEC15_LESSON = {
           { label: 'After some verbs', icon: 'repeat', lead: 'These verbs are always followed by *-ing*: *I **enjoy walking**.* / *She **suggested taking** the train.*', blocks: [
             { type: 'chips', groups: [{ items: ['enjoy', 'avoid', 'finish', 'suggest', 'recommend', 'consider', 'mind', 'dislike', 'can’t stand', 'feel like', 'keep', 'practise', 'spend (time) …', 'be worth'] }] }] }] },
 
-      { type: 'tabs', anchor: 'xl-both', kicker: 'Step 4 · Both', title: 'Verbs that take both', intro: 'Some verbs take *to* or *-ing*. Sometimes the meaning stays the same; sometimes it changes.',
+      { type: 'tabs', anchor: 'xl-both', kicker: 'Part 2 · Both', title: 'Verbs that take both', intro: 'Some verbs take *to* or *-ing*. Sometimes the meaning stays the same; sometimes it changes.',
         items: [
           { label: 'Same meaning', icon: 'ok', blocks: [
-            { type: 'cards', cols: 2, items: [
-              { icon: 'ok', t: 'like, love, hate, prefer', d: 'I like **swimming**. = I like **to swim**.' },
-              { icon: 'ok', t: 'begin, start, continue', d: 'It started **raining**. = It started **to rain**.' }] }] },
+            { type: 'table', head: ['Verbs', 'with -ing', '= with to + verb'], rows: [
+              ['**like, love, hate, prefer**', 'I like **swimming**.', 'I like **to swim**.'],
+              ['**begin, start, continue**', 'It started **raining**.', 'It started **to rain**.']] }] },
           { label: 'Different meaning', icon: 'warn', blocks: [
             { type: 'table', head: ['with -ing', 'with to + verb'], rows: [
               ['I **stopped** **smoking**. (I don’t smoke now.)', 'I **stopped** **to buy** a coffee. (I stopped walking so I could buy one.)'],
@@ -100,9 +102,9 @@ window.DEC15_LESSON = {
               ['I saw my friend **crossing** the road.', 'I saw my friend **cross** the road.'],
               ['I heard them **shouting**.', 'I heard them **shout** my name.']] }] },
           { label: 'need', icon: 'tip', blocks: [
-            { type: 'cards', cols: 2, items: [
-              { icon: 'people', t: 'I will do it', d: 'I **need to paint** my room.' },
-              { icon: 'book', t: 'Someone must do it', d: 'My room **needs painting**.' }] }] }] },
+            { type: 'table', head: ['Pattern', 'Meaning', 'Example'], rows: [
+              ['**need to** + verb', 'I will do it', 'I **need to paint** my room.'],
+              ['**need** + -ing', 'someone must do it', 'My room **needs painting**.']] }] }] },
       { type: 'examples', title: 'Fix the mistake', intro: 'Think, then tap.', hide: true, qLabel: 'Wrong', aLabel: 'Right',
         items: [
           { q: 'I suggest ~~to take~~ the bus.', a: 'I suggest **taking** the bus.', why: '*suggest* + *-ing*' },
@@ -110,7 +112,7 @@ window.DEC15_LESSON = {
           { q: 'My parents let me ~~to go~~.', a: 'My parents let me **go**.', why: '*let* + person + base form' },
           { q: 'I went there ~~for buy~~ food.', a: 'I went there **to buy** food.', why: 'purpose: *to* + verb' }] },
 
-      { type: 'exercises', anchor: 'xl-ex2', kicker: 'Exercise 2', title: '-ing or to + verb?', intro: 'Steps 3 and 4.',
+      { type: 'exercises', anchor: 'xl-ex2', kicker: 'Part 2 · Exercise', title: '-ing or to + verb?', intro: 'Use Part 2.',
         items: [
           { id: 'ieb2w7d5-e2', title: 'Write the verb', kind: 'Gap fill', tip: 'Write the verb in brackets as **-ing** or **to + verb**.',
             blocks: [{ type: 'ieGap', id: 'ieb2w7d5-e2-q1', from: 1, layout: 'sentences', instruction: 'Write the correct form of the verb in brackets.', max: 2,
