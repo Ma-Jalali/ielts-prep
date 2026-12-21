@@ -739,8 +739,13 @@ mark.xs-hl.has-note.is-hl { background: #ffd65c; }
 .xl-part-dots li.is-on { background: #fff; color: var(--xs-ink); border-color: #fff; } .xl-part-dots li.is-done { background: rgba(255, 255, 255, .18); border-color: transparent; color: #fff; }
 @media (max-width: 720px) { .xl-part { grid-template-columns: auto 1fr; padding: 18px; gap: 14px; } .xl-part-n { width: 48px; height: 48px; border-radius: 14px; font-size: 1.5rem; } .xl-part h2 { font-size: 1.2rem; } .xl-part-dots { grid-column: 1 / -1; } }
 /* a table with one cell down the middle (table merge): "and / or / but / yet" for every row */
-.xl-table td.is-merge { vertical-align: middle; text-align: center; width: 1%; white-space: nowrap; padding: 10px 22px; background: color-mix(in srgb, var(--xs-acc) 9%, #fff); border-left: 1px solid var(--xs-line); border-right: 1px solid var(--xs-line); color: var(--xs-acc); font: 800 1.05rem/1.9 var(--serif, 'Outfit', sans-serif); }
-.xl-table.is-merged tbody th { width: auto; white-space: nowrap; }
+.xl-table td.is-merge { vertical-align: middle; text-align: center; width: 1%; white-space: nowrap; padding: 10px 18px; background: color-mix(in srgb, var(--xs-acc) 9%, #fff); border-left: 1px solid var(--xs-line); border-right: 1px solid var(--xs-line); color: var(--xs-acc); font: 800 1.05rem/1.9 var(--serif, 'Outfit', sans-serif); }
+.xl-table.is-merged tbody th { width: 1%; white-space: nowrap; }
+/* desktop: the first three columns as narrow as their words, so each example has room for one line */
+.xl-table.is-merged th, .xl-table.is-merged td { padding: 10px 14px; }
+.xl-table.is-merged td:not(.is-merge):not(:last-child) { width: 1%; white-space: nowrap; }
+.xl-table.is-merged td:not(.is-merge):last-child { width: 100%; }
+@media (min-width: 1180px) { .xl-table.is-merged td:not(.is-merge):last-child { white-space: nowrap; } }
 .xl-table.is-merged tr:has(b) { background: none; }
 .xl-table td.is-merge span { display: block; }
 @media (max-width: 720px) {   /* phones: the connector box becomes one strip at the top; each row reads "noun + noun" with its example under it */
