@@ -4,6 +4,8 @@
    better example sentences, as the teacher asked. Layout: a cold-to-hot scale, tabs of word cards by topic, a very /
    absolutely table, fix-the-mistake, folds for the adverb pairs and a try-it. The two speaking prompts in the notes are left out. "fairly" is not
    taught with strong adjectives (it does not go with them); "really" is.
+   Layout (v4.09, like Lesson 4): 2 parts, each starting with a part banner (Part n of 2) and ending with its exercise;
+   patterns and word lists are in tables (on a phone, a 3-column table shows one card per row).
    Ids (lesson, activities, exercises) are the keys of students' saved work: never rename them. */
 window.DEC15_LESSON = {
   id: 'ieb2w7d12', week: 7, day: 12, sheet: true, illus: 'mountain',
@@ -13,10 +15,11 @@ window.DEC15_LESSON = {
   finish: { title: 'Next', text: 'Present perfect and past simple' },
   learn: {
     tags: ['Grammar', 'Vocabulary'],
-    jump: [['xl-scale', 'Strong words', 'star'], ['xl-list', 'The list', 'list'], ['xl-very', 'very or absolutely?', 'warn'], ['xl-ex1', 'Exercise 1', 'pen'], ['xl-pairs', 'Useful pairs', 'repeat'], ['xl-ex2', 'Exercise 2', 'pen'], ['xl-check', 'Check yourself', 'ok']],
+    jump: [['xl-p1', 'Part 1 · Strong adjectives', 'star'], ['xl-ex1', 'Part 1 · Exercise', 'pen'], ['xl-p2', 'Part 2 · Useful pairs', 'repeat'], ['xl-ex2', 'Part 2 · Exercise', 'pen'], ['xl-check', 'Check yourself', 'ok']],
     blocks: [
       { type: 'key', title: 'The big idea', text: 'A **strong** (extreme) adjective already means *very*: *exhausted* = very tired, *delicious* = very tasty.', sub: 'Strong adjectives make your Speaking and Writing more precise and more interesting, which helps your Lexical Resource score.' },
-      { type: 'scale', anchor: 'xl-scale', kicker: 'Step 1 · Strong words', title: 'From freezing to boiling', intro: 'The words at the top and the bottom are **strong**: they already mean *very cold* and *very hot*.',
+      { type: 'part', anchor: 'xl-p1', n: 1, of: 2, title: 'Regular and strong adjectives', text: 'Strong words already mean *very*, so they take different words in front: **absolutely**, not *very*.', words: ['exhausted', 'starving', 'delicious', 'absolutely'] },
+      { type: 'scale', anchor: 'xl-scale', kicker: 'Part 1 · Strong words', title: 'From freezing to boiling', intro: 'The words at the top and the bottom are **strong**: they already mean *very cold* and *very hot*.',
         items: [
           { v: 'boiling', p: 100, words: ['**boiling** (strong)'], note: 'It’s **boiling** today. Let’s go to the beach.' },
           { v: 'hot', p: 80, words: ['hot'], note: 'It’s very hot in summer.' },
@@ -25,37 +28,37 @@ window.DEC15_LESSON = {
           { v: 'cold', p: 20, words: ['cold'], note: 'It’s very cold in winter.' },
           { v: 'freezing', p: 4, words: ['**freezing** (strong)'], note: 'Take a coat. It’s **freezing** outside!' }] },
 
-      { type: 'tabs', anchor: 'xl-list', kicker: 'Step 2 · The list', title: 'Regular and strong adjectives', intro: 'Tap a tab. Each card shows the regular word, the strong word and an easy example.',
+      { type: 'tabs', anchor: 'xl-list', kicker: 'Part 1 · The list', title: 'Regular and strong adjectives', intro: 'Tap a tab. Each row shows the regular word, the strong word and an easy example.',
         items: [
           { label: 'Feelings', icon: 'people', blocks: [
-            { type: 'cards', cols: 2, items: [
-              { icon: 'clock', t: 'tired → **exhausted**', d: 'After work I was **exhausted**.' },
-              { icon: 'warn', t: 'angry → **furious**', d: 'Dad was **furious** about the broken window.' },
-              { icon: 'eye', t: 'scared → **terrified**', d: 'I’m **terrified** of spiders.' },
-              { icon: 'star', t: 'surprised → **amazed**', d: 'I was **amazed** by the view.' },
-              { icon: 'ok', t: 'happy → **delighted, thrilled**', d: 'She was **thrilled** with her score.' },
-              { icon: 'no', t: 'sad → **devastated**', d: 'He was **devastated** when his dog died.' }] }] },
+            { type: 'table', head: ['Regular', 'Strong', 'Example'], rows: [
+              ['tired', '**exhausted**', 'After work I was **exhausted**.'],
+              ['angry', '**furious**', 'Dad was **furious** about the broken window.'],
+              ['scared', '**terrified**', 'I’m **terrified** of spiders.'],
+              ['surprised', '**amazed**', 'I was **amazed** by the view.'],
+              ['happy', '**delighted, thrilled**', 'She was **thrilled** with her score.'],
+              ['sad', '**devastated**', 'He was **devastated** when his dog died.']] }] },
           { label: 'Size and looks', icon: 'eye', blocks: [
-            { type: 'cards', cols: 2, items: [
-              { icon: 'zoom', t: 'big → **huge, enormous**', d: 'Their new house is **huge**.' },
-              { icon: 'zoom', t: 'small → **tiny**', d: 'My first flat was **tiny**.' },
-              { icon: 'star', t: 'beautiful → **stunning, gorgeous**', d: 'The beach is **stunning**.' },
-              { icon: 'people', t: 'crowded → **packed**', d: 'The train was **packed** this morning.' }] }] },
+            { type: 'table', head: ['Regular', 'Strong', 'Example'], rows: [
+              ['big', '**huge, enormous**', 'Their new house is **huge**.'],
+              ['small', '**tiny**', 'My first flat was **tiny**.'],
+              ['beautiful', '**stunning, gorgeous**', 'The beach is **stunning**.'],
+              ['crowded', '**packed**', 'The train was **packed** this morning.']] }] },
           { label: 'Food and body', icon: 'target', blocks: [
-            { type: 'cards', cols: 2, items: [
-              { icon: 'ok', t: 'tasty → **delicious**', d: 'This soup is **delicious**.' },
-              { icon: 'clock', t: 'hungry → **starving**', d: 'I didn’t have lunch. I’m **starving**.' },
-              { icon: 'warn', t: 'hot / cold → **boiling / freezing**', d: 'My hands are **freezing**.' }] }] },
+            { type: 'table', head: ['Regular', 'Strong', 'Example'], rows: [
+              ['tasty', '**delicious**', 'This soup is **delicious**.'],
+              ['hungry', '**starving**', 'I didn’t have lunch. I’m **starving**.'],
+              ['hot / cold', '**boiling / freezing**', 'My hands are **freezing**.']] }] },
           { label: 'Opinions', icon: 'chat', blocks: [
-            { type: 'cards', cols: 2, items: [
-              { icon: 'ok', t: 'good → **excellent, fantastic, brilliant**', d: 'The film was **fantastic**.' },
-              { icon: 'no', t: 'bad → **terrible, awful**', d: 'The traffic was **terrible** today.' },
-              { icon: 'speak', t: 'funny → **hilarious**', d: 'His jokes are **hilarious**.' },
-              { icon: 'book', t: 'interesting → **fascinating**', d: 'The museum was **fascinating**.' },
-              { icon: 'target', t: 'important → **essential, vital**', d: 'Sleep is **essential** for health.' },
-              { icon: 'warn', t: 'difficult → **impossible**', d: 'Parking in the city is **impossible**.' }] }] }] },
+            { type: 'table', head: ['Regular', 'Strong', 'Example'], rows: [
+              ['good', '**excellent, fantastic, brilliant**', 'The film was **fantastic**.'],
+              ['bad', '**terrible, awful**', 'The traffic was **terrible** today.'],
+              ['funny', '**hilarious**', 'His jokes are **hilarious**.'],
+              ['interesting', '**fascinating**', 'The museum was **fascinating**.'],
+              ['important', '**essential, vital**', 'Sleep is **essential** for health.'],
+              ['difficult', '**impossible**', 'Parking in the city is **impossible**.']] }] }] },
 
-      { type: 'table', anchor: 'xl-very', kicker: 'Step 3 · very or absolutely?', title: 'Which words go in front?', wide: true,
+      { type: 'table', anchor: 'xl-very', kicker: 'Part 1 · very or absolutely?', title: 'Which words go in front?', wide: true,
         head: ['Regular adjectives', 'Strong adjectives'],
         rows: [
           ['**very** tired, **extremely** hot', '**absolutely** exhausted, **totally** amazing'],
@@ -69,7 +72,7 @@ window.DEC15_LESSON = {
           { q: 'I’m ~~absolutely tired~~.', a: 'I’m **very tired**. / I’m **absolutely exhausted**.', why: '*tired* is regular.' },
           { q: 'The room was ~~extremely tiny~~.', a: 'The room was **really tiny**.', why: '*tiny* is strong: use *really* or *absolutely*.' }] },
 
-      { type: 'exercises', anchor: 'xl-ex1', kicker: 'Exercise 1', title: 'Strong adjectives', intro: 'Steps 1 to 3.',
+      { type: 'exercises', anchor: 'xl-ex1', kicker: 'Part 1 · Exercise', title: 'Strong adjectives', intro: 'Use Part 1.',
         items: [
           { id: 'ieb2w7d12-e1', title: 'very or absolutely?', kind: 'Multiple choice',
             blocks: [{ type: 'ieChoice', id: 'ieb2w7d12-e1-q1', from: 1, instruction: 'Choose the correct word.',
@@ -84,33 +87,23 @@ window.DEC15_LESSON = {
             blocks: [{ type: 'ieGap', id: 'ieb2w7d12-e2-q1', from: 1, layout: 'sentences', instruction: 'Write **ONE** strong adjective for the word in brackets.', max: 1,
               text: 'I haven’t eaten since breakfast. I’m [[starving]] (very hungry).\nShe was [[furious]] (very angry) when someone damaged her car.\nThe beach was absolutely [[packed|crowded]] (very crowded) on Sunday.\nThe jokes were [[hilarious]] (very funny).\nA good night’s sleep is [[essential|vital|crucial]] (very important) before the test.\nIt’s [[freezing]] (very cold) outside. Take a jacket.' }] }] },
 
-      { type: 'folds', anchor: 'xl-pairs', kicker: 'Step 4 · Useful pairs', title: 'Adverbs that go with certain adjectives', intro: 'These pairs sound natural in Speaking and Writing. Open one at a time.',
-        items: [
-          { icon: 'ok', title: '**fully** …', sub: 'aware, booked, charged', blocks: [
-            { type: 'chips', groups: [{ items: ['fully aware', 'fully booked', 'fully charged', 'fully furnished'] }] },
-            { type: 'list', items: ['The hotel is **fully booked**.', 'My phone is **fully charged**.'] }] },
-          { icon: 'people', title: '**deeply** …', sub: 'feelings', blocks: [
-            { type: 'chips', groups: [{ items: ['deeply moved', 'deeply shocked', 'deeply disappointed', 'deeply grateful'] }] },
-            { type: 'list', items: ['I was **deeply moved** by the film.', 'We are **deeply grateful** for your help.'] }] },
-          { icon: 'star', title: '**highly** …', sub: 'recommended, successful, effective', blocks: [
-            { type: 'chips', groups: [{ items: ['highly recommended', 'highly successful', 'highly effective', 'highly unlikely'] }] },
-            { type: 'list', items: ['This restaurant is **highly recommended**.', 'It is **highly unlikely** to rain today.'] }] },
-          { icon: 'warn', title: '**bitterly** …', sub: 'cold, disappointed (negative)', blocks: [
-            { type: 'chips', groups: [{ items: ['bitterly cold', 'bitterly disappointed', 'bitterly opposed'] }] },
-            { type: 'list', items: ['It was **bitterly cold** on the mountain.', 'She was **bitterly disappointed** with her result.'] }] },
-          { icon: 'no', title: '**utterly** …', sub: 'ridiculous, useless (often negative)', blocks: [
-            { type: 'chips', groups: [{ items: ['utterly ridiculous', 'utterly useless', 'utterly exhausted'] }] },
-            { type: 'list', items: ['This old phone is **utterly useless**.'] }] },
-          { icon: 'eye', title: '**truly** …', sub: 'amazing, beautiful', blocks: [
-            { type: 'chips', groups: [{ items: ['truly amazing', 'truly beautiful', 'truly remarkable'] }] },
-            { type: 'list', items: ['The view was **truly amazing**.'] }] }] },
-      { type: 'reveal', title: 'Try it', intro: 'Which adverb goes with the adjective? Tap to check.',
+      { type: 'part', anchor: 'xl-p2', n: 2, of: 2, title: 'Useful pairs', text: 'Some adverbs go with **certain** adjectives. Learn them as pairs.', words: ['fully booked', 'deeply moved', 'highly recommended', 'bitterly cold'] },
+      { type: 'table', anchor: 'xl-pairs', kicker: 'Part 2 · Useful pairs', title: 'Adverbs that go with certain adjectives', intro: 'These pairs sound natural in Speaking and Writing.', wide: true,
+        head: ['Adverb', 'Goes with', 'Example'],
+        rows: [
+          ['**fully**', 'aware, booked, charged, furnished', 'The hotel is **fully booked**.'],
+          ['**deeply**', 'moved, shocked, disappointed, grateful (feelings)', 'I was **deeply moved** by the film.'],
+          ['**highly**', 'recommended, successful, effective, unlikely', 'This restaurant is **highly recommended**.'],
+          ['**bitterly**', 'cold, disappointed, opposed (negative)', 'It was **bitterly cold** on the mountain.'],
+          ['**utterly**', 'ridiculous, useless, exhausted (often negative)', 'This old phone is **utterly useless**.'],
+          ['**truly**', 'amazing, beautiful, remarkable', 'The view was **truly amazing**.']] },
+      { type: 'reveal', kicker: 'Part 2 · Try it', title: 'Try it', intro: 'Which adverb goes with the adjective? Tap to check.',
         items: [
           { q: '___ booked (a hotel with no free rooms)', a: '**fully** booked' },
           { q: '___ cold (very, very cold weather)', a: '**bitterly** cold' },
           { q: '___ recommended (everyone says it is good)', a: '**highly** recommended' }] },
 
-      { type: 'exercises', anchor: 'xl-ex2', kicker: 'Exercise 2', title: 'Useful pairs', intro: 'Step 4.',
+      { type: 'exercises', anchor: 'xl-ex2', kicker: 'Part 2 · Exercise', title: 'Useful pairs', intro: 'Use Part 2.',
         items: [
           { id: 'ieb2w7d12-e3', title: 'Choose the adverb', kind: 'Multiple choice',
             blocks: [{ type: 'ieChoice', id: 'ieb2w7d12-e3-q1', from: 1, instruction: 'Choose the best adverb.',

@@ -5,6 +5,8 @@
    means something different). The notes' "REDUCTION" (Were I you, Had I known, Should you see) is inversion: here it is
    only shown in one note, with a link to Lesson 11 (Inversion), which teaches it. Laid out with steps, a scale, one table,
    tabs, tap-to-check questions, "fix the mistake" cards, columns and a short dialogue.
+   Layout (v4.09, like Lesson 4): 2 parts, each starting with a part banner (Part n of 2) and ending with its exercise;
+   patterns and word lists are in tables (on a phone, a 3-column table shows one card per row).
    Ids (lesson, activities, exercises) are the keys of students' saved work: never rename them. */
 window.DEC15_LESSON = {
   id: 'ieb2w7d7', week: 7, day: 7, sheet: true, illus: 'globe',
@@ -14,31 +16,32 @@ window.DEC15_LESSON = {
   finish: { title: 'Next', text: 'Adverb clauses' },
   learn: {
     tags: ['Grammar', 'if sentences'],
-    jump: [['xl-how', 'How to choose', 'signpost'], ['xl-types', 'The five types', 'list'], ['xl-try', 'Try it', 'eye'], ['xl-ex1', 'Exercise 1', 'pen'], ['xl-words', 'Other words', 'abc'], ['xl-ex2', 'Exercise 2', 'pen'], ['xl-check', 'Check yourself', 'ok']],
+    jump: [['xl-p1', 'Part 1 · The five types', 'list'], ['xl-ex1', 'Part 1 · Exercise', 'pen'], ['xl-p2', 'Part 2 · unless, in case …', 'abc'], ['xl-ex2', 'Part 2 · Exercise', 'pen'], ['xl-check', 'Check yourself', 'ok']],
     blocks: [
       { type: 'key', title: 'The big idea', text: 'Ask two questions: **Is it real (possible) or imaginary?** and **Is it about the present, the future or the past?** The answers tell you which type to use.', sub: 'The *if* part can come first (with a comma) or second (no comma): *If it rains, we’ll stay home.* / *We’ll stay home if it rains.*' },
-      { type: 'steps', anchor: 'xl-how', kicker: 'Step 1 · How to choose', title: 'Two questions, one answer',
+      { type: 'part', anchor: 'xl-p1', n: 1, of: 2, title: 'The five types', text: 'Choose the type with two questions: **real or imaginary?** and **present, future or past?**', words: ['Zero', 'Type 1', 'Type 2', 'Type 3', 'Mixed'] },
+      { type: 'steps', anchor: 'xl-how', kicker: 'Part 1 · How to choose', title: 'Two questions, one answer',
         items: [
           { t: 'Is it always true?', d: 'Yes → **Zero**: *If you **heat** ice, it **melts**.*' },
           { t: 'Is it real and possible in the future?', d: 'Yes → **Type 1**: *If it **rains**, we **will stay** home.*' },
           { t: 'Is it imaginary now or in the future?', d: 'Yes → **Type 2**: *If I **had** a car, I **would drive** to work.*' },
           { t: 'Is it imaginary in the past (it did not happen)?', d: 'Yes → **Type 3**: *If I **had woken up** earlier, I **wouldn’t have missed** the bus.*' },
           { t: 'Did a past action change the present?', d: 'Yes → **Mixed**: *If I **hadn’t eaten** so much, I **wouldn’t feel** sick now.*' }] },
-      { type: 'scale', kicker: 'How likely?', title: 'From always true to impossible', intro: 'Each type shows how real the situation is.',
+      { type: 'scale', kicker: 'Part 1 · How likely?', title: 'From always true to impossible', intro: 'Each type shows how real the situation is.',
         items: [
           { v: 'Zero', p: 100, words: ['If you **drop** an egg, it **breaks**.'], note: 'always true' },
           { v: 'Type 1', p: 70, words: ['If I **see** Sam, I **will tell** him.'], note: 'possible' },
           { v: 'Type 2', p: 30, words: ['If I **won** the lottery, I **would travel**.'], note: 'imaginary or unlikely' },
           { v: 'Type 3', p: 4, words: ['If I **had known**, I **would have come**.'], note: 'impossible: it is in the past' }] },
-      { type: 'table', anchor: 'xl-types', kicker: 'The five types', title: 'The verb forms at a glance', wide: true,
-        head: ['Type', 'if part', 'Main part'],
+      { type: 'table', anchor: 'xl-types', kicker: 'Part 1 · The five types', title: 'The verb forms at a glance', wide: true,
+        head: ['Type', 'if part', 'Main part', 'Example'],
         rows: [
-          ['Zero', '**present** simple', '**present** simple'],
-          ['Type 1', '**present** simple', '**will / can / may** + verb'],
-          ['Type 2', '**past** simple (*were*)', '**would / could / might** + verb'],
-          ['Type 3', '**had** + past participle', '**would have** + past participle'],
-          ['Mixed', '**had** + past participle', '**would** + verb (now)']] },
-      { type: 'tabs', title: 'More examples of each type', intro: 'Tap a tab.',
+          ['Zero', '**present** simple', '**present** simple', 'If you **heat** ice, it **melts**.'],
+          ['Type 1', '**present** simple', '**will / can / may** + verb', 'If it **rains**, we**’ll stay** home.'],
+          ['Type 2', '**past** simple (*were*)', '**would / could / might** + verb', 'If I **had** a car, I **would drive**.'],
+          ['Type 3', '**had** + past participle', '**would have** + past participle', 'If I **had known**, I **would have come**.'],
+          ['Mixed', '**had** + past participle', '**would** + verb (now)', 'If I **had slept**, I **wouldn’t be** tired.']] },
+      { type: 'tabs', kicker: 'Part 1 · Examples', title: 'More examples of each type', intro: 'Tap a tab.',
         items: [
           { label: 'Zero', icon: 'star', lead: 'Facts and things that always happen.', blocks: [
             { type: 'list', items: ['If you **heat** water to 100 °C, it **boils**.', 'If I **drink** coffee at night, I **can’t** sleep.', 'If you **don’t water** plants, they **die**.'] }] },
@@ -50,7 +53,7 @@ window.DEC15_LESSON = {
             { type: 'list', items: ['If I **had studied**, I **would have passed**. (I didn’t study.)', 'If you **had told** me, I **would have helped** you.', 'If we **had left** earlier, we **wouldn’t have missed** the flight.'] }] },
           { label: 'Mixed', icon: 'repeat', lead: 'A past action that changes the present.', blocks: [
             { type: 'list', items: ['If I **had gone** to bed early, I **wouldn’t be** tired now.', 'If I **hadn’t moved** to Sydney, I **wouldn’t know** you.', 'If she **had taken** the job, she **would be** rich now.'] }] }] },
-      { type: 'reveal', anchor: 'xl-try', kicker: 'Try it', title: 'Which type is it?', intro: 'Decide, then tap to check.',
+      { type: 'reveal', anchor: 'xl-try', kicker: 'Part 1 · Try it', title: 'Which type is it?', intro: 'Decide, then tap to check.',
         items: [
           { q: 'If I were taller, I would play basketball.', a: '**Type 2**: imaginary now (I am not tall).' },
           { q: 'If you freeze water, it turns to ice.', a: '**Zero**: always true.' },
@@ -63,7 +66,7 @@ window.DEC15_LESSON = {
           { q: 'If I had known, I ~~would come~~.', a: 'If I had known, I **would have come**.', why: 'Type 3: *would have* + past participle.' },
           { q: 'If I ~~was~~ you, I would apologise. (formal essay)', a: 'If I **were** you, I would apologise.', why: 'Formal English: *were* for every person.' }] },
 
-      { type: 'exercises', anchor: 'xl-ex1', kicker: 'Exercise 1', title: 'Which type?', intro: 'Step 1.',
+      { type: 'exercises', anchor: 'xl-ex1', kicker: 'Part 1 · Exercise', title: 'Which type?', intro: 'Use Part 1.',
         items: [
           { id: 'ieb2w7d7-e1', title: 'Choose the verb', kind: 'Multiple choice',
             blocks: [{ type: 'ieChoice', id: 'ieb2w7d7-e1-q1', from: 1, instruction: 'Choose the correct form.',
@@ -78,18 +81,20 @@ window.DEC15_LESSON = {
             blocks: [{ type: 'ieGap', id: 'ieb2w7d7-e2-q1', from: 1, layout: 'sentences', instruction: 'Write the correct form of the verb in brackets.', max: 3,
               text: 'If I [[had]] (have) more free time, I would learn to surf.\nIf we [[had booked|’d booked]] (book) earlier, we would have got cheaper tickets.\nIf you [[press]] (press) this button, the machine starts.\nIf the government [[builds]] (build) more houses, prices will fall.\nIf I had known about the party, I [[would have come|’d have come]] (come).' }] }] },
 
-      { type: 'cards', anchor: 'xl-words', kicker: 'Step 2 · Other words', title: 'Other words for “if”', cols: 2,
-        items: [
-          { icon: 'no', t: '**unless** = if … not', d: 'You won’t pass **unless you practise**.' },
-          { icon: 'ok', t: '**as long as** = only if', d: 'You can borrow my car **as long as you drive carefully**.' },
-          { icon: 'book', t: '**provided (that)** = only if (formal)', d: 'You can leave early **provided that you finish**.' },
-          { icon: 'eye', t: '**suppose / supposing** = imagine if', d: '**Suppose you lost your phone**, what would you do?' }] },
-      { type: 'spot', kicker: 'in case', title: 'in case is not the same as if', intro: '*in case* = to be ready for something that **might** happen.',
+      { type: 'part', anchor: 'xl-p2', n: 2, of: 2, title: 'Other words for “if”', text: 'Words that work like *if*, and *in case*, which does **not** mean *if*.', words: ['unless', 'as long as', 'provided', 'suppose', 'in case'] },
+      { type: 'table', anchor: 'xl-words', kicker: 'Part 2 · Other words', title: 'Other words for “if”', wide: true,
+        head: ['Word', 'Meaning', 'Example'],
+        rows: [
+          ['**unless**', 'if … not', 'You won’t pass **unless you practise**.'],
+          ['**as long as**', 'only if', 'You can borrow my car **as long as you drive carefully**.'],
+          ['**provided (that)**', 'only if (formal)', 'You can leave early **provided that you finish**.'],
+          ['**suppose / supposing**', 'imagine if', '**Suppose you lost your phone**, what would you do?']] },
+      { type: 'spot', kicker: 'Part 2 · in case', title: 'in case is not the same as if', intro: '*in case* = to be ready for something that **might** happen.',
         items: [
           { lines: [['Mum', 'Take an umbrella **in case** it rains.'], ['Leo', 'But it’s sunny now!']], q: 'When should Leo take the umbrella?', options: ['Now, because it might rain later', 'Only when it starts raining'], answer: 0, why: '*in case* = do it now, to be ready. *Take an umbrella **if** it rains* = only when it rains.' }] },
       { type: 'note', tone: 'info', title: 'A formal way: Were I you …', text: 'In formal writing, *if* can be left out and the verb comes first: *If I were you* → ***Were I** you*; *If I had known* → ***Had I** known*. This is **inversion**: see [Lesson 11 · Inversion](#/ieb2w7d11).' },
 
-      { type: 'exercises', anchor: 'xl-ex2', kicker: 'Exercise 2', title: 'Other words', intro: 'Step 2.',
+      { type: 'exercises', anchor: 'xl-ex2', kicker: 'Part 2 · Exercise', title: 'Other words', intro: 'Use Part 2.',
         items: [
           { id: 'ieb2w7d7-e3', title: 'Choose the word', kind: 'Multiple choice',
             blocks: [{ type: 'ieChoice', id: 'ieb2w7d7-e3-q1', from: 1, instruction: 'Choose the best word.',

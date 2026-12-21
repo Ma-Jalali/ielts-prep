@@ -3,6 +3,8 @@
    present and the past + THAT clause; time clauses with when / while / once / as soon as / until / after / before).
    Persian notes left out. Layout: verb chips, a present / past table, cards for what changes, a try-it, steps for time
    clauses, a future / past table and fix-the-mistake.
+   Layout (v4.09, like Lesson 4): 2 parts, each starting with a part banner (Part n of 2) and ending with its exercise;
+   patterns and word lists are in tables (on a phone, a 3-column table shows one card per row).
    Ids (lesson, activities, exercises) are the keys of students' saved work: never rename them. */
 window.DEC15_LESSON = {
   id: 'ieb2w7d15', week: 7, day: 15, sheet: true, illus: 'books',
@@ -12,34 +14,36 @@ window.DEC15_LESSON = {
   finish: { title: 'Well done', text: 'You have finished all fifteen grammar lessons.' },
   learn: {
     tags: ['Grammar', 'Tenses'],
-    jump: [['xl-think', 'Thinking verbs', 'chat'], ['xl-ex1', 'Exercise 1', 'pen'], ['xl-time', 'Time clauses', 'clock'], ['xl-ex2', 'Exercise 2', 'pen'], ['xl-check', 'Check yourself', 'ok']],
+    jump: [['xl-p1', 'Part 1 · Thinking verbs', 'chat'], ['xl-ex1', 'Part 1 · Exercise', 'pen'], ['xl-p2', 'Part 2 · Time clauses', 'clock'], ['xl-ex2', 'Part 2 · Exercise', 'pen'], ['xl-check', 'Check yourself', 'ok']],
     blocks: [
       { type: 'key', title: 'The big idea', text: 'When the first verb is in the **past**, the verb after it usually goes into the **past** too.', sub: '*I **think** you **are** right.* → *I **thought** you **were** right.*' },
-      { type: 'chips', anchor: 'xl-think', kicker: 'Step 1 · Thinking verbs', title: 'Thinking and saying verbs', intro: 'These verbs are often followed by *(that)* + a sentence.',
+      { type: 'part', anchor: 'xl-p1', n: 1, of: 2, title: 'After thinking and saying verbs', text: 'A **past** thinking verb → the next verb goes **one step back**.', words: ['I thought …', 'she said …', 'will → would', 'is → was'] },
+      { type: 'chips', anchor: 'xl-think', kicker: 'Part 1 · Thinking verbs', title: 'Thinking and saying verbs', intro: 'These verbs are often followed by *(that)* + a sentence.',
         groups: [{ items: ['think', 'believe', 'feel', 'guess', 'know', 'understand', 'expect', 'promise', 'say', 'realize', 'notice', 'imagine', 'hope'] }] },
-      { type: 'table', title: 'Present → present; past → past', wide: true,
+      { type: 'table', kicker: 'Part 1 · Examples', title: 'Present → present; past → past', wide: true,
         head: ['Present: I think (that) …', 'Past: I thought (that) …'],
         rows: [
           ['I **know** you **are** busy.', 'I **knew** you **were** busy.'],
           ['I **think** she **will call**.', 'I **thought** she **would call**.'],
           ['I **believe** you **can** do it.', 'I **believed** you **could** do it.'],
           ['I **realize** I **have made** a mistake.', 'I **realized** I **had made** a mistake.']] },
-      { type: 'cards', title: 'What changes?', intro: 'After a past thinking verb, move the second verb one step back.', cols: 3,
-        items: [
-          { icon: 'repeat', t: '**am / is / are** → **was / were**', d: 'She said she **was** tired.' },
-          { icon: 'repeat', t: '**will** → **would**', d: 'I thought it **would** rain.' },
-          { icon: 'repeat', t: '**can** → **could**', d: 'I knew I **could** win.' },
-          { icon: 'repeat', t: '**have done** → **had done**', d: 'I noticed he **had left**.' },
-          { icon: 'repeat', t: '**do / does** → **did**', d: 'I knew she **liked** cats.' },
-          { icon: 'repeat', t: '**am doing** → **was doing**', d: 'I knew you **were studying**.' }] },
+      { type: 'table', kicker: 'Part 1 · What changes?', title: 'What changes?', intro: 'After a past thinking verb, move the second verb one step back.', wide: true,
+        head: ['Present', 'Past', 'Example'],
+        rows: [
+          ['**am / is / are**', '**was / were**', 'She said she **was** tired.'],
+          ['**will**', '**would**', 'I thought it **would** rain.'],
+          ['**can**', '**could**', 'I knew I **could** win.'],
+          ['**have done**', '**had done**', 'I noticed he **had left**.'],
+          ['**do / does**', '**did** (past simple)', 'I knew she **liked** cats.'],
+          ['**am doing**', '**was doing**', 'I knew you **were studying**.']] },
       { type: 'note', tone: 'tip', title: 'A useful IELTS sentence', text: '*I **thought** it **would be** easy, but it **was** really difficult.*' },
-      { type: 'reveal', title: 'Try it', intro: 'Put the sentence in the past. Tap to check.',
+      { type: 'reveal', kicker: 'Part 1 · Try it', title: 'Try it', intro: 'Put the sentence in the past. Tap to check.',
         items: [
           { q: 'I think the test is easy.', a: 'I **thought** the test **was** easy.' },
           { q: 'She says she will come.', a: 'She **said** she **would** come.' },
           { q: 'I know he can swim.', a: 'I **knew** he **could** swim.' }] },
 
-      { type: 'exercises', anchor: 'xl-ex1', kicker: 'Exercise 1', title: 'Keep the tenses together', intro: 'Step 1.',
+      { type: 'exercises', anchor: 'xl-ex1', kicker: 'Part 1 · Exercise', title: 'Keep the tenses together', intro: 'Use Part 1.',
         items: [
           { id: 'ieb2w7d15-e1', title: 'Choose the verb', kind: 'Multiple choice',
             blocks: [{ type: 'ieChoice', id: 'ieb2w7d15-e1-q1', from: 1, instruction: 'Choose the correct form.',
@@ -51,12 +55,13 @@ window.DEC15_LESSON = {
                 { q: 'I realized I ___ my keys at home.', options: ['have left', 'had left'], answer: 'B', why: '*realized* (past) → *had* + past participle' },
                 { q: 'I believed I ___ do it on my own.', options: ['can', 'could'], answer: 'B', why: '*believed* (past) → *could*' }] }] }] },
 
-      { type: 'steps', anchor: 'xl-time', kicker: 'Step 2 · Time clauses', title: 'Time words: three steps',
+      { type: 'part', anchor: 'xl-p2', n: 2, of: 2, title: 'Time clauses', text: 'After *when, as soon as, until …*: **present** for the future, **past** for the past.', words: ['when I finish', 'as soon as I arrive', 'until it stopped'] },
+      { type: 'steps', anchor: 'xl-time', kicker: 'Part 2 · Time clauses', title: 'Time words: three steps',
         items: [
           { t: 'Find the time word.', d: '**when, while, once, as soon as, until, after, before**' },
           { t: 'Is it about the future?', d: 'Use the **present** after the time word, and *will* in the other part: ***When** I **finish**, I **will call** you.*' },
           { t: 'Is it about the past?', d: 'Use the **past** in both parts: ***When** I **finished**, I **called** you.*' }] },
-      { type: 'table', title: 'Future or past?', wide: true,
+      { type: 'table', kicker: 'Part 2 · Examples', title: 'Future or past?', wide: true,
         head: ['Future', 'Past'],
         rows: [
           ['I’ll call you **as soon as** I **arrive**.', 'I called you **as soon as** I **arrived**.'],
@@ -69,7 +74,7 @@ window.DEC15_LESSON = {
           { q: 'I’ll text you ~~as soon as I will get~~ home.', a: 'I’ll text you **as soon as I get** home.', why: 'present after *as soon as*' },
           { q: 'I thought you ~~will~~ come.', a: 'I thought you **would** come.', why: '*thought* (past) → *would*' }] },
 
-      { type: 'exercises', anchor: 'xl-ex2', kicker: 'Exercise 2', title: 'Time clauses', intro: 'Step 2.',
+      { type: 'exercises', anchor: 'xl-ex2', kicker: 'Part 2 · Exercise', title: 'Time clauses', intro: 'Use Part 2.',
         items: [
           { id: 'ieb2w7d15-e2', title: 'Write the verb', kind: 'Gap fill', tip: 'Future idea → **present** after the time word. Past idea → **past**.',
             blocks: [{ type: 'ieGap', id: 'ieb2w7d15-e2-q1', from: 1, layout: 'sentences', instruction: 'Write the verb in the correct form. Use **ONE** word.', max: 1,

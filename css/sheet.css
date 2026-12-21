@@ -746,7 +746,8 @@ mark.xs-hl.has-note.is-hl { background: #ffd65c; }
 .xl-table.is-merged td:not(.is-merge):not(:last-child) { width: 1%; white-space: nowrap; }
 .xl-table.is-merged td:not(.is-merge):last-child { width: 100%; }
 @media (min-width: 1180px) { .xl-table.is-merged td:not(.is-merge):last-child { white-space: nowrap; } }
-.xl-table.is-merged tr:has(b) { background: none; }
+.xl-table.is-merged tr:has(b), .xl-table.is-flat tr:has(b) { background: none; }
+.xl-table.is-flat tbody tr:nth-child(even) { background: #fafbfd; }
 .xl-table td.is-merge span { display: block; }
 @media (max-width: 720px) {   /* phones: the connector box becomes one strip at the top; each row reads "noun + noun" with its example under it */
   .xl-table.is-merged thead { display: none; }
@@ -1143,3 +1144,16 @@ dialog.rs-dlg { width: min(460px, calc(100% - 24px)); padding: 0; border-radius:
 @media (max-width: 720px) { .rs-bar { bottom: calc(84px + env(safe-area-inset-bottom)); width: calc(100% - 24px); } }
 @media (prefers-reduced-motion: reduce) { .rs-bar, .xs .xs-bar-re svg { transition: none; } .rs-bar-t { animation: none; } }
 @media print { .xs-bar-re, .xs-restart, .xs-again, .rs-bar { display: none !important; } }
+
+/* a table with 3+ columns on a phone: one card per row; the first cell is the title, each other cell shows its column name */
+@media (max-width: 720px) {
+  .xl-table.is-stack thead { display: none; }
+  .xl-table.is-stack table, .xl-table.is-stack tbody, .xl-table.is-stack tr, .xl-table.is-stack tbody th, .xl-table.is-stack td { display: block; width: auto; }
+  .xl-table.is-stack tr { padding: 12px 14px; border-bottom: 1px solid var(--xs-line); }
+  .xl-table.is-stack tbody tr:last-child { border-bottom: 0; }
+  .xl-table.is-stack tbody th, .xl-table.is-stack td { padding: 0; border: 0; }
+  .xl-table.is-stack td { margin-top: 6px; }
+  .xl-table.is-stack td[data-h]::before { content: attr(data-h); display: block; font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted, #6a7391); font-weight: 600; margin-bottom: 1px; }
+}
+/* a first-column cell with its own bold (an example, a pattern): normal weight, so the bold words stand out */
+.xl-table tbody th.is-plain { font-family: inherit; font-weight: 400; }
