@@ -727,6 +727,38 @@ mark.xs-hl.has-note.is-hl { background: #ffd65c; }
 .xl-count { margin: 0; text-align: right; font-size: .86rem; color: var(--muted, #6a7391); font-variant-numeric: tabular-nums; } .xl-count b { color: var(--xs-ink); } .xl-count.is-ok b { color: #1f7a4f; }
 .xl-divider { display: flex; align-items: center; gap: 14px; margin: 6px 0; color: var(--muted, #6a7391); font: 750 .74rem var(--sans, system-ui); letter-spacing: .1em; text-transform: uppercase; }
 .xl-divider::before, .xl-divider::after { content: ''; flex: 1; height: 1px; background: var(--xs-line-2); } .xl-divider:not(:has(span))::before { display: none; }
+/* a part banner (part block): "Part 2 of 3", the title, what it teaches, and dots for where you are */
+.xl-part { display: grid; grid-template-columns: auto 1fr auto; gap: 22px; align-items: center; margin-top: 18px; padding: 24px 28px; border-radius: 22px; color: #fff; background: radial-gradient(circle at 96% 0%, color-mix(in srgb, var(--xs-acc) 55%, transparent), transparent 46%), var(--xs-ink); box-shadow: 0 22px 44px -30px rgba(24, 33, 63, .8); scroll-margin-top: 140px; }
+.xl-part-n { width: 66px; height: 66px; border-radius: 20px; display: grid; place-items: center; background: var(--xs-acc); font: 800 2.1rem/1 var(--serif, 'Outfit', sans-serif); }
+.xl-part-tx { min-width: 0; display: grid; gap: 6px; }
+.xl-part-k { font: 750 .74rem var(--sans, system-ui); letter-spacing: .12em; text-transform: uppercase; color: color-mix(in srgb, var(--xs-acc) 45%, #fff); }
+.xl-part h2 { margin: 0; font: 750 1.5rem/1.2 var(--serif, 'Outfit', sans-serif); color: #fff; }
+.xl-part p { margin: 0; max-width: 64ch; font-size: .98rem; line-height: 1.55; color: rgba(255, 255, 255, .82); } .xl-part p b { color: #fff; }
+.xl-part-w { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; } .xl-part-w li { padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .12); font-size: .84rem; }
+.xl-part-dots { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; } .xl-part-dots li { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 750 .8rem/1 var(--sans, system-ui); border: 1.5px solid rgba(255, 255, 255, .3); color: rgba(255, 255, 255, .6); }
+.xl-part-dots li.is-on { background: #fff; color: var(--xs-ink); border-color: #fff; } .xl-part-dots li.is-done { background: rgba(255, 255, 255, .18); border-color: transparent; color: #fff; }
+@media (max-width: 720px) { .xl-part { grid-template-columns: auto 1fr; padding: 18px; gap: 14px; } .xl-part-n { width: 48px; height: 48px; border-radius: 14px; font-size: 1.5rem; } .xl-part h2 { font-size: 1.2rem; } .xl-part-dots { grid-column: 1 / -1; } }
+/* a table with one cell down the middle (table merge): "and / or / but / yet" for every row */
+.xl-table td.is-merge { vertical-align: middle; text-align: center; width: 1%; white-space: nowrap; padding: 10px 18px; background: color-mix(in srgb, var(--xs-acc) 9%, #fff); border-left: 1px solid var(--xs-line); border-right: 1px solid var(--xs-line); color: var(--xs-acc); font: 800 1.05rem/1.9 var(--serif, 'Outfit', sans-serif); }
+.xl-table.is-merged tbody th { width: 1%; white-space: nowrap; }
+/* desktop: the first three columns as narrow as their words, so each example has room for one line */
+.xl-table.is-merged th, .xl-table.is-merged td { padding: 10px 14px; }
+.xl-table.is-merged td:not(.is-merge):not(:last-child) { width: 1%; white-space: nowrap; }
+.xl-table.is-merged td:not(.is-merge):last-child { width: 100%; }
+@media (min-width: 1180px) { .xl-table.is-merged td:not(.is-merge):last-child { white-space: nowrap; } }
+.xl-table.is-merged tr:has(b) { background: none; }
+.xl-table td.is-merge span { display: block; }
+@media (max-width: 720px) {   /* phones: the connector box becomes one strip at the top; each row reads "noun + noun" with its example under it */
+  .xl-table.is-merged thead { display: none; }
+  .xl-table.is-merged table, .xl-table.is-merged tbody { display: block; }
+  .xl-table.is-merged tr { display: grid; grid-template-columns: auto 1fr; gap: 2px 6px; padding: 12px 14px; border-bottom: 1px solid var(--xs-line); }
+  .xl-table.is-merged tr:last-child { border-bottom: 0; }
+  .xl-table.is-merged th, .xl-table.is-merged td { padding: 0; border: 0; }
+  .xl-table.is-merged td.is-merge { width: auto; display: block; grid-column: 1 / -1; order: -1; margin: -12px -14px 10px; padding: 10px 14px; text-align: center; white-space: normal; border-bottom: 1px solid var(--xs-line); line-height: 1.4; }
+  .xl-table.is-merged td.is-merge span { display: inline; } .xl-table.is-merged td.is-merge span + span::before { content: ' / '; color: var(--muted, #6a7391); font-weight: 500; }
+  .xl-table.is-merged td:not(.is-merge):not(:last-child)::before { content: '+ '; color: var(--muted, #6a7391); }
+  .xl-table.is-merged td:not(.is-merge):last-child { grid-column: 1 / -1; margin-top: 4px; }
+}
 /* an open group with no pages yet; the teacher's "New lesson" button (Studio on) */
 .sk-empty { display: flex; align-items: center; gap: 10px; margin: 8px 0 0; padding: 18px; border-radius: 16px; background: #f7f9fb; color: var(--muted, #5a6382); }
 .sk-empty svg { width: 20px; height: 20px; color: var(--accent, #2b776e); }

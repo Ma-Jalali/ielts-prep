@@ -20,24 +20,24 @@ window.DEC15_LESSON = {
       { type: 'table', title: 'Present → present; past → past', wide: true,
         head: ['Present: I think (that) …', 'Past: I thought (that) …'],
         rows: [
-          ['I ==know== you ==are== busy.', 'I ==knew== you ==were== busy.'],
-          ['I ==think== she ==will call==.', 'I ==thought== she ==would call==.'],
-          ['I ==believe== you ==can== do it.', 'I ==believed== you ==could== do it.'],
-          ['I ==realize== I ==have made== a mistake.', 'I ==realized== I ==had made== a mistake.']] },
+          ['I **know** you **are** busy.', 'I **knew** you **were** busy.'],
+          ['I **think** she **will call**.', 'I **thought** she **would call**.'],
+          ['I **believe** you **can** do it.', 'I **believed** you **could** do it.'],
+          ['I **realize** I **have made** a mistake.', 'I **realized** I **had made** a mistake.']] },
       { type: 'cards', title: 'What changes?', intro: 'After a past thinking verb, move the second verb one step back.', cols: 3,
         items: [
-          { icon: 'repeat', t: '==am / is / are== → ==was / were==', d: 'She said she ==was== tired.' },
-          { icon: 'repeat', t: '==will== → ==would==', d: 'I thought it ==would== rain.' },
-          { icon: 'repeat', t: '==can== → ==could==', d: 'I knew I ==could== win.' },
-          { icon: 'repeat', t: '==have done== → ==had done==', d: 'I noticed he ==had left==.' },
-          { icon: 'repeat', t: '==do / does== → ==did==', d: 'I knew she ==liked== cats.' },
-          { icon: 'repeat', t: '==am doing== → ==was doing==', d: 'I knew you ==were studying==.' }] },
+          { icon: 'repeat', t: '**am / is / are** → **was / were**', d: 'She said she **was** tired.' },
+          { icon: 'repeat', t: '**will** → **would**', d: 'I thought it **would** rain.' },
+          { icon: 'repeat', t: '**can** → **could**', d: 'I knew I **could** win.' },
+          { icon: 'repeat', t: '**have done** → **had done**', d: 'I noticed he **had left**.' },
+          { icon: 'repeat', t: '**do / does** → **did**', d: 'I knew she **liked** cats.' },
+          { icon: 'repeat', t: '**am doing** → **was doing**', d: 'I knew you **were studying**.' }] },
       { type: 'note', tone: 'tip', title: 'A useful IELTS sentence', text: '*I **thought** it **would be** easy, but it **was** really difficult.*' },
       { type: 'reveal', title: 'Try it', intro: 'Put the sentence in the past. Tap to check.',
         items: [
-          { q: 'I think the test is easy.', a: 'I ==thought== the test ==was== easy.' },
-          { q: 'She says she will come.', a: 'She ==said== she ==would== come.' },
-          { q: 'I know he can swim.', a: 'I ==knew== he ==could== swim.' }] },
+          { q: 'I think the test is easy.', a: 'I **thought** the test **was** easy.' },
+          { q: 'She says she will come.', a: 'She **said** she **would** come.' },
+          { q: 'I know he can swim.', a: 'I **knew** he **could** swim.' }] },
 
       { type: 'exercises', anchor: 'xl-ex1', kicker: 'Exercise 1', title: 'Keep the tenses together', intro: 'Step 1.',
         items: [
@@ -53,21 +53,21 @@ window.DEC15_LESSON = {
 
       { type: 'steps', anchor: 'xl-time', kicker: 'Step 2 · Time clauses', title: 'Time words: three steps',
         items: [
-          { t: 'Find the time word.', d: '==when, while, once, as soon as, until, after, before==' },
-          { t: 'Is it about the future?', d: 'Use the **present** after the time word, and *will* in the other part: *==When== I ==finish==, I ==will call== you.*' },
-          { t: 'Is it about the past?', d: 'Use the **past** in both parts: *==When== I ==finished==, I ==called== you.*' }] },
+          { t: 'Find the time word.', d: '**when, while, once, as soon as, until, after, before**' },
+          { t: 'Is it about the future?', d: 'Use the **present** after the time word, and *will* in the other part: ***When** I **finish**, I **will call** you.*' },
+          { t: 'Is it about the past?', d: 'Use the **past** in both parts: ***When** I **finished**, I **called** you.*' }] },
       { type: 'table', title: 'Future or past?', wide: true,
         head: ['Future', 'Past'],
         rows: [
-          ['I’ll call you ==as soon as== I ==arrive==.', 'I called you ==as soon as== I ==arrived==.'],
-          ['We’ll wait ==until== the rain ==stops==.', 'We waited ==until== the rain ==stopped==.'],
-          ['==Before== I ==go== to bed, I’ll read.', '==Before== I ==went== to bed, I read.']],
+          ['I’ll call you **as soon as** I **arrive**.', 'I called you **as soon as** I **arrived**.'],
+          ['We’ll wait **until** the rain **stops**.', 'We waited **until** the rain **stopped**.'],
+          ['**Before** I **go** to bed, I’ll read.', '**Before** I **went** to bed, I read.']],
         foot: 'More on clauses like these in [Lesson 8](#/ieb2w7d8).' },
       { type: 'examples', title: 'Fix the mistake', intro: 'Think, then tap to check.', hide: true, qLabel: 'Wrong', aLabel: 'Right',
         items: [
-          { q: '~~When I will finish~~ school, I will travel.', a: '==When I finish== school, I will travel.', why: 'No *will* after the time word.' },
-          { q: 'I’ll text you ~~as soon as I will get~~ home.', a: 'I’ll text you ==as soon as I get== home.', why: 'present after *as soon as*' },
-          { q: 'I thought you ~~will~~ come.', a: 'I thought you ==would== come.', why: '*thought* (past) → *would*' }] },
+          { q: '~~When I will finish~~ school, I will travel.', a: '**When I finish** school, I will travel.', why: 'No *will* after the time word.' },
+          { q: 'I’ll text you ~~as soon as I will get~~ home.', a: 'I’ll text you **as soon as I get** home.', why: 'present after *as soon as*' },
+          { q: 'I thought you ~~will~~ come.', a: 'I thought you **would** come.', why: '*thought* (past) → *would*' }] },
 
       { type: 'exercises', anchor: 'xl-ex2', kicker: 'Exercise 2', title: 'Time clauses', intro: 'Step 2.',
         items: [

@@ -1,7 +1,7 @@
 /* IELTS · Grammar · Learn · Lesson 2 — Prepositions.
    A Learn lesson on one page (js/sheet.js, learnPage), built from the teacher's grammar notes ("Prepositions").
    Test–teach–test, as the teacher teaches it: students fill in the prepositions FIRST (adjective, verb and noun +
-   preposition), then the answers as three columns, tips in tabs, "fix the mistake" cards for verbs with no
+   preposition), then the answers in three tabs (a table for each), tips in tabs, "fix the mistake" cards for verbs with no
    preposition, a scale for in / on / at (time), then new sentences. Persian notes left out; a few sentences rewritten for Sydney students.
    Ids (lesson, activities, exercises) are the keys of students' saved work: never rename them. */
 window.DEC15_LESSON = {
@@ -28,11 +28,41 @@ window.DEC15_LESSON = {
             blocks: [{ type: 'ieGap', id: 'ieb2w7d2-e3-q1', from: 1, layout: 'sentences', instruction: 'Write **ONE** preposition in each gap.', max: 1,
               text: 'There doesn’t seem to be an easy solution [[to|for]] the problem.\nThe reason [[for]] the delay was bad weather.\nThere is a need [[for]] more nurses in small towns.\nMy parents’ attitude [[to|towards|toward]] my job is changing.\nI am having some problems [[with]] my new laptop.\nSocial media has a big effect [[on]] teenagers.' }] }] },
 
-      { type: 'cards', anchor: 'xl-learn', kicker: 'Step 2 · Learn', title: 'The answers as lists to learn', intro: 'Learn the word **and** its preposition together.', cols: 3,
+      { type: 'tabs', anchor: 'xl-learn', kicker: 'Step 2 · Learn', title: 'The answers to learn', intro: 'These are the answers to Step 1. Learn the word **and** its preposition together. Tap a tab.',
         items: [
-          { icon: 'star', t: 'Adjective +', d: 'aware ==of== · familiar ==with== · good ==at== · responsible ==for== · interested ==in== · keen ==on== · excited ==about==' },
-          { icon: 'pen', t: 'Verb +', d: 'depend ==on== · rely ==on== · insist ==on== · succeed ==in== · complain ==about== · borrow ==from== · lend ==to==' },
-          { icon: 'book', t: 'Noun +', d: 'a solution ==to== · a reason ==for== · a need ==for== · an effect ==on== · a problem ==with== · access ==to==' }] },
+          { label: 'Adjective +', icon: 'star', blocks: [
+            { type: 'table', wide: true, head: ['Adjective + preposition', 'Example'], rows: [
+              ['aware **of**', 'Are you aware **of** the problem?'],
+              ['based **on**', 'The film is based **on** a book.'],
+              ['familiar **with**', 'I’m not familiar **with** this app.'],
+              ['responsible **for**', 'She is responsible **for** the shop.'],
+              ['good **at**', 'He is good **at** maths.'],
+              ['interested **in**', 'I’m interested **in** music.'],
+              ['keen **on**', 'She isn’t keen **on** cooking.'],
+              ['fluent **in**', 'He is fluent **in** French.'],
+              ['satisfied **with**', 'We are satisfied **with** the result.'],
+              ['excited **about**', 'I’m excited **about** my trip.']] }] },
+          { label: 'Verb +', icon: 'pen', blocks: [
+            { type: 'table', wide: true, head: ['Verb + preposition', 'Example'], rows: [
+              ['succeed **in**', 'She succeeded **in** passing the test.'],
+              ['rely **on**', 'You can rely **on** me.'],
+              ['depend **on**', 'It depends **on** the weather.'],
+              ['concentrate **on**', 'I can’t concentrate **on** my work.'],
+              ['insist **on**', 'He insisted **on** paying.'],
+              ['complain **about**', 'They complained **about** the noise.'],
+              ['divide / translate **into**', 'Translate this **into** English.'],
+              ['borrow **from**', 'I borrowed a pen **from** Sam.'],
+              ['lend **to**', 'I lent my car **to** a friend.'],
+              ['help someone **with**', 'Can you help me **with** my bag?']] }] },
+          { label: 'Noun +', icon: 'book', blocks: [
+            { type: 'table', wide: true, head: ['Noun + preposition', 'Example'], rows: [
+              ['a solution **to**', 'There is no easy solution **to** this.'],
+              ['a reason **for**', 'What is the reason **for** the delay?'],
+              ['a need **for**', 'There is a need **for** more doctors.'],
+              ['an attitude **to / towards**', 'Her attitude **to** work is great.'],
+              ['a problem **with**', 'I have a problem **with** my phone.'],
+              ['an effect **on**', 'Sleep has an effect **on** your mood.'],
+              ['access **to**', 'Do you have access **to** the internet?']] }] }] },
       { type: 'reveal', title: 'Try it', intro: 'Say the preposition. Then tap.',
         items: [
           { q: 'I’m worried ___ my exam.', a: '**about**' },
@@ -48,10 +78,10 @@ window.DEC15_LESSON = {
               ['**look / laugh / smile at** someone', '**talk / explain sth to** someone']] }] },
           { label: 'Feelings', icon: 'speak', lead: 'Adjectives of feeling have their own prepositions.', blocks: [
             { type: 'cards', cols: 2, items: [
-              { icon: 'star', t: 'excited / worried ==about==', d: 'I’m **excited about** the trip.' },
-              { icon: 'warn', t: 'angry ==with== sb', d: 'Mum was **angry with** me.' },
-              { icon: 'eye', t: 'surprised ==by / at==', d: 'We were **surprised by** the news.' },
-              { icon: 'people', t: 'kind ==to== sb', d: 'She is always **kind to** animals.' }] }] },
+              { icon: 'star', t: 'excited / worried **about**', d: 'I’m **excited about** the trip.' },
+              { icon: 'warn', t: 'angry **with** sb', d: 'Mum was **angry with** me.' },
+              { icon: 'eye', t: 'surprised **by / at**', d: 'We were **surprised by** the news.' },
+              { icon: 'people', t: 'kind **to** sb', d: 'She is always **kind to** animals.' }] }] },
           { label: 'in or on?', icon: 'map', lead: 'Places, transport and media.', blocks: [
             { type: 'table', head: ['in', 'on'], rows: [
               ['**in** the car, **in** a taxi', '**on** the bus, the train, a plane'],
@@ -61,19 +91,20 @@ window.DEC15_LESSON = {
             { type: 'note', tone: 'tip', title: 'arrive in or arrive at?', text: '**arrive in** + a city or country (*arrive in Sydney*). **arrive at** + other places (*at the airport*). Never ~~arrive to~~.' }] },
           { label: 'Phrases', icon: 'list', lead: 'Prepositions of more than one word. Useful in Writing Task 2.', blocks: [
             { type: 'cards', cols: 2, items: [
-              { icon: 'book', t: '==according to==', d: '*According to* the news, it will rain.' },
-              { icon: 'book', t: '==based on==', d: 'The film is *based on* a true story.' },
-              { icon: 'book', t: '==along with==', d: 'I bought bread, *along with* some milk.' },
-              { icon: 'book', t: '==on behalf of==', d: 'I’m writing *on behalf of* my class.' },
-              { icon: 'clock', t: '==at the end of==', d: '*at the end of* the year (= the last part)' },
-              { icon: 'clock', t: '==in the end==', d: '*In the end*, we stayed home. (= finally)' }] }] }] },
+              { icon: 'book', t: '**according to**', d: '*According to* the news, it will rain.' },
+              { icon: 'book', t: '**based on**', d: 'The film is *based on* a true story.' },
+              { icon: 'book', t: '**along with**', d: 'I bought bread, *along with* some milk.' },
+              { icon: 'book', t: '**on behalf of**', d: 'I’m writing *on behalf of* my class.' },
+              { icon: 'clock', t: '**at the end of**', d: '*at the end of* the year (= the last part)' },
+              { icon: 'clock', t: '**in the end**', d: '*In the end*, we stayed home. (= finally)' }] }] }] },
 
       { type: 'examples', anchor: 'xl-none', kicker: 'Step 4 · Watch out', title: 'Verbs with no preposition', intro: 'A very common mistake: adding a preposition to these verbs. Think, then tap.', hide: true, qLabel: 'Wrong', aLabel: 'Right',
         items: [
           { q: 'We discussed ~~about~~ the plan.', a: 'We **discussed** the plan.', why: 'But the noun has one: *a discussion **about***.' },
           { q: 'She married ~~with~~ a doctor.', a: 'She **married** a doctor.', why: 'Or: *She **is married to** a doctor.*' },
           { q: 'Please contact ~~with~~ us.', a: 'Please **contact** us.', why: 'Or: *get in contact **with** us*.' },
-          { q: 'Can you explain ~~me~~ the rule?', a: 'Can you **explain** the rule **to me**?', why: '*explain sth **to** sb*' }] },
+          { q: 'Could you explain ~~about~~ the rule?', a: 'Could you **explain** the rule?', why: '*explain* + the thing, with no preposition.' },
+          { q: 'Could you explain ~~me~~ the rule?', a: 'Could you **explain** the rule **to me**?', why: 'To add the person, use **to**: *explain something **to** someone*.' }] },
       { type: 'table', title: 'Verb or noun?', intro: 'The verb has no preposition, but the noun has one.',
         head: ['Verb: no preposition', 'Noun: with a preposition'],
         rows: [
@@ -82,7 +113,7 @@ window.DEC15_LESSON = {
           ['Please **answer** the question.', 'I need an **answer to** the question.'],
           ['Students can **access** the library.', 'Students have **access to** the library.']] },
       { type: 'folds', title: 'More verbs with no preposition', items: [
-          { title: 'Open the list', icon: 'list', blocks: [{ type: 'chips', groups: [{ items: ['discuss', 'affect', 'marry', 'contact', 'attend', 'reach', 'enter', 'join', 'call', 'need', 'describe', 'mention', 'answer', 'emphasise'] }] }] }] },
+          { title: 'Open the list', icon: 'list', blocks: [{ type: 'chips', groups: [{ items: ['discuss', 'explain', 'affect', 'marry', 'contact', 'attend', 'reach', 'enter', 'join', 'call', 'need', 'describe', 'mention', 'answer', 'emphasise'] }] }] }] },
 
       { type: 'scale', anchor: 'xl-time', kicker: 'Step 5 · Time', title: 'in, on or at?', intro: 'From big to small: **in** (long periods) → **on** (days) → **at** (exact points).',
         items: [
@@ -99,7 +130,7 @@ window.DEC15_LESSON = {
                 { q: 'Which is correct?', options: ['Pollution affects on our health.', 'Pollution has an effect on our health.'], answer: 'B', why: '*affect* (verb) + no preposition; *an effect on* (noun).' },
                 { q: 'Which is correct?', options: ['She married with an engineer.', 'She married an engineer.'], answer: 'B', why: '*marry sb*, or *be married to sb*.' },
                 { q: 'Which is correct?', options: ['We arrived to Melbourne at 9 pm.', 'We arrived in Melbourne at 9 pm.'], answer: 'B', why: '*arrive in* + a city or a country.' },
-                { q: 'Which is correct?', options: ['Can you explain me this rule?', 'Can you explain this rule to me?'], answer: 'B', why: '*explain sth to sb*.' },
+                { q: 'Which is correct?', options: ['Could you explain about this rule?', 'Could you explain this rule?'], answer: 'B', why: '*explain* takes no preposition: *explain this rule* (or *explain it **to** me*).' },
                 { q: 'Which is correct?', options: ['I read about it on the internet.', 'I read about it in the internet.'], answer: 'A', why: '*on* the internet, TV, the radio, my phone.' },
                 { q: 'Which is correct?', options: ['He threw the keys at me so I could open the door.', 'He threw the keys to me so I could open the door.'], answer: 'B', why: '*throw to* = so that someone can catch it.' },
                 { q: 'Which is correct?', options: ['I am looking forward to meet you.', 'I am looking forward to meeting you.'], answer: 'B', why: '*to* is a preposition here, so it takes *-ing*.' }] }] },
@@ -114,7 +145,7 @@ window.DEC15_LESSON = {
           { s: '*The new law will affect on everyone* is correct.', answer: false, why: '*affect* takes no preposition: *will **affect** everyone*.' },
           { s: 'We say *on the bus* but *in the car*.', answer: true, why: '*in* a car or a taxi; *on* a bus, a train, a plane.' }] },
       { type: 'recap', title: 'Remember',
-        items: ['Learn the word **and** its preposition together: *depend **on***, *responsible **for***.', 'After a preposition: a **noun** or **-ing**.', 'Some verbs take **no preposition**: *discuss, affect, marry, contact, attend, reach*.', '*shout / throw **at*** (a target) and *shout / throw **to*** (to receive it).', 'Time: **in** August, **on** Monday, **at** 7 o’clock.'] }
+        items: ['Learn the word **and** its preposition together: *depend **on***, *responsible **for***.', 'After a preposition: a **noun** or **-ing**.', 'Some verbs take **no preposition**: *discuss, explain, affect, marry, contact, attend, reach*.', '*shout / throw **at*** (a target) and *shout / throw **to*** (to receive it).', 'Time: **in** August, **on** Monday, **at** 7 o’clock.'] }
     ]
   },
   sections: [{

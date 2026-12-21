@@ -40,7 +40,7 @@ window.createPageBuilder = function ({ lesson, course, days, esc, icon, toast, r
     folds: { name: 'Toggle list', ic: 'eye', d: 'Sections that open and close (one at a time). Add elements inside each.', start: { type: 'folds', items: [{ title: 'First section', sub: 'A short description', icon: 'book', blocks: [{ type: 'text', text: 'What opens here.' }] }, { title: 'Second section', sub: '', icon: 'tip', blocks: [{ type: 'text', text: 'What opens here.' }] }] },
       f: [{ k: 'items', label: 'Sections (their content is edited on the page)', type: 'items', add: { title: 'New section', sub: '', icon: 'tip', blocks: [] }, keep: ['blocks'], fields: [{ k: 'title', label: 'Title' }, { k: 'sub', label: 'Small line under the title' }, { k: 'icon', label: 'Icon', type: 'select', options: [['', 'No icon'], ...ICONS.map(x => [x, x])] }] }] },
     table: { name: 'Table', ic: 'hash', d: 'Rows and columns.', start: { type: 'table', head: ['Column 1', 'Column 2'], rows: [['Row 1', 'Text'], ['Row 2', 'Text']] },
-      f: [{ k: 'head', label: 'Column headings (separate with |)', type: 'cells' }, { k: 'rows', label: 'Rows (one row per line; separate the cells with |)', type: 'rows' }, { k: 'foot', label: 'Line under the table' }, { k: 'wide', label: 'Width', type: 'select', options: [['', 'Normal'], ['1', 'Full width']], bool: true }] },
+      f: [{ k: 'head', label: 'Column headings (separate with |)', type: 'cells' }, { k: 'rows', label: 'Rows (one row per line; separate the cells with |)', type: 'rows' }, { k: 'foot', label: 'Line under the table' }, { k: 'merge', label: 'Column to join into one cell down the table (1 = the second column; empty = none)', type: 'number' }, { k: 'wide', label: 'Width', type: 'select', options: [['', 'Normal'], ['1', 'Full width']], bool: true }] },
     facts: { name: 'Key numbers', ic: 'star', d: 'Big numbers or words with a short label.', start: { type: 'facts', title: 'At a glance', items: [['150', 'words at least'], ['20', 'minutes'], ['1', 'chart or diagram']] },
       f: [{ k: 'items', label: 'One per line: big | small', type: 'pairs' }] },
     chips: { name: 'Word chips', ic: 'abc', d: 'Words or phrases as chips, in groups.', start: { type: 'chips', title: 'Useful language', groups: [{ label: 'Describing a rise', items: ['rise', 'increase', 'grow', 'climb'] }] },
@@ -60,12 +60,14 @@ window.createPageBuilder = function ({ lesson, course, days, esc, icon, toast, r
       f: [{ k: 'items', label: 'Questions', type: 'items', add: { q: 'New question.', a: '' }, fields: [{ k: 'q', label: 'Question' }, { k: 'a', label: 'Answer', type: 'textarea', rows: 2 }] }] },
     videos: { name: 'Videos', ic: 'play', d: 'Videos from Google Drive, played in the page.', start: { type: 'videos', title: 'Watch', items: [{ title: 'Video title', note: '', src: '' }] },
       f: [{ k: 'items', label: 'Videos', type: 'items', add: { title: 'New video', note: '', src: '' }, fields: [{ k: 'title', label: 'Title' }, { k: 'note', label: 'One line about it' }, { k: 'src', label: 'Google Drive link' }] }] },
+    part: { name: 'Part banner', ic: 'signpost', d: 'Starts a part of a long lesson: "Part 2 of 3", a title and what it is about.', start: { type: 'part', n: 1, of: 3, title: 'The first part', text: 'What this part teaches.' }, noHead: true,
+      f: [{ k: 'n', label: 'Part number', type: 'number' }, { k: 'of', label: 'Number of parts', type: 'number' }, { k: 'title', label: 'Title' }, { k: 'text', label: 'What this part is about', type: 'textarea', rows: 2 }, { k: 'words', label: 'Key words (one per line)', type: 'lines' }] },
     divider: { name: 'Divider', ic: 'list', d: 'A line between parts, with an optional label.', start: { type: 'divider', title: '' }, noHead: true, f: [{ k: 'title', label: 'Label on the line (optional)' }] },
     spot: { name: 'Spot the trap', ic: 'chat', d: 'A short dialogue and a question (edit in JSON).', start: { type: 'spot', title: 'Try it', items: [{ lines: [['A', 'First line.'], ['B', 'Second line.']], q: 'The question?', options: ['Option one', 'Option two'], answer: 0, why: 'Why.' }] }, f: [] },
     exercises: { name: 'Exercises', ic: 'pen', d: 'Exercises with a recording and questions (edit in JSON).', start: { type: 'exercises', title: 'Practise', items: [] }, f: [] },
     parts: { name: 'Four parts', ic: 'list', d: 'The four parts of a test (edit in JSON).', start: { type: 'parts', items: [] }, f: [] }
   };
-  const ADDABLE = ['text', 'note', 'list', 'steps', 'cards', 'tabs', 'folds', 'table', 'facts', 'chips', 'faq', 'model', 'write', 'image', 'check', 'reveal', 'videos', 'divider', 'spot'];
+  const ADDABLE = ['text', 'note', 'list', 'steps', 'cards', 'tabs', 'folds', 'table', 'facts', 'chips', 'faq', 'model', 'write', 'image', 'check', 'reveal', 'videos', 'divider', 'part', 'spot'];
   const nameOf = t => T[t]?.name || t;
 
   /* ───────── paths ('blocks.2.items.0.blocks.1') ───────── */

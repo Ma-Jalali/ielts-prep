@@ -17,40 +17,40 @@ window.DEC15_LESSON = {
     jump: [['xl-form', 'The form', 'abc'], ['xl-try', 'Try it', 'eye'], ['xl-not', 'Not passive', 'warn'], ['xl-ex1', 'Exercise 1', 'pen'], ['xl-more', 'More patterns', 'list'], ['xl-ex2', 'Exercise 2', 'pen'], ['xl-check', 'Check yourself', 'ok']],
     blocks: [
       { type: 'key', title: 'The big idea', text: 'Passive = **object + be + past participle**. *They build houses.* → *Houses **are built**.*', sub: 'Use it when the action is more important than the person, or when we don’t know who did it. It is very common in Writing Task 1 (processes).' },
-      { type: 'steps', anchor: 'xl-form', kicker: 'Step 1 · The form', title: 'Four steps to a passive sentence', intro: 'Active: *Someone ==cleans== the room every day.*',
+      { type: 'steps', anchor: 'xl-form', kicker: 'Step 1 · The form', title: 'Four steps to a passive sentence', intro: 'Active: *Someone **cleans** the room every day.*',
         items: [
           { t: 'Put the object first.', d: '*the room* → *The room …*' },
           { t: 'Add *be* in the same tense as the active verb.', d: '*cleans* is present simple → *is*' },
-          { t: 'Add the past participle of the main verb.', d: '*The room ==is cleaned== every day.*' },
-          { t: 'Add *by* + the person only if it is important.', d: '*This song ==was written by== my uncle.*' }] },
+          { t: 'Add the past participle of the main verb.', d: '*The room **is cleaned** every day.*' },
+          { t: 'Add *by* + the person only if it is important.', d: '*This song **was written by** my uncle.*' }] },
       { type: 'table', kicker: 'The form', title: 'Only “be” changes', wide: true,
         head: ['Tense', 'Active', 'Passive'],
         rows: [
-          ['Present simple', 'They **clean** the room.', 'The room ==is cleaned==.'],
-          ['Present continuous', 'They **are cleaning** the room.', 'The room ==is being cleaned==.'],
-          ['Present perfect', 'They **have cleaned** the room.', 'The room ==has been cleaned==.'],
-          ['Past simple', 'They **cleaned** the room.', 'The room ==was cleaned==.'],
-          ['Future', 'They **will clean** the room.', 'The room ==will be cleaned==.']] },
+          ['Present simple', 'They **clean** the room.', 'The room **is cleaned**.'],
+          ['Present continuous', 'They **are cleaning** the room.', 'The room **is being cleaned**.'],
+          ['Present perfect', 'They **have cleaned** the room.', 'The room **has been cleaned**.'],
+          ['Past simple', 'They **cleaned** the room.', 'The room **was cleaned**.'],
+          ['Future', 'They **will clean** the room.', 'The room **will be cleaned**.']] },
       { type: 'folds', title: 'More tenses', intro: 'Tap to open.',
         items: [
           { title: 'Past continuous and past perfect', icon: 'clock', blocks: [
-            { type: 'list', items: ['The room ==was being cleaned== when I arrived.', 'The room ==had been cleaned== before the guests came.'] }] },
+            { type: 'list', items: ['The room **was being cleaned** when I arrived.', 'The room **had been cleaned** before the guests came.'] }] },
           { title: 'Modal verbs: can, should, must …', icon: 'signpost', sub: 'modal + be + past participle', blocks: [
-            { type: 'list', items: ['Phones ==can be used== in the library.', 'Homework ==must be done== on time.', 'This milk ==should be kept== in the fridge.'] }] }] },
+            { type: 'list', items: ['Phones **can be used** in the library.', 'Homework **must be done** on time.', 'This milk **should be kept** in the fridge.'] }] }] },
       { type: 'reveal', anchor: 'xl-try', kicker: 'Try it', title: 'Make it passive', intro: 'Say the passive sentence, then tap to check.',
         items: [
-          { q: 'They grow rice in Thailand.', a: 'Rice ==is grown== in Thailand.' },
-          { q: 'Someone stole my bike last night.', a: 'My bike ==was stolen== last night.' },
-          { q: 'They are painting our school.', a: 'Our school ==is being painted==.' },
-          { q: 'They will open the new shop next week.', a: 'The new shop ==will be opened== next week.' }] },
+          { q: 'They grow rice in Thailand.', a: 'Rice **is grown** in Thailand.' },
+          { q: 'Someone stole my bike last night.', a: 'My bike **was stolen** last night.' },
+          { q: 'They are painting our school.', a: 'Our school **is being painted**.' },
+          { q: 'They will open the new shop next week.', a: 'The new shop **will be opened** next week.' }] },
       { type: 'chips', anchor: 'xl-not', kicker: 'Step 2 · Watch out', title: 'These verbs are never passive', intro: 'They have **no object**, so they cannot be passive.',
         groups: [{ label: 'Events', items: ['happen', 'occur', 'take place'] }, { label: 'Movement', items: ['go', 'come', 'arrive', 'die'] }, { label: 'Numbers', items: ['rise', 'fall', 'increase', 'decrease'] }, { label: 'Other', items: ['consist of', 'seem', 'look'] }] },
       { type: 'examples', title: 'Fix the mistake', intro: 'Find the mistake, then tap to check.', hide: true, qLabel: 'Wrong', aLabel: 'Right',
         items: [
-          { q: 'The accident ~~was happened~~ at night.', a: 'The accident ==happened== at night.', why: '*happen* has no object.' },
-          { q: 'We ~~were arrived~~ late.', a: 'We ==arrived== late.', why: '*arrive* has no object.' },
-          { q: 'Prices ~~were risen~~ last year.', a: 'Prices ==rose== last year.', why: '*rise* has no object.' },
-          { q: 'The test ~~is consisted of~~ four parts.', a: 'The test ==consists of== four parts.', why: '*consist of* is never passive.' }] },
+          { q: 'The accident ~~was happened~~ at night.', a: 'The accident **happened** at night.', why: '*happen* has no object.' },
+          { q: 'We ~~were arrived~~ late.', a: 'We **arrived** late.', why: '*arrive* has no object.' },
+          { q: 'Prices ~~were risen~~ last year.', a: 'Prices **rose** last year.', why: '*rise* has no object.' },
+          { q: 'The test ~~is consisted of~~ four parts.', a: 'The test **consists of** four parts.', why: '*consist of* is never passive.' }] },
       { type: 'note', tone: 'tip', title: 'increase and decrease', text: 'They can be passive when **someone** does the action: *The shop **increased** its prices.* → *Prices **were increased**.* For numbers in a chart, use the active: *Sales **increased**.*' },
 
       { type: 'exercises', anchor: 'xl-ex1', kicker: 'Exercise 1', title: 'Make it passive', intro: 'Steps 1 and 2.',
@@ -71,19 +71,19 @@ window.DEC15_LESSON = {
         items: [
           { label: 'Two objects', icon: 'people', lead: 'With *give, send, tell, show, offer*, either object can be the subject. The **person** first is more common.', blocks: [
             { type: 'cards', cols: 2, items: [
-              { icon: 'people', t: 'Person first (more common)', d: '==He was given== a present. · ==You will be sent== an email.' },
-              { icon: 'book', t: 'Thing first', d: 'A present ==was given to== him. · An email ==will be sent to== you.' }] }] },
+              { icon: 'people', t: 'Person first (more common)', d: '**He was given** a present. · **You will be sent** an email.' },
+              { icon: 'book', t: 'Thing first', d: 'A present **was given to** him. · An email **will be sent to** you.' }] }] },
           { label: 'Passive -ing / to', icon: 'repeat', lead: 'Verb patterns ([Lesson 5](#/ieb2w7d5)) also have a passive: **being + p.p.** and **to be + p.p.**', blocks: [
             { type: 'table', head: ['Active', 'Passive'], rows: [
-              ['I like ==to invite== my friends.', 'I like ==to be invited== to parties.'],
-              ['I enjoy ==helping== people.', 'I enjoy ==being helped==.'],
-              ['She hates ==telling== lies.', 'She hates ==being told== lies.']] }] },
+              ['I like **to invite** my friends.', 'I like **to be invited** to parties.'],
+              ['I enjoy **helping** people.', 'I enjoy **being helped**.'],
+              ['She hates **telling** lies.', 'She hates **being told** lies.']] }] },
           { label: 'have / get it done', icon: 'tip', lead: 'Someone else does the job for you.', blocks: [
             { type: 'cards', cols: 2, items: [
-              { icon: 'ok', t: 'have + thing + past participle', d: 'I ==had my hair cut== yesterday.' },
-              { icon: 'ok', t: 'get + thing + past participle', d: 'I ==got my car washed==. (less formal)' },
-              { icon: 'people', t: 'have + person + verb', d: 'He ==had his son wash== the car.' },
-              { icon: 'people', t: 'get + person + to + verb', d: 'He ==got his son to wash== the car. (= persuaded him)' }] }] }] },
+              { icon: 'ok', t: 'have + thing + past participle', d: 'I **had my hair cut** yesterday.' },
+              { icon: 'ok', t: 'get + thing + past participle', d: 'I **got my car washed**. (less formal)' },
+              { icon: 'people', t: 'have + person + verb', d: 'He **had his son wash** the car.' },
+              { icon: 'people', t: 'get + person + to + verb', d: 'He **got his son to wash** the car. (= persuaded him)' }] }] }] },
 
       { type: 'exercises', anchor: 'xl-ex2', kicker: 'Exercise 2', title: 'More patterns', intro: 'Step 3.',
         items: [
