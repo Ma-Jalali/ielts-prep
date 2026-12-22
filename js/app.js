@@ -181,7 +181,7 @@ if (PR) { const el = document.getElementById('side-print'); if (el) el.hidden = 
 if (PICK) { const el = document.getElementById('side-pick'); if (el) el.hidden = false; }
 const ielts = window.createIELTSKit ? window.createIELTSKit({ getState: () => state, save, rerender: () => rerender(), esc, strip, icon, toast, findBlock, confetti: el => play?.confetti(el), inner: (bl, a) => inner(bl, a) }) : null;   // js/ielts.js: IELTS question types and test screens
 /* "Start again" on an exercise or a test: clears the answers, highlights and marks, with Undo (js/restart.js) */
-const restart = window.createIELTSRestart ? window.createIELTSRestart({ getState: () => state, save, rerender: () => rerender(), lesson, toast, kit: ielts, locked: () => locked(), lockedMsg: LOCKED_MSG, me: () => ME() }) : null;
+const restart = window.createIELTSRestart ? window.createIELTSRestart({ getState: () => state, save, rerender: () => rerender(true), lesson, toast, kit: ielts, locked: () => locked(), lockedMsg: LOCKED_MSG, me: () => ME() }) : null;
 const kit = window.createDEC10Kit ? window.createDEC10Kit({ getState: () => state, save, rerender: () => rerender(), esc, strip, icon, toast, findBlock, confetti: el => play?.confetti(el) }) : null;
 /* feedback forms, stance scale, quiz board and "Share with classmates" (js/forms.js) */
 /* Chats: the WhatsApp-style page for the class (js/chats.js) */
@@ -2041,7 +2041,7 @@ function parseRoute() {
   if (labHere && (!m[2] || m[2] === 'overview')) { history.replaceState(null, '', L(lesson.sections[0].id)); return { page: lesson.sections[0].id }; }   // a lab lesson is one page: no overview
   return { page: routes.includes(m[2]) ? m[2] : 'overview' };
 }
-function render() {
+function render(fresh = false) {
   const r = parseRoute();
   $('#crumb')?.style.removeProperty('--cr');   // the breadcrumb's colour: set again below on a skill or lesson page
   { const sh = $('#side-home .side-tx'); if (sh && ME()) sh.textContent = MAP_NAME(); }   // "Isla’s course map"
@@ -2226,7 +2226,12 @@ function render() {
   }
   const main = $('#main'), changed = main.dataset.route !== route; main.dataset.route = route;
   const sheet = isSheet() && (route === 'overview' || !!s);
-  $('#main').innerHTML = route === 'home' ? courseHome() : sheet ? sheetPage() : s ? stagePage(s) : route === 'sources' ? sourcesPage() : route === 'extra' ? extrasPage() : route === 'notebook' ? notebook() : overview();
+  lgSeq = langSeq = 0;   // the same ids each time a page is drawn, so it can be redrawn in place
+  const html = route === 'home' ? courseHome() : sheet ? sheetPage() : s ? stagePage(s) : route === 'sources' ? sourcesPage() : route === 'extra' ? extrasPage() : route === 'notebook' ? notebook() : overview();
+  /* the same page again (an answer was chosen, work was saved online): change only what is different (js/patch.js), so a
+     recording keeps playing and nothing flashes. Other lesson pages do so while something is playing. "Start again" and Studio draw it anew. */
+  const P = window.IELTSPatch, inPlace = P && !fresh && !changed && !STUDIO() && (sheet || (!!s && [...main.querySelectorAll('audio, video')].some(a => !a.paused)));
+  if (!(inPlace && P.patch(main, html))) { if (P && (sheet || s)) P.draw(main, html); else main.innerHTML = html; }
   document.body.dataset.page = sheet ? 'sheet' : s ? 'stage' : route;
   if (changed && !matchMedia('(prefers-reduced-motion: reduce)').matches) { main.classList.remove('route-in'); void main.offsetWidth; main.classList.add('route-in'); clearTimeout(render.t); render.t = setTimeout(() => main.classList.remove('route-in'), 900); }
   if (s) { document.body.style.setProperty('--accent', TONES[s.tone][0]); document.body.style.setProperty('--accent-bg', TONES[s.tone][1]); }
@@ -2291,11 +2296,11 @@ document.addEventListener('keydown', e => { lastHit = e.target; }, true);
 ['wheel', 'touchmove'].forEach(t => addEventListener(t, () => { userScrolled = Date.now(); }, { passive: true }));
 const imgRatio = new Map();   // src → "w / h", so a re-created picture reserves its height at once
 document.addEventListener('load', e => { const i = e.target; if (i.tagName === 'IMG' && i.naturalWidth) imgRatio.set(i.getAttribute('src'), `${i.naturalWidth} / ${i.naturalHeight}`); }, true);
-function rerender() {
+function rerender(fresh = false) {
   const y = window.scrollY, hit = lastHit?.isConnected ? lastHit : document.activeElement;
   const pageTop = el => { let t = 0; for (; el; el = el.offsetParent) t += el.offsetTop; return t; };   // layout position: ignores the fade-up transform
   const anchor = hit?.closest?.('#main [id]'), id = anchor?.id, top = anchor && pageTop(anchor) - y;
-  render();
+  render(fresh === true);
   document.querySelectorAll('#main img').forEach(i => { const r = imgRatio.get(i.getAttribute('src')); if (r && !i.style.aspectRatio && !i.complete) i.style.aspectRatio = r; });
   let expect = null;   // the scrollY we last set: if anything else scrolls (a tab jump, the student), stop holding
   const hold = () => { const el = id && document.getElementById(id); if (el) window.scrollTo(0, pageTop(el) - top); expect = window.scrollY; };
@@ -2649,7 +2654,7 @@ document.addEventListener('change', e => {
   }
 });
 document.addEventListener('click', e => {
-  const t = e.target.closest('button,a,[data-week-tab]'); if (!t) return;
+  const t = e.target.closest('button,a,[data-week-tab],.iq-opt'); if (!t) return;
   const d = t.dataset;
   if (d.exView) { lsSet(CLS.id + '-ex-view', d.exView); render(); return; }   // list or grid of exercises (a skill's Practise page)
   if (d.skPick !== undefined) { const list = t.parentElement.querySelector('.sk-pk-list'), open = list.hidden; list.hidden = !open; t.setAttribute('aria-expanded', open); t.parentElement.classList.toggle('is-open', open); return; }   // the phone's question-type menu

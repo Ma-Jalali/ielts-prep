@@ -3,7 +3,7 @@
    small toolbar appears; click a highlighted word to add a note or remove it. Saved on this device for each exercise
    (localStorage 'ielts-hl-<lesson id>'), as character positions inside each block, so they survive a reload. */
 (function () {
-  const SKIP = 'input, select, textarea, button, option, .xs-gn, .xs-hl-note-ic, .xs-hl-bar, .xs-hl-pop';
+  const SKIP = 'input, select, textarea, button, option, .xs-gn, .xs-hl-note-ic, .xs-hl-bar, .xs-hl-pop, .iq-gn, .iq-v, .iq-why, .iq-fix, .iq-pickn, footer.iq-foot';   // not the question's own words: they change when it is answered or checked
   const key = () => 'ielts-hl-' + (window.DEC15_LESSON?.id || 'page');
   const load = () => { try { return JSON.parse(localStorage.getItem(key())) || {}; } catch (e) { return {}; } };
   const store = d => { try { localStorage.setItem(key(), JSON.stringify(d)); } catch (e) { /* private mode: highlights last until reload */ } };
@@ -112,6 +112,9 @@
   };
   /* the page is redrawn by app.js: paint again whenever an exercise sheet appears */
   const mo = new MutationObserver(muts => { if (muts.some(m => [...m.addedNodes].some(n => n.nodeType === 1 && (n.matches?.('.xs') || n.querySelector?.('.xs'))))) { hide(); paintAll(); } });
+  /* redrawn in place (js/patch.js): paint only a block that lost some of its highlights */
+  document.addEventListener('ielts-patched', () => { data = load(); document.querySelectorAll('.xs [data-hl]').forEach(root => {
+    const want = (data[root.dataset.hl] || []).length, got = new Set([...root.querySelectorAll('mark.xs-hl')].map(m => m.dataset.hlI)).size; if (want !== got) paint(root); }); });
   const start = () => { const main = document.getElementById('main') || document.body; mo.observe(main, { childList: true, subtree: true }); paintAll(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
