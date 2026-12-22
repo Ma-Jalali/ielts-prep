@@ -120,6 +120,7 @@
 
   /* the app redraws #main: wire the new page */
   const main = document.getElementById('main');
+  document.addEventListener('ielts-patched', answered);   // redrawn in place (js/patch.js)
   if (main) new MutationObserver(() => { hint(); watch(); answered(); setTimeout(roads, 60); }).observe(main, { childList: true });
   hint(); watch(); answered(); setTimeout(roads, 60);
 })();
