@@ -5,7 +5,7 @@
    Layout: a comparison table, use cards, time-word chips and folds, a try-it, a for / since
    method in steps, one-moment-verb mistakes to fix, and tabs for the continuous. Corrected from the notes: "since 13 years ago / since 6 years ago" is not standard English, so it is taught as
    "for 13 years" or "since 2012".
-   Layout (v4.09, like Lesson 4): 3 parts, each starting with a part banner (Part n of 3) and ending with its exercise;
+   Layout (v4.10, like Lesson 4): 3 parts, each starting with a part banner (Part n of 3) and ending with its exercise;
    patterns and word lists are in tables (on a phone, a 3-column table shows one card per row).
    Ids (lesson, activities, exercises) are the keys of students' saved work: never rename them. */
 window.DEC15_LESSON = {

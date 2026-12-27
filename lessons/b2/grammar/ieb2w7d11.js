@@ -5,7 +5,7 @@
    Lesson 7 (Conditionals) link here. The notes' short story is kept, slightly edited, as a reading with the inversions
    highlighted. Layout: steps, a before/after table, cards for the negative words, a fix-the-mistake block, tabs for
    were / had / should, short dialogues for So do I, the story and a try-it. "Barely could she pass the exam" and "Little can I speak Arabic" are not used (they are not natural).
-   Layout (v4.09, like Lesson 4): 2 parts, each starting with a part banner (Part n of 2) and ending with its exercise;
+   Layout (v4.10, like Lesson 4): 2 parts, each starting with a part banner (Part n of 2) and ending with its exercise;
    patterns and word lists are in tables (on a phone, a 3-column table shows one card per row).
    Ids (lesson, activities, exercises) are the keys of students' saved work: never rename them. */
 window.DEC15_LESSON = {

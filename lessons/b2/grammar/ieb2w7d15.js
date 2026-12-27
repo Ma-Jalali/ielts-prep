@@ -3,7 +3,7 @@
    present and the past + THAT clause; time clauses with when / while / once / as soon as / until / after / before).
    Persian notes left out. Layout: verb chips, a present / past table, cards for what changes, a try-it, steps for time
    clauses, a future / past table and fix-the-mistake.
-   Layout (v4.09, like Lesson 4): 2 parts, each starting with a part banner (Part n of 2) and ending with its exercise;
+   Layout (v4.10, like Lesson 4): 2 parts, each starting with a part banner (Part n of 2) and ending with its exercise;
    patterns and word lists are in tables (on a phone, a 3-column table shows one card per row).
    Ids (lesson, activities, exercises) are the keys of students' saved work: never rename them. */
 window.DEC15_LESSON = {

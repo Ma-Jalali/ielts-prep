@@ -5,7 +5,7 @@
    means something different). The notes' "REDUCTION" (Were I you, Had I known, Should you see) is inversion: here it is
    only shown in one note, with a link to Lesson 11 (Inversion), which teaches it. Laid out with steps, a scale, one table,
    tabs, tap-to-check questions, "fix the mistake" cards, columns and a short dialogue.
-   Layout (v4.09, like Lesson 4): 2 parts, each starting with a part banner (Part n of 2) and ending with its exercise;
+   Layout (v4.10, like Lesson 4): 2 parts, each starting with a part banner (Part n of 2) and ending with its exercise;
    patterns and word lists are in tables (on a phone, a 3-column table shows one card per row).
    Ids (lesson, activities, exercises) are the keys of students' saved work: never rename them. */
 window.DEC15_LESSON = {

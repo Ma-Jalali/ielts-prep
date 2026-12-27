@@ -6,7 +6,7 @@
    Corrected from the notes: "Once being produced" and "When being deprived" are not used (they are wrong or awkward);
    the reduced reason clause is taught as "Being tired, I …" (not "Because of being tired"); "I will love with you" fixed.
    Laid out with columns, tabs, chips, lists, tap-to-check questions, "fix the mistake" cards, steps, folds and three tables.
-   Layout (v4.09, like Lesson 4): 3 parts, each starting with a part banner (Part n of 3) and ending with its exercise;
+   Layout (v4.10, like Lesson 4): 3 parts, each starting with a part banner (Part n of 3) and ending with its exercise;
    patterns and word lists are in tables (on a phone, a 3-column table shows one card per row).
    Ids (lesson, activities, exercises) are the keys of students' saved work: never rename them. */
 window.DEC15_LESSON = {

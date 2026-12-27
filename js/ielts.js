@@ -4,6 +4,7 @@
 
    Every question block has: id, from (its first question number, e.g. 14), instruction (the rubric), and optional
    rule (the word limit, e.g. 'NO MORE THAN TWO WORDS AND/OR A NUMBER') with max (the number of words, e.g. 2; it shows the limit — any answer listed is accepted, even a longer form the key allows).
+   Students can highlight the words of every question block (data-hl, js/highlight.js).
    Answers are checked without caring about capitals or extra spaces; several right answers are separated by | .
 
    ieChoice   multiple choice, one answer:  items: [{ q, options: ['…', '…', '…'], answer: 'B' }]   (3 options in Listening, 4 in Reading)
@@ -59,17 +60,17 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
     const body = items.map((it, i) => { const k = `${b.id}-${i}`, v = val(k), good = v && v === String(it.answer).trim().toUpperCase(); if (good) right++;
       return `<li class="iq-item${checked(b) ? (good ? ' is-ok' : ' is-no') : ''}">${num(from(b) + i)}<div class="iq-body"><p class="iq-q">${fmt(it.q)}</p>
         <div class="iq-opts" role="radiogroup" aria-label="Question ${from(b) + i}">${(it.options || []).map((o, j) => { const L = LET[j], on = v === L, isAns = checked(b) && L === String(it.answer).trim().toUpperCase();
-          return `<button type="button" role="radio" aria-checked="${on}" class="iq-opt${on ? ' on' : ''}${isAns ? ' is-ans' : ''}" data-ie-pick="${esc(b.id)}" data-i="${i}" data-v="${L}"><span class="iq-let">${L}</span><span>${fmt(o)}</span></button>`; }).join('')}</div>
+          return `<div role="radio" aria-checked="${on}" tabindex="0" class="iq-opt${on ? ' on' : ''}${isAns ? ' is-ans' : ''}" data-ie-pick="${esc(b.id)}" data-i="${i}" data-v="${L}"><span class="iq-let">${L}</span><span>${fmt(o)}</span></div>`; }).join('')}</div>
         ${checked(b) && it.why ? `<p class="iq-why">${fmt(it.why)}</p>` : ''}</div>${verdict(b, good, it.answer)}</li>`; }).join('');
-    return `<section class="block iq" id="iq-${esc(b.id)}">${head(b, n)}<ol class="iq-list">${body}</ol>${foot(b, right, n)}</section>`; };
+    return `<section class="block iq" id="iq-${esc(b.id)}" data-hl="${esc(b.id)}">${head(b, n)}<ol class="iq-list">${body}</ol>${foot(b, right, n)}</section>`; };
 
   /* ───────── ieMulti: choose TWO (THREE …) letters ───────── */
   B.ieMulti = b => { const pick = Number(b.pick) || (b.answers || []).length || 2, k = b.id, on = String(val(k)).split(',').filter(Boolean), ans = (b.answers || []).map(x => String(x).trim().toUpperCase());
     const right = on.filter(x => ans.includes(x)).length;
-    return `<section class="block iq" id="iq-${esc(b.id)}">${head(b, pick)}<div class="iq-multi">${b.q ? `<p class="iq-q">${fmt(b.q)}</p>` : ''}
+    return `<section class="block iq" id="iq-${esc(b.id)}" data-hl="${esc(b.id)}">${head(b, pick)}<div class="iq-multi">${b.q ? `<p class="iq-q">${fmt(b.q)}</p>` : ''}
       <p class="iq-pickn">Choose <b>${['', 'ONE', 'TWO', 'THREE', 'FOUR', 'FIVE'][pick] || pick}</b> · <span>${on.length} of ${pick} chosen</span></p>
       <div class="iq-opts is-multi">${(b.options || []).map((o, j) => { const L = LET[j], sel = on.includes(L), isAns = checked(b) && ans.includes(L);
-        return `<button type="button" role="checkbox" aria-checked="${sel}" class="iq-opt${sel ? ' on' : ''}${isAns ? ' is-ans' : ''}${checked(b) && sel && !isAns ? ' is-wrong' : ''}" data-ie-multi="${esc(b.id)}" data-v="${L}" data-max="${pick}"><span class="iq-let">${L}</span><span>${fmt(o)}</span></button>`; }).join('')}</div></div>
+        return `<div role="checkbox" aria-checked="${sel}" tabindex="0" class="iq-opt${sel ? ' on' : ''}${isAns ? ' is-ans' : ''}${checked(b) && sel && !isAns ? ' is-wrong' : ''}" data-ie-multi="${esc(b.id)}" data-v="${L}" data-max="${pick}"><span class="iq-let">${L}</span><span>${fmt(o)}</span></div>`; }).join('')}</div></div>
       ${foot(b, right, pick)}</section>`; };
 
   /* ───────── ieMatch: a box of options, one per question (letters or roman numerals) ───────── */
@@ -81,7 +82,7 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
     const rows = items.map((it, i) => { const k = `${b.id}-${i}`, v = val(k), good = v && norm(v) === norm(it.answer); if (good) right++;
       return `<li class="iq-item${checked(b) ? (good ? ' is-ok' : ' is-no') : ''}">${num(from(b) + i)}<p class="iq-q">${fmt(it.q)}</p>
         <select class="iq-sel" data-save="${esc(k)}" data-ie-input="${esc(b.id)}" aria-label="Question ${from(b) + i}"><option value="">—</option>${K.map(x => `<option${v === x ? ' selected' : ''}>${x}</option>`).join('')}</select>${verdict(b, good, it.answer)}</li>`; }).join('');
-    return `<section class="block iq" id="iq-${esc(b.id)}">${head(b, n)}<div class="iq-match${b.src && !(b.options || []).length ? ' has-map' : ''}">${b.boxFirst === false ? '' : box}<ol class="iq-list is-rows">${rows}</ol>${b.boxFirst === false ? box : ''}</div>${foot(b, right, n)}</section>`; };
+    return `<section class="block iq" id="iq-${esc(b.id)}" data-hl="${esc(b.id)}">${head(b, n)}<div class="iq-match${b.src && !(b.options || []).length ? ' has-map' : ''}">${b.boxFirst === false ? '' : box}<ol class="iq-list is-rows">${rows}</ol>${b.boxFirst === false ? box : ''}</div>${foot(b, right, n)}</section>`; };
 
   /* ───────── ieTFNG ───────── */
   B.ieTFNG = b => { const items = b.items || [], n = items.length, O = b.kind === 'ynng' ? ['YES', 'NO', 'NOT GIVEN'] : ['TRUE', 'FALSE', 'NOT GIVEN']; let right = 0;
@@ -90,7 +91,7 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
     const rows = items.map((it, i) => { const k = `${b.id}-${i}`, v = val(k), good = v && v === String(it.answer).trim().toUpperCase(); if (good) right++;
       return `<li class="iq-item${checked(b) ? (good ? ' is-ok' : ' is-no') : ''}">${num(from(b) + i)}<div class="iq-body"><p class="iq-q">${fmt(it.q)}</p>
         <div class="iq-seg" role="radiogroup" aria-label="Question ${from(b) + i}">${O.map(o => `<button type="button" role="radio" aria-checked="${v === o}" class="${v === o ? 'on' : ''}${checked(b) && o === String(it.answer).trim().toUpperCase() ? ' is-ans' : ''}" data-ie-pick="${esc(b.id)}" data-i="${i}" data-v="${o}">${o}</button>`).join('')}</div></div>${verdict(b, good, it.answer)}</li>`; }).join('');
-    return `<section class="block iq" id="iq-${esc(b.id)}">${head(b, n, `<dl class="iq-key">${key.map(([k, t]) => `<dt>${k}</dt><dd>${t}</dd>`).join('')}</dl>`)}<ol class="iq-list">${rows}</ol>${foot(b, right, n)}</section>`; };
+    return `<section class="block iq" id="iq-${esc(b.id)}" data-hl="${esc(b.id)}">${head(b, n, `<dl class="iq-key">${key.map(([k, t]) => `<dt>${k}</dt><dd>${t}</dd>`).join('')}</dl>`)}<ol class="iq-list">${rows}</ol>${foot(b, right, n)}</section>`; };
 
   /* ───────── gaps: [[answer|other]] inside text, numbered in order ───────── */
   const GAP = /\[\[(.+?)\]\]/g;
@@ -111,18 +112,18 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
     else if (L === 'form') body = `<div class="iq-form">${b.title ? `<h4>${esc(b.title)}</h4>` : ''}<dl>${lines.filter(l => l.trim()).map(l => { if (l.startsWith('# ')) return `<dt class="iq-fh">${esc(l.slice(2))}</dt>`; const m = l.match(/^([^:]+):\s*(.*)$/); return m ? `<dt>${esc(m[1])}</dt><dd>${fillGaps(b, m[2], c)}</dd>` : `<dt></dt><dd>${fillGaps(b, l, c)}</dd>`; }).join('')}</dl></div>`;
     else if (L === 'flow') body = `<div class="iq-flow">${b.title ? `<h4>${esc(b.title)}</h4>` : ''}${lines.filter(l => l.trim()).map((l, i, A) => `<div class="iq-fbox">${fillGaps(b, l, c)}</div>${i < A.length - 1 ? '<span class="iq-farrow" aria-hidden="true"></span>' : ''}`).join('')}</div>`;
     else body = `<ol class="iq-lines">${b.title ? `<h4>${esc(b.title)}</h4>` : ''}${lines.filter(l => l.trim()).map(l => `<li>${fillGaps(b, l, c)}</li>`).join('')}</ol>`;
-    return `<section class="block iq is-gap" id="iq-${esc(b.id)}">${head(b, n)}${b.bankFirst ? bankBox(b) : ''}${body}${b.bankFirst ? '' : bankBox(b)}${foot(b, scoreGaps(b, all), n)}</section>`; };
+    return `<section class="block iq is-gap" id="iq-${esc(b.id)}" data-hl="${esc(b.id)}">${head(b, n)}${b.bankFirst ? bankBox(b) : ''}${body}${b.bankFirst ? '' : bankBox(b)}${foot(b, scoreGaps(b, all), n)}</section>`; };
 
   /* ───────── ieTable ───────── */
   B.ieTable = b => { const all = (b.rows || []).flat().flatMap(gapsIn), c = { i: 0 };
-    return `<section class="block iq is-gap" id="iq-${esc(b.id)}">${head(b, all.length)}${b.title ? `<h4 class="iq-ttl">${esc(b.title)}</h4>` : ''}
+    return `<section class="block iq is-gap" id="iq-${esc(b.id)}" data-hl="${esc(b.id)}">${head(b, all.length)}${b.title ? `<h4 class="iq-ttl">${esc(b.title)}</h4>` : ''}
       <div class="table-scroll" tabindex="0" role="region" aria-label="${esc(b.title || 'Table')}"><table class="iq-table"><thead><tr>${(b.columns || []).map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
       <tbody>${(b.rows || []).map(r => `<tr>${r.map((cell, ci) => ci === 0 ? `<th scope="row">${fillGaps(b, cell, c)}</th>` : `<td>${fillGaps(b, cell, c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
       ${bankBox(b)}${foot(b, scoreGaps(b, all), all.length)}</section>`; };
 
   /* ───────── ieDiagram: a picture with numbered labels ───────── */
   B.ieDiagram = b => { const labs = b.labels || [], all = labs.map(l => l.answer), c = { i: 0 };
-    return `<section class="block iq is-gap" id="iq-${esc(b.id)}">${head(b, labs.length)}${b.title ? `<h4 class="iq-ttl">${esc(b.title)}</h4>` : ''}
+    return `<section class="block iq is-gap" id="iq-${esc(b.id)}" data-hl="${esc(b.id)}">${head(b, labs.length)}${b.title ? `<h4 class="iq-ttl">${esc(b.title)}</h4>` : ''}
       <div class="iq-diagram${b.bank ? ' has-bank' : ''}"><figure class="iq-pic">${b.src ? `<img src="${esc(b.src)}" alt="${esc(b.alt || '')}" loading="lazy">` : '<div class="iq-pic-empty">Add a picture (src)</div>'}
         ${labs.map((l, i) => `<span class="iq-pin" style="left:${Number(l.x) || 0}%;top:${Number(l.y) || 0}%">${from(b) + i}</span>`).join('')}</figure>
         <ol class="iq-lines is-labels">${labs.map(l => `<li>${l.text ? `<span>${esc(l.text)}</span> ` : ''}${gapHTML(b, c.i++, l.answer)}</li>`).join('')}</ol></div>
@@ -364,6 +365,7 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
     if (d.ieUncheckPart) { const ex = findBlock(d.ieUncheckPart), tb = ex && ex.tabs[Number(d.i)]; if (tb) qBlocks(tb).forEach(x => { delete st().checked[x.id]; }); save(); rerender(); return true; }
     if (d.ieUnmarkAll) { examBlocks(d.ieUnmarkAll).forEach(x => { delete st().checked[x.id]; }); save(); rerender(); return true; }
     if (d.ieShowKey) { set(`${d.ieShowKey}-key`, '1'); rerender(); return true; }
+    if (t.matches('.iq-opt') && picked(t)) return true;   // the words of an option were selected (to highlight them), not the option
     if (d.iePick) { set(`${d.iePick}-${d.i}`, d.v); delete st().checked[d.iePick]; rerender(); return true; }
     if (d.ieMulti) { const k = d.ieMulti, on = String(val(k)).split(',').filter(Boolean), max = Number(d.max) || 2;
       const next = on.includes(d.v) ? on.filter(x => x !== d.v) : on.length < max ? [...on, d.v] : (toast(`Choose ${max} letters only — tap one again to change it.`), on);
@@ -377,6 +379,9 @@ window.createIELTSKit = function ({ getState, save, rerender, esc, strip, icon, 
     if (d.ieRecDel !== undefined) { deleteTake(t); return true; }
     return false;
   }
+  /* an option is a <div>, not a <button>, because the words inside a button cannot be selected (so not highlighted) */
+  const picked = t => { const sel = getSelection(); return !!sel && !sel.isCollapsed && t.contains(sel.anchorNode) && !!sel.toString().trim(); };
+  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.iq-opt')) { e.preventDefault(); getSelection()?.removeAllRanges(); e.target.click(); } });
   /* typing does not re-render the page: keep the test's progress (header ring and tab bars) up to date by hand */
   function paintExam(box) { const ex = findBlock(box.dataset.ieExam); if (!ex) return; const tabs = ex.tabs || [];
     let D = 0, N = 0; tabs.forEach((tb, i) => { if (tb.key) return; const qs = qBlocks(tb), n = qs.reduce((s, x) => s + counts(x)[1], 0), d = qs.reduce((s, x) => s + answered(x), 0); D += d; N += n;

@@ -4,7 +4,7 @@
    better example sentences, as the teacher asked. Layout: a cold-to-hot scale, tabs of word cards by topic, a very /
    absolutely table, fix-the-mistake, folds for the adverb pairs and a try-it. The two speaking prompts in the notes are left out. "fairly" is not
    taught with strong adjectives (it does not go with them); "really" is.
-   Layout (v4.09, like Lesson 4): 2 parts, each starting with a part banner (Part n of 2) and ending with its exercise;
+   Layout (v4.10, like Lesson 4): 2 parts, each starting with a part banner (Part n of 2) and ending with its exercise;
    patterns and word lists are in tables (on a phone, a 3-column table shows one card per row).
    Ids (lesson, activities, exercises) are the keys of students' saved work: never rename them. */
 window.DEC15_LESSON = {

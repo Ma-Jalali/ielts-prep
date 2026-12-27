@@ -5,7 +5,7 @@
    the passive. Kept short, as the teacher asked: form, verbs that cannot be passive, two objects, passive -ing / to,
    and have / get something done. Laid out with steps, a table, folds, tap-to-check questions, chips, "fix the mistake"
    cards, tabs and columns.
-   Layout (v4.09, like Lesson 4): 2 parts, each starting with a part banner (Part n of 2) and ending with its exercise;
+   Layout (v4.10, like Lesson 4): 2 parts, each starting with a part banner (Part n of 2) and ending with its exercise;
    patterns and word lists are in tables (on a phone, a 3-column table shows one card per row).
    Ids (lesson, activities, exercises) are the keys of students' saved work: never rename them. */
 window.DEC15_LESSON = {

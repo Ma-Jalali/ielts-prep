@@ -30,6 +30,7 @@
 /* options (A, B, C …) */
 .iq-opts { display: grid; gap: 8px; }
 .iq-opt { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--iq-line); background: #fff; color: var(--iq-ink); font: inherit; cursor: pointer; transition: border-color .15s ease, background .15s ease, transform .15s ease; }
+.iq-opt:focus-visible { outline: 2px solid var(--iq-ink); outline-offset: 2px; }
 .iq-opt:hover { border-color: color-mix(in srgb, var(--iq-ink) 40%, transparent); }
 .iq-opt.on { border-color: var(--iq-ink); background: #eef1f8; }
 .iq-opt.is-ans { border-color: var(--iq-ok); background: #eef8f1; }

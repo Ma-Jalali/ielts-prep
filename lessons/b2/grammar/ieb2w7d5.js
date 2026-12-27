@@ -4,7 +4,7 @@
    → verbs that take both, with a short exercise after each pair of steps. Tools: tabs with word chips and column cards,
    a reveal, a fold for "to" as a preposition, two comparison tables, fix-the-mistake cards. Persian notes left out; some examples rewritten
    (e.g. "For reaching my goals, nothing can stop me" is not good English and is not used).
-   Layout (v4.09, like Lesson 4): 2 parts, each starting with a part banner (Part n of 2) and ending with its exercise;
+   Layout (v4.10, like Lesson 4): 2 parts, each starting with a part banner (Part n of 2) and ending with its exercise;
    patterns and word lists are in tables (on a phone, a 3-column table shows one card per row).
    Ids (lesson, activities, exercises) are the keys of students' saved work: never rename them. */
 window.DEC15_LESSON = {

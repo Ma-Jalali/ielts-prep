@@ -5,7 +5,7 @@
    that …, singular verb) → after a preposition (the notes name it but give no examples, so examples are added) → how +
    adjective, with an exercise after each pair of steps. Laid out with columns, steps, tabs, lists, tap-to-check questions,
    folds, "fix the mistake" cards and two tables.
-   Layout (v4.09, like Lesson 4): 2 parts, each starting with a part banner (Part n of 2) and ending with its exercise;
+   Layout (v4.10, like Lesson 4): 2 parts, each starting with a part banner (Part n of 2) and ending with its exercise;
    patterns and word lists are in tables (on a phone, a 3-column table shows one card per row).
    Ids (lesson, activities, exercises) are the keys of students' saved work: never rename them. */
 window.DEC15_LESSON = {

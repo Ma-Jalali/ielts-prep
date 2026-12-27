@@ -7,7 +7,7 @@
    Corrected from the notes: commas added before "one of which / most of whom" (they are non-defining), and a few sentences
    made more natural. Laid out with columns, tabs, worked examples, lists, a short dialogue, chips, steps, tap-to-check
    questions and three tables.
-   Layout (v4.09, like Lesson 4): 5 parts, each starting with a part banner (Part n of 5) and ending with its exercise;
+   Layout (v4.10, like Lesson 4): 5 parts, each starting with a part banner (Part n of 5) and ending with its exercise;
    patterns and word lists are in tables (on a phone, a 3-column table shows one card per row).
    Ids (lesson, activities, exercises) are the keys of students' saved work: never rename them. */
 window.DEC15_LESSON = {
