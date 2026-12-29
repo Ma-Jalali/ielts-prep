@@ -262,6 +262,21 @@ Fifteen Learn lessons, `ieb2w7d1`–`ieb2w7d15`, in `lessons/b2/grammar/`, built
   - On a phone (≤720px), a table with three or more columns becomes one card per row (`is-stack`), with each cell labelled by its column name, so nothing is cut off.
 - **Course map:** the Grammar part has a Learn section (`sections` in its entry in `lessons/course.js`, 15 places).
 
+## Vocabulary: Functions · Topics
+
+Two halves, each with its own road map (`sections` in the Vocabulary entry in `lessons/course.js`), in `lessons/b2/vocabulary/`:
+
+- **Functions** (`ieb2w6d1`–`ieb2w6d12`): the words for what you *do* with English in Writing Task 2 and Speaking Part 3: problems, solutions, causes and reasons, effects and results, advantages and disadvantages, giving your opinion, agreeing and conceding, hedging, approximation, importance, examples and generalising, the future.
+- **Topics** (`ieb2w6d101`–`ieb2w6d110`): the words for what you *talk about* in Speaking Parts 1 and 2: appearance, personality, feelings, books and films, cities, buildings and homes, nature, life events, memories, plans and ambitions.
+
+Ready now (v4.11): **Functions 1 · Problems** and **Topics 2 · People: personality**. The other places on the two maps say *Coming soon*.
+
+Each lesson is one Learn page laid out like the Grammar lessons: two parts, each with a part banner and its own exercise. Inside: a `table` word bank (word · what it means or when to use it · an example), `tabs` for groups of words, a `scale` for strength (*minor → crisis*), `folds` for topic lists and easy-to-confuse pairs, `examples` (Wrong → Right, Plain → Band 7), then a `write` task or `speak` cue cards, a model answer in a fold, a true / false check and a recap. Formal language (for Writing) and natural language (for Speaking) are always marked apart.
+
+- **Links to Speaking:** Speaking lessons 7 (a person) and 13 (problems, causes, effects, solutions) teach the spoken frames; the vocabulary lessons go deeper into the words.
+- **Answers:** in multiple-choice questions the right answer is in a different place each time (not always A). An explanation (`why`) never names an option by its letter.
+- **Examples** are about family, friends, cities and public life.
+
 ## Cambridge IELTS 21, 20 and 19 (Listening and Academic Reading, Tests 1–12)
 
 The four tests of Cambridge IELTS 21 are Listening and Reading Tests 1–4 (lessons `ieb2w1d2001`–`2004` and `ieb2w2d2001`–`2004`). The four tests of **Cambridge IELTS 20** come right after them as Tests 5–8 (lessons `ieb2w1d2005`–`2008` and `ieb2w2d2005`–`2008`; their titles say "Cambridge IELTS 20 · Test 1"–"Test 4", as in the book). **Cambridge IELTS 19** follows as Tests 9–12 (lessons `ieb2w1d2009`–`2012` and `ieb2w2d2009`–`2012`, titled "Cambridge IELTS 19 · Test 1"–"Test 4"). Their Writing and Speaking are not added here (Speaking has its own tests). Reading is marked as **Academic**.
