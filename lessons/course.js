@@ -646,7 +646,24 @@ window.DEC15_COURSE = {
         { id: 'ieb2w5d2020', day: 2020, status: 'ready', title: "Cambridge IELTS 17 · Test 4", book: "Cambridge IELTS 17 · Test 4", sub: "Maps · Arriving late", art: 'discussion', parts: ['Test 4'], stages: ['learn'], tones: ['plum'], scripts: ['lessons/b2/speaking/ieb2w5d2020.js'] },
         /* sp-tests:end */
       ] },
-    { n: 6, theme: 'Vocabulary', color: '#1f9254', group: 'language', art: 'research', short: 'Vocabulary', tag: '', tone: 'green', folder: 'lessons/b2/vocabulary', summary: '', days: [] },
+    { n: 6, theme: 'Vocabulary', color: '#1f9254', group: 'language', art: 'research', short: 'Vocabulary', tag: '', tone: 'green', folder: 'lessons/b2/vocabulary', summary: '',
+      /* Two halves. Functions (1–12): the words for what you DO with language in Writing Task 2 and Speaking Part 3: name a
+         problem, give a reason, weigh up both sides, hedge. Topics (101–110): the words for what you TALK ABOUT in Speaking
+         Parts 1 and 2: people, books and films, places, life events, memories, plans.
+         Every lesson: a word bank in tabs and tables (word, how it is used, an example), the words that go together
+         (collocations), the common mistakes, a short exercise after each part, and a last task to use the words yourself.
+         The Speaking lessons (Part 2: people, places, events; Part 3: problems, advantages) teach the spoken frames; these
+         lessons go deeper into the words themselves. */
+      sections: [
+        { id: 'functions', title: 'Functions', icon: 'book', blurb: 'The words for what you do with English in Writing Task 2 and Speaking Part 3: describe a problem, explain a cause, weigh up both sides, give an opinion, be careful with a claim.', groups: [
+          { id: 'functions', title: 'Function lessons', base: 0, size: 12, map: true, slots: ['Problems', 'Solutions', 'Causes and reasons', 'Effects and results', 'Advantages and disadvantages', 'Giving your opinion', 'Agreeing, disagreeing and conceding', 'Hedging: careful claims', 'Approximation: numbers and amounts', 'Importance and priority', 'Examples and generalising', 'The future: predictions and possibilities'] }] },
+        { id: 'topics', title: 'Topics', icon: 'target', blurb: 'The words for what you talk about in Speaking Parts 1 and 2: people, books and films, places, the moments that matter, memories and plans.', groups: [
+          { id: 'topics', title: 'Topic lessons', base: 100, size: 10, map: true, slots: ['People: appearance', 'People: personality', 'Feelings and reactions', 'Books, films and TV', 'Cities and neighbourhoods', 'Buildings and homes', 'Nature and the outdoors', 'Important moments and life events', 'Memories and the past', 'Plans, hopes and ambitions'] }] }
+      ],
+      days: [
+        { id: 'ieb2w6d1', day: 1, status: 'ready', title: 'Problems', sub: 'Name a problem, say how serious it is, and what people do about it', art: 'research', parts: ['Lesson 1'], stages: ['learn'], tones: ['green'], scripts: ['lessons/b2/vocabulary/ieb2w6d1.js'] },
+        { id: 'ieb2w6d102', day: 102, status: 'ready', title: 'People: personality', sub: 'Positive and negative qualities, and how to show them with an example', art: 'research', parts: ['Topic 2'], stages: ['learn'], tones: ['green'], scripts: ['lessons/b2/vocabulary/ieb2w6d102.js'] }
+      ] },
     { n: 7, theme: 'Grammar', color: '#c97a0a', group: 'language', art: 'critical', short: 'Grammar', tag: '15 lessons', tone: 'amber', folder: 'lessons/b2/grammar', summary: '',
       /* Learn: fifteen lessons from the teacher's grammar notes, in teaching order: the basics first (agreement, prepositions,
          nouns, connectors, verb patterns, the passive), then conditionals and the three kinds of clause, then inversion and
